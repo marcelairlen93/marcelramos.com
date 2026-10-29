@@ -86,11 +86,11 @@ Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.o
 
 | Name | Kind | Scope |
 | --- | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Secret | Account: *Workers Scripts: Edit*; Zone `marcelramos.com`: *Workers Routes: Edit*, *DNS: Edit* (custom domains create DNS records). Nothing else |
+| `CLOUDFLARE_API_TOKEN` | Secret | Account-owned token. Account: *Workers: Admin* (only Admin can create Workers, and the first deploy of each app creates one); Zone `marcelramos.com`: *Workers Routes: Edit* (Custom Domains). Nothing else: Custom Domains create their own DNS records, so no *DNS: Edit* |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | Required so `cf` never prompts |
 | `production` | GitHub environment | **After going public** (environments aren't available for private repos on the free plan). Until then both secrets are repository secrets, used only by the `preview` and `deploy` steps. At launch they move into this environment, restricted to `main` |
 
-Exact token permissions are verified against the `cf` CI docs when the token is created; the rule is least privilege.
+Token permissions were checked against the [Workers roles](https://developers.cloudflare.com/workers/authorization/workers/) and [`cf` CI](https://developers.cloudflare.com/cf/ci/) docs on 2026-10-29. The rule is least privilege: once every app's Worker exists, *Workers: Admin* can drop to *Workers: Editor* (deploys only, no create or delete). Add *DNS: Edit* only if a deploy fails with a DNS authorization error.
 
 ## Repository settings
 
@@ -107,10 +107,11 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 
 ## Dependency updates (Renovate)
 
-- Renovate GitHub App, config in `renovate.json` extending `config:recommended`.
-- Weekly schedule; groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, `cf`.
-- Patch and minor updates of dev dependencies auto-merge once CI passes; majors and runtime deps need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
-- Lockfile maintenance monthly. Node major updates disabled (moved manually between LTS lines).
+- Renovate GitHub App (installed 2026-10-29), config in `renovate.json` extending `config:recommended`. Run logs are on the [Mend developer portal](https://developer.mend.io/github/marcelairlen93/marcelramos.com); pending updates are listed in the Dependency Dashboard issue.
+- `:semanticCommits` is forced on so Renovate PR titles (`chore(deps): …`, `fix(deps): …`) pass the `pr-title` check.
+- Weekly schedule (`schedule:weekly`: Monday before 4 am, UTC); groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, `cf`.
+- Patch and minor updates of dev dependencies auto-merge once CI passes; majors, runtime deps and `0.x` packages (where a minor can break, e.g. `cf` while in beta) need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
+- Lockfile maintenance monthly (first day of the month). Node and `@types/node` major updates disabled (moved manually between LTS lines).
 
 ## Local tooling
 
@@ -156,9 +157,10 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 
 ## Setup checklist (manual, outside the repo)
 
-- [ ] Create the Cloudflare API token and add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as repository secrets
+- [x] Create the Cloudflare API token and add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as repository secrets (done 2026-10-29)
 - [x] Set repo merge settings: squash only (title = PR title, body = PR description), delete branch on merge (done 2026-10-29)
-- [ ] Install the Renovate GitHub App on the repo
+- [x] Install the Renovate GitHub App on the repo (done 2026-10-29)
+- [ ] Merge the Renovate onboarding PR ("Configure Renovate"), which carries the project `renovate.json`
 - [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
 - [ ] Enable Web Analytics for both hostnames
 - [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, and move the Cloudflare secrets into the `production` environment
