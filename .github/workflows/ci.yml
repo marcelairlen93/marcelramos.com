@@ -18,6 +18,10 @@ env:
 jobs:
   changes:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # paths-filter lists a PR's changed files through the API
+      pull-requests: read
     outputs:
       apps: ${{ steps.apps.outputs.apps }}
     steps:
