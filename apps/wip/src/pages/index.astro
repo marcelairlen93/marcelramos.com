@@ -68,14 +68,12 @@ const icons = {
 
 <script>
   // Decoder: the name resolves from random glyphs, left to right, in ~800ms,
-  // then replays every few seconds. The real text stays in the DOM (and in the
-  // layout) the whole time; the scrambled copy is an aria-hidden overlay.
-  // Never runs with reduced motion (the head script then skips `.decoding`).
-  // The loop pauses while the tab is hidden and while the name is hovered or
-  // focused, so the motion can always be stopped (WCAG 2.2.2).
+  // on load and again whenever the pointer enters the name. The real text
+  // stays in the DOM (and in the layout) the whole time; the scrambled copy is
+  // an aria-hidden overlay. Never runs with reduced motion (the head script
+  // then skips `.decoding`).
   const DURATION_MS = 800;
   const TICK_MS = 40;
-  const PAUSE_BETWEEN_MS = 4000;
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
   const root = document.documentElement;
@@ -84,7 +82,7 @@ const icons = {
   const overlay = document.querySelector<HTMLElement>("[data-decoder-overlay]");
 
   if (name && overlay && text && root.classList.contains("decoding")) {
-    let held = false;
+    let playing = false;
 
     const scramble = (resolved: number) =>
       [...text]
@@ -94,6 +92,8 @@ const icons = {
         .join("");
 
     const play = () => {
+      if (playing) return;
+      playing = true;
       root.classList.add("decoding");
       const start = performance.now();
       const render = () => {
@@ -104,30 +104,13 @@ const icons = {
         } else {
           overlay.textContent = "";
           root.classList.remove("decoding");
-          window.setTimeout(next, PAUSE_BETWEEN_MS);
+          playing = false;
         }
       };
       render();
     };
 
-    // Waits instead of playing while the tab is hidden or the name is held
-    const next = () => {
-      if (document.hidden || held) {
-        window.setTimeout(next, PAUSE_BETWEEN_MS);
-      } else {
-        play();
-      }
-    };
-
-    for (const [event, value] of [
-      ["pointerenter", true],
-      ["pointerleave", false],
-      ["focusin", true],
-      ["focusout", false],
-    ] as const) {
-      name.addEventListener(event, () => (held = value));
-    }
-
+    name.addEventListener("pointerenter", play);
     play();
   }
 </script>
