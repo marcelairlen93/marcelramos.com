@@ -1,0 +1,58 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", "schedule:weekly"],
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-3 1 * *"]
+  },
+  "packageRules": [
+    {
+      "description": "Astro and its integrations",
+      "matchPackageNames": ["astro", "@astrojs/**"],
+      "groupName": "Astro"
+    },
+    {
+      "description": "Lint and format tooling",
+      "matchPackageNames": [
+        "eslint",
+        "eslint-*",
+        "@eslint/**",
+        "typescript-eslint",
+        "@typescript-eslint/**",
+        "prettier",
+        "prettier-plugin-*",
+        "lefthook"
+      ],
+      "groupName": "lint and format tooling"
+    },
+    {
+      "description": "Test tooling",
+      "matchPackageNames": ["@playwright/test", "playwright", "axe-core", "@axe-core/**", "@lhci/cli"],
+      "groupName": "test tooling"
+    },
+    {
+      "description": "GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Cloudflare cf CLI",
+      "matchPackageNames": ["cf"],
+      "groupName": "cf"
+    },
+    {
+      "description": "Auto-merge patch and minor dev dependency updates once CI passes (not 0.x, where a minor can break)",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^[\\^~v]?0\\./",
+      "automerge": true
+    },
+    {
+      "description": "Node majors move manually between LTS lines",
+      "matchPackageNames": ["node", "@types/node"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
