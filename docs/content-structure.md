@@ -61,7 +61,7 @@ export const site = {
   availability: 'Looking for opportunities in Canada',
   socials: [                 // decided: GitHub + LinkedIn only
     { name: 'GitHub', url: 'https://github.com/…', icon: 'github' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/…', icon: 'linkedin' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/marcelsoouza/', icon: 'linkedin' },
   ],
   nav: [
     { label: 'About', href: '/#about' },

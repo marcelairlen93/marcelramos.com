@@ -1,67 +1,263 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { site } from "../site";
+
+const icons = {
+  github: [
+    "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4",
+    "M9 18c-4.51 2-5-2-7-2",
+  ],
+  linkedin: [
+    "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z",
+    "M2 9h4v12H2z",
+    "M6 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0z",
+  ],
+};
 ---
 
 <Layout
-  title="Marcel Ramos · Frontend Engineer"
-  description="Marcel Ramos is a frontend engineer. A new site is in progress."
+  title={`${site.name} · ${site.role}`}
+  description={`${site.name}, frontend engineer. A new site is taking shape here; open to frontend roles in Canada.`}
 >
-  <p class="status">New site in progress</p>
-  <p class="overline">Frontend Engineer</p>
-  <h1>Marcel Ramos</h1>
-  <p class="lead">Something new is taking shape here.</p>
-  <p>
-    I'm rebuilding this site from scratch. In the meantime, I'm looking for frontend roles in
-    Canada, so feel free to reach out.
-  </p>
-  <p>
-    <a class="button" href="mailto:hello@marcelramos.com">
-      Say hello
-    </a>
-  </p>
-  <ul class="links">
-    <li>
-      <a href="https://github.com/marcelairlen93">GitHub</a>
-    </li>
-  </ul>
+  <div class="hero">
+    <p class="status mono">
+      <span class="dot" aria-hidden="true"></span>New site in progress
+    </p>
+    <p class="overline mono">{site.role}</p>
+    <h1 class="name">
+      <span class="name-text" data-decoder>
+        {site.name}
+      </span>
+      <span class="name-decoded" aria-hidden="true" data-decoder-overlay></span>
+    </h1>
+    <p class="tagline">Something new is taking shape here.</p>
+    <p class="bio">
+      I'm building this site from scratch. While that happens, I'm open to frontend roles in Canada,
+      so my inbox is open.
+    </p>
+    <div class="actions">
+      <a class="button mono" href={`mailto:${site.email}`}>
+        Say hello
+      </a>
+      <ul class="socials">
+        {site.socials.map((social) => (
+          <li>
+            <a class="social" href={social.url} aria-label={social.name} rel="me">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                {icons[social.icon].map((d) => (
+                  <path d={d} />
+                ))}
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
 </Layout>
 
+<script>
+  // Decoder: the name resolves from random glyphs, left to right, in ~800ms.
+  // The real text stays in the DOM (and in the layout) the whole time; the
+  // scrambled copy is an aria-hidden overlay. Plays once per session, never
+  // with reduced motion (the head script decides and sets `.decoding`).
+  const DURATION_MS = 800;
+  const TICK_MS = 40;
+  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+  const root = document.documentElement;
+  const text = document.querySelector<HTMLElement>("[data-decoder]")?.textContent ?? "";
+  const overlay = document.querySelector<HTMLElement>("[data-decoder-overlay]");
+
+  if (overlay && text && root.classList.contains("decoding")) {
+    try {
+      sessionStorage.setItem("decoder-played", "1");
+    } catch {
+      // Without storage the decoder plays on every visit
+    }
+    const start = performance.now();
+    const render = () => {
+      const progress = (performance.now() - start) / DURATION_MS;
+      const resolved = Math.floor(progress * text.length);
+      overlay.textContent = [...text]
+        .map((char, i) =>
+          i < resolved || char === " " ? char : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+        )
+        .join("");
+      if (progress < 1) {
+        window.setTimeout(render, TICK_MS);
+      } else {
+        overlay.textContent = "";
+        root.classList.remove("decoding");
+      }
+    };
+    render();
+  }
+</script>
+
 <style>
-  .status,
-  .overline {
-    font-family: ui-monospace, monospace;
-    font-size: 0.875rem;
-    color: var(--color-accent);
-    margin: 0;
+  .hero {
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
   }
 
-  .overline {
-    margin-top: 2rem;
-  }
-
-  h1 {
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    line-height: 1.1;
-    margin: 0.5rem 0;
-  }
-
-  .lead {
-    font-size: 1.25rem;
+  .status {
+    margin: 0 0 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--font-size-xs);
     color: var(--color-text-muted);
   }
 
-  .button {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border: 1px solid var(--color-accent);
-    border-radius: 0.25rem;
-    text-decoration: none;
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: pulse 2s ease-in-out infinite;
   }
 
-  .links {
+  .overline {
+    margin: 0 0 20px;
+    color: var(--color-accent);
+    font-size: var(--font-size-md);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .name {
+    position: relative;
+    margin: 0;
+    font-size: var(--font-size-display-xl);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    color: var(--color-text-max);
+  }
+
+  /* While decoding, the real name keeps its space but is invisible.
+     The delayed animation reveals it anyway if the script never runs. */
+  :global(.decoding) .name-text {
+    color: transparent;
+    animation: show-name 0s 2s forwards;
+  }
+
+  .name-decoded {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .tagline {
+    margin: 16px 0 0;
+    font-size: var(--font-size-display-md);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-text-muted);
+  }
+
+  .bio {
+    margin: 32px 0 0;
+    max-width: 540px;
+    font-size: var(--font-size-xl);
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  .actions {
+    margin-top: 48px;
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .button {
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    padding: 20px 28px;
+    font-size: var(--font-size-sm);
+    line-height: 1;
+    color: var(--color-accent);
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      box-shadow var(--duration-base) var(--ease-standard);
+  }
+
+  .button:hover,
+  .button:focus-visible {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0 0 var(--color-accent);
+  }
+
+  .socials {
+    display: flex;
+    gap: 4px;
+    margin: 0;
     padding: 0;
     list-style: none;
+    color: var(--color-text-muted);
+  }
+
+  .social {
+    display: flex;
+    padding: 12px;
+    transition:
+      color var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  .social:hover,
+  .social:focus-visible {
+    color: var(--color-accent);
+    transform: translateY(-3px);
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes show-name {
+    to {
+      color: var(--color-text-max);
+    }
+  }
+
+  /* Hover lifts become color/shadow changes only; nothing loops */
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: none;
+      background: var(--color-accent-tint);
+    }
+
+    .social:hover,
+    .social:focus-visible {
+      transform: none;
+    }
   }
 </style>

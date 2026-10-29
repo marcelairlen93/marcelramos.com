@@ -7,7 +7,7 @@ Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 
 ## Status
 
-**Base infrastructure in place.** The workspace, CI/CD and a placeholder WIP app (`apps/wip`) exist; the real pages are next. The [docs](docs/README.md) describe what will be built, and the mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb):
+**Base infrastructure in place.** The workspace, CI/CD and the "new site in progress" page (`apps/wip`, built from the canvas WIP design) exist; the real pages are next. The [docs](docs/README.md) describe what will be built, and the mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb):
 
 | Canvas page | Contents |
 | --- | --- |
@@ -35,6 +35,7 @@ Needs Node 24 (`nvm use 24`) and pnpm via Corepack (`corepack enable pnpm`).
 | `pnpm check` / `pnpm lint` / `pnpm format:check` | Type check, lint, check formatting |
 | `pnpm test` | Playwright + axe against every built app |
 | `LHCI_APP=wip pnpm exec lhci autorun` | Lighthouse CI on one built app |
+| `pnpm --filter wip icons` | Regenerate the favicon.ico and PNG icons from the logo |
 
 Pushing a branch and opening a PR runs CI and deploys a preview; merging to `main` deploys production. See [docs/infrastructure.md](docs/infrastructure.md#cicd-github-actions).
 

@@ -53,7 +53,7 @@ Not blocking the mockups (placeholders are used):
 
 | # | Question | Placeholder used |
 | --- | --- | --- |
-| 6 | Contact email to publish | `hello@marcelramos.com` |
+| 6 | Contact email to publish | `hello@marcelramos.com` once the domain mailbox exists; until then the WIP page uses `marcel.ramos.dev@gmail.com` (2026-10-29) |
 | 7b | GitHub and LinkedIn profile URLs | `#` |
 | 9b | Do you have a photo (square, ≥ 600px)? | Gray placeholder with duotone treatment |
 | 10 | Is your current employer named on the site? | "Company" |

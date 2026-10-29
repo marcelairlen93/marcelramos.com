@@ -1,10 +1,17 @@
 ---
+import HeroField from "../components/HeroField.astro";
+import Logo from "../components/Logo.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { site } from "../site";
+import "../styles/global.css";
+
 interface Props {
   title: string;
   description: string;
 }
 
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 ---
 
@@ -15,67 +22,113 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--
+      Runs before first paint: marks JS as available, applies a stored theme
+      (cookie shared with the blog, localStorage as fallback) and hides the
+      name while the decoder will play (first visit per session, motion allowed).
+    -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let theme = null;
+        let decoded = false;
+        try {
+          theme =
+            document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/)?.[1] ??
+            localStorage.getItem("theme");
+          decoded = sessionStorage.getItem("decoder-played") === "1";
+        } catch {
+          // Storage can be blocked; fall back to the system theme
+        }
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!decoded && !reduce) root.classList.add("decoding");
+      })();
+    </script>
   </head>
   <body>
-    <main>
-      <slot />
-    </main>
-    <footer>
-      <p>
-        © {year} Marcel Ramos · <a href="mailto:hello@marcelramos.com">hello@marcelramos.com</a>
-      </p>
-    </footer>
+    <div class="page">
+      <HeroField />
+      <header class="wrap header">
+        <span class="logo">
+          <Logo size={42} label={site.name} />
+        </span>
+        <ThemeToggle />
+      </header>
+      <main class="wrap main">
+        <slot />
+      </main>
+      <footer class="wrap footer mono">
+        <span>
+          © {year} {site.name}
+        </span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </footer>
+    </div>
   </body>
 </html>
 
-<style is:global>
-  :root {
-    --color-bg: #0a0a0a;
-    --color-text: #ededed;
-    --color-text-muted: #a1a1a1;
-    --color-accent: #7cc4ff;
-    color-scheme: dark light;
+<style>
+  .page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
-  @media (prefers-color-scheme: light) {
-    :root {
-      --color-bg: #fafafa;
-      --color-text: #171717;
-      --color-text-muted: #525252;
-      --color-accent: #0b5cad;
-    }
+  .header,
+  .main,
+  .footer {
+    position: relative;
   }
 
-  body {
-    margin: 0;
-    min-height: 100dvh;
-    display: grid;
-    grid-template-rows: 1fr auto;
-    background: var(--color-bg);
-    color: var(--color-text);
-    font-family: system-ui, sans-serif;
-    line-height: 1.6;
+  .header {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  main,
-  footer {
-    width: min(100% - 2rem, 40rem);
-    margin-inline: auto;
+  .logo {
+    display: flex;
+    color: var(--color-accent);
   }
 
-  main {
-    align-self: center;
-    padding-block: 4rem;
+  .main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-block: 40px;
   }
 
-  footer {
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 28px;
+    font-size: var(--font-size-2xs);
     color: var(--color-text-muted);
-    font-size: 0.875rem;
   }
 
-  a {
+  .footer a {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .footer a:hover {
     color: var(--color-accent);
   }
 </style>
