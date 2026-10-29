@@ -128,16 +128,20 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          rows=""
+          for app in $(jq -r '.[]' <<<"$APPS"); do
+            out="$(cd "apps/$app" && pnpm exec wrangler preview --name "$PREVIEW_NAME" --json)" || { echo "$out"; exit 1; }
+            echo "$out"
+            url="$(jq -er '.preview.urls[0]' <<<"$out")"
+            rows+="| \`$app\` | $url |"$'\n'
+          done
           {
             echo "body<<BODY"
             echo "### Previews"
             echo
             echo "| App | URL |"
             echo "| --- | --- |"
-            for app in $(jq -r '.[]' <<<"$APPS"); do
-              url="$(cd "apps/$app" && pnpm exec wrangler preview --name "$PREVIEW_NAME" --json | jq -er '.preview.urls[0]')"
-              echo "| \`$app\` | $url |"
-            done
+            printf '%s' "$rows"
             echo
             echo "Built from ${GITHUB_SHA::7}."
             echo "BODY"
