@@ -150,6 +150,19 @@ Reading time is computed at build time (remark plugin), not stored.
 
 `hero.md`, `about.md` (with `skills: string[]` frontmatter), `contact.md`. Keeps all copy out of components.
 
+## Content source: Obsidian vault
+
+Content is written in a private Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base), private repo, cloned next to this one). A note is published when its frontmatter has `publish: true` and `collection: jobs | projects | posts | site` (optional `slug`, defaults to the file name); its other fields follow the schemas above.
+
+`pnpm content:sync` (`scripts/sync-vault.mjs`, vault path from `VAULT_PATH`, default `../knowledge-base`):
+
+- Copies each published note to `content/<collection>/<slug>.md`, dropping the vault-only fields (`publish`, `collection`, `slug`, `status`, `type`), empty fields and an H1 that repeats the title.
+- Turns `[[note|alias]]` into plain text and copies `![[image.png]]` embeds and `cover` images into `content/<collection>/images/`.
+- Writes nothing if any published note is missing a required field, uses an unknown collection or reuses a slug.
+- Never deletes; it lists files in `content/` that no published note produced.
+
+Content changes go through a `content/<slug>` branch and a `content: …` PR like any other change.
+
 ## Content inventory (to be provided by Marcel)
 
 | Item | Status |
