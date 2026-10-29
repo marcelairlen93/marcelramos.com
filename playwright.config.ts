@@ -9,7 +9,10 @@ export default defineConfig({
   testDir: "tests",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
+  // The JSON report feeds the CI job summary (.github/scripts/checks-summary.sh)
+  reporter: process.env.CI
+    ? [["github"], ["html", { open: "never" }], ["json", { outputFile: "reports/playwright.json" }]]
+    : "list",
   projects: apps.map(({ name, port }) => ({
     name,
     testMatch: `${name}/**/*.spec.ts`,

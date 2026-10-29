@@ -1,4 +1,5 @@
 name: Preview cleanup
+run-name: "Delete previews of PR #${{ github.event.pull_request.number }}"
 
 on:
   pull_request:
@@ -7,30 +8,59 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 env:
   WRANGLER_SEND_METRICS: "false"
 
 jobs:
   cleanup:
+    name: Delete PR previews
+    # Fork PRs never got previews (no secrets)
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - name: Delete this PR's previews
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Delete each app's preview with Wrangler
         env:
           PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         # Not every app has a preview for every PR, so a failed delete is only a warning
         run: |
+          {
+            echo "## Previews of PR #${{ github.event.pull_request.number }}"
+            echo
+            echo "| App | Preview | Result |"
+            echo "| --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
           for config in apps/*/wrangler.jsonc; do
             app_dir="$(dirname "$config")"
-            (cd "$app_dir" && pnpm exec wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation) \
-              || echo "::warning::No preview $PREVIEW_NAME to delete in $app_dir"
+            app="$(basename "$app_dir")"
+            echo "::group::Delete preview $PREVIEW_NAME of $app"
+            if (cd "$app_dir" && pnpm exec wrangler preview delete --name "$PREVIEW_NAME" --skip-confirmation); then
+              result="🗑️ Deleted"
+            else
+              result="⏭️ None found (the PR didn't change this app, or it was already deleted)"
+              echo "::warning title=No preview for $app::No preview $PREVIEW_NAME to delete in $app_dir"
+            fi
+            echo "::endgroup::"
+            echo "| \`$app\` | \`$PREVIEW_NAME\` | $result |" >> "$GITHUB_STEP_SUMMARY"
           done

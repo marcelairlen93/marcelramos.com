@@ -1,4 +1,8 @@
 name: CI
+run-name: >-
+  ${{ github.event_name == 'pull_request'
+    && format('PR #{0}: {1}', github.event.pull_request.number, github.event.pull_request.title)
+    || format('Production: {0}', github.event.head_commit.message) }}
 
 on:
   pull_request:
@@ -12,12 +16,19 @@ concurrency:
 permissions:
   contents: read
 
+defaults:
+  run:
+    # bash -eo pipefail, so a failing command in a pipe fails the step
+    shell: bash
+
 env:
   WRANGLER_SEND_METRICS: "false"
 
 jobs:
   changes:
+    name: Detect affected apps
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
       # paths-filter lists a PR's changed files through the API
@@ -25,9 +36,12 @@ jobs:
     outputs:
       apps: ${{ steps.apps.outputs.apps }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: dorny/paths-filter@v4
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Match changed files to apps
         id: filter
+        uses: dorny/paths-filter@v4
         with:
           # `shared` marks files that affect every app; it is not an app itself.
           filters: |
@@ -43,61 +57,157 @@ jobs:
               - "playwright.config.ts"
               - "lighthouserc.cjs"
               - ".github/workflows/ci.yml"
+              - ".github/scripts/**"
             wip:
               - *shared
               - "apps/wip/**"
               - "tests/wip/**"
-      - id: apps
+
+      - name: List affected apps
+        id: apps
         env:
           CHANGES: ${{ steps.filter.outputs.changes }}
-        run: echo "apps=$(jq -c 'map(select(. != "shared"))' <<<"$CHANGES")" >> "$GITHUB_OUTPUT"
+        run: |
+          apps="$(jq -c 'map(select(. != "shared"))' <<<"$CHANGES")"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Affected apps"
+            echo
+            if [[ "$apps" == "[]" ]]; then
+              echo "None. No app files changed, so build, tests, Lighthouse and deploys are skipped; format, lint and type checks still run."
+            else
+              echo "$(jq -r 'map("`" + . + "`") | join(", ")' <<<"$apps") will be built, tested and deployed."
+            fi
+            echo
+            echo "| Event | Ref | Commit |"
+            echo "| --- | --- | --- |"
+            echo "| \`$GITHUB_EVENT_NAME\` | \`$GITHUB_REF_NAME\` | ${GITHUB_SHA::7} |"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   checks:
+    # Status check name required by the `main` ruleset after launch
+    name: Checks
     needs: changes
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       APPS: ${{ needs.changes.outputs.apps }}
+      LOG_DIR: /tmp/ci-logs
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm format:check
-      - run: pnpm lint
-      - run: pnpm check
+
+      - name: Install dependencies
+        id: install
+        run: pnpm install --frozen-lockfile
+
+      # The quality checks continue on error so one run reports every failure;
+      # the last step fails the job if any of them failed.
+      - name: Check formatting (Prettier)
+        id: format
+        continue-on-error: true
+        run: mkdir -p "$LOG_DIR" && pnpm format:check 2>&1 | tee "$LOG_DIR/format.log"
+
+      - name: Lint (ESLint)
+        id: lint
+        continue-on-error: true
+        run: pnpm lint 2>&1 | tee "$LOG_DIR/lint.log"
+
+      - name: Check types (astro check)
+        id: types
+        continue-on-error: true
+        run: pnpm check 2>&1 | tee "$LOG_DIR/types.log"
+
       - name: Build affected apps
+        id: build
         if: env.APPS != '[]'
-        run: for app in $(jq -r '.[]' <<<"$APPS"); do pnpm --filter "$app" build; done
-      - name: Install Playwright browser
-        if: env.APPS != '[]'
+        continue-on-error: true
+        run: |
+          for app in $(jq -r '.[]' <<<"$APPS"); do
+            echo "::group::Build $app"
+            pnpm --filter "$app" build
+            echo "::endgroup::"
+          done 2>&1 | tee "$LOG_DIR/build.log"
+
+      - name: Install Playwright browser (Chromium)
+        if: steps.build.outcome == 'success'
         run: pnpm exec playwright install --with-deps chromium
-      - name: Playwright and axe
-        if: env.APPS != '[]'
-        run: pnpm test
-      - name: Lighthouse CI
-        if: env.APPS != '[]'
-        run: for app in $(jq -r '.[]' <<<"$APPS"); do LHCI_APP="$app" pnpm exec lhci autorun; done
-      - uses: actions/upload-artifact@v7
-        if: failure()
+
+      - name: Run Playwright and axe tests
+        id: tests
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: pnpm test 2>&1 | tee "$LOG_DIR/tests.log"
+
+      - name: Run Lighthouse CI budgets
+        id: lighthouse
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          status=0
+          for app in $(jq -r '.[]' <<<"$APPS"); do
+            echo "::group::Lighthouse CI for $app"
+            LHCI_APP="$app" pnpm exec lhci autorun 2>&1 | tee -a "$LOG_DIR/lighthouse.log" || status=1
+            # Keep each app's assertion results; the next run overwrites the shared file
+            cp .lighthouseci/assertion-results.json ".lighthouseci/$app/" 2>/dev/null || true
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Upload Playwright report
+        if: steps.tests.outcome == 'failure'
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/
-      - uses: actions/upload-artifact@v7
-        if: always() && env.APPS != '[]'
+
+      - name: Upload Lighthouse reports
+        if: always() && steps.lighthouse.outcome != 'skipped'
+        uses: actions/upload-artifact@v7
         with:
           name: lighthouse
           path: .lighthouseci/
           include-hidden-files: true
-      - uses: actions/upload-artifact@v7
-        if: env.APPS != '[]'
+
+      - name: Upload build output for preview and deploy
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: apps/*/dist/
 
+      - name: Write job summary
+        if: always()
+        env:
+          OUTCOME_INSTALL: ${{ steps.install.outcome }}
+          OUTCOME_FORMAT: ${{ steps.format.outcome }}
+          OUTCOME_LINT: ${{ steps.lint.outcome }}
+          OUTCOME_TYPES: ${{ steps.types.outcome }}
+          OUTCOME_BUILD: ${{ steps.build.outcome }}
+          OUTCOME_TESTS: ${{ steps.tests.outcome }}
+          OUTCOME_LIGHTHOUSE: ${{ steps.lighthouse.outcome }}
+        run: .github/scripts/checks-summary.sh
+
+      - name: Fail if any check failed
+        if: >-
+          steps.format.outcome == 'failure' || steps.lint.outcome == 'failure' ||
+          steps.types.outcome == 'failure' || steps.build.outcome == 'failure' ||
+          steps.tests.outcome == 'failure' || steps.lighthouse.outcome == 'failure'
+        run: |
+          echo "::error title=Checks failed::See the job summary for the failed checks and their logs"
+          exit 1
+
   preview:
+    name: Deploy PR previews
     needs: [changes, checks]
     # Fork PRs get no secrets, so they get no previews
     if: >-
@@ -105,82 +215,86 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       needs.changes.outputs.apps != '[]'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v8
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download tested build output
+        uses: actions/download-artifact@v8
         with:
           name: dist
           path: apps/
-      - name: Deploy previews
-        id: preview
+
+      - name: Deploy previews with Wrangler
+        id: deploy
         env:
           APPS: ${{ needs.changes.outputs.apps }}
           PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+          COMMENT_FILE: ${{ runner.temp }}/preview-comment.md
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          rows=""
-          for app in $(jq -r '.[]' <<<"$APPS"); do
-            out="$(cd "apps/$app" && pnpm exec wrangler preview --name "$PREVIEW_NAME" --json)" || { echo "$out"; exit 1; }
-            echo "$out"
-            # Upload progress is printed before the JSON
-            url="$(sed -n '/^{/,$p' <<<"$out" | jq -r '.preview.urls[0] // empty')"
-            # A Worker gets Preview URLs from its first `wrangler deploy` (preview_urls: true)
-            rows+="| \`$app\` | ${url:-Deployed, but no Preview URL until the first production deploy of this Worker} |"$'\n'
-          done
-          {
-            echo "body<<BODY"
-            echo "### Previews"
-            echo
-            echo "| App | URL |"
-            echo "| --- | --- |"
-            printf '%s' "$rows"
-            echo
-            echo "Built from ${GITHUB_SHA::7}."
-            echo "BODY"
-          } >> "$GITHUB_OUTPUT"
-      - uses: marocchino/sticky-pull-request-comment@v3
+        run: .github/scripts/deploy-previews.sh
+
+      - name: Post preview URLs on the PR
+        # Also on failure: the comment then shows which app failed and why
+        if: always() && steps.deploy.outcome != 'skipped'
+        uses: marocchino/sticky-pull-request-comment@v3
         with:
           header: previews
-          message: ${{ steps.preview.outputs.body }}
+          path: ${{ runner.temp }}/preview-comment.md
 
   deploy:
+    name: Deploy to production
     needs: [changes, checks]
     if: github.event_name == 'push' && needs.changes.outputs.apps != '[]'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     concurrency:
       group: production
       cancel-in-progress: false
-    env:
-      APPS: ${{ needs.changes.outputs.apps }}
-      # Apps with a production domain. At launch: ["site"], later ["site", "blog"]
-      PRODUCTION_APPS: '["wip"]'
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm (version from packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v8
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download tested build output
+        uses: actions/download-artifact@v8
         with:
           name: dist
           path: apps/
-      - name: Deploy to production
+
+      - name: Deploy production apps with Wrangler
         env:
+          APPS: ${{ needs.changes.outputs.apps }}
+          # Apps with a production domain. At launch: ["site"], later ["site", "blog"]
+          PRODUCTION_APPS: '["wip"]'
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          for app in $(jq -r --argjson prod "$PRODUCTION_APPS" '.[] | select(IN($prod[]))' <<<"$APPS"); do
-            (cd "apps/$app" && pnpm exec wrangler deploy)
-          done
+        run: .github/scripts/deploy-production.sh
