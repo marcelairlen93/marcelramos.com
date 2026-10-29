@@ -36,25 +36,23 @@ const year = new Date().getFullYear();
     <!--
       Runs before first paint: marks JS as available, applies a stored theme
       (cookie shared with the blog, localStorage as fallback) and hides the
-      name while the decoder will play (first visit per session, motion allowed).
+      name while the decoder plays its first round (unless motion is reduced).
     -->
     <script is:inline>
       (() => {
         const root = document.documentElement;
         root.classList.add("js");
         let theme = null;
-        let decoded = false;
         try {
           theme =
             document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/)?.[1] ??
             localStorage.getItem("theme");
-          decoded = sessionStorage.getItem("decoder-played") === "1";
         } catch {
           // Storage can be blocked; fall back to the system theme
         }
         if (theme === "light" || theme === "dark") root.dataset.theme = theme;
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!decoded && !reduce) root.classList.add("decoding");
+        if (!reduce) root.classList.add("decoding");
       })();
     </script>
   </head>

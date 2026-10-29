@@ -19,10 +19,12 @@ test("home page shows the name, contact and social links", async ({ page }) => {
   );
 });
 
-test("decoder resolves to the real name", async ({ page }) => {
+test("decoder resolves to the real name and replays", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).not.toHaveClass(/decoding/);
   await expect(page.locator("[data-decoder-overlay]")).toBeEmpty();
+  // Next round starts after the pause between rounds
+  await expect(page.locator("html")).toHaveClass(/decoding/, { timeout: 6000 });
 });
 
 test("decoder is skipped with reduced motion", async ({ page }) => {
