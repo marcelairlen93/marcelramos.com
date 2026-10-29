@@ -1,0 +1,81 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>
+        © {year} Marcel Ramos · <a href="mailto:hello@marcelramos.com">hello@marcelramos.com</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --color-bg: #0a0a0a;
+    --color-text: #ededed;
+    --color-text-muted: #a1a1a1;
+    --color-accent: #7cc4ff;
+    color-scheme: dark light;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --color-bg: #fafafa;
+      --color-text: #171717;
+      --color-text-muted: #525252;
+      --color-accent: #0b5cad;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  main,
+  footer {
+    width: min(100% - 2rem, 40rem);
+    margin-inline: auto;
+  }
+
+  main {
+    align-self: center;
+    padding-block: 4rem;
+  }
+
+  footer {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+</style>

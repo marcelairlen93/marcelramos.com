@@ -1,0 +1,23 @@
+import { existsSync } from "node:fs";
+import { defineConfig, devices } from "@playwright/test";
+
+// One project per app, served from its built dist/ with `astro preview`.
+// Only built apps are tested, so CI tests exactly the apps it built.
+const apps = [{ name: "wip", port: 4320 }].filter(({ name }) => existsSync(`apps/${name}/dist`));
+
+export default defineConfig({
+  testDir: "tests",
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
+  projects: apps.map(({ name, port }) => ({
+    name,
+    testMatch: `${name}/**/*.spec.ts`,
+    use: { ...devices["Desktop Chrome"], baseURL: `http://localhost:${port}` },
+  })),
+  webServer: apps.map(({ name, port }) => ({
+    command: `pnpm --filter ${name} preview`,
+    url: `http://localhost:${port}`,
+    reuseExistingServer: !process.env.CI,
+  })),
+});

@@ -36,9 +36,9 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | 12 | Hosting / DNS | **Cloudflare Workers** (static assets), one Worker per app; DNS already on Cloudflare; apex canonical, `www` → apex 301 |
 | 15 | Public repository? | **Private until launch, then public** (enables rulesets and a "view source" link) |
 | 14 | Analytics | **Cloudflare Web Analytics** |
-| 28 | Cloudflare CLI | **`cf`** with `cloudflare.config.ts` per app; no Wrangler config |
+| 28 | Cloudflare CLI | **Wrangler** with `wrangler.jsonc` per app, no Astro adapter (2026-10-29; replaced `cf`, which needs the Astro adapter for Astro projects) |
 | 29 | Deploy trigger | **GitHub Actions**: checks → production deploy from `main`; WIP page stays in production until launch |
-| 30 | PR previews | **Yes**, `cf previews deploy` for each affected app, URLs commented on the PR |
+| 30 | PR previews | **Yes**, `wrangler preview` for each affected app, URLs commented on the PR, deleted on close |
 | 31 | Git workflow | PR to `main`, **squash only**, Conventional Commit PR titles, branches deleted on merge |
 | 32 | Dependency updates | **Renovate**, weekly grouped PRs, auto-merge dev patch/minor |
 | 33 | Node version | **Node 24 LTS** |

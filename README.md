@@ -7,7 +7,7 @@ Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 
 ## Status
 
-**Planning and design.** No code yet. The [docs](docs/README.md) describe what will be built, and the mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb):
+**Base infrastructure in place.** The workspace, CI/CD and a placeholder WIP app (`apps/wip`) exist; the real pages are next. The [docs](docs/README.md) describe what will be built, and the mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb):
 
 | Canvas page | Contents |
 | --- | --- |
@@ -22,6 +22,21 @@ Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 3. Build the portfolio home, then the archive and 404.
 4. Build the blog on its subdomain.
 5. Polish: intro loader, hero background, OG images, Lighthouse and accessibility checks.
+
+## Development
+
+Needs Node 24 (`nvm use 24`) and pnpm via Corepack (`corepack enable pnpm`).
+
+| Command | What it does |
+| --- | --- |
+| `pnpm install` | Install dependencies and the Lefthook pre-commit hook |
+| `pnpm dev` | Run every app's dev server (`wip` on port 4320) |
+| `pnpm build` | Build every app to its `dist/` |
+| `pnpm check` / `pnpm lint` / `pnpm format:check` | Type check, lint, check formatting |
+| `pnpm test` | Playwright + axe against every built app |
+| `LHCI_APP=wip pnpm exec lhci autorun` | Lighthouse CI on one built app |
+
+Pushing a branch and opening a PR runs CI and deploys a preview; merging to `main` deploys production. See [docs/infrastructure.md](docs/infrastructure.md#cicd-github-actions).
 
 ## Design
 
@@ -42,7 +57,7 @@ Details: [docs/design-system](docs/design-system/README.md).
 | Client JS | Small vanilla TypeScript scripts, no UI framework |
 | Repo | pnpm workspace: two Astro apps (`apps/site`, `apps/blog`) + shared `packages/` and `content/` |
 | Quality | ESLint, Prettier, `astro check`, Playwright + axe, Lighthouse CI |
-| Hosting | Cloudflare Workers (static assets), deployed by GitHub Actions with the `cf` CLI |
+| Hosting | Cloudflare Workers (static assets), deployed by GitHub Actions with Wrangler |
 | Runtime / tooling | Node 24 LTS, pnpm (no task runner), Lefthook, Renovate |
 
 Details: [docs/technology.md](docs/technology.md) and [docs/infrastructure.md](docs/infrastructure.md).

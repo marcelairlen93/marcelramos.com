@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", ":semanticCommits", "schedule:weekly"],
   "platformAutomerge": false,
+  "minimumReleaseAge": "3 days",
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["* 0-3 1 * *"]
@@ -28,7 +29,13 @@
     },
     {
       "description": "Test tooling",
-      "matchPackageNames": ["@playwright/test", "playwright", "axe-core", "@axe-core/**", "@lhci/cli"],
+      "matchPackageNames": [
+        "@playwright/test",
+        "playwright",
+        "axe-core",
+        "@axe-core/**",
+        "@lhci/cli"
+      ],
       "groupName": "test tooling"
     },
     {
@@ -37,9 +44,9 @@
       "groupName": "GitHub Actions"
     },
     {
-      "description": "Cloudflare cf CLI",
-      "matchPackageNames": ["cf"],
-      "groupName": "cf"
+      "description": "Cloudflare Wrangler",
+      "matchPackageNames": ["wrangler"],
+      "groupName": "Wrangler"
     },
     {
       "description": "Auto-merge patch and minor dev dependency updates once CI passes (not 0.x, where a minor can break)",

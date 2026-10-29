@@ -25,7 +25,7 @@
 | Repo layout | **pnpm workspace monorepo**: two Astro apps + shared packages | See [Two sites, one repo](#two-sites-one-repo) |
 | Hero background | Level to choose by prototype: CSS (L1) or raw WebGL shader (L2); OGL only if needed | See [Hero background](#hero-background) |
 | Project previews | Static device-frame images (AVIF/WebP via `astro:assets`) + CSS 3D tilt; no 3D models | |
-| Hosting | **Cloudflare Workers** (static assets), one Worker per app, deployed with the `cf` CLI | See [infrastructure.md](infrastructure.md) |
+| Hosting | **Cloudflare Workers** (static assets), one Worker per app, deployed with Wrangler | See [infrastructure.md](infrastructure.md) |
 | CI/CD | GitHub Actions: format → lint → check → build → test → Lighthouse, then PR previews / production deploy | See [infrastructure.md](infrastructure.md#cicd-github-actions) |
 | Analytics | Cloudflare Web Analytics | Cookieless |
 
@@ -112,7 +112,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   │   │   ├── scripts/           # nav.ts, tabs.ts, reveal.ts, loader.ts, show-more.ts
 │   │   │   └── utils/             # wakatime.ts (build-time fetch + cache)
 │   │   ├── astro.config.mjs
-│   │   └── cloudflare.config.ts   # Worker name, assets dir, custom domain
+│   │   └── wrangler.jsonc         # Worker name, assets dir, custom domain
 │   └── blog/                      # blog.marcelramos.com
 │       ├── src/
 │       │   ├── content.config.ts
@@ -120,7 +120,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       │   ├── pages/             # index, [...slug], tags/[tag], rss.xml.ts, 404, og/[...route].ts
 │       │   └── utils/             # reading time
 │       ├── astro.config.mjs
-│       └── cloudflare.config.ts
+│       └── wrangler.jsonc
 ├── .github/workflows/             # ci.yml, pr-title.yml
 ├── tests/                         # Playwright, both apps
 ├── pnpm-workspace.yaml

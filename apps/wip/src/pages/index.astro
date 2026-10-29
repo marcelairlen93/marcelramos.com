@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Marcel Ramos · Frontend Engineer"
+  description="Marcel Ramos is a frontend engineer. A new site is in progress."
+>
+  <p class="status">New site in progress</p>
+  <p class="overline">Frontend Engineer</p>
+  <h1>Marcel Ramos</h1>
+  <p class="lead">Something new is taking shape here.</p>
+  <p>
+    I'm rebuilding this site from scratch. In the meantime, I'm looking for frontend roles in
+    Canada, so feel free to reach out.
+  </p>
+  <p>
+    <a class="button" href="mailto:hello@marcelramos.com">
+      Say hello
+    </a>
+  </p>
+  <ul class="links">
+    <li>
+      <a href="https://github.com/marcelairlen93">GitHub</a>
+    </li>
+  </ul>
+</Layout>
+
+<style>
+  .status,
+  .overline {
+    font-family: ui-monospace, monospace;
+    font-size: 0.875rem;
+    color: var(--color-accent);
+    margin: 0;
+  }
+
+  .overline {
+    margin-top: 2rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1.1;
+    margin: 0.5rem 0;
+  }
+
+  .lead {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 0.25rem;
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+</style>
