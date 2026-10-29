@@ -42,9 +42,10 @@ Details: [docs/design-system](docs/design-system/README.md).
 | Client JS | Small vanilla TypeScript scripts, no UI framework |
 | Repo | pnpm workspace: two Astro apps (`apps/site`, `apps/blog`) + shared `packages/` and `content/` |
 | Quality | ESLint, Prettier, `astro check`, Playwright + axe, Lighthouse CI |
-| Hosting | To be decided ([open questions](docs/open-questions.md)) |
+| Hosting | Cloudflare Workers (static assets), deployed by GitHub Actions with the `cf` CLI |
+| Runtime / tooling | Node 24 LTS, pnpm (no task runner), Lefthook, Renovate |
 
-Details: [docs/technology.md](docs/technology.md).
+Details: [docs/technology.md](docs/technology.md) and [docs/infrastructure.md](docs/infrastructure.md).
 
 ## Documentation
 
@@ -54,9 +55,14 @@ Details: [docs/technology.md](docs/technology.md).
 | [docs/content-structure.md](docs/content-structure.md) | Sitemap, home sections, content schemas |
 | [docs/features.md](docs/features.md) | Features with acceptance criteria |
 | [docs/technology.md](docs/technology.md) | Stack, monorepo, hero background, tooling |
+| [docs/infrastructure.md](docs/infrastructure.md) | Hosting, CI/CD, previews, repo settings, Renovate, license |
 | [docs/design-system/](docs/design-system/README.md) | Colors, typography, layout, motion, components, logo |
 | [docs/references/](docs/references/portfolio-references.md) | Teardowns of reference sites |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still pending |
+
+## License
+
+Code is [MIT](LICENSE). Content (posts, bio, photos, résumé) is © Marcel Ramos, all rights reserved.
 
 ## Credits
 

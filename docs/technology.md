@@ -16,8 +16,8 @@
 | SEO | `@astrojs/sitemap`, custom `<SEO>` head component, JSON-LD `Person` | |
 | RSS | `@astrojs/rss` | |
 | OG images | Build-time generation with Satori + resvg (e.g. `astro-og-canvas` or a custom endpoint) | Pick at setup |
-| Package manager | pnpm | |
-| Node | Current LTS, pinned in `.nvmrc` and `engines` | |
+| Package manager | pnpm, pinned via `packageManager` | No task runner: plain `pnpm -r` / `--filter` |
+| Node | **24 (Active LTS)**, pinned in `.nvmrc`, `engines` and CI | |
 | Lint/format | ESLint (`eslint-plugin-astro`, `jsx-a11y`), Prettier (`prettier-plugin-astro`) | |
 | Type check | `astro check` | |
 | Tests | Playwright (smoke + keyboard flows) with `@axe-core/playwright` | |
@@ -25,8 +25,9 @@
 | Repo layout | **pnpm workspace monorepo**: two Astro apps + shared packages | See [Two sites, one repo](#two-sites-one-repo) |
 | Hero background | Level to choose by prototype: CSS (L1) or raw WebGL shader (L2); OGL only if needed | See [Hero background](#hero-background) |
 | Project previews | Static device-frame images (AVIF/WebP via `astro:assets`) + CSS 3D tilt; no 3D models | |
-| Hosting | **TBD**: Cloudflare Pages, Netlify, Vercel or GitHub Pages; must support two projects/custom domains from one repo | See [open-questions.md](open-questions.md) |
-| CI | GitHub Actions: lint → check → build → test → Lighthouse, for both apps | |
+| Hosting | **Cloudflare Workers** (static assets), one Worker per app, deployed with the `cf` CLI | See [infrastructure.md](infrastructure.md) |
+| CI/CD | GitHub Actions: format → lint → check → build → test → Lighthouse, then PR previews / production deploy | See [infrastructure.md](infrastructure.md#cicd-github-actions) |
+| Analytics | Cloudflare Web Analytics | Cookieless |
 
 Exact package versions are chosen when the project is scaffolded and checked against current Astro docs.
 
@@ -47,7 +48,7 @@ The blog lives at `blog.marcelramos.com` (decided 2026-10-28). Both sites are se
 | Shared content | Repo-level `content/`. Each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/posts`, …) |
 | Cross-site links | Built from `site.url` / `site.blogUrl` in `packages/config`, never hard-coded |
 | Theme preference | Stored in a cookie with `Domain=.marcelramos.com` (plus `localStorage` as a fallback) so the choice carries across subdomains; read by the inline head script on both sites |
-| Deploys | Two hosting projects from the same repo, each with a build filter (`apps/site`, `apps/blog`, plus shared paths). A change in `content/posts` or `packages/` rebuilds both |
+| Deploys | Two Cloudflare Workers (`marcelramos-site`, `marcelramos-blog`) deployed from the same repo by GitHub Actions; a path filter picks the affected apps. A change in `content/`, `packages/` or root config rebuilds both. See [infrastructure.md](infrastructure.md#hosting) |
 | Redirect | `marcelramos.com/blog/*` → `blog.marcelramos.com/:splat` (301), set in the host's redirects file |
 | Local dev | `pnpm dev` runs both apps (e.g. ports 4321 and 4322); `site.blogUrl` switches to localhost in dev |
 | SEO trade-off | Search engines treat a subdomain partly as a separate site, so blog posts give less authority to the main domain than `/blog` would. Accepted; mitigated with cross-links, shared `author` JSON-LD and both sitemaps in Search Console |
@@ -95,8 +96,9 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       ├── scripts/               # theme.ts (cookie + head script), menu.ts
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
+│   ├── wip/                       # temporary "new site in progress" page (removed at launch)
 │   ├── site/                      # marcelramos.com
-│   │   ├── public/                # favicon.svg, resume.pdf, _redirects
+│   │   ├── public/                # favicon.svg, resume.pdf, _redirects, _headers
 │   │   ├── src/
 │   │   │   ├── assets/            # me.jpg, projects/
 │   │   │   ├── components/
@@ -109,17 +111,23 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   │   │   ├── pages/             # index, archive, 404, og/[...route].ts
 │   │   │   ├── scripts/           # nav.ts, tabs.ts, reveal.ts, loader.ts, show-more.ts
 │   │   │   └── utils/             # wakatime.ts (build-time fetch + cache)
-│   │   └── astro.config.mjs
+│   │   ├── astro.config.mjs
+│   │   └── cloudflare.config.ts   # Worker name, assets dir, custom domain
 │   └── blog/                      # blog.marcelramos.com
 │       ├── src/
 │       │   ├── content.config.ts
 │       │   ├── layouts/PostLayout.astro
 │       │   ├── pages/             # index, [...slug], tags/[tag], rss.xml.ts, 404, og/[...route].ts
 │       │   └── utils/             # reading time
-│       └── astro.config.mjs
+│       ├── astro.config.mjs
+│       └── cloudflare.config.ts
+├── .github/workflows/             # ci.yml, pr-title.yml
 ├── tests/                         # Playwright, both apps
 ├── pnpm-workspace.yaml
-└── package.json
+├── package.json
+├── lefthook.yml, renovate.json, lighthouserc.cjs
+├── .nvmrc, .editorconfig, .gitattributes
+└── LICENSE                        # MIT (code only; content reserved)
 ```
 
 ## Styling
