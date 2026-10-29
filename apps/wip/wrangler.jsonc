@@ -10,5 +10,7 @@
   // Only the custom domain serves production; PR previews use Preview URLs
   "workers_dev": false,
   "preview_urls": true,
+  // Required by `wrangler preview`; no preview-specific settings needed
+  "previews": {},
   "routes": [{ "pattern": "marcelramos.com", "custom_domain": true }],
 }

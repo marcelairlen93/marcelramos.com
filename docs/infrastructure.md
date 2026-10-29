@@ -52,7 +52,7 @@ The blog launches the same way by attaching `blog.marcelramos.com` to `marcelram
 
 [Wrangler](https://developers.cloudflare.com/workers/wrangler/), configured the way the [Astro Cloudflare guide](https://docs.astro.build/en/guides/deploy/cloudflare/) does it for fully static sites:
 
-- Wrangler is a dev dependency of each deployable app, next to its `wrangler.jsonc` (`name`, `compatibility_date`, `assets`, `workers_dev`, `preview_urls`, custom domain `routes`).
+- Wrangler is a dev dependency of each deployable app, next to its `wrangler.jsonc` (`name`, `compatibility_date`, `assets`, `workers_dev`, `preview_urls`, an empty `previews` block that `wrangler preview` requires, custom domain `routes`).
 - No Astro adapter. `@astrojs/cloudflare` is only for on-demand rendering; Wrangler uploads the static `dist/` as is.
 - Commands: `astro build`, then `wrangler deploy` (production) or `wrangler preview --name pr-<number>` (PRs). `wrangler deploy --dry-run` validates the config without credentials.
 - `WRANGLER_SEND_METRICS=false` in CI.
