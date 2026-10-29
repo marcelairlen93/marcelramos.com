@@ -1,0 +1,55 @@
+# marcelramos.com — Documentation
+
+All project documentation lives in this `docs/` folder. Nothing has been built yet; these documents define what will be built.
+
+**Phase: exploration.** We're collecting references and deciding direction. Design-system values are proposals until the review in [references/portfolio-references.md](references/portfolio-references.md) is done.
+
+| Document | What it covers |
+| --- | --- |
+| [references/brittany-chiang-v4.md](references/brittany-chiang-v4.md) | Teardown of the main reference site: layout, tokens, components, motion, accessibility |
+| [references/hero-and-header-inspiration.md](references/hero-and-header-inspiration.md) | Hero and nav bar options, including the Framer Developer Template |
+| [references/portfolio-references.md](references/portfolio-references.md) | Other developer portfolios to review, with columns to note what to take |
+| [references/hamish-williams.md](references/hamish-williams.md) | Teardown of hamishw.com: animated hero, typography |
+| [references/nelson-lai.md](references/nelson-lai.md) | Teardown of nelsonlai.dev: Coding hours, Stacks, colors |
+| [references/robb-owen.md](references/robb-owen.md) | Teardown of robbowen.digital: layered SVG avatar that follows the mouse |
+| [references/visual-identity-inspiration.md](references/visual-identity-inspiration.md) | Logo, monogram and visual-identity references (Dribbble, Mobbin, galleries, other developer sites) |
+| [design-system/README.md](design-system/README.md) | Design system overview and principles |
+| [design-system/colors.md](design-system/colors.md) | Color tokens for dark and light themes, contrast checks |
+| [design-system/typography.md](design-system/typography.md) | Typefaces, type scale, heading patterns |
+| [design-system/layout-and-spacing.md](design-system/layout-and-spacing.md) | Breakpoints, grid, spacing scale, page chrome |
+| [design-system/motion.md](design-system/motion.md) | Easing, durations, loader, reveal and hover animations, reduced motion |
+| [design-system/components.md](design-system/components.md) | Component inventory and specs |
+| [design-system/logo-and-identity.md](design-system/logo-and-identity.md) | Logo concept, construction rules, favicon, OG image |
+| [content-structure.md](content-structure.md) | Sitemap, home page sections, content collections and their schemas |
+| [technology.md](technology.md) | Astro stack, two-site monorepo, hero background tech, tooling, deployment |
+| [features.md](features.md) | Feature list with acceptance criteria |
+| [open-questions.md](open-questions.md) | Decisions still pending |
+
+**Mockups:** the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) has three pages: *Portfolio Mockup* (home desktop and mobile, archive, blog home, blog post, 404, logo concepts, OG image), *Design System* (colors, typography, spacing/layout/motion, components) and *WIP* (temporary "new site in progress" page for the first test deploy).
+
+## Decisions made so far
+
+| Topic | Decision |
+| --- | --- |
+| Reference | [v4.brittanychiang.com](https://v4.brittanychiang.com/) for **side contact rails, animations/transitions and section organisation**; own palette, fonts and logo |
+| Visual style | **[Hamish Williams](references/hamish-williams.md)**: neutral surfaces, one accent, big light type, generous space |
+| Palette | **Amber** accent on **neutral gray** surfaces, both themes ("Graphite & Amber") |
+| Fonts | Geist Sans + Geist Mono, Hamish-style large light display scale |
+| Logo | Concepts A–D drawn on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) (Portfolio Mockup page); A recommended, not yet chosen |
+| Hero | Overline "Frontend Engineer", name with **decoder** reveal, tagline, bio, **"See my work"**; **flowing gradient field** behind, pointer-reactive; weight (CSS vs 2D shader) chosen by prototype |
+| About | Real duotone photo, **"8+ years of experience"** stat, animated Stacks marquee; no bento, no WakaTime, no illustrated avatar |
+| Copy | Name **Marcel Ramos**; own short section headings; **looking for opportunities in Canada** |
+| Socials | GitHub, LinkedIn |
+| Featured projects | Hamish-style numbered blocks (`01`, `02`…) with static device-frame previews |
+| Header / nav | Top bar (not a side nav); **lean links without `01.`–`05.` numbers** (decided 2026-10-29). Section headings keep their numbers |
+| Blog | Separate site at **`blog.marcelramos.com`**, same repo and design system |
+| UI effects library | [Aceternity UI](https://ui.aceternity.com/) as a possible source, used as reference and rebuilt in vanilla by default |
+| Framework | Astro, fully static output |
+| Language | English only |
+| Role / positioning | Frontend engineer |
+| Extra features | Blog, project archive, light/dark theme toggle, intro loader animation |
+| First deploy | A single **"New site in progress"** page (WIP page on the canvas) to test hosting and DNS before the full site |
+
+## Attribution
+
+The v4 source is MIT-licensed, and its README asks anyone who reuses it to credit the author by linking to brittanychiang.com and not to claim the work as their own. Hamish Williams' source is also MIT, and he asks for credit when his design is reused largely unmodified. We are rebuilding from scratch in Astro, not forking, but the design is clearly derived from both, so the footer credits both authors (see [features.md](features.md#footer--p0)).

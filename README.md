@@ -1,1 +1,63 @@
-# personal-website
+# marcelramos.com
+
+Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
+
+- **Portfolio:** [marcelramos.com](https://marcelramos.com): about, experience, selected work, project archive, contact
+- **Blog:** [blog.marcelramos.com](https://blog.marcelramos.com): writing, tags, RSS
+
+## Status
+
+**Planning and design.** No code yet. The [docs](docs/README.md) describe what will be built, and the mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb):
+
+| Canvas page | Contents |
+| --- | --- |
+| Portfolio Mockup | Home (desktop + mobile), archive, blog home, blog post, 404, logo concepts, Open Graph image |
+| Design System | Colors, typography, spacing/layout/motion, components |
+| WIP | "New site in progress" page for the first test deploy |
+
+### Roadmap
+
+1. Deploy the WIP page to test hosting, DNS and HTTPS.
+2. Scaffold the monorepo and shared design system.
+3. Build the portfolio home, then the archive and 404.
+4. Build the blog on its subdomain.
+5. Polish: intro loader, hero background, OG images, Lighthouse and accessibility checks.
+
+## Design
+
+- **Style:** neutral gray surfaces, one amber accent, large light type ("Graphite & Amber"), dark and light themes.
+- **Type:** Geist Sans + Geist Mono.
+- **Structure:** top bar nav, side contact rails, numbered sections, numbered featured-project blocks.
+
+Details: [docs/design-system](docs/design-system/README.md).
+
+## Planned stack
+
+| Concern | Choice |
+| --- | --- |
+| Framework | [Astro](https://astro.build), fully static output |
+| Language | TypeScript (strict) |
+| Content | Markdown/MDX in content collections, validated with Zod |
+| Styling | Plain CSS with design tokens, scoped component styles |
+| Client JS | Small vanilla TypeScript scripts, no UI framework |
+| Repo | pnpm workspace: two Astro apps (`apps/site`, `apps/blog`) + shared `packages/` and `content/` |
+| Quality | ESLint, Prettier, `astro check`, Playwright + axe, Lighthouse CI |
+| Hosting | To be decided ([open questions](docs/open-questions.md)) |
+
+Details: [docs/technology.md](docs/technology.md).
+
+## Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Index and decisions made so far |
+| [docs/content-structure.md](docs/content-structure.md) | Sitemap, home sections, content schemas |
+| [docs/features.md](docs/features.md) | Features with acceptance criteria |
+| [docs/technology.md](docs/technology.md) | Stack, monorepo, hero background, tooling |
+| [docs/design-system/](docs/design-system/README.md) | Colors, typography, layout, motion, components, logo |
+| [docs/references/](docs/references/portfolio-references.md) | Teardowns of reference sites |
+| [docs/open-questions.md](docs/open-questions.md) | Decisions still pending |
+
+## Credits
+
+Design inspired by [Hamish Williams](https://hamishw.com) (visual style) and [Brittany Chiang](https://brittanychiang.com) (structure and motion). The site is built from scratch, not forked, and credits both in the footer.
