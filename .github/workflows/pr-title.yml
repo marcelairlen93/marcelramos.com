@@ -1,0 +1,58 @@
+name: PR title
+run-name: "Check title of PR #${{ github.event.pull_request.number }}"
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  pr-title:
+    # Status check name required by the `main` ruleset after launch
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the title is a Conventional Commit
+        id: lint
+        uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            chore
+            ci
+            refactor
+            test
+            perf
+
+      - name: Write job summary
+        if: always()
+        shell: bash
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          OUTCOME: ${{ steps.lint.outcome }}
+          ERROR: ${{ steps.lint.outputs.error_message }}
+        run: |
+          {
+            if [[ "$OUTCOME" == success ]]; then
+              echo "## ✅ PR title is a Conventional Commit"
+              echo
+              echo "\`$TITLE\` will be the squash commit message on \`main\`."
+            else
+              echo "## ❌ PR title is not a Conventional Commit"
+              echo
+              echo "Title: \`$TITLE\`"
+              echo
+              [[ -n "$ERROR" ]] && printf '%s\n\n' "$ERROR"
+              echo "Use \`<type>(<optional scope>): <description>\`, for example \`feat(blog): add RSS feed\`."
+              echo "Allowed types: \`feat\`, \`fix\`, \`docs\`, \`chore\`, \`ci\`, \`refactor\`, \`test\`, \`perf\`."
+              echo
+              echo "Edit the PR title; this check runs again automatically."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

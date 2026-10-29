@@ -48,7 +48,7 @@ From [Hamish Williams](../references/hamish-williams.md). When a project block i
 Runs once. Reduced motion: everything visible immediately.
 
 ### Decoder text
-On first load the name resolves from random Latin glyphs into "Marcel Ramos" over ≈ 800ms, left to right. The real text is in the DOM from the start (the effect is a decorative overlay with `aria-hidden`). Skipped with reduced motion and on repeat visits in the same session.
+On load the name resolves from random Latin glyphs into "Marcel Ramos" over ≈ 800ms, left to right, and replays when the pointer enters the name (decided 2026-10-29; an automatic loop was tried and felt distracting). The real text is in the DOM from the start (the effect is a decorative overlay with `aria-hidden`). Skipped with reduced motion. Nothing replays on its own, so no pause control is needed.
 
 ### Stacks marquee
 Two rows, opposite directions, ≈ 30 s per loop, linear. Pauses on hover and `:focus-within`. Edges fade with a `mask-image` gradient. Reduced motion: no animation, wrapped grid.

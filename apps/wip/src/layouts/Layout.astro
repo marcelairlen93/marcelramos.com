@@ -1,0 +1,132 @@
+---
+import HeroField from "../components/HeroField.astro";
+import Logo from "../components/Logo.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { site } from "../site";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--
+      Runs before first paint: marks JS as available, applies a stored theme
+      (cookie shared with the blog, localStorage as fallback) and hides the
+      name while the decoder plays its first round (unless motion is reduced).
+    -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let theme = null;
+        try {
+          theme =
+            document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/)?.[1] ??
+            localStorage.getItem("theme");
+        } catch {
+          // Storage can be blocked; fall back to the system theme
+        }
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce) root.classList.add("decoding");
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <HeroField />
+      <header class="wrap header">
+        <span class="logo">
+          <Logo size={42} label={site.name} />
+        </span>
+        <ThemeToggle />
+      </header>
+      <main class="wrap main">
+        <slot />
+      </main>
+      <footer class="wrap footer mono">
+        <span>
+          © {year} {site.name}
+        </span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .header,
+  .main,
+  .footer {
+    position: relative;
+  }
+
+  .header {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    color: var(--color-accent);
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-block: 40px;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 28px;
+    font-size: var(--font-size-2xs);
+    color: var(--color-text-muted);
+  }
+
+  .footer a {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .footer a:hover {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Dependencies allowed to run install scripts
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+  lefthook: true
+
+minimumReleaseAgeExclude:
+  - astro@7.4.4
+  - miniflare@5.20261023.2-beta
+  - wrangler@4.155.0

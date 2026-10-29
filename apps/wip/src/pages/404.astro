@@ -1,0 +1,76 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../site";
+---
+
+<Layout title={`Page not found · ${site.name}`} description="This page doesn't exist.">
+  <div class="not-found">
+    <p class="overline mono">404</p>
+    <h1>Page not found</h1>
+    <p class="text">
+      This page doesn't exist, and the new site isn't ready yet. The home page has everything for
+      now.
+    </p>
+    <a class="button mono" href="/">
+      Go to the home page
+    </a>
+  </div>
+</Layout>
+
+<style>
+  .not-found {
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .overline {
+    margin: 0 0 20px;
+    color: var(--color-accent);
+    font-size: var(--font-size-md);
+    letter-spacing: 0.1em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--font-size-display-md);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-text-max);
+  }
+
+  .text {
+    margin: 24px 0 0;
+    max-width: 540px;
+    color: var(--color-text);
+  }
+
+  .button {
+    margin-top: 40px;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    padding: 20px 28px;
+    font-size: var(--font-size-sm);
+    line-height: 1;
+    color: var(--color-accent);
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      box-shadow var(--duration-base) var(--ease-standard);
+  }
+
+  .button:hover,
+  .button:focus-visible {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0 0 var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button:hover,
+    .button:focus-visible {
+      transform: none;
+      background: var(--color-accent-tint);
+    }
+  }
+</style>

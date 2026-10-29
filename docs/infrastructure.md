@@ -9,9 +9,9 @@ Repository setup, CI/CD, hosting and deployment. All decisions here were made on
 | Hosting | **Cloudflare Workers with static assets**, one Worker per deploy target (not Cloudflare Pages) |
 | DNS | `marcelramos.com` zone already on Cloudflare |
 | Canonical host | **Apex** `marcelramos.com`; `www.marcelramos.com/*` → apex (301, Cloudflare Redirect Rule) |
-| Cloudflare CLI | **`cf`** with a typed `cloudflare.config.ts` per app; no Wrangler config files. Wrangler only via `npx` for commands `cf` lacks (e.g. `tail`) |
-| Deploys | **GitHub Actions**: checks must pass, then `cf deploy`. No Cloudflare Git integration (Workers Builds) |
-| Previews | **Every PR** gets a `cf previews deploy` for each app it changes; URLs posted as a PR comment |
+| Cloudflare CLI | **Wrangler** with a `wrangler.jsonc` per app, as in the [Astro deploy guide](https://docs.astro.build/en/guides/deploy/cloudflare/) (switched from `cf` on 2026-10-29, see [Cloudflare CLI](#cloudflare-cli)) |
+| Deploys | **GitHub Actions**: checks must pass, then `wrangler deploy`. No Cloudflare Git integration (Workers Builds) |
+| Previews | **Every PR** gets a `wrangler preview` for each app it changes; URLs posted as a PR comment, previews deleted when the PR closes |
 | Pre-launch | Production serves the **WIP page** until launch; real apps only deploy to previews |
 | Repo visibility | **Private now, public at launch** |
 | Git workflow | Short-lived branches → PR to `main`, **squash merge only**, Conventional Commit PR titles |
@@ -34,15 +34,15 @@ Both sites are fully static Astro builds served as [Workers static assets](https
 | `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from `wip` at launch) | Previews until launch |
 | `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until the blog launches |
 
-- No Worker script: each config only points at the app's `dist/` as the assets directory. Not-found handling is `404-page` (serves the app's `404.html`).
+- No Worker script: each `wrangler.jsonc` only points `assets.directory` at the app's `dist/`. Not-found handling is `404-page` (serves the app's `404.html`).
 - `_redirects` and `_headers` files in each app's `public/` folder are supported by Workers static assets. The `/blog/*` → `blog.marcelramos.com/:splat` redirect from [technology.md](technology.md#two-sites-one-repo) lives in `apps/site/public/_redirects`.
-- `workers.dev` URLs are disabled for production Workers so the only public hostnames are the custom domains.
+- `workers_dev: false`, so production is only reachable on the custom domains. `preview_urls: true` enables the `pr-<number>-<worker>.<subdomain>.workers.dev` Preview URLs; Cloudflare adds `X-Robots-Tag: noindex` to those.
 - The `www` redirect is a zone-level Redirect Rule, not code, so it works no matter which Worker is attached to the apex.
 
 ### Launch switch
 
 1. Real site is ready on a preview URL and passes the quality targets.
-2. Detach `marcelramos.com` from `marcelramos-wip`, attach it to `marcelramos-site` (in `cloudflare.config.ts`, deployed by CI).
+2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc` and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
 
@@ -50,17 +50,18 @@ The blog launches the same way by attaching `blog.marcelramos.com` to `marcelram
 
 ## Cloudflare CLI
 
-New project with no Wrangler file, so we use [`cf`](https://developers.cloudflare.com/cf/) (beta) per the [cf-for-agents guidance](https://developers.cloudflare.com/cf/agents/):
+[Wrangler](https://developers.cloudflare.com/workers/wrangler/), configured the way the [Astro Cloudflare guide](https://docs.astro.build/en/guides/deploy/cloudflare/) does it for fully static sites:
 
-- `cf` is a dev dependency of the root workspace; each deployable app has its own `cloudflare.config.ts` (`defineConfig`, `worker.name`, `compatibilityDate`, assets directory, custom domain).
-- Commit `cloudflare.config.ts`. Without it, `cf` runs automatic configuration in CI and edits files without review.
-- Never add a `wrangler.jsonc`. Product docs that show Wrangler config are translated to `cf` using the [Wrangler → cf reference](https://developers.cloudflare.com/cf/wrangler/reference/).
-- Beta risk is accepted: the project only uses `build`, `deploy` and `previews deploy`. Previews "can change during the beta"; if they break, the preview job is the only thing affected.
-- `CF_SEND_TELEMETRY=false` in CI.
+- Wrangler is a dev dependency of each deployable app, next to its `wrangler.jsonc` (`name`, `compatibility_date`, `assets`, `workers_dev`, `preview_urls`, an empty `previews` block that `wrangler preview` requires, custom domain `routes`).
+- No Astro adapter. `@astrojs/cloudflare` is only for on-demand rendering; Wrangler uploads the static `dist/` as is.
+- Commands: `astro build`, then `wrangler deploy` (production) or `wrangler preview --name pr-<number>` (PRs). `wrangler deploy --dry-run` validates the config without credentials.
+- `WRANGLER_SEND_METRICS=false` in CI.
+
+**Why not `cf`** (the original choice): a prototype on 2026-10-29 showed that `cf build` detects Astro and expects Astro to emit Cloudflare's Build Output, which only the `@astrojs/cloudflare` adapter does. Its automatic configuration installed the adapter and Wrangler and wrote a `wrangler.jsonc` anyway. The adapter-free route (`assetsDirectory` in an experimental `wrangler.config.ts`) is skipped once Astro is detected. Wrangler is stable, needs no adapter, and matches Astro's own docs. Revisit `cf` when it leaves beta.
 
 ## CI/CD (GitHub Actions)
 
-Two workflows. Actions are pinned to major versions; Renovate keeps them current.
+Three workflows. Actions are pinned to major versions; Renovate keeps them current. pnpm comes from `pnpm/action-setup` (reads `packageManager`), Node from `.nvmrc`.
 
 ### `ci.yml`: on pull request and push to `main`
 
@@ -71,12 +72,18 @@ changes ──► checks ──► preview   (PR, same-repo branches only)
 
 | Job | What it does |
 | --- | --- |
-| `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` counts for that app |
-| `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` → build affected apps → Playwright + axe → Lighthouse CI on each app's `dist/` |
-| `preview` | `cf previews deploy` per affected app (preview named after the branch), then one sticky PR comment with the URLs. Skipped for fork PRs, which get no secrets |
-| `deploy` | `cf deploy --prebuilt --mode production` per affected app that has a production domain (pre-launch: only `wip`). Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
+| `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app. Outputs a JSON list such as `["wip"]` |
+| `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` → build affected apps → Playwright + axe → Lighthouse CI on each app's `dist/`. Format, lint and type checks always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
+| `preview` | `wrangler preview --name pr-<number>` per affected app, then one sticky PR comment with the URLs. Skipped for fork PRs, which get no secrets |
+| `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (pre-launch: only `wip`). Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
 
-Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships.
+Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships. Playwright reports (on failure) and Lighthouse reports are uploaded as artifacts too.
+
+New apps: add a filter to `changes`, a project entry to `playwright.config.ts` and tests in `tests/<name>/`.
+
+### `preview-cleanup.yml`: on pull request closed
+
+Runs `wrangler preview delete --name pr-<number>` for every app. An app without a preview for that PR only logs a warning.
 
 ### `pr-title.yml`: on pull request opened/edited
 
@@ -87,10 +94,10 @@ Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.o
 | Name | Kind | Scope |
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | Secret | Account-owned token. Account: *Workers: Admin* (only Admin can create Workers, and the first deploy of each app creates one); Zone `marcelramos.com`: *Workers Routes: Edit* (Custom Domains). Nothing else: Custom Domains create their own DNS records, so no *DNS: Edit* |
-| `CLOUDFLARE_ACCOUNT_ID` | Secret | Required so `cf` never prompts |
+| `CLOUDFLARE_ACCOUNT_ID` | Secret | Required so Wrangler never prompts for an account |
 | `production` | GitHub environment | **After going public** (environments aren't available for private repos on the free plan). Until then both secrets are repository secrets, used only by the `preview` and `deploy` steps. At launch they move into this environment, restricted to `main` |
 
-Token permissions were checked against the [Workers roles](https://developers.cloudflare.com/workers/authorization/workers/) and [`cf` CI](https://developers.cloudflare.com/cf/ci/) docs on 2026-10-29. The rule is least privilege: once every app's Worker exists, *Workers: Admin* can drop to *Workers: Editor* (deploys only, no create or delete). Add *DNS: Edit* only if a deploy fails with a DNS authorization error.
+Token permissions were checked against the [Workers roles](https://developers.cloudflare.com/workers/authorization/workers/) docs on 2026-10-29 (they apply to Wrangler and `cf` alike). The rule is least privilege: once every app's Worker exists, *Workers: Admin* can drop to *Workers: Editor* (deploys only, no create or delete). Add *DNS: Edit* only if a deploy fails with a DNS authorization error.
 
 ## Repository settings
 
@@ -109,17 +116,21 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 
 - Renovate GitHub App (installed 2026-10-29), config in `renovate.json` extending `config:recommended`. Run logs are on the [Mend developer portal](https://developer.mend.io/github/marcelairlen93/marcelramos.com); pending updates are listed in the Dependency Dashboard issue.
 - `:semanticCommits` is forced on so Renovate PR titles (`chore(deps): …`, `fix(deps): …`) pass the `pr-title` check.
-- Weekly schedule (`schedule:weekly`: Monday before 4 am, UTC); groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, `cf`.
-- Patch and minor updates of dev dependencies auto-merge once CI passes; majors, runtime deps and `0.x` packages (where a minor can break, e.g. `cf` while in beta) need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
+- Weekly schedule (`schedule:weekly`: Monday before 4 am, UTC); groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, Wrangler.
+- `minimumReleaseAge: "3 days"`: Renovate waits before proposing a release. It also keeps Renovate PRs clear of pnpm's own release-age check (see [Local tooling](#local-tooling)).
+- Patch and minor updates of dev dependencies auto-merge once CI passes; majors, runtime deps and `0.x` packages (where a minor can break, e.g. `eslint-plugin-jsx-a11y-x`) need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
 - Lockfile maintenance monthly (first day of the month). Node and `@types/node` major updates disabled (moved manually between LTS lines).
 
 ## Local tooling
 
 | Tool | Setup |
 | --- | --- |
-| Node | 24 LTS in `.nvmrc`; `engines.node: ">=24 <25"`. Locally switch with `nvm use` (nvm-windows is installed; machine default is currently 26) |
-| pnpm | `packageManager: "pnpm@<version>"` in root `package.json`; install with `corepack enable` (Corepack ships with Node 24) |
-| Lefthook | `lefthook.yml`; pre-commit runs `prettier --write` and `eslint --fix` on staged files and re-stages them. No commit-msg hook (PR titles are checked in CI) |
+| Node | 24 LTS in `.nvmrc`; `engines.node: ">=24 <25"`. Locally switch with `nvm use 24` (nvm-windows has 24.22.2 installed; machine default is currently 26) |
+| pnpm | `packageManager: "pnpm@12.16.1"` in root `package.json`; install with `corepack enable pnpm` (Corepack ships with Node 24, not with 25+) |
+| Supply chain | pnpm 12 refuses packages published less than a day ago and dependency install scripts by default. Allowed install scripts are listed under `allowBuilds` in `pnpm-workspace.yaml`; `minimumReleaseAgeExclude` lists releases that were newer than a day when added and can be pruned later |
+| Lefthook | `lefthook.yml`; pre-commit runs `prettier --write` and `eslint --fix` on staged files and re-stages them. Installed by the `prepare` script on `pnpm install`. No commit-msg hook (PR titles are checked in CI) |
+| Lint | ESLint 10 flat config: `@eslint/js`, `typescript-eslint`, `eslint-plugin-astro` with its `jsx-a11y-recommended` rules. Uses the `eslint-plugin-jsx-a11y-x` fork because `eslint-plugin-jsx-a11y` doesn't support ESLint 10 yet |
+| TypeScript | 6.x, because `@astrojs/check` doesn't support TypeScript 7 yet |
 | Editor | `.editorconfig`; `.vscode/extensions.json` recommends Astro, ESLint, Prettier |
 | Line endings | `.gitattributes` with `* text=auto eol=lf` (developing on Windows) |
 
@@ -140,17 +151,24 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml
+│       ├── preview-cleanup.yml
 │       └── pr-title.yml
+├── .vscode/extensions.json
 ├── apps/
 │   ├── wip/                    # temporary "new site in progress" page
-│   │   └── cloudflare.config.ts
-│   ├── site/cloudflare.config.ts
-│   └── blog/cloudflare.config.ts
+│   │   └── wrangler.jsonc
+│   ├── site/wrangler.jsonc     # later
+│   └── blog/wrangler.jsonc     # later
+├── tests/<app>/                # Playwright + axe specs per app
 ├── .editorconfig
 ├── .gitattributes
 ├── .nvmrc
+├── .prettierrc.json, .prettierignore
+├── eslint.config.js
 ├── lefthook.yml
-├── lighthouserc.cjs
+├── lighthouserc.cjs            # LHCI_APP=<app> picks the app
+├── playwright.config.ts
+├── package.json, pnpm-workspace.yaml, tsconfig.json
 ├── renovate.json
 └── LICENSE
 ```
@@ -160,7 +178,8 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 - [x] Create the Cloudflare API token and add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as repository secrets (done 2026-10-29)
 - [x] Set repo merge settings: squash only (title = PR title, body = PR description), delete branch on merge (done 2026-10-29)
 - [x] Install the Renovate GitHub App on the repo (done 2026-10-29)
-- [ ] Merge the Renovate onboarding PR ("Configure Renovate"), which carries the project `renovate.json`
+- [x] Merge the Renovate onboarding PR ("Configure Renovate"), which carries the project `renovate.json` (done 2026-10-29)
+- [ ] Before the first production deploy: remove any existing DNS record on the apex `marcelramos.com`, so the Worker Custom Domain can create its own
 - [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
 - [ ] Enable Web Analytics for both hostnames
 - [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, and move the Cloudflare secrets into the `production` environment
