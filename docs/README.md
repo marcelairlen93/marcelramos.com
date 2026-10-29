@@ -21,7 +21,8 @@ All project documentation lives in this `docs/` folder. Nothing has been built y
 | [design-system/components.md](design-system/components.md) | Component inventory and specs |
 | [design-system/logo-and-identity.md](design-system/logo-and-identity.md) | Logo concept, construction rules, favicon, OG image |
 | [content-structure.md](content-structure.md) | Sitemap, home page sections, content collections and their schemas |
-| [technology.md](technology.md) | Astro stack, two-site monorepo, hero background tech, tooling, deployment |
+| [technology.md](technology.md) | Astro stack, two-site monorepo, hero background tech, tooling |
+| [infrastructure.md](infrastructure.md) | Hosting, DNS, CI/CD, previews, repo settings, dependency updates, license |
 | [features.md](features.md) | Feature list with acceptance criteria |
 | [open-questions.md](open-questions.md) | Decisions still pending |
 
@@ -49,6 +50,12 @@ All project documentation lives in this `docs/` folder. Nothing has been built y
 | Role / positioning | Frontend engineer |
 | Extra features | Blog, project archive, light/dark theme toggle, intro loader animation |
 | First deploy | A single **"New site in progress"** page (WIP page on the canvas) to test hosting and DNS before the full site |
+| Hosting | **Cloudflare Workers** static assets, one Worker per app; apex canonical, `www` → apex 301 (2026-10-29) |
+| Deploys | **GitHub Actions** with the **`cf` CLI**; production from `main` after checks pass, previews for every PR. WIP page stays in production until launch (2026-10-29) |
+| Repository | **Private until launch**, then public with rulesets; **squash-only** PRs with Conventional Commit titles (2026-10-29) |
+| Tooling | **Node 24 LTS**, plain pnpm (no Turborepo), **Lefthook** pre-commit, **Renovate**, Lighthouse CI on built output (2026-10-29) |
+| Analytics | **Cloudflare Web Analytics** (2026-10-29) |
+| License | **MIT for code**, content all rights reserved (2026-10-29) |
 
 ## Attribution
 

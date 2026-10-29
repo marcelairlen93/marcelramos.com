@@ -26,6 +26,7 @@ Priority: **P0** = launch blocker, **P1** = at launch if possible, **P2** = late
 - Content: "New site in progress" status, "Frontend Engineer" overline, name with decoder, "Something new is taking shape here.", short note about rebuilding the site and looking for roles in Canada, "Say hello" `mailto:` button, GitHub + LinkedIn, footer with © year and email.
 - Uses the real tokens, fonts, logo and theme toggle; hero gradient field at L1 (CSS) weight.
 - `noindex` is **not** set (it should be findable by name); replaced by the full site on launch.
+- Lives in `apps/wip` as its own Worker on `marcelramos.com` until launch ([infrastructure.md](infrastructure.md#launch-switch)).
 
 ### Intro loader — P1
 - Shows the logo drawing animation once per browser session on the home page.
@@ -94,7 +95,7 @@ Big "404", short message, "Go home" button. Same layout chrome.
 
 | Idea | Note |
 | --- | --- |
-| Privacy-friendly analytics (Plausible, Umami, Cloudflare Web Analytics) | Pending decision |
+| Analytics | **Decided:** Cloudflare Web Analytics, added at launch ([infrastructure.md](infrastructure.md#analytics)) |
 | View Transitions between pages | Astro `<ClientRouter />`; check that it doesn't conflict with loader and scroll scripts |
 | `/uses` page | Hardware, editor, tools |
 | Command palette (⌘K) navigation | Nice-to-have |

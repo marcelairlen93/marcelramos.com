@@ -29,6 +29,24 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | 26 | Numbered nav links | **No.** Header links are plain labels (About, Experience, Work, Writing ↗, Contact); numbers stay only on section headings and project blocks |
 | 27 | First deploy | A one-page **"New site in progress"** placeholder built with the design system (WIP page on the canvas) |
 
+### Infrastructure (details in [infrastructure.md](infrastructure.md))
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 12 | Hosting / DNS | **Cloudflare Workers** (static assets), one Worker per app; DNS already on Cloudflare; apex canonical, `www` → apex 301 |
+| 15 | Public repository? | **Private until launch, then public** (enables rulesets and a "view source" link) |
+| 14 | Analytics | **Cloudflare Web Analytics** |
+| 28 | Cloudflare CLI | **`cf`** with `cloudflare.config.ts` per app; no Wrangler config |
+| 29 | Deploy trigger | **GitHub Actions**: checks → production deploy from `main`; WIP page stays in production until launch |
+| 30 | PR previews | **Yes**, `cf previews deploy` for each affected app, URLs commented on the PR |
+| 31 | Git workflow | PR to `main`, **squash only**, Conventional Commit PR titles, branches deleted on merge |
+| 32 | Dependency updates | **Renovate**, weekly grouped PRs, auto-merge dev patch/minor |
+| 33 | Node version | **Node 24 LTS** |
+| 34 | Git hooks | **Lefthook**, pre-commit Prettier + ESLint on staged files |
+| 35 | License | **MIT for code**, content all rights reserved |
+| 36 | Task runner | **None**: plain pnpm |
+| 37 | Lighthouse CI | On each app's built `dist/` in CI, gating PRs |
+
 ## Still open
 
 Not blocking the mockups (placeholders are used):
@@ -47,8 +65,5 @@ Not needed until the build:
 
 | # | Question |
 | --- | --- |
-| 12 | **Hosting:** Cloudflare Pages, Netlify, Vercel, or GitHub Pages? Must host `marcelramos.com` + `blog.marcelramos.com` from one repo. Where is the DNS managed? |
 | 13 | **Styling:** plain CSS with tokens (recommended), or Tailwind? |
-| 14 | **Analytics:** none, or a privacy-friendly one (Plausible, Umami, Cloudflare)? |
-| 15 | Should the repository be public (enables a "view source" link)? |
 | 25 | **Aceternity UI:** rebuild effects in vanilla (recommended) or allow React + Tailwind islands? → [technology.md](technology.md#third-party-ui-effects-aceternity-ui) |
