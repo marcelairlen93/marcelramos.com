@@ -135,7 +135,7 @@ jobs:
             # Upload progress is printed before the JSON
             url="$(sed -n '/^{/,$p' <<<"$out" | jq -r '.preview.urls[0] // empty')"
             # A Worker gets Preview URLs from its first `wrangler deploy` (preview_urls: true)
-            rows+="| \`$app\` | ${url:-Deployed, but no Preview URL until the Worker's first production deploy} |"$'\n'
+            rows+="| \`$app\` | ${url:-Deployed, but no Preview URL until the first production deploy of this Worker} |"$'\n'
           done
           {
             echo "body<<BODY"
