@@ -74,7 +74,7 @@ changes ──► checks ──► preview   (PR, same-repo branches only)
 | `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` counts for that app |
 | `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` → build affected apps → Playwright + axe → Lighthouse CI on each app's `dist/` |
 | `preview` | `cf previews deploy` per affected app (preview named after the branch), then one sticky PR comment with the URLs. Skipped for fork PRs, which get no secrets |
-| `deploy` | `cf deploy --prebuilt --mode production` per affected app that has a production domain (pre-launch: only `wip`). Runs in the `production` GitHub environment with `concurrency: production` so deploys never overlap |
+| `deploy` | `cf deploy --prebuilt --mode production` per affected app that has a production domain (pre-launch: only `wip`). Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
 
 Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships.
 
@@ -88,7 +88,7 @@ Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.o
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | Secret | Account: *Workers Scripts: Edit*; Zone `marcelramos.com`: *Workers Routes: Edit*, *DNS: Edit* (custom domains create DNS records). Nothing else |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | Required so `cf` never prompts |
-| `production` | GitHub environment | Holds the secrets used by `deploy`; deployment branch restricted to `main` |
+| `production` | GitHub environment | **After going public** (environments aren't available for private repos on the free plan). Until then both secrets are repository secrets, used only by the `preview` and `deploy` steps. At launch they move into this environment, restricted to `main` |
 
 Exact token permissions are verified against the `cf` CI docs when the token is created; the rule is least privilege.
 
@@ -99,7 +99,7 @@ Exact token permissions are verified against the `cf` CI docs when the token is 
 | Visibility | Private until launch, then public |
 | Merge methods | **Squash only**; default commit message = PR title + description |
 | Delete head branch on merge | On |
-| Auto-merge | Allowed (used by Renovate) |
+| Auto-merge | Enable after going public (GitHub only allows it with branch protection, so it stays off while private). Renovate merges on its own until then |
 | Branch names | `feat/…`, `fix/…`, `docs/…`, `chore/…`, `ci/…` |
 | Rulesets on `main` | **After going public** (unavailable for private repos on the free plan): require a PR, require `checks` + `pr-title` to pass, linear history, block force pushes and deletion. Admin bypass allowed for emergencies |
 
@@ -109,7 +109,7 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 
 - Renovate GitHub App, config in `renovate.json` extending `config:recommended`.
 - Weekly schedule; groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, `cf`.
-- Patch and minor updates of dev dependencies auto-merge once CI passes; majors and runtime deps need review.
+- Patch and minor updates of dev dependencies auto-merge once CI passes; majors and runtime deps need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
 - Lockfile maintenance monthly. Node major updates disabled (moved manually between LTS lines).
 
 ## Local tooling
@@ -156,9 +156,9 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 
 ## Setup checklist (manual, outside the repo)
 
-- [ ] Create the Cloudflare API token and add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` to the `production` environment
-- [ ] Set repo merge settings (squash only, delete branch on merge, allow auto-merge)
+- [ ] Create the Cloudflare API token and add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as repository secrets
+- [x] Set repo merge settings: squash only (title = PR title, body = PR description), delete branch on merge (done 2026-10-29)
 - [ ] Install the Renovate GitHub App on the repo
 - [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
 - [ ] Enable Web Analytics for both hostnames
-- [ ] At launch: make the repo public and create the `main` ruleset
+- [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, and move the Cloudflare secrets into the `production` environment
