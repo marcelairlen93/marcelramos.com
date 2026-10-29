@@ -132,8 +132,10 @@ jobs:
           for app in $(jq -r '.[]' <<<"$APPS"); do
             out="$(cd "apps/$app" && pnpm exec wrangler preview --name "$PREVIEW_NAME" --json)" || { echo "$out"; exit 1; }
             echo "$out"
-            url="$(jq -er '.preview.urls[0]' <<<"$out")"
-            rows+="| \`$app\` | $url |"$'\n'
+            # Upload progress is printed before the JSON
+            url="$(sed -n '/^{/,$p' <<<"$out" | jq -r '.preview.urls[0] // empty')"
+            # A Worker gets Preview URLs from its first `wrangler deploy` (preview_urls: true)
+            rows+="| \`$app\` | ${url:-Deployed, but no Preview URL until the Worker's first production deploy} |"$'\n'
           done
           {
             echo "body<<BODY"
