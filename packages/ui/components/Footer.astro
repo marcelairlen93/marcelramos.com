@@ -3,6 +3,7 @@
 // See docs/design-system/components.md#footer.
 import { site } from "@marcelramos/config";
 import Icon from "./Icon.astro";
+import SocialLinks from "./SocialLinks.astro";
 
 interface Props {
   rssHref?: string;
@@ -15,15 +16,7 @@ const { rssHref, alwaysShowSocials = false } = Astro.props;
 ---
 
 <footer class="footer mono">
-  <ul class:list={["socials", { always: alwaysShowSocials }]}>
-    {site.socials.map((social) => (
-      <li>
-        <a class="social" href={social.url} aria-label={social.name} rel="me">
-          <Icon name={social.icon} />
-        </a>
-      </li>
-    ))}
-  </ul>
+  <SocialLinks class:list={["footer-socials", { always: alwaysShowSocials }]} />
   <p class="credit">
     Designed &amp; built by {site.name} · Inspired by
     <a href="https://hamishw.com">Hamish Williams</a> and
@@ -49,29 +42,19 @@ const { rssHref, alwaysShowSocials = false } = Astro.props;
     text-align: center;
   }
 
-  .socials {
+  /* Hidden where the side rails show the socials */
+  .footer .footer-socials {
     display: none;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
-  .socials.always {
+  .footer .footer-socials.always {
     display: flex;
   }
 
   @media (max-width: 768px) {
-    .socials {
+    .footer .footer-socials {
       display: flex;
     }
-  }
-
-  .social {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
   }
 
   .credit {

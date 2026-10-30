@@ -14,6 +14,7 @@ Every component follows the [frontend guidelines](../frontend-guidelines.md). Wh
 | ThemeToggle | Header, mobile drawer | ✔ |
 | MobileMenu | Header ≤768 | ✔ |
 | SideRail (Social, Email) | All pages >768 | — |
+| SocialLinks | Footer, SideRail, ComingSoon | — |
 | Loader | Home | ✔ |
 | Button (small / default / big) | Everywhere | — |
 | Link / InlineLink | Everywhere | — |
@@ -57,6 +58,7 @@ SVG component with `title` "Marcel Ramos — home". Stroke uses `currentColor` (
 ## ThemeToggle
 - `<button aria-label="Switch to light theme">`, label updates with state.
 - Icon only (sun / moon), 20px, inside a 40×40 hit area.
+- Icons come from `Icon` (`sun`, `moon`); both share one grid cell and morph between themes.
 - Cycles **light ↔ dark**. "System" is the initial default; once toggled, the explicit choice persists.
 - Also present in the mobile drawer.
 
@@ -71,14 +73,19 @@ SVG component with `title` "Marcel Ramos — home". Stroke uses `currentColor` (
 - Hover: icon/email turns accent and lifts 3px.
 - Hidden ≤768px; socials then appear in the footer.
 
+## SocialLinks
+- `<ul>` of icon links built from `site.socials`; each link has `aria-label` (the network name) and `rel="me"`, and the `Icon` is decorative.
+- 44×44 hit area, accent and 3px lift on hover/focus (no lift with reduced motion).
+- Props: `iconSize` (default 20). Visibility, spacing and color come from the parent through `class`.
+
 ## Button
 | Variant | Padding | Size | Hover |
 | --- | --- | --- | --- |
 | `small` | `0.75rem 1rem` | `xs` | `translate(-4px,-4px)`, shadow `3px 3px 0 0` |
-| `default` | `1.25rem 1.75rem` | `xs` | `translate(-5px,-5px)`, shadow `4px 4px 0 0` |
+| `default` | `1.25rem 1.75rem` | `xs` | `translate(-4px,-4px)`, shadow `4px 4px 0 0` |
 | `big` | `1.25rem 1.75rem` | `sm` | same as default |
 
-All: mono, accent text, 1px accent border, transparent, `--radius-sm`, line-height 1. Rendered as `<a>` or `<button>` depending on `href`. External links add `target="_blank" rel="noopener noreferrer"` and a visually-hidden "(opens in new tab)".
+All: mono, accent text, 1px accent border, transparent, `--radius-sm`, line-height 1. Rendered as `<a>` or `<button>` depending on `href`. External links add `target="_blank" rel="noopener noreferrer"` and a visually-hidden "(opens in new tab)". Reduced motion: no lift; hover and focus keep the shadow and fill with `--color-accent-tint`. A `class` from the parent (e.g. for margins) is merged in.
 
 ## SectionHeading
 Props: `title`, `id`. Renders `<h2 class="numbered-heading">`; number comes from a CSS counter on the home page sections. Spec in [typography.md](typography.md#numbered-section-heading).
@@ -166,12 +173,12 @@ Centered, max 600px. Overline `05. Contact` (mono, accent, no rule), title "Let'
 
 ## Footer
 - Centered, mono `2xs`, muted.
-- Socials row (≤768 only, since the side rails are hidden).
+- Socials row (`SocialLinks`; ≤768 only, since the side rails are hidden, or always with `alwaysShowSocials`).
 - "Designed & built by Marcel Ramos · Inspired by [Hamish Williams](https://hamishw.com) and [Brittany Chiang](https://brittanychiang.com)".
 - Links: RSS, source code (if the repo is public).
 
 ## ComingSoon
-Temporary one-page site for the first deploy (see [features.md](../features.md#temporary-in-progress-page--p0-first-deploy)). Reuses Logo, ThemeToggle, Button, HeroBackground and the hero type styles: status line with a pulsing accent dot (static with reduced motion), overline, name, `display-md` line, bio, "Say hello" button, social icons, mono footer. No nav, no rails.
+Temporary one-page site for the first deploy (see [features.md](../features.md#temporary-in-progress-page--p0-first-deploy)). Lives in `apps/wip` and reuses `BaseHead`, `HeroField` (the L1 HeroBackground), `Logo`, `ThemeToggle`, `Button`, `SocialLinks`, `global.css` and `packages/config`, with no local copies; the page adds only its layout and the hero type styles: status line with a pulsing accent dot (static with reduced motion), overline, name, `display-md` line, bio, "Say hello" button, social icons, mono footer. No nav, no rails.
 
 ## Icon
-Inline SVG components (no icon font), `currentColor`, `aria-hidden="true"` when next to text; parent link carries `aria-label`. Set: GitHub, LinkedIn, X/Twitter, Instagram, Bluesky, CodePen, Dev.to, Mail, External, Folder, Sun, Moon, RSS, Copy, Check, Arrow. Source: Lucide or Simple Icons (both permissive licenses) copied in as Astro components.
+Inline SVG components (no icon font), `currentColor`, `aria-hidden="true"` when next to text; parent link carries `aria-label`. Set: GitHub, LinkedIn, X/Twitter, Instagram, Bluesky, CodePen, Dev.to, Mail, External, Folder, Sun, Moon, RSS, Copy, Check, Arrow. Source: Lucide or Simple Icons (both permissive licenses) copied in as Astro components. One `Icon` component with a `name` prop (plus `size`); other attributes such as `class` pass through to the `<svg>`, so parents can style it.

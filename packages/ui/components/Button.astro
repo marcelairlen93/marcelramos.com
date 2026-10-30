@@ -59,7 +59,7 @@ const classes = ["button", "mono", `button-${variant}`, className];
 
   .button:hover,
   .button:focus-visible {
-    transform: translate(-5px, -5px);
+    transform: translate(-4px, -4px);
     box-shadow: 4px 4px 0 0 var(--color-accent);
   }
 
@@ -69,9 +69,16 @@ const classes = ["button", "mono", `button-${variant}`, className];
     box-shadow: 3px 3px 0 0 var(--color-accent);
   }
 
+  /* Hover lifts become shadow and color changes only (motion.md) */
   @media (prefers-reduced-motion: reduce) {
     .button {
       transition: none;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: none;
+      background: var(--color-accent-tint);
     }
   }
 </style>
