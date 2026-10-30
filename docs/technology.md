@@ -71,13 +71,15 @@ Inspired by [Hamish Williams](references/hamish-williams.md), who uses Three.js 
 
 [Aceternity UI](https://ui.aceternity.com/) was marked as a possible source of effects (spotlight, beams, text reveal, cards…), depending on the final design. Its components are copy-paste **React + Tailwind CSS + Motion (Framer Motion)** code, so they don't drop straight into our plain-CSS, no-framework setup.
 
-| Option | Cost | When |
-| --- | --- | --- |
-| **Rebuild the chosen effect in vanilla CSS/JS** (using the Aceternity source as a reference) | Our time; ~0–3 KB per effect | Default. Most effects are gradients, masks and transforms |
-| Astro **React island** (`@astrojs/react`, `client:visible`) for that one component | ~45–60 KB gzipped (React + Motion) on the pages that use it; adds Tailwind to the build | Only if the effect is hard to rebuild and it's below the fold |
-| Switch the project to React + Tailwind | Breaks the < 10 KB JS budget; changes the styling decision | Not recommended |
+**Decided 2026-10-30: rebuild in vanilla CSS/JS.** Aceternity is a visual reference only; no React islands and no Tailwind.
 
-Check each component's license (Aceternity has free and paid "Pro" components) before reusing code.
+| Option | Cost | Status |
+| --- | --- | --- |
+| **Rebuild the chosen effect in vanilla CSS/JS** (using the Aceternity source as a reference) | Our time; ~0–3 KB per effect | **Chosen.** Most effects are gradients, masks and transforms |
+| Astro **React island** (`@astrojs/react`, `client:visible`) for that one component | ~45–60 KB gzipped (React + Motion) on the pages that use it; adds Tailwind to the build | Rejected |
+| Switch the project to React + Tailwind | Breaks the < 10 KB JS budget; changes the styling decision | Rejected |
+
+Check each component's license (Aceternity has free and paid "Pro" components) before porting its logic.
 
 ## Project structure (planned)
 
