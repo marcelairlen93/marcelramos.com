@@ -211,5 +211,5 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 - [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
 - [ ] Enable Web Analytics for both hostnames
 - [x] Create the `development` branch from `main` (done 2026-10-30)
-- [ ] Run one `wrangler deploy` of `apps/site` so the `marcelramos-site` Worker exists and gets Preview URLs (no route, so nothing public); until then its previews deploy without a URL
+- [x] Run one `wrangler deploy` of `apps/site` so the `marcelramos-site` Worker exists and gets Preview URLs (no route, so nothing public) (done 2026-10-30)
 - [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, move the Cloudflare secrets into the `production` environment, and add `environment: { name, url }` to the `preview` and `deploy` jobs
