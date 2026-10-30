@@ -1,0 +1,147 @@
+---
+// Light/dark toggle. The inline head script in BaseHead applies a stored choice
+// before first paint; this button changes and stores it.
+// See docs/design-system/components.md#themetoggle and colors.md#theme-switching.
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+  <svg
+    class="icon icon-sun"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path>
+  </svg>
+  <svg
+    class="icon icon-moon"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+  </svg>
+</button>
+
+<script>
+  const COOKIE_DOMAIN = "marcelramos.com";
+  const ONE_YEAR = 60 * 60 * 24 * 365;
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const prefersLight = window.matchMedia("(prefers-color-scheme: light)");
+
+  const currentTheme = () => root.dataset.theme ?? (prefersLight.matches ? "light" : "dark");
+
+  // Cookie on .marcelramos.com so the blog subdomain shares the choice;
+  // localStorage covers previews and localhost
+  function storeTheme(theme: string) {
+    const { hostname, protocol } = window.location;
+    const onSiteDomain = hostname === COOKIE_DOMAIN || hostname.endsWith(`.${COOKIE_DOMAIN}`);
+    let cookie = `theme=${theme}; Path=/; Max-Age=${ONE_YEAR}; SameSite=Lax`;
+    if (onSiteDomain) cookie += `; Domain=.${COOKIE_DOMAIN}`;
+    if (protocol === "https:") cookie += "; Secure";
+    document.cookie = cookie;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Storage can be blocked; the cookie still holds the choice
+    }
+  }
+
+  function updateLabel() {
+    button?.setAttribute(
+      "aria-label",
+      currentTheme() === "dark" ? "Switch to light theme" : "Switch to dark theme",
+    );
+  }
+
+  button?.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    storeTheme(next);
+    updateLabel();
+  });
+  prefersLight.addEventListener("change", updateLabel);
+  updateLabel();
+</script>
+
+<style>
+  .theme-toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--color-text-strong);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-accent);
+  }
+
+  /* The button needs JavaScript; keep its space without it */
+  :global(html:not(.js)) .theme-toggle {
+    visibility: hidden;
+  }
+
+  /* Both icons share one cell and morph (fade + turn) between themes */
+  .icon {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  /* Dark theme shows the sun (switch to light), light shows the moon */
+  .icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+
+  :global(:root[data-theme="light"]) .icon-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  :global(:root[data-theme="light"]) .icon-moon {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .icon-sun {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+
+    :global(:root:not([data-theme])) .icon-moon {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon {
+      transition: none;
+    }
+  }
+</style>
