@@ -36,8 +36,8 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | --- | --- | --- |
 | 0 | `development` branch, stable `development` preview, deploy links on every run, linear history | ✅ Done (#7, #9) |
 | 1 | Shared packages: `packages/config` (site settings), `packages/ui` (tokens, styles, BaseHead, Header, Footer, Button, Icon…) | ✅ Done (#8) |
-| 2 | Content collections: shared Zod schemas in `packages/content`, placeholder content on `development` | Next |
-| 3 | Vault sync: resolve `[[wikilinks]]` to site URLs, block links to unpublished notes ([rule](content-structure.md#content-source-obsidian-vault)) | Planned |
+| 2 | Content collections: shared Zod schemas in `packages/content`, placeholder content on `development` | ✅ Done |
+| 3 | Vault sync: resolve `[[wikilinks]]` to site URLs, block links to unpublished notes ([rule](content-structure.md#content-source-obsidian-vault)) | Next |
 | 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections | Planned |
 | 4b | Hero background prototypes: L1 (CSS) and L2 (shader) side by side on a preview page; Marcel picks one, the other is removed | Planned |
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images | Planned |

@@ -7,7 +7,7 @@ set -uo pipefail
 source "$(dirname "$0")/lib.sh"
 
 apps_list="$(jq -r 'map("`" + . + "`") | join(", ")' <<<"$APPS")"
-outcomes=("$OUTCOME_INSTALL" "$OUTCOME_FORMAT" "$OUTCOME_LINT" "$OUTCOME_TYPES" "$OUTCOME_BUILD" "$OUTCOME_TESTS" "$OUTCOME_LIGHTHOUSE")
+outcomes=("$OUTCOME_INSTALL" "$OUTCOME_FORMAT" "$OUTCOME_LINT" "$OUTCOME_TYPES" "$OUTCOME_UNIT" "$OUTCOME_BUILD" "$OUTCOME_TESTS" "$OUTCOME_LIGHTHOUSE")
 failed=false
 for outcome in "${outcomes[@]}"; do [[ "$outcome" == failure ]] && failed=true; done
 
@@ -28,6 +28,7 @@ summary "| Install dependencies | \`pnpm install --frozen-lockfile\` | $(outcome
 summary "| Formatting | \`pnpm format:check\` | $(outcome_label "$OUTCOME_FORMAT") |"
 summary "| Lint | \`pnpm lint\` | $(outcome_label "$OUTCOME_LINT") |"
 summary "| Types | \`pnpm check\` | $(outcome_label "$OUTCOME_TYPES") |"
+summary "| Unit tests | \`pnpm test:unit\` | $(outcome_label "$OUTCOME_UNIT") |"
 summary "| Build | \`pnpm --filter <app> build\` | $(outcome_label "$OUTCOME_BUILD") |"
 summary "| Tests (Playwright + axe) | \`pnpm test\` | $(outcome_label "$OUTCOME_TESTS")${tests_detail:+ ($tests_detail)} |"
 summary "| Lighthouse CI | \`LHCI_APP=<app> pnpm exec lhci autorun\` | $(outcome_label "$OUTCOME_LIGHTHOUSE") |"
@@ -72,6 +73,7 @@ if $failed; then
   [[ "$OUTCOME_FORMAT" == failure ]] && log_details "Formatting: run <code>pnpm format</code> to fix" "$LOG_DIR/format.log"
   [[ "$OUTCOME_LINT" == failure ]] && log_details "Lint: run <code>pnpm lint</code> locally (<code>eslint --fix</code> fixes some)" "$LOG_DIR/lint.log"
   [[ "$OUTCOME_TYPES" == failure ]] && log_details "Types: run <code>pnpm check</code> locally" "$LOG_DIR/types.log"
+  [[ "$OUTCOME_UNIT" == failure ]] && log_details "Unit tests: run <code>pnpm test:unit</code> locally" "$LOG_DIR/unit.log"
   [[ "$OUTCOME_BUILD" == failure ]] && log_details "Build: run <code>pnpm build</code> locally" "$LOG_DIR/build.log"
   [[ "$OUTCOME_TESTS" == failure ]] && log_details "Tests: run <code>pnpm build &amp;&amp; pnpm test</code> locally" "$LOG_DIR/tests.log"
   [[ "$OUTCOME_LIGHTHOUSE" == failure ]] && log_details "Lighthouse CI log" "$LOG_DIR/lighthouse.log"

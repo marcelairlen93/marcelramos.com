@@ -11,19 +11,15 @@ import {
 import { basename, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
+import { requiredFields } from "../packages/content/required.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const vault = resolve(root, process.env.VAULT_PATH ?? "../knowledge-base");
 const contentDir = join(root, "content");
 
-// Required fields per collection, from docs/content-structure.md
-const required = {
-  jobs: ["company", "title", "start"],
-  projects: ["title", "date", "tech"],
-  posts: ["title", "description", "pubDate"],
-  site: [],
-};
-const vaultOnly = ["publish", "collection", "slug", "status", "type"];
+// Required fields per collection, read from the schemas in packages/content
+const required = requiredFields();
+const vaultOnly = ["publish", "collection", "slug", "status", "type", "source"];
 const keepWhenNull = ["end"]; // jobs: `end: null` means "Present"
 const skipDirs = new Set(["Templates", "node_modules"]);
 

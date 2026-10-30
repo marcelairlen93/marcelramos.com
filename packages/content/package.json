@@ -1,0 +1,21 @@
+{
+  "name": "@marcelramos/content",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@marcelramos/config": "workspace:*"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.4"
+  },
+  "devDependencies": {
+    "astro": "7.4.4",
+    "typescript": "6.0.3"
+  }
+}
