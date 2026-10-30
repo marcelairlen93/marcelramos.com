@@ -1,0 +1,89 @@
+/* Long-form text: blog posts and project write-ups. Apply with class="prose". */
+.prose {
+  max-width: 70ch;
+  font-size: var(--font-size-md);
+  line-height: 1.75;
+}
+
+.prose > * + * {
+  margin-block-start: 1.25em;
+}
+
+.prose :is(h2, h3, h4) {
+  margin-block: 2em 0.5em;
+  color: var(--color-text-strong);
+  line-height: 1.25;
+  scroll-margin-top: 120px;
+}
+
+.prose h2 {
+  font-size: 1.6em;
+}
+
+.prose h3 {
+  font-size: 1.3em;
+}
+
+.prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: 1.25em;
+}
+
+.prose li + li {
+  margin-block-start: 0.4em;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1em;
+  border-inline-start: 2px solid var(--color-accent);
+  color: var(--color-text-muted);
+}
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.prose img {
+  border-radius: var(--radius-sm);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Shiki dual theme: switch to the dark colors outside the light theme */
+:root:not([data-theme="light"]) .prose .shiki,
+:root:not([data-theme="light"]) .prose .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .prose .shiki,
+  :root:not([data-theme]) .prose .shiki span {
+    color: var(--shiki-light) !important;
+    background-color: var(--shiki-light-bg) !important;
+  }
+}

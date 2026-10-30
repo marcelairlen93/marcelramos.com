@@ -1,0 +1,8 @@
+{
+  "name": "@marcelramos/config",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./site.ts"
+  }
+}

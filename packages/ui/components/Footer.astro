@@ -1,0 +1,94 @@
+---
+// Footer shared by both sites: socials (small screens), credits, extra links.
+// See docs/design-system/components.md#footer.
+import { site } from "@marcelramos/config";
+import Icon from "./Icon.astro";
+
+interface Props {
+  rssHref?: string;
+  // The side rails show socials on wide screens; show them here everywhere
+  // on pages without rails (the blog)
+  alwaysShowSocials?: boolean;
+}
+
+const { rssHref, alwaysShowSocials = false } = Astro.props;
+---
+
+<footer class="footer mono">
+  <ul class:list={["socials", { always: alwaysShowSocials }]}>
+    {site.socials.map((social) => (
+      <li>
+        <a class="social" href={social.url} aria-label={social.name} rel="me">
+          <Icon name={social.icon} />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="credit">
+    Designed &amp; built by {site.name} · Inspired by
+    <a href="https://hamishw.com">Hamish Williams</a> and
+    <a href="https://brittanychiang.com">Brittany Chiang</a>
+  </p>
+  {rssHref && (
+    <a class="rss" href={rssHref}>
+      <Icon name="rss" size={14} />
+      RSS
+    </a>
+  )}
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 28px var(--page-padding);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-2xs);
+    text-align: center;
+  }
+
+  .socials {
+    display: none;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .socials.always {
+    display: flex;
+  }
+
+  @media (max-width: 768px) {
+    .socials {
+      display: flex;
+    }
+  }
+
+  .social {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .credit {
+    margin: 0;
+  }
+
+  a {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  .rss {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+</style>
