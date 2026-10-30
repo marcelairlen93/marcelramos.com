@@ -33,3 +33,25 @@ log_details() {
 run_url() {
   echo "${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
 }
+
+# Turns a URL, host or Wrangler target ("marcelramos.com (custom domain)",
+# "example.com/*") into an https URL. Prints nothing for an empty input.
+to_url() {
+  local target="${1%% *}"
+  target="${target%/\*}"
+  [[ -n "$target" ]] || return 0
+  [[ "$target" == http*://* ]] || target="https://$target"
+  echo "$target"
+}
+
+# Prints a Markdown link to a URL, labelled with its host.
+md_link() {
+  local url="$1" host="${1#*://}"
+  echo "[${host%%/*}]($url)"
+}
+
+# Adds a notice annotation, so the URL shows at the top of the run page.
+announce_url() {
+  local title="$1" url="$2"
+  echo "::notice title=${title}::${url}"
+}
