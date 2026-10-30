@@ -184,9 +184,9 @@ In `packages/ui`. Mono `xs`, accent text, `--color-accent-tint` background, `--r
 Centered, max 600px. Overline `05. Contact` (the `h2`, SectionHeading `overline` variant), title (`display-lg`, from `tagline` in `contact.md`, e.g. "Let's work together"), paragraph about looking for roles in Canada, big button (`cta`, "Say hello") → `mailto:`.
 
 ## Footer
-- Centered, mono `2xs`, muted.
+- Centered, mono `2xs`, muted, on `--color-bg-deep`; rows 8px apart.
 - Socials row (`SocialLinks`; ≤768 only, since the side rails are hidden, or always with `alwaysShowSocials`).
-- "Designed & built by Marcel Ramos · Inspired by [Hamish Williams](https://hamishw.com) and [Brittany Chiang](https://brittanychiang.com)".
+- "Designed & built by Marcel Ramos · Inspired by [Hamish Williams](https://hamishw.com) and [Brittany Chiang](https://brittanychiang.com)". The credit links stay muted and get the accent underline of `.inline-link` on hover.
 - Links: RSS, source code (if the repo is public).
 
 ## ComingSoon

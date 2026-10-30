@@ -33,7 +33,7 @@ test("side rails show the socials and the email on wide screens", async ({ page 
   await expect(socials.getByRole("link", { name: "GitHub" })).toBeVisible();
   await expect(
     page.getByRole("complementary", { name: "Email" }).getByRole("link"),
-  ).toHaveAttribute("href", "mailto:marcel.ramos.dev@gmail.com");
+  ).toHaveAttribute("href", "mailto:hello@marcelramos.com");
 });
 
 test("unknown paths render the 404 page", async ({ page }) => {

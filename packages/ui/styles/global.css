@@ -55,10 +55,11 @@ body {
   padding-block: var(--section-padding);
 }
 
-/* Inline link: accent text, underline grows from 0 to full width on hover/focus */
+/* Inline link: accent text, accent underline grows from 0 to full width on hover/focus */
 .inline-link {
   color: var(--color-accent);
-  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0 1px
+    no-repeat;
   transition: background-size var(--duration-base) var(--ease-standard);
 }
 

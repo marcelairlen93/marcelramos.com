@@ -7,7 +7,7 @@ test("home page shows the name, contact and social links", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Marcel Ramos");
   await expect(page.getByRole("link", { name: "Say hello" })).toHaveAttribute(
     "href",
-    "mailto:marcel.ramos.dev@gmail.com",
+    "mailto:hello@marcelramos.com",
   );
   await expect(page.getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
