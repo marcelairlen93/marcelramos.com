@@ -69,7 +69,9 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Hosting | **Cloudflare Workers** static assets, one Worker per app; apex canonical, `www` → apex 301 (2026-10-29) |
 | Deploys | **GitHub Actions** with **Wrangler** (switched from `cf` 2026-10-29); production from `main` after checks pass, previews for every PR. WIP page stays in production until launch (2026-10-29) |
 | Repository | **Private until launch**, then public with rulesets; **squash-merged** PRs with Conventional Commit titles (2026-10-29); **linear history**, branches rebased on their base, no merge commits (2026-10-30) |
-| Branches | Feature PRs go to a long-lived **`development`** branch with its own stable preview; it is rebased onto `main` whenever `main` moves and lands there as a rebase merge at launch. Deploy URLs are linked on every workflow run (2026-10-30) |
+| Branches | **Every change goes to `development` first** (features, docs, CI, tooling, Renovate), which has its own stable preview; it reaches `main` only when Marcel decides, as a rebase merge. Deploy URLs are linked on every workflow run (2026-10-30) |
+| Merging | **Claude asks Marcel before every merge**; passing CI is not permission (2026-10-30) |
+| Docs | **Mandatory in every change**: each PR updates the docs it makes outdated, enforced by Claude Code's docs guard hook and `docs-sync` skill (2026-10-30) |
 | Tooling | **Node 24 LTS**, plain pnpm (no Turborepo), **Lefthook** pre-commit, **Renovate**, Lighthouse CI on built output (2026-10-29) |
 | Analytics | **Cloudflare Web Analytics** (2026-10-29) |
 | License | **MIT for code**, content all rights reserved (2026-10-29) |

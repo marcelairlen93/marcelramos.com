@@ -14,7 +14,7 @@ Repository setup, CI/CD, hosting and deployment. All decisions here were made on
 | Previews | **Every PR** gets a `wrangler preview` for each app it changes; URLs posted as a PR comment, previews deleted when the PR closes. Pushes to `development` update a stable `development` preview (2026-10-30). Every preview and production URL is linked in the workflow run (notice + job summary) |
 | Pre-launch | Production serves the **WIP page** until launch; real apps only deploy to previews |
 | Repo visibility | **Private now, public at launch** |
-| Git workflow | Until launch: feature branches → PR to **`development`** (squash); `development` → `main` once, at launch, as a **rebase merge**. **Linear history**: branches are rebased on their base before merging, no merge commits (2026-10-30). See [Git workflow](#git-workflow). Conventional Commit PR titles |
+| Git workflow | **Every change goes to `development` first** (features, docs, CI, tooling, dependency updates); `development` → `main` only when Marcel decides, as a **rebase merge** (2026-10-30). Claude asks before every merge. **Linear history**: branches are rebased on their base before merging, no merge commits (2026-10-30). See [Git workflow](#git-workflow). Conventional Commit PR titles |
 | Dependency updates | **Renovate** |
 | Node | **Node 24 (Active LTS)**, pinned in `.nvmrc`, `engines` and CI |
 | Package manager | pnpm, version pinned in the root `package.json` `packageManager` field |
@@ -45,13 +45,14 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 
 | Branch | Receives | Deploys |
 | --- | --- | --- |
-| `main` | Repo tooling, CI, docs, Renovate PRs, and `development` at launch | Production (pre-launch: only the WIP page) |
-| `development` | Feature PRs for site, blog, shared packages and placeholder content, branched from and merged back into `development` | The stable `development` preview (`development-<worker>.<subdomain>.workers.dev`) on every push |
+| `main` | Only `development`, when Marcel decides to promote it | Production (pre-launch: only the WIP page) |
+| `development` | **Every PR**: features, docs, CI, tooling, Renovate updates and placeholder content. Branches start from `development` and merge back into it | The stable `development` preview (`development-<worker>.<subdomain>.workers.dev`) on every push |
 
 - **Linear history, no merge commits** (2026-10-30). The repo allows squash and rebase merges only.
-- Feature PRs into `development` are rebased on `development`, then **squash** merged (PR title = commit). Changes to the WIP page, CI or repo tooling still go straight to `main` the same way.
-- When `main` moves (Renovate updates, CI changes), **rebase `development` onto `main`** and push with `--force-with-lease`, then rebase any open feature branches onto `development`. `development` always sits on top of the current `main`.
-- Claude Code may merge PRs and push rebased branches in this repo once CI passes (`.claude/settings.local.json` allows `gh pr merge`, `git rebase` and `git push --force-with-lease`).
+- Every PR targets `development`, is rebased on it, then **squash** merged (PR title = commit). Nothing goes straight to `main` (2026-10-30).
+- `main` only moves when `development` is promoted, so `development` always sits on top of `main`. Open feature branches are rebased onto `development` when it moves, and pushed with `--force-with-lease`.
+- **Merging needs Marcel's yes, every time** (2026-10-30). Claude opens PRs and waits for CI, then asks before `gh pr merge`; Claude Code's user settings make `gh pr merge` always prompt. Passing CI is not permission. Rebases and `--force-with-lease` pushes are allowed (`.claude/settings.local.json`).
+- **Docs are part of every change** (2026-10-30): a PR updates every doc it makes outdated. Claude Code's docs guard hook blocks opening a PR (or finishing work) when code changed but docs didn't, and its `docs-sync` skill is the checklist. Both live in the user's `~/.claude/`, so they apply to every project.
 - Placeholder content lives only on `development` and is replaced by synced vault notes (phase 2) before launch, so `main` never gets fake content.
 - The `development` preview isn't removed by `preview-cleanup.yml` (that only runs for PRs). Delete it by hand after launch: `wrangler preview delete --name development` per app.
 
@@ -134,10 +135,11 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 ## Dependency updates (Renovate)
 
 - Renovate GitHub App (installed 2026-10-29), config in `renovate.json` extending `config:recommended`. Run logs are on the [Mend developer portal](https://developer.mend.io/github/marcelairlen93/marcelramos.com); pending updates are listed in the Dependency Dashboard issue.
+- `baseBranchPatterns: ["development"]`: Renovate PRs target `development`, like every other change (2026-10-30). Renovate reads `renovate.json` from the default branch, so this takes effect once it reaches `main`; until then Renovate keeps targeting `main`.
 - `:semanticCommits` is forced on so Renovate PR titles (`chore(deps): …`, `fix(deps): …`) pass the `pr-title` check.
 - Weekly schedule (`schedule:weekly`: Monday before 4 am, UTC); groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, Wrangler.
 - `minimumReleaseAge: "3 days"`: Renovate waits before proposing a release. It also keeps Renovate PRs clear of pnpm's own release-age check (see [Local tooling](#local-tooling)).
-- Patch and minor updates of dev dependencies auto-merge once CI passes; majors, runtime deps and `0.x` packages (where a minor can break, e.g. `eslint-plugin-jsx-a11y-x`) need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
+- Patch and minor updates of dev dependencies auto-merge into `development` once CI passes (Renovate merges them, not Claude); majors, runtime deps and `0.x` packages (where a minor can break, e.g. `eslint-plugin-jsx-a11y-x`) need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
 - Lockfile maintenance monthly (first day of the month). Node and `@types/node` major updates disabled (moved manually between LTS lines).
 
 ## Local tooling
