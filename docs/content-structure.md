@@ -150,17 +150,18 @@ The Stacks marquee reads `site.stack` from `packages/config`, not a content file
 | `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`Jan 2023 — Present`), `formatDate(date)` |
 | `required.ts` | `requiredFields()`: each collection's required fields, read from the schemas. `scripts/sync-vault.mjs` uses it, so the sync and the sites can't disagree |
 
-`pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, and the helpers.
+`pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, and the helpers. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.
 
 ## Content source: Obsidian vault
 
 Content is written in a private Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base), private repo, cloned next to this one). A note is published when its frontmatter has `publish: true` and `collection: jobs | projects | posts | site` (optional `slug`, defaults to the file name); its other fields follow the schemas above.
 
-`pnpm content:sync` (`scripts/sync-vault.mjs`, vault path from `VAULT_PATH`, default `../knowledge-base`):
+`pnpm content:sync` (`scripts/sync-vault.mjs`, vault path from `VAULT_PATH`, default `../knowledge-base`; output folder from `CONTENT_DIR`, default `content/`):
 
 - Copies each published note to `content/<collection>/<slug>.md`, dropping the vault-only fields (`publish`, `collection`, `slug`, `status`, `type`, `source`), empty fields and an H1 that repeats the title.
 - Copies `![[image.png]]` embeds and `cover` images into `content/<collection>/images/`. Only image files can be embedded; embedding a note or any other file fails the sync.
-- **Wikilinks** (rule decided 2026-10-30, implemented in [build plan](README.md#build-plan) step 3; until then the script turns them into plain text): `[[Note]]`, `[[Note|alias]]` and `[[Note#Heading]]` become Markdown links **only when the target note exists and has `publish: true`**. Posts link to `blog.marcelramos.com/<slug>/` (plus the heading anchor), projects to `marcelramos.com/archive/#<slug>`; jobs and site notes have no page, so a link to one becomes its alias or name. A link to a missing or unpublished note **fails the sync** with the note, line and link, so the sentence gets reworded (or the target published first). No plain-text fallback, so no private note name ever reaches `content/`. Links inside Obsidian comments (`%% … %%`) are removed with the comment.
+- **Wikilinks** (rule decided 2026-10-30): `[[Note]]`, `[[Note|alias]]`, `[[Note#Heading]]` and `[[folder/Note]]` (names match case-insensitively, like Obsidian) become Markdown links **only when the target note exists and has `publish: true`**. Posts link to `blog.marcelramos.com/<slug>/` (plus the heading anchor), projects to `marcelramos.com/archive/#<slug>`; jobs and site notes have no page, so a link to one becomes its alias or name. A link to a missing or unpublished note **fails the sync** with the note, line and link, so the sentence gets reworded (or the target published first). No plain-text fallback, so no private note name ever reaches `content/`. `[[#Heading]]` links to a heading in the same note. Obsidian comments (`%% … %%`, also over several lines) are removed with any links inside them. Wikilinks inside inline code and fenced code blocks are left as written, so a post can show the syntax.
+- `caseStudy: "[[Post note]]"` in a project becomes that post's slug; it fails the sync unless the target is a published post.
 - Writes nothing if any published note is missing a required field, uses an unknown collection, reuses a slug or links to an unpublished note.
 - Never deletes; it lists files in `content/` that no published note produced.
 

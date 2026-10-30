@@ -34,7 +34,7 @@ Needs Node 24 (`nvm use 24`) and pnpm via Corepack (`corepack enable pnpm`).
 | `pnpm build` | Build every app to its `dist/` |
 | `pnpm check` / `pnpm lint` / `pnpm format:check` | Type check, lint, check formatting |
 | `pnpm test` | Playwright + axe against every built app |
-| `pnpm test:unit` | Node unit tests: content files against the schemas, helpers |
+| `pnpm test:unit` | Node unit tests: content files against the schemas, helpers, vault sync against fixture vaults |
 | `LHCI_APP=wip pnpm exec lhci autorun` | Lighthouse CI on one built app |
 | `pnpm content:sync` | Copy published notes from the Obsidian vault (`../knowledge-base`) into `content/` |
 | `pnpm --filter wip icons` | Regenerate the favicon.ico and PNG icons from the logo |
