@@ -180,7 +180,8 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 ├── apps/
 │   ├── wip/                    # temporary "new site in progress" page
 │   │   └── wrangler.jsonc
-│   ├── site/wrangler.jsonc     # later
+│   ├── site/                   # marcelramos.com (previews only until launch)
+│   │   └── wrangler.jsonc
 │   └── blog/wrangler.jsonc     # later
 ├── tests/<app>/                # Playwright + axe specs per app
 ├── tests/unit/                 # Node unit tests (pnpm test:unit)
@@ -210,4 +211,5 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 - [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
 - [ ] Enable Web Analytics for both hostnames
 - [x] Create the `development` branch from `main` (done 2026-10-30)
+- [ ] Run one `wrangler deploy` of `apps/site` so the `marcelramos-site` Worker exists and gets Preview URLs (no route, so nothing public); until then its previews deploy without a URL
 - [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, move the Cloudflare secrets into the `production` environment, and add `environment: { name, url }` to the `preview` and `deploy` jobs

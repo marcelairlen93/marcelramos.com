@@ -1,0 +1,90 @@
+---
+// Fixed rails on wide screens: social icons on the left, the email written
+// vertically on the right, each ending in a line to the viewport bottom.
+// Hidden ≤768px, where the footer shows the socials instead.
+// See docs/design-system/components.md#siderail.
+import { site } from "@marcelramos/config";
+import SocialLinks from "@marcelramos/ui/components/SocialLinks.astro";
+---
+
+<aside class="rail left" aria-label="Social profiles">
+  <SocialLinks class="rail-socials" />
+</aside>
+<aside class="rail right" aria-label="Email">
+  <a class="email mono" href={`mailto:${site.email}`}>
+    {site.email}
+  </a>
+</aside>
+
+<style>
+  .rail {
+    position: fixed;
+    bottom: 0;
+    z-index: 5;
+    width: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--color-text-muted);
+  }
+
+  /* The line down to the viewport bottom */
+  .rail::after {
+    content: "";
+    width: 1px;
+    height: 90px;
+    margin-top: 20px;
+    background: currentColor;
+  }
+
+  .left {
+    left: 40px;
+  }
+
+  .right {
+    right: 40px;
+  }
+
+  .rail-socials {
+    flex-direction: column;
+  }
+
+  .email {
+    padding: 10px;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+    transition:
+      color var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  .email:hover,
+  .email:focus-visible {
+    color: var(--color-accent);
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 1080px) {
+    .left {
+      left: 20px;
+    }
+
+    .right {
+      right: 20px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .rail {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .email:hover,
+    .email:focus-visible {
+      transform: none;
+    }
+  }
+</style>

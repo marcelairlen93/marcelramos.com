@@ -69,6 +69,10 @@ jobs:
               - *shared
               - "apps/wip/**"
               - "tests/wip/**"
+            site:
+              - *shared
+              - "apps/site/**"
+              - "tests/site/**"
 
       - name: List affected apps
         id: apps

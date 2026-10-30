@@ -39,10 +39,10 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | 1 | Shared packages: `packages/config` (site settings), `packages/ui` (tokens, styles, BaseHead, Header, Footer, Button, Icon…) | ✅ Done (#8) |
 | 2 | Content collections: shared Zod schemas in `packages/content`, placeholder content on `development` | ✅ Done |
 | 3 | Vault sync: resolve `[[wikilinks]]` to site URLs, block links to unpublished notes ([rule](content-structure.md#content-source-obsidian-vault)) | ✅ Done |
-| 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections, following the [frontend guidelines](frontend-guidelines.md) | Next |
+| 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections, following the [frontend guidelines](frontend-guidelines.md). PRs: 4.1 skeleton and layout, 4.2 home sections, 4.3 archive, 4.4 tabs, show more, mobile menu, nav scroll | In progress (4.1) |
 | 4b | Hero background prototypes: L1 (CSS) and L2 (shader) side by side on a preview page; Marcel picks one, the other is removed | Planned |
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images | Planned |
-| 6 | CI, Playwright and Lighthouse for `site` and `blog` | Planned |
+| 6 | CI, Playwright and Lighthouse for `site` and `blog` (`site` is in CI with previews, smoke tests and Lighthouse budgets since step 4) | Planned |
 | Phase 2 | Real content in the vault, synced; placeholders removed | Later |
 | Launch | Visual features and polish ([features.md](features.md)), then the [launch switch](infrastructure.md#launch-switch) | Later |
 
