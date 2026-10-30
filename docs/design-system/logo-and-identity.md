@@ -19,7 +19,7 @@ References: [../references/visual-identity-inspiration.md](../references/visual-
 | C | **M as a cursor / caret** | M whose last stroke ends in a blinking text caret `▏` | Animatable, playful, ties to "builds interfaces" | Blink must be disabled for reduced motion; less timeless |
 | D | **MR ligature** | M's right leg doubles as R's stem | Uses both initials | Busy below 32px |
 
-**Status:** all four concepts are drawn on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) (Portfolio Mockup page, 2026-10-28) for Marcel to choose; not chosen yet. Recommendation stays **A**, with concept C's caret as an optional loader-only flourish (the caret blinks once at the end of the draw animation, then the loader exits).
+**Status:** all four concepts are drawn on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) (Portfolio Mockup page, 2026-10-28) for Marcel to choose. **A chosen** (2026-10-30); it is drawn in `packages/ui/components/Logo.astro`. Concept C's caret stays as an optional loader-only flourish (the caret blinks once at the end of the draw animation, then the loader exits).
 
 ### Construction for A (to refine in Figma)
 - Artboard 48×48, stroke 3px, `stroke-linecap: round`, `stroke-linejoin: round`.

@@ -39,6 +39,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | 2 | Content collections: shared Zod schemas in `packages/content`, placeholder content on `development` | Next |
 | 3 | Vault sync: resolve `[[wikilinks]]` to site URLs, block links to unpublished notes ([rule](content-structure.md#content-source-obsidian-vault)) | Planned |
 | 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections | Planned |
+| 4b | Hero background prototypes: L1 (CSS) and L2 (shader) side by side on a preview page; Marcel picks one, the other is removed | Planned |
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images | Planned |
 | 6 | CI, Playwright and Lighthouse for `site` and `blog` | Planned |
 | Phase 2 | Real content in the vault, synced; placeholders removed | Later |
@@ -52,15 +53,15 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Visual style | **[Hamish Williams](references/hamish-williams.md)**: neutral surfaces, one accent, big light type, generous space |
 | Palette | **Amber** accent on **neutral gray** surfaces, both themes ("Graphite & Amber") |
 | Fonts | Geist Sans + Geist Mono, Hamish-style large light display scale |
-| Logo | Concepts A–D drawn on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) (Portfolio Mockup page); A recommended, not yet chosen |
-| Hero | Overline "Frontend Engineer", name with **decoder** reveal, tagline, bio, **"See my work"**; **flowing gradient field** behind, pointer-reactive; weight (CSS vs 2D shader) chosen by prototype |
+| Logo | **Concept A**: M in a rounded square with one cut corner (chosen 2026-10-30 from concepts A–D on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb)) |
+| Hero | Overline "Frontend Engineer", name with **decoder** reveal, tagline, bio, **"See my work"**; **flowing gradient field** behind, pointer-reactive; weight (CSS L1 vs 2D shader L2) chosen by Marcel from side-by-side prototypes on a preview |
 | About | Real duotone photo, **"8+ years of experience"** stat, animated Stacks marquee; no bento, no WakaTime, no illustrated avatar |
 | Copy | Name **Marcel Ramos**; own short section headings; **looking for opportunities in Canada** |
 | Socials | GitHub, LinkedIn |
 | Featured projects | Hamish-style numbered blocks (`01`, `02`…) with static device-frame previews |
 | Header / nav | Top bar (not a side nav); **lean links without `01.`–`05.` numbers** (decided 2026-10-29). Section headings keep their numbers |
 | Blog | Separate site at **`blog.marcelramos.com`**, same repo and design system |
-| UI effects library | [Aceternity UI](https://ui.aceternity.com/) as a possible source, used as reference and rebuilt in vanilla by default |
+| UI effects library | **Rebuilt in vanilla CSS/JS**; [Aceternity UI](https://ui.aceternity.com/) is only a visual reference, no React or Tailwind islands (2026-10-30) |
 | Framework | Astro, fully static output |
 | Language | English only |
 | Role / positioning | Frontend engineer |

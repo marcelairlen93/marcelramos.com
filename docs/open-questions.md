@@ -9,8 +9,8 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | 1 | Accent color | **Amber** (`#FFB547` dark / `#9A4507` light) |
 | 21 | Theme surfaces | **Neutral grays in both themes** ([colors.md](design-system/colors.md)) |
 | 3 | Fonts | **Geist Sans + Geist Mono** |
-| 2 | Logo | **Show concepts A–D** on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb), then choose (still to pick; A recommended) |
-| 24 | Hero background | **Flowing gradient field** (no defined shape); weight L1 vs L2 still chosen by prototype |
+| 2 | Logo | **Show concepts A–D** on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb), then choose → **A** chosen on 2026-10-30 |
+| 24 | Hero background | **Flowing gradient field** (no defined shape); weight L1 vs L2 chosen by Marcel from both prototypes side by side (2026-10-30) |
 | 16 | Name effect | **Decoder** on load |
 | 16 | Rotating role word | **None**: the hero says just "Frontend Engineer" |
 | 8, 16 | Hero CTA / terminal card | **"See my work"**, no terminal card |
@@ -62,6 +62,9 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | 44 | Who merges | **Claude asks before every merge**, CI passing is not enough |
 | 45 | What goes straight to `main` | **Nothing**: docs, CI, tooling and Renovate also go to `development` first |
 | 46 | Keeping docs current | **Mandatory in every PR**, enforced by a Claude Code hook + `docs-sync` skill in `~/.claude/` (all projects) |
+| 2 | Logo | **Concept A** (M in a rounded square with one cut corner) |
+| 25 | Aceternity UI | **Rebuild effects in vanilla CSS/JS**, using Aceternity only as a reference; no React + Tailwind islands |
+| 24b | Hero background weight | **Prototype both L1 (CSS) and L2 (shader)** and show them side by side on a preview; Marcel picks |
 
 ## Still open
 
@@ -77,8 +80,8 @@ Not blocking the mockups (placeholders are used):
 | — | Jobs, projects, bio text, résumé | Lorem-style realistic placeholders |
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 
-Not needed until the build:
+Waiting on a prototype:
 
 | # | Question |
 | --- | --- |
-| 25 | **Aceternity UI:** rebuild effects in vanilla (recommended) or allow React + Tailwind islands? → [technology.md](technology.md#third-party-ui-effects-aceternity-ui) |
+| 24b | **Hero background weight:** L1 (CSS) or L2 (shader)? Chosen on the hero prototype preview ([build plan](README.md#build-plan)) |
