@@ -52,13 +52,16 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | # | Question | Answer |
 | --- | --- | --- |
 | 13 | Styling | **Plain CSS with tokens** (no Tailwind) |
-| 31b | Git workflow | Feature PRs → **`development`**, rebased then squash merged; `development` rebased onto `main` whenever `main` moves; **rebase merge** into `main` at launch; merge commits off. Claude may merge once CI passes |
+| 31b | Git workflow | Feature PRs → **`development`**, rebased then squash merged; `development` rebased onto `main` whenever `main` moves; **rebase merge** into `main` when Marcel decides; merge commits off. ~~Claude may merge once CI passes~~ → see #44 |
 | 38 | Where placeholder content lives | **Only on `development`**, replaced in phase 2 |
 | 39 | Deploys from `development` | A **stable `development` preview** per app on every push |
 | 40 | Wikilinks between notes | **Resolve to site URLs** when the target exists and is published; otherwise the sync **fails** so the note gets reworded (no plain-text fallback, nothing private leaks) |
 | 41 | Blog scope in phase 1 | **Full structure**, launched later |
 | 42 | Deploy links | Every preview and production URL is a **link** on the workflow run (notice + summary) |
 | 43 | `workers.dev` subdomain | **`marcelramos`** (Preview URLs need one) |
+| 44 | Who merges | **Claude asks before every merge**, CI passing is not enough |
+| 45 | What goes straight to `main` | **Nothing**: docs, CI, tooling and Renovate also go to `development` first |
+| 46 | Keeping docs current | **Mandatory in every PR**, enforced by a Claude Code hook + `docs-sync` skill in `~/.claude/` (all projects) |
 
 ## Still open
 
