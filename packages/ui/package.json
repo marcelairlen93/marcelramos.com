@@ -1,0 +1,25 @@
+{
+  "name": "@marcelramos/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./components/*": "./components/*",
+    "./styles/*": "./styles/*"
+  },
+  "scripts": {
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@marcelramos/config": "workspace:*"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "astro": "7.4.4",
+    "typescript": "6.0.3"
+  }
+}

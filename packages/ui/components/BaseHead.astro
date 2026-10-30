@@ -1,0 +1,57 @@
+---
+// <head> contents shared by both sites: meta, canonical, Open Graph, icons
+// and the theme script that runs before first paint. Import global.css in
+// the app layout, not here, so each app bundles its own CSS.
+interface Props {
+  title: string;
+  description: string;
+  // Path or absolute URL of the Open Graph image
+  image?: string;
+  type?: "website" | "article";
+  // Extra feeds, e.g. the blog RSS on both sites
+  rss?: { title: string; href: string };
+}
+
+const { title, description, image, type = "website", rss } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = image ? new URL(image, Astro.site) : undefined;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{imageUrl && <meta property="og:image" content={imageUrl} />}
+<meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+{rss && <link rel="alternate" type="application/rss+xml" title={rss.title} href={rss.href} />}
+<!--
+  Runs before first paint: marks JS as available and applies a stored theme
+  (cookie shared across marcelramos.com subdomains, localStorage as fallback).
+-->
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add("js");
+    let theme = null;
+    try {
+      theme =
+        document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/)?.[1] ??
+        localStorage.getItem("theme");
+    } catch {
+      // Storage can be blocked; fall back to the system theme
+    }
+    if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+  })();
+</script>
+<slot />

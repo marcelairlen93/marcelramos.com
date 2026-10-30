@@ -1,0 +1,102 @@
+/*
+ * Design tokens ("Graphite & Amber"), from docs/design-system/.
+ * Dark is the default; light applies with data-theme="light", or with the
+ * system preference when no explicit choice is stored.
+ */
+:root {
+  --color-bg-deep: #0a0a0a;
+  --color-bg: #111111;
+  --color-surface: #1a1a1a;
+  --color-surface-hover: #222222;
+  --color-border: #2a2a2a;
+  --color-text-subtle: #5c5c5c;
+  --color-text-muted: #9e9e9e;
+  --color-text: #c7c7c7;
+  --color-text-strong: #ededed;
+  --color-text-max: #fafafa;
+  --color-accent: #ffb547;
+  --color-accent-tint: rgb(255 181 71 / 10%);
+  --color-selection-bg: #3a2e1a;
+  --color-gradient-deep: #c2410c;
+  --color-nav-bg: rgb(17 17 17 / 80%);
+  color-scheme: dark;
+
+  --font-sans: "Geist Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
+
+  --font-size-display-xl: clamp(42px, 9vw, 120px);
+  --font-size-display-md: clamp(28px, 4vw, 58px);
+  --font-size-xl: 20px;
+  --font-size-md: 16px;
+  --font-size-sm: 14px;
+  --font-size-xs: 13px;
+  --font-size-2xs: 12px;
+
+  --radius-sm: 4px;
+
+  --ease-standard: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+
+  --page-padding: 150px;
+}
+
+:root[data-theme="light"] {
+  --color-bg-deep: #e9e9e9;
+  --color-bg: #f2f2f2;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f7f7f7;
+  --color-border: #e0e0e0;
+  --color-text-subtle: #a3a3a3;
+  --color-text-muted: #666666;
+  --color-text: #404040;
+  --color-text-strong: #171717;
+  --color-text-max: #0a0a0a;
+  --color-accent: #9a4507;
+  --color-accent-tint: rgb(154 69 7 / 7%);
+  --color-selection-bg: #fde7c2;
+  --color-gradient-deep: #fdba74;
+  --color-nav-bg: rgb(242 242 242 / 80%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-bg-deep: #e9e9e9;
+    --color-bg: #f2f2f2;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f7f7f7;
+    --color-border: #e0e0e0;
+    --color-text-subtle: #a3a3a3;
+    --color-text-muted: #666666;
+    --color-text: #404040;
+    --color-text-strong: #171717;
+    --color-text-max: #0a0a0a;
+    --color-accent: #9a4507;
+    --color-accent-tint: rgb(154 69 7 / 7%);
+    --color-selection-bg: #fde7c2;
+    --color-gradient-deep: #fdba74;
+    --color-nav-bg: rgb(242 242 242 / 80%);
+    color-scheme: light;
+  }
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --page-padding: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-padding: 25px;
+  }
+}
