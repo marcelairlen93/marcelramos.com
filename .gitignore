@@ -15,3 +15,6 @@ reports/
 # OS and editor
 .DS_Store
 Thumbs.db
+
+# Personal Claude Code settings
+.claude/settings.local.json
