@@ -91,7 +91,7 @@ changes ──► checks ──► preview   (PR from a same-repo branch → pr-
 | Job | What it does |
 | --- | --- |
 | `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["wip"]` |
-| `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` → build affected apps → Playwright + axe → Lighthouse CI on each app's `dist/`. Format, lint and type checks always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
+| `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` / `tsc` → `pnpm test:unit` → build affected apps → Playwright + axe → Lighthouse CI on each app's `dist/`. Format, lint, type checks and unit tests always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
 | `preview` | `wrangler preview --name pr-<number>` (PRs) or `--name development` (pushes to `development`) per affected app. PRs also get one sticky comment with the URLs. Skipped for fork PRs, which get no secrets |
 | `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (pre-launch: only `wip`). Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
 
@@ -181,6 +181,7 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 │   ├── site/wrangler.jsonc     # later
 │   └── blog/wrangler.jsonc     # later
 ├── tests/<app>/                # Playwright + axe specs per app
+├── tests/unit/                 # Node unit tests (pnpm test:unit)
 ├── .editorconfig
 ├── .gitattributes
 ├── .nvmrc

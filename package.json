@@ -15,6 +15,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "playwright test",
+    "test:unit": "node --test \"tests/unit/**/*.test.ts\"",
     "content:sync": "node scripts/sync-vault.mjs"
   },
   "devDependencies": {

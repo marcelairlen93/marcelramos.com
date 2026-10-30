@@ -239,6 +239,19 @@ importers:
 
   packages/config: {}
 
+  packages/content:
+    dependencies:
+      '@marcelramos/config':
+        specifier: workspace:*
+        version: link:../config
+    devDependencies:
+      astro:
+        specifier: 7.4.4
+        version: 7.4.4(@types/node@24.19.2)(esbuild@0.28.2)(yaml@2.9.1)
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+
   packages/ui:
     dependencies:
       '@fontsource-variable/geist':

@@ -134,6 +134,11 @@ jobs:
         continue-on-error: true
         run: pnpm check 2>&1 | tee "$LOG_DIR/types.log"
 
+      - name: Run unit tests (content schemas, vault sync)
+        id: unit
+        continue-on-error: true
+        run: pnpm test:unit 2>&1 | tee "$LOG_DIR/unit.log"
+
       - name: Build affected apps
         id: build
         if: env.APPS != '[]'
@@ -199,6 +204,7 @@ jobs:
           OUTCOME_FORMAT: ${{ steps.format.outcome }}
           OUTCOME_LINT: ${{ steps.lint.outcome }}
           OUTCOME_TYPES: ${{ steps.types.outcome }}
+          OUTCOME_UNIT: ${{ steps.unit.outcome }}
           OUTCOME_BUILD: ${{ steps.build.outcome }}
           OUTCOME_TESTS: ${{ steps.tests.outcome }}
           OUTCOME_LIGHTHOUSE: ${{ steps.lighthouse.outcome }}
@@ -207,7 +213,8 @@ jobs:
       - name: Fail if any check failed
         if: >-
           steps.format.outcome == 'failure' || steps.lint.outcome == 'failure' ||
-          steps.types.outcome == 'failure' || steps.build.outcome == 'failure' ||
+          steps.types.outcome == 'failure' || steps.unit.outcome == 'failure' ||
+          steps.build.outcome == 'failure' ||
           steps.tests.outcome == 'failure' || steps.lighthouse.outcome == 'failure'
         run: |
           echo "::error title=Checks failed::See the job summary for the failed checks and their logs"

@@ -56,7 +56,7 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 
 ## Content collections
 
-All content is Markdown/MDX files in the repo-level `content/` folder, validated with Zod schemas. `jobs`, `projects` and `site` are read by the portfolio; `posts` are read by the blog **and** by the portfolio (for "Latest Writing"). Adding a job, project or post means adding one file; no code changes.
+All content is Markdown/MDX files in the repo-level `content/` folder, validated with the Zod schemas in `packages/content/schemas.ts` (strict: an unknown field is an error, so typos fail the build). `jobs`, `projects` and `site` are read by the portfolio; `posts` are read by the blog **and** by the portfolio (for "Latest Writing"). Adding a job, project or post means adding one file; no code changes.
 
 ### `jobs` — `content/jobs/*.md`
 
@@ -100,13 +100,13 @@ One collection serves featured projects, the cards grid and the archive.
 | `github` | url | — | |
 | `external` | url | — | Live site |
 | `company` | string | — | Archive "Made at" |
-| `featured` | boolean | — | Appears in Work section |
+| `featured` | boolean | — | Appears in Work section; default `false` |
 | `order` | number | — | Order among featured |
 | `cover` | image | featured only | Screenshot, ≥ 1400px wide |
 | `coverAlt` | string | featured only | |
 | `showOnHome` | boolean | — | Default `true` for non-featured |
 | `caseStudy` | reference(`posts`) | — | Links to a blog post (absolute URL on the blog subdomain) |
-| `draft` | boolean | — | Excluded from production |
+| `draft` | boolean | — | Excluded from production; default `false` |
 | body | Markdown | — | Longer description for featured |
 
 Archive shows every non-draft project, newest first.
@@ -119,9 +119,10 @@ Archive shows every non-draft project, newest first.
 | `description` | string | ✔ | Meta description, list excerpt, RSS |
 | `pubDate` | date | ✔ | |
 | `updatedDate` | date | — | |
-| `tags` | string[] | — | Lowercase slugs |
+| `tags` | string[] | — | Lowercase slugs (`a-z`, `0-9`, `-`) |
 | `cover` | image | — | Optional header image |
-| `draft` | boolean | — | Visible in dev only |
+| `coverAlt` | string | — | Alt text for `cover` |
+| `draft` | boolean | — | Visible in dev only; default `false` |
 | `ogImage` | string | — | Override generated OG image |
 | body | MDX | ✔ | |
 
@@ -129,7 +130,27 @@ Reading time is computed at build time (remark plugin), not stored.
 
 ### `site` — singleton Markdown files
 
-`hero.md`, `about.md` (with `skills: string[]` frontmatter), `contact.md`. Keeps all copy out of components.
+`hero.md`, `about.md`, `contact.md`. Keeps all copy out of components: the body holds the text, and two optional fields hold the short strings around it.
+
+| Field | Type | Used by | Notes |
+| --- | --- | --- | --- |
+| `overline` | string | `hero.md` | Above the name; defaults to `site.role` |
+| `name` | string | `hero.md` | Defaults to `site.name` |
+| `tagline` | string | `hero.md` | Line under the name |
+| `cta` | string | `hero.md`, `contact.md` | Button label ("See my work", "Say hello") |
+| body | Markdown | all | Hero bio, About paragraphs, Contact text |
+
+The Stacks marquee reads `site.stack` from `packages/config`, not a content file.
+
+### Shared code (`packages/content`)
+
+| File | What it holds |
+| --- | --- |
+| `schemas.ts` | `jobSchema`, `projectSchema(image, post)`, `postSchema(image)`, `siteSchema`. Each app passes in Astro's `image()` and `reference("posts")`, which only exist inside an Astro build |
+| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`Jan 2023 — Present`), `formatDate(date)` |
+| `required.ts` | `requiredFields()`: each collection's required fields, read from the schemas. `scripts/sync-vault.mjs` uses it, so the sync and the sites can't disagree |
+
+`pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, and the helpers.
 
 ## Content source: Obsidian vault
 
@@ -137,13 +158,13 @@ Content is written in a private Obsidian vault ([`knowledge-base`](https://githu
 
 `pnpm content:sync` (`scripts/sync-vault.mjs`, vault path from `VAULT_PATH`, default `../knowledge-base`):
 
-- Copies each published note to `content/<collection>/<slug>.md`, dropping the vault-only fields (`publish`, `collection`, `slug`, `status`, `type`), empty fields and an H1 that repeats the title.
+- Copies each published note to `content/<collection>/<slug>.md`, dropping the vault-only fields (`publish`, `collection`, `slug`, `status`, `type`, `source`), empty fields and an H1 that repeats the title.
 - Copies `![[image.png]]` embeds and `cover` images into `content/<collection>/images/`. Only image files can be embedded; embedding a note or any other file fails the sync.
 - **Wikilinks** (rule decided 2026-10-30, implemented in [build plan](README.md#build-plan) step 3; until then the script turns them into plain text): `[[Note]]`, `[[Note|alias]]` and `[[Note#Heading]]` become Markdown links **only when the target note exists and has `publish: true`**. Posts link to `blog.marcelramos.com/<slug>/` (plus the heading anchor), projects to `marcelramos.com/archive/#<slug>`; jobs and site notes have no page, so a link to one becomes its alias or name. A link to a missing or unpublished note **fails the sync** with the note, line and link, so the sentence gets reworded (or the target published first). No plain-text fallback, so no private note name ever reaches `content/`. Links inside Obsidian comments (`%% … %%`) are removed with the comment.
 - Writes nothing if any published note is missing a required field, uses an unknown collection, reuses a slug or links to an unpublished note.
 - Never deletes; it lists files in `content/` that no published note produced.
 
-Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Until phase 2, `content/` on `development` holds clearly fake placeholder entries; the sync's list of files with no vault source shows which ones are left.
+Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Until phase 2, `content/` on `development` holds clearly fake placeholder entries (every name starts with "Placeholder": 3 jobs, 3 featured + 7 other projects + 1 draft, 3 posts + 1 draft, one of them MDX, and the three `site` files); the sync's list of files with no vault source shows which ones are left.
 
 ## Content inventory (to be provided by Marcel)
 

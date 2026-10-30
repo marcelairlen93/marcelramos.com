@@ -86,14 +86,14 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 ```
 .
 ├── docs/                          # this documentation
-├── content/                       # shared Markdown content
+├── content/                       # shared Markdown content (placeholders until phase 2)
 │   ├── jobs/
-│   ├── projects/
+│   ├── projects/                  # + images/ (covers)
 │   ├── posts/
 │   └── site/                      # hero.md, about.md, contact.md
 ├── packages/
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
-│   ├── content/                   # Zod schemas and helpers shared by both apps' content.config.ts
+│   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/
 │   └── ui/
 │       ├── components/            # BaseHead, Header, Footer, Button, Icon, Logo, ThemeToggle, SkipLink, HeroField, Tag…
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
@@ -123,7 +123,8 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       ├── astro.config.mjs
 │       └── wrangler.jsonc
 ├── .github/workflows/             # ci.yml, pr-title.yml
-├── tests/                         # Playwright, both apps
+├── scripts/                       # sync-vault.mjs (pnpm content:sync)
+├── tests/                         # Playwright per app (<app>/), Node unit tests (unit/)
 ├── pnpm-workspace.yaml
 ├── package.json
 ├── lefthook.yml, renovate.json, lighthouserc.cjs
