@@ -73,6 +73,6 @@ test("contact button opens an email", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Say hello" })).toHaveAttribute(
     "href",
-    "mailto:marcel.ramos.dev@gmail.com",
+    "mailto:hello@marcelramos.com",
   );
 });

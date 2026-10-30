@@ -18,9 +18,15 @@ const { rssHref, alwaysShowSocials = false } = Astro.props;
 <footer class="footer mono">
   <SocialLinks class:list={["footer-socials", { always: alwaysShowSocials }]} />
   <p class="credit">
-    Designed &amp; built by {site.name} · Inspired by
-    <a href="https://hamishw.com">Hamish Williams</a> and
-    <a href="https://brittanychiang.com">Brittany Chiang</a>
+    <!-- Explicit spaces: Astro drops the line breaks around inline links -->
+    Designed &amp; built by {site.name} · Inspired by{" "}
+    <a class="inline-link" href="https://hamishw.com">
+      Hamish Williams
+    </a>{" "}
+    and{" "}
+    <a class="inline-link" href="https://brittanychiang.com">
+      Brittany Chiang
+    </a>
   </p>
   {rssHref && (
     <a class="rss" href={rssHref}>
@@ -35,8 +41,9 @@ const { rssHref, alwaysShowSocials = false } = Astro.props;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-2);
     padding: 28px var(--page-padding);
+    background: var(--color-bg-deep);
     color: var(--color-text-muted);
     font-size: var(--font-size-2xs);
     text-align: center;
@@ -61,17 +68,19 @@ const { rssHref, alwaysShowSocials = false } = Astro.props;
     margin: 0;
   }
 
-  a {
-    transition: color var(--duration-fast) var(--ease-standard);
-  }
-
-  a:hover {
-    color: var(--color-accent);
+  /* Credit links stay muted; only their accent underline shows on hover */
+  .credit .inline-link {
+    color: inherit;
   }
 
   .rss {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .rss:hover {
+    color: var(--color-accent);
   }
 </style>

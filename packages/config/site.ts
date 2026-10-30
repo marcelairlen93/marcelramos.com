@@ -22,8 +22,7 @@ export const site = {
     "Marcel Ramos, frontend engineer with 8+ years building fast, accessible web products. Open to roles in Canada.",
   url: "https://marcelramos.com",
   blogUrl: "https://blog.marcelramos.com",
-  // Temporary address until the marcelramos.com mailbox exists
-  email: "marcel.ramos.dev@gmail.com",
+  email: "hello@marcelramos.com",
   resume: "/resume.pdf",
   locale: "en-US",
   yearsOfExperience: 8,

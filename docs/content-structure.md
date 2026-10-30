@@ -50,7 +50,7 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 
 | Export | What it holds |
 | --- | --- |
-| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (temporary Gmail until the domain mailbox exists), `resume`, `locale`, `yearsOfExperience: 8`, `availability`, `stack` (Stacks marquee, filled in phase 2), `socials` (GitHub, LinkedIn) |
+| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `locale`, `yearsOfExperience: 8`, `availability`, `stack` (Stacks marquee, filled in phase 2), `socials` (GitHub, LinkedIn) |
 | `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
 | `siteNav(blogUrl)` | Portfolio header links: About, Experience, Work (`/#…`), Writing (→ blog, external), Contact. The blog defines its own links |
 
@@ -178,7 +178,7 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 | 2–4 featured projects with screenshots | Needed |
 | 6+ other projects | Needed |
 | Resume PDF | Needed |
-| Email | Needed |
+| Email | **`hello@marcelramos.com`** ✔ |
 | GitHub + LinkedIn URLs | Needed (profiles chosen) |
 | Years of experience | **8+** ✔ |
 | Availability | **Looking for opportunities in Canada** ✔ (location/remote details needed) |
