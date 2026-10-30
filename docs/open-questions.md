@@ -1,6 +1,6 @@
 # Open questions
 
-Answered questions move to the "Decisions made" table in [README.md](README.md). Last review: 2026-10-29.
+Answered questions move to the "Decisions made" table in [README.md](README.md). Last review: 2026-10-30.
 
 ## Answered on 2026-10-28
 
@@ -39,13 +39,26 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | 28 | Cloudflare CLI | **Wrangler** with `wrangler.jsonc` per app, no Astro adapter (2026-10-29; replaced `cf`, which needs the Astro adapter for Astro projects) |
 | 29 | Deploy trigger | **GitHub Actions**: checks → production deploy from `main`; WIP page stays in production until launch |
 | 30 | PR previews | **Yes**, `wrangler preview` for each affected app, URLs commented on the PR, deleted on close |
-| 31 | Git workflow | PR to `main`, **squash only**, Conventional Commit PR titles, branches deleted on merge |
+| 31 | Git workflow | ~~PR to `main`, squash only~~ → superseded on 2026-10-30, see below. Conventional Commit PR titles, branches deleted on merge |
 | 32 | Dependency updates | **Renovate**, weekly grouped PRs, auto-merge dev patch/minor |
 | 33 | Node version | **Node 24 LTS** |
 | 34 | Git hooks | **Lefthook**, pre-commit Prettier + ESLint on staged files |
 | 35 | License | **MIT for code**, content all rights reserved |
 | 36 | Task runner | **None**: plain pnpm |
 | 37 | Lighthouse CI | On each app's built `dist/` in CI, gating PRs |
+
+## Answered on 2026-10-30
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 13 | Styling | **Plain CSS with tokens** (no Tailwind) |
+| 31b | Git workflow | Feature PRs → **`development`**, rebased then squash merged; `development` rebased onto `main` whenever `main` moves; **rebase merge** into `main` at launch; merge commits off. Claude may merge once CI passes |
+| 38 | Where placeholder content lives | **Only on `development`**, replaced in phase 2 |
+| 39 | Deploys from `development` | A **stable `development` preview** per app on every push |
+| 40 | Wikilinks between notes | **Resolve to site URLs** when the target exists and is published; otherwise the sync **fails** so the note gets reworded (no plain-text fallback, nothing private leaks) |
+| 41 | Blog scope in phase 1 | **Full structure**, launched later |
+| 42 | Deploy links | Every preview and production URL is a **link** on the workflow run (notice + summary) |
+| 43 | `workers.dev` subdomain | **`marcelramos`** (Preview URLs need one) |
 
 ## Still open
 
@@ -65,5 +78,4 @@ Not needed until the build:
 
 | # | Question |
 | --- | --- |
-| 13 | **Styling:** plain CSS with tokens (recommended), or Tailwind? |
 | 25 | **Aceternity UI:** rebuild effects in vanilla (recommended) or allow React + Tailwind islands? → [technology.md](technology.md#third-party-ui-effects-aceternity-ui) |

@@ -46,32 +46,13 @@ Headings are our own short labels (decided 2026-10-28), not v4's phrases.
 
 ## Site configuration (`packages/config/site.ts`, shared by both sites)
 
-```ts
-export const site = {
-  name: 'Marcel Ramos',
-  title: 'Marcel Ramos — Frontend Engineer',
-  description: '…',
-  url: 'https://marcelramos.com',
-  blogUrl: 'https://blog.marcelramos.com',
-  stack: ['TypeScript', 'React', 'Astro', '…'],   // Stacks marquee; icon slugs from Simple Icons, TBD
-  email: '…',                // TBD
-  resume: '/resume.pdf',
-  locale: 'en-US',
-  yearsOfExperience: 8,
-  availability: 'Looking for opportunities in Canada',
-  socials: [                 // decided: GitHub + LinkedIn only
-    { name: 'GitHub', url: 'https://github.com/…', icon: 'github' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/marcelsoouza/', icon: 'linkedin' },
-  ],
-  nav: [
-    { label: 'About', href: '/#about' },
-    { label: 'Experience', href: '/#experience' },
-    { label: 'Work', href: '/#work' },
-    { label: 'Writing', href: 'https://blog.marcelramos.com', external: true },
-    { label: 'Contact', href: '/#contact' },
-  ],
-};
-```
+Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.mjs` can import it with Node 24 (no build step).
+
+| Export | What it holds |
+| --- | --- |
+| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (temporary Gmail until the domain mailbox exists), `resume`, `locale`, `yearsOfExperience: 8`, `availability`, `stack` (Stacks marquee, filled in phase 2), `socials` (GitHub, LinkedIn) |
+| `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
+| `siteNav(blogUrl)` | Portfolio header links: About, Experience, Work (`/#…`), Writing (→ blog, external), Contact. The blog defines its own links |
 
 ## Content collections
 
@@ -157,11 +138,12 @@ Content is written in a private Obsidian vault ([`knowledge-base`](https://githu
 `pnpm content:sync` (`scripts/sync-vault.mjs`, vault path from `VAULT_PATH`, default `../knowledge-base`):
 
 - Copies each published note to `content/<collection>/<slug>.md`, dropping the vault-only fields (`publish`, `collection`, `slug`, `status`, `type`), empty fields and an H1 that repeats the title.
-- Turns `[[note|alias]]` into plain text and copies `![[image.png]]` embeds and `cover` images into `content/<collection>/images/`.
-- Writes nothing if any published note is missing a required field, uses an unknown collection or reuses a slug.
+- Copies `![[image.png]]` embeds and `cover` images into `content/<collection>/images/`. Only image files can be embedded; embedding a note or any other file fails the sync.
+- **Wikilinks** (rule decided 2026-10-30, implemented in [build plan](README.md#build-plan) step 3; until then the script turns them into plain text): `[[Note]]`, `[[Note|alias]]` and `[[Note#Heading]]` become Markdown links **only when the target note exists and has `publish: true`**. Posts link to `blog.marcelramos.com/<slug>/` (plus the heading anchor), projects to `marcelramos.com/archive/#<slug>`; jobs and site notes have no page, so a link to one becomes its alias or name. A link to a missing or unpublished note **fails the sync** with the note, line and link, so the sentence gets reworded (or the target published first). No plain-text fallback, so no private note name ever reaches `content/`. Links inside Obsidian comments (`%% … %%`) are removed with the comment.
+- Writes nothing if any published note is missing a required field, uses an unknown collection, reuses a slug or links to an unpublished note.
 - Never deletes; it lists files in `content/` that no published note produced.
 
-Content changes go through a `content/<slug>` branch and a `content: …` PR like any other change.
+Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Until phase 2, `content/` on `development` holds clearly fake placeholder entries; the sync's list of files with no vault source shows which ones are left.
 
 ## Content inventory (to be provided by Marcel)
 

@@ -1,8 +1,8 @@
 # marcelramos.com — Documentation
 
-All project documentation lives in this `docs/` folder. Nothing has been built yet; these documents define what will be built.
+All project documentation lives in this `docs/` folder. These documents define what is being built; [Build plan](#build-plan) tracks what exists.
 
-**Phase: exploration.** We're collecting references and deciding direction. Design-system values are proposals until the review in [references/portfolio-references.md](references/portfolio-references.md) is done.
+**Phase: building the structure** (phase 1). The WIP page is live, and the site and blog are being built on the `development` branch with placeholder content. Real content comes in phase 2, written in the Obsidian vault.
 
 | Document | What it covers |
 | --- | --- |
@@ -27,6 +27,22 @@ All project documentation lives in this `docs/` folder. Nothing has been built y
 | [open-questions.md](open-questions.md) | Decisions still pending |
 
 **Mockups:** the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) has three pages: *Portfolio Mockup* (home desktop and mobile, archive, blog home, blog post, 404, logo concepts, OG image), *Design System* (colors, typography, spacing/layout/motion, components) and *WIP* (temporary "new site in progress" page for the first test deploy).
+
+## Build plan
+
+Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`, fed by the vault pipeline (vault → `pnpm content:sync` → `content/` → Astro collections) with placeholder content. Phase 2 writes the real content in the vault and replaces the placeholders before launch.
+
+| Step | What | Status |
+| --- | --- | --- |
+| 0 | `development` branch, stable `development` preview, deploy links on every run, linear history | ✅ Done (#7, #9) |
+| 1 | Shared packages: `packages/config` (site settings), `packages/ui` (tokens, styles, BaseHead, Header, Footer, Button, Icon…) | ✅ Done (#8) |
+| 2 | Content collections: shared Zod schemas in `packages/content`, placeholder content on `development` | Next |
+| 3 | Vault sync: resolve `[[wikilinks]]` to site URLs, block links to unpublished notes ([rule](content-structure.md#content-source-obsidian-vault)) | Planned |
+| 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections | Planned |
+| 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images | Planned |
+| 6 | CI, Playwright and Lighthouse for `site` and `blog` | Planned |
+| Phase 2 | Real content in the vault, synced; placeholders removed | Later |
+| Launch | Visual features and polish ([features.md](features.md)), then the [launch switch](infrastructure.md#launch-switch) | Later |
 
 ## Decisions made so far
 
@@ -57,6 +73,10 @@ All project documentation lives in this `docs/` folder. Nothing has been built y
 | Tooling | **Node 24 LTS**, plain pnpm (no Turborepo), **Lefthook** pre-commit, **Renovate**, Lighthouse CI on built output (2026-10-29) |
 | Analytics | **Cloudflare Web Analytics** (2026-10-29) |
 | License | **MIT for code**, content all rights reserved (2026-10-29) |
+| Styling | **Plain CSS with tokens** and Astro scoped styles; no Tailwind (2026-10-30) |
+| Content source | Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base)) → `pnpm content:sync` → `content/`. `[[wikilinks]]` become site links only for published notes; a link to an unpublished note **blocks the sync**, so private notes leave no trace (2026-10-30) |
+| Placeholders | Fake content only on `development` until phase 2; `main` never gets it (2026-10-30) |
+| Blog scope | Full structure (list, posts, tags, RSS, OG) built in phase 1, launched later (2026-10-30) |
 
 ## Attribution
 
