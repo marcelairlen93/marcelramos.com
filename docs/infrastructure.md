@@ -182,6 +182,7 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 │   └── blog/wrangler.jsonc     # later
 ├── tests/<app>/                # Playwright + axe specs per app
 ├── tests/unit/                 # Node unit tests (pnpm test:unit)
+├── tests/fixtures/             # fixture vaults for the sync tests
 ├── .editorconfig
 ├── .gitattributes
 ├── .nvmrc

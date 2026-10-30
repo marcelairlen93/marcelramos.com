@@ -124,7 +124,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       └── wrangler.jsonc
 ├── .github/workflows/             # ci.yml, pr-title.yml
 ├── scripts/                       # sync-vault.mjs (pnpm content:sync)
-├── tests/                         # Playwright per app (<app>/), Node unit tests (unit/)
+├── tests/                         # Playwright per app (<app>/), Node unit tests (unit/), fixture vaults (fixtures/)
 ├── pnpm-workspace.yaml
 ├── package.json
 ├── lefthook.yml, renovate.json, lighthouserc.cjs
