@@ -45,12 +45,12 @@ The blog lives at `blog.marcelramos.com` (decided 2026-10-28). Both sites are se
 | Concern | Approach |
 | --- | --- |
 | Shared UI | `packages/ui`: tokens, reset, global CSS, Header, Footer, Button, Icon, ThemeToggle, Logo, SEO head. Imported as Astro components by both apps |
-| Shared content | Repo-level `content/`. Each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/posts`, …) |
+| Shared content | Repo-level `content/`, filled from the Obsidian vault by `pnpm content:sync`. Schemas live once in `packages/content`; each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/posts`, …) |
 | Cross-site links | Built from `site.url` / `site.blogUrl` in `packages/config`, never hard-coded |
 | Theme preference | Stored in a cookie with `Domain=.marcelramos.com` (plus `localStorage` as a fallback) so the choice carries across subdomains; read by the inline head script on both sites |
 | Deploys | Two Cloudflare Workers (`marcelramos-site`, `marcelramos-blog`) deployed from the same repo by GitHub Actions; a path filter picks the affected apps. A change in `content/`, `packages/` or root config rebuilds both. See [infrastructure.md](infrastructure.md#hosting) |
 | Redirect | `marcelramos.com/blog/*` → `blog.marcelramos.com/:splat` (301), set in the host's redirects file |
-| Local dev | `pnpm dev` runs both apps (e.g. ports 4321 and 4322); `site.blogUrl` switches to localhost in dev |
+| Local dev | `pnpm dev` runs both apps (site on 4321, blog on 4322, WIP on 4320); `siteUrls(import.meta.env.DEV)` from `packages/config` returns the localhost URLs in dev |
 | SEO trade-off | Search engines treat a subdomain partly as a separate site, so blog posts give less authority to the main domain than `/blog` would. Accepted; mitigated with cross-links, shared `author` JSON-LD and both sitemaps in Search Console |
 
 ## Hero background
@@ -90,10 +90,10 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── posts/
 │   └── site/                      # hero.md, about.md, contact.md
 ├── packages/
-│   ├── config/                    # site.ts (names, URLs, socials, nav, stack)
+│   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
+│   ├── content/                   # Zod schemas and helpers shared by both apps' content.config.ts
 │   └── ui/
-│       ├── components/            # Header, Footer, Button, Icon, Logo, ThemeToggle, SEO, Tag…
-│       ├── scripts/               # theme.ts (cookie + head script), menu.ts
+│       ├── components/            # BaseHead, Header, Footer, Button, Icon, Logo, ThemeToggle, SkipLink, HeroField, Tag…
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page (removed at launch)
@@ -104,13 +104,12 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   │   │   ├── components/
 │   │   │   │   ├── layout/        # SideRail, Loader, SkipLink, MobileMenu
 │   │   │   │   ├── sections/      # Hero, About, Experience, Work, Projects, Writing, Contact
-│   │   │   │   └── ui/            # SectionHeading, ProjectCard, FeaturedProject, StacksMarquee, CodingHours
+│   │   │   │   └── ui/            # SectionHeading, ProjectCard, FeaturedProject, StacksMarquee, ExperienceStat
 │   │   │   ├── hero/              # shader.frag, hero-background.ts
 │   │   │   ├── content.config.ts
 │   │   │   ├── layouts/BaseLayout.astro
 │   │   │   ├── pages/             # index, archive, 404, og/[...route].ts
 │   │   │   ├── scripts/           # nav.ts, tabs.ts, reveal.ts, loader.ts, show-more.ts
-│   │   │   └── utils/             # wakatime.ts (build-time fetch + cache)
 │   │   ├── astro.config.mjs
 │   │   └── wrangler.jsonc         # Worker name, assets dir, custom domain
 │   └── blog/                      # blog.marcelramos.com

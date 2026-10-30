@@ -7,7 +7,7 @@ Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 
 ## Status
 
-**Base infrastructure in place.** The workspace, CI/CD and the "new site in progress" page (`apps/wip`, built from the canvas WIP design) exist; the real pages are next. The [docs](docs/README.md) describe what will be built, and the mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb):
+**Building the structure (phase 1).** The "new site in progress" page (`apps/wip`) is live on `marcelramos.com`. The site and blog are being built on the `development` branch with placeholder content, fed by the Obsidian vault pipeline; real content is phase 2. Progress: [build plan](docs/README.md#build-plan). The [docs](docs/README.md) describe what will be built, and the mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb):
 
 | Canvas page | Contents |
 | --- | --- |
@@ -17,11 +17,11 @@ Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 
 ### Roadmap
 
-1. Deploy the WIP page to test hosting, DNS and HTTPS.
-2. Scaffold the monorepo and shared design system.
-3. Build the portfolio home, then the archive and 404.
-4. Build the blog on its subdomain.
-5. Polish: intro loader, hero background, OG images, Lighthouse and accessibility checks.
+1. ✅ Deploy the WIP page to test hosting, DNS and HTTPS.
+2. ✅ CI/CD, `development` branch with a stable preview, shared packages.
+3. Phase 1: content schemas, vault sync rules, then the portfolio and the blog structure ([build plan](docs/README.md#build-plan)).
+4. Phase 2: real content written in the vault and synced.
+5. Polish (intro loader, hero background, OG images, Lighthouse and accessibility), then launch.
 
 ## Development
 
@@ -38,7 +38,7 @@ Needs Node 24 (`nvm use 24`) and pnpm via Corepack (`corepack enable pnpm`).
 | `pnpm content:sync` | Copy published notes from the Obsidian vault (`../knowledge-base`) into `content/` |
 | `pnpm --filter wip icons` | Regenerate the favicon.ico and PNG icons from the logo |
 
-Pushing a branch and opening a PR runs CI and deploys a preview; merging to `main` deploys production. See [docs/infrastructure.md](docs/infrastructure.md#cicd-github-actions).
+Feature work branches from `development` and opens a PR into it; every PR gets CI and a preview, every push to `development` updates the stable `development` preview, and only `main` deploys production. History stays linear (rebase, then squash). See [docs/infrastructure.md](docs/infrastructure.md#git-workflow).
 
 ## Design
 
@@ -57,7 +57,7 @@ Details: [docs/design-system](docs/design-system/README.md).
 | Content | Markdown/MDX in content collections, validated with Zod |
 | Styling | Plain CSS with design tokens, scoped component styles |
 | Client JS | Small vanilla TypeScript scripts, no UI framework |
-| Repo | pnpm workspace: two Astro apps (`apps/site`, `apps/blog`) + shared `packages/` and `content/` |
+| Repo | pnpm workspace: two Astro apps (`apps/site`, `apps/blog`) + shared `packages/` (`config`, `ui`, `content`) and `content/` (synced from the Obsidian vault) |
 | Quality | ESLint, Prettier, `astro check`, Playwright + axe, Lighthouse CI |
 | Hosting | Cloudflare Workers (static assets), deployed by GitHub Actions with Wrangler |
 | Runtime / tooling | Node 24 LTS, pnpm (no task runner), Lefthook, Renovate |
