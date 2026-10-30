@@ -30,7 +30,15 @@ for app in "${targets[@]}"; do
     entry="$(jq -sc 'map(select(.type == "deploy")) | last // {}' "$output_file" 2>/dev/null || echo '{}')"
     worker="$(jq -r '.worker_name // "?"' <<<"$entry")"
     version="$(jq -r '.version_id // "?"' <<<"$entry")"
-    routes="$(jq -r '(.targets // []) | join(", ")' <<<"$entry")"
+    links=()
+    while IFS= read -r target; do
+      url="$(to_url "$target")"
+      [[ -n "$url" ]] || continue
+      announce_url "Production: $app" "$url"
+      links+=("$(md_link "$url")")
+    done < <(jq -r '(.targets // [])[]' <<<"$entry")
+    routes="$(printf '%s, ' "${links[@]}")"
+    routes="${routes%, }"
     rows+=("| \`$app\` | \`$worker\` | ✅ Deployed | \`$version\` | ${routes:-none} |")
   else
     rows+=("| \`$app\` | | ❌ Failed | | |")

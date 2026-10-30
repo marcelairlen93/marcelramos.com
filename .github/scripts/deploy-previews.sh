@@ -19,10 +19,15 @@ for app in $(jq -r '.[]' <<<"$APPS"); do
   echo "::endgroup::"
   json="$(sed -n '/^{/,$p' <<<"$out")"
 
+  link=""
   if [[ $status -eq 0 ]]; then
     url="$(jq -r '.preview.urls[0] // empty' <<<"$json" 2>/dev/null)"
     # A Worker gets Preview URLs from its first `wrangler deploy` (preview_urls: true)
-    rows+=("| \`$app\` | ✅ Deployed | ${url:-No Preview URL until the first production deploy of this Worker} |")
+    if [[ -n "$url" ]]; then
+      announce_url "Preview $PREVIEW_NAME of $app" "$url"
+      link="$(md_link "$url")"
+    fi
+    rows+=("| \`$app\` | ✅ Deployed | ${link:-No Preview URL until the first production deploy of this Worker} |")
   else
     error="$(jq -r '.error // empty' <<<"$json" 2>/dev/null)"
     [[ -n "$error" ]] || error="$(grep -m1 -E 'ERROR|✘' "$log" | sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g')"

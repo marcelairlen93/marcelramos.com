@@ -11,10 +11,10 @@ Repository setup, CI/CD, hosting and deployment. All decisions here were made on
 | Canonical host | **Apex** `marcelramos.com`; `www.marcelramos.com/*` → apex (301, Cloudflare Redirect Rule) |
 | Cloudflare CLI | **Wrangler** with a `wrangler.jsonc` per app, as in the [Astro deploy guide](https://docs.astro.build/en/guides/deploy/cloudflare/) (switched from `cf` on 2026-10-29, see [Cloudflare CLI](#cloudflare-cli)) |
 | Deploys | **GitHub Actions**: checks must pass, then `wrangler deploy`. No Cloudflare Git integration (Workers Builds) |
-| Previews | **Every PR** gets a `wrangler preview` for each app it changes; URLs posted as a PR comment, previews deleted when the PR closes |
+| Previews | **Every PR** gets a `wrangler preview` for each app it changes; URLs posted as a PR comment, previews deleted when the PR closes. Pushes to `development` update a stable `development` preview (2026-10-30). Every preview and production URL is linked in the workflow run (notice + job summary) |
 | Pre-launch | Production serves the **WIP page** until launch; real apps only deploy to previews |
 | Repo visibility | **Private now, public at launch** |
-| Git workflow | Short-lived branches → PR to `main`, **squash merge only**, Conventional Commit PR titles |
+| Git workflow | Until launch: feature branches → PR to **`development`** (squash); `development` → `main` once, at launch, with a **merge commit** (2026-10-30). See [Git workflow](#git-workflow). Conventional Commit PR titles |
 | Dependency updates | **Renovate** |
 | Node | **Node 24 (Active LTS)**, pinned in `.nvmrc`, `engines` and CI |
 | Package manager | pnpm, version pinned in the root `package.json` `packageManager` field |
@@ -39,9 +39,23 @@ Both sites are fully static Astro builds served as [Workers static assets](https
 - `workers_dev: false`, so production is only reachable on the custom domains. `preview_urls: true` enables the `pr-<number>-<worker>.<subdomain>.workers.dev` Preview URLs; Cloudflare adds `X-Robots-Tag: noindex` to those.
 - The `www` redirect is a zone-level Redirect Rule, not code, so it works no matter which Worker is attached to the apex.
 
+### Git workflow
+
+Decided 2026-10-30, so the site and blog can grow feature by feature without touching production:
+
+| Branch | Receives | Deploys |
+| --- | --- | --- |
+| `main` | Repo tooling, CI, docs, Renovate PRs, and `development` at launch | Production (pre-launch: only the WIP page) |
+| `development` | Feature PRs for site, blog, shared packages and placeholder content, branched from and merged back into `development` | The stable `development` preview (`development-<worker>.<subdomain>.workers.dev`) on every push |
+
+- Feature PRs into `development` are **squash** merged (PR title = commit). Changes to the WIP page, CI or repo tooling still go straight to `main`.
+- Keep `development` current by merging `main` into it (Renovate updates, CI changes). Never rebase it: it's shared.
+- Placeholder content lives only on `development` and is replaced by synced vault notes (phase 2) before launch, so `main` never gets fake content.
+- The `development` preview isn't removed by `preview-cleanup.yml` (that only runs for PRs). Delete it by hand after launch: `wrangler preview delete --name development` per app.
+
 ### Launch switch
 
-1. Real site is ready on a preview URL and passes the quality targets.
+1. Real site is ready on the `development` preview and passes the quality targets. Merge `development` into `main` with a **merge commit** (one commit per feature stays visible on `main`). The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
 2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc` and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
@@ -63,19 +77,22 @@ The blog launches the same way by attaching `blog.marcelramos.com` to `marcelram
 
 Three workflows. Actions are pinned to major versions; Renovate keeps them current. pnpm comes from `pnpm/action-setup` (reads `packageManager`), Node from `.nvmrc`.
 
-### `ci.yml`: on pull request and push to `main`
+### `ci.yml`: on pull request and push to `main` or `development`
 
 ```
-changes ──► checks ──► preview   (PR, same-repo branches only)
+changes ──► checks ──► preview   (PR from a same-repo branch → pr-<number>;
+                  │                push to development → development)
                   └──► deploy    (push to main only)
 ```
 
 | Job | What it does |
 | --- | --- |
-| `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app. Outputs a JSON list such as `["wip"]` |
+| `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["wip"]` |
 | `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` → build affected apps → Playwright + axe → Lighthouse CI on each app's `dist/`. Format, lint and type checks always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
-| `preview` | `wrangler preview --name pr-<number>` per affected app, then one sticky PR comment with the URLs. Skipped for fork PRs, which get no secrets |
+| `preview` | `wrangler preview --name pr-<number>` (PRs) or `--name development` (pushes to `development`) per affected app. PRs also get one sticky comment with the URLs. Skipped for fork PRs, which get no secrets |
 | `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (pre-launch: only `wip`). Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
+
+Every preview and production URL is shown as a link in the job summary and as a **notice annotation**, which GitHub lists at the top of the run page. Once the repo is public, the jobs also get an `environment` with its `url`, so the link appears in the run graph and the PR's "Deployments" box too.
 
 Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships. Playwright reports (on failure) and Lighthouse reports are uploaded as artifacts too.
 
@@ -87,7 +104,7 @@ Runs `wrangler preview delete --name pr-<number>` for every app. An app without 
 
 ### `pr-title.yml`: on pull request opened/edited
 
-Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `perf:`; optional scope such as `feat(blog):`). Because merges are squash-only, the PR title becomes the commit on `main`.
+Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `perf:`; optional scope such as `feat(blog):`). Feature PRs are squash merged, so the PR title becomes the commit on `development` or `main`.
 
 ### Secrets and environments
 
@@ -182,4 +199,5 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 - [ ] Before the first production deploy: remove any existing DNS record on the apex `marcelramos.com`, so the Worker Custom Domain can create its own
 - [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
 - [ ] Enable Web Analytics for both hostnames
-- [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, and move the Cloudflare secrets into the `production` environment
+- [ ] Allow merge commits next to squash (needed for the `development` → `main` launch merge), and create the `development` branch from `main`
+- [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, move the Cloudflare secrets into the `production` environment, and add `environment: { name, url }` to the `preview` and `deploy` jobs
