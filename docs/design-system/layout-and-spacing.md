@@ -35,7 +35,7 @@ Same values as v4 (they work well with this layout), written as tokens for refer
 
 ### Section padding
 
-`100px 0` → `80px 0` (≤768) → `60px 0` (≤480).
+`100px 0` → `80px 0` (≤768) → `60px 0` (≤480), as the `--section-padding` token. The `.section` utility in `global.css` applies it with `--container-section` as the max width; sections narrow it with their own container token.
 
 ## Spacing scale
 

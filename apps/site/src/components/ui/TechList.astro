@@ -1,0 +1,40 @@
+---
+// The technologies of a job or project: a small mono list, muted.
+// `dotted` joins the items with " · " (featured projects).
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"ul"> & {
+  items: string[];
+  variant?: "plain" | "dotted";
+};
+
+const { items, variant = "plain", class: className, ...attrs } = Astro.props;
+---
+
+<ul class:list={["tech", "mono", variant, className]} aria-label="Technologies" {...attrs}>
+  {items.map((name) => (
+    <li>{name}</li>
+  ))}
+</ul>
+
+<style>
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+
+  .dotted {
+    gap: var(--space-2);
+  }
+
+  .dotted li:not(:last-child)::after {
+    content: "·";
+    margin-left: var(--space-2);
+  }
+</style>

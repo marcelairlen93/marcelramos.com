@@ -297,6 +297,9 @@ importers:
       '@marcelramos/config':
         specifier: workspace:*
         version: link:../config
+      '@marcelramos/content':
+        specifier: workspace:*
+        version: link:../content
     devDependencies:
       '@astrojs/check':
         specifier: 0.9.12

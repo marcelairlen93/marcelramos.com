@@ -22,9 +22,19 @@ const monthYear = new Intl.DateTimeFormat(site.locale, {
   timeZone: "UTC",
 });
 
+// "Jan 2023"
+export function formatMonth(date: Date): string {
+  return monthYear.format(date);
+}
+
 // "Jan 2023 — Present"
 export function formatRange(start: Date, end?: Date | null): string {
-  return `${monthYear.format(start)} — ${end ? monthYear.format(end) : "Present"}`;
+  return `${formatMonth(start)} — ${end ? formatMonth(end) : "Present"}`;
+}
+
+// "2023-01-01", for <time datetime>
+export function isoDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
 }
 
 const fullDate = new Intl.DateTimeFormat(site.locale, {

@@ -19,20 +19,52 @@
   --color-selection-bg: #3a2e1a;
   --color-gradient-deep: #c2410c;
   --color-nav-bg: rgb(17 17 17 / 80%);
+  --color-shadow: rgb(0 0 0 / 60%);
   color-scheme: dark;
 
   --font-sans: "Geist Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
 
   --font-size-display-xl: clamp(42px, 9vw, 120px);
+  --font-size-display-lg: clamp(38px, 6.5vw, 80px);
   --font-size-display-md: clamp(28px, 4vw, 58px);
+  --font-size-heading: clamp(26px, 5vw, 32px);
+  --font-size-2xl: 22px;
   --font-size-xl: 20px;
+  --font-size-lg: 18px;
   --font-size-md: 16px;
   --font-size-sm: 14px;
   --font-size-xs: 13px;
   --font-size-2xs: 12px;
 
+  --line-height-tight: 1.1;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-25: 100px;
+  --space-30: 120px;
+  --space-50: 200px;
+
+  --container-page: 1600px;
+  --container-section: 1000px;
+  --container-about: 900px;
+  --container-jobs: 700px;
+  --container-contact: 600px;
+
   --radius-sm: 4px;
+  --shadow-card: 0 10px 30px -15px var(--color-shadow);
+  --shadow-card-hover: 0 20px 30px -15px var(--color-shadow);
+
+  --nav-height: 100px;
 
   --ease-standard: cubic-bezier(0.645, 0.045, 0.355, 1);
   --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
@@ -41,6 +73,7 @@
   --duration-slow: 500ms;
 
   --page-padding: 150px;
+  --section-padding: 100px;
 }
 
 :root[data-theme="light"] {
@@ -59,6 +92,7 @@
   --color-selection-bg: #fde7c2;
   --color-gradient-deep: #fdba74;
   --color-nav-bg: rgb(242 242 242 / 80%);
+  --color-shadow: rgb(0 0 0 / 8%);
   color-scheme: light;
 }
 
@@ -79,6 +113,7 @@
     --color-selection-bg: #fde7c2;
     --color-gradient-deep: #fdba74;
     --color-nav-bg: rgb(242 242 242 / 80%);
+    --color-shadow: rgb(0 0 0 / 8%);
     color-scheme: light;
   }
 }
@@ -92,11 +127,13 @@
 @media (max-width: 768px) {
   :root {
     --page-padding: 50px;
+    --section-padding: 80px;
   }
 }
 
 @media (max-width: 480px) {
   :root {
     --page-padding: 25px;
+    --section-padding: 60px;
   }
 }

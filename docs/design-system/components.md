@@ -17,9 +17,9 @@ Every component follows the [frontend guidelines](../frontend-guidelines.md). Wh
 | SocialLinks | Footer, SideRail, ComingSoon | — |
 | Loader | Home | ✔ |
 | Button (small / default / big) | Everywhere | — |
-| Link / InlineLink | Everywhere | — |
+| Link / InlineLink (`.inline-link`) | Everywhere | — |
 | SectionHeading (numbered) | Home sections | — |
-| Hero | Home | Entrance, decoder text |
+| Hero (+ HeroText) | Home, ComingSoon | Entrance, decoder text |
 | HeroBackground | Home | ✔ (lazy WebGL) |
 | Divider (line + notch) | FeaturedProject | — (CSS reveal) |
 | About + Photo | Home | — |
@@ -30,6 +30,8 @@ Every component follows the [frontend guidelines](../frontend-guidelines.md). Wh
 | ProjectCard + ProjectGrid | Home | Show more |
 | ArchiveTable | `/archive` | — |
 | PostListItem | Home, blog home, tag pages | — |
+| TechList | Experience, FeaturedProject, ProjectCard | — |
+| ProjectLinks | FeaturedProject, ProjectCard, ArchiveTable | — |
 | PostLayout (prose, TOC, meta) | blog `/[slug]` | Copy-code button |
 | Tag | Blog | — |
 | Contact | Home | — |
@@ -88,7 +90,7 @@ SVG component with `title` "Marcel Ramos — home". Stroke uses `currentColor` (
 All: mono, accent text, 1px accent border, transparent, `--radius-sm`, line-height 1. Rendered as `<a>` or `<button>` depending on `href`. External links add `target="_blank" rel="noopener noreferrer"` and a visually-hidden "(opens in new tab)". Reduced motion: no lift; hover and focus keep the shadow and fill with `--color-accent-tint`. A `class` from the parent (e.g. for margins) is merged in.
 
 ## SectionHeading
-Props: `title`, `id`. Renders `<h2 class="numbered-heading">`; number comes from a CSS counter on the home page sections. Spec in [typography.md](typography.md#numbered-section-heading).
+Props: `title`, `id`, `variant` (`rule` default; `overline` for Contact: centered, mono, accent, no rule). Renders an `<h2>` that increments the `section` counter (reset on `<main>` in `BaseLayout`); the `01.` number is a `::before`, so screen readers read only the title. "More projects" is a plain `h2`, so it isn't numbered. Spec in [typography.md](typography.md#numbered-section-heading).
 
 ## Hero
 Direction: [../references/hero-and-header-inspiration.md](../references/hero-and-header-inspiration.md#chosen-direction).
@@ -99,7 +101,9 @@ Full viewport height (except the "short" breakpoint). Text column on the left, `
 3. Tagline (`display-md`, `text-muted`).
 4. Bio paragraph (`xl`, max 540px).
 5. Big button "See my work" → `#work`.
-6. Scroll hint.
+6. Scroll hint (with the launch polish; not built yet).
+
+Lines 1–5 are the shared `HeroText` component in `packages/ui`, also used by ComingSoon. Props: `id` (for the `h1`), `overline`, `name`, `tagline`, `decoder` (adds the decoder markup); the bio goes in the default slot, buttons in the `actions` slot. Copy comes from `content/site/hero.md`. Until step 4b, the background is the L1 `HeroField`.
 
 No rotating role word, no terminal card (decided 2026-10-28).
 
@@ -115,9 +119,11 @@ No rotating role word, no terminal card (decided 2026-10-28).
 - Rows scroll in opposite directions; edges fade with `mask-image`.
 - Markup: one real `<ul>` with the tech names, plus an `aria-hidden` duplicate for the seamless loop.
 - Behavior in [motion.md](motion.md#stacks-marquee).
+- Not built yet: it comes with the launch polish, once `site.stack` is filled in (phase 2).
 
 ## ExperienceStat
 - Big number "8+" (`display-lg`, light weight, `text-max`) with the label "years of experience" (mono `xs`, accent) underneath. Value from `site.yearsOfExperience`.
+- Markup: a `<dl>` (`dt` label, `dd` number), shown number first with `column-reverse`.
 - Sits next to the bio text in About (above the photo on mobile).
 
 ## About + Photo
@@ -130,7 +136,7 @@ No rotating role word, no terminal card (decided 2026-10-28).
 - Implements the [WAI-ARIA Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): `role="tablist"` (orientation vertical on desktop, horizontal ≤600), roving `tabindex`, ↑/↓/←/→ move focus **and** activate (automatic activation), Home/End jump.
 - Tab: company short name, mono `xs`, `--tab-height` 42px; active = accent + indicator; hover = `--color-accent-tint` background.
 - Indicator: 2px accent bar moved with `transform` based on index.
-- Panel: `h3` "Role **@ Company**" (company link in accent), dates in mono `sm` muted, fancy bullet list from Markdown, optional tech tags.
+- Panel: `h3` "Role **@ Company**" (company link in accent), dates in mono `sm` muted as two `<time>` elements, fancy bullet list from Markdown, optional `TechList`.
 - `min-height` set to the tallest panel to prevent layout jumps.
 - **No-JS:** all panels render stacked as a simple list; the script upgrades them to tabs.
 
@@ -157,7 +163,13 @@ Numbered block layout from [Hamish Williams](../references/hamish-williams.md) (
 Columns: Year (accent mono) · Title (strong) · Made at · Built with (tech joined with ` · `) · Link icons. "Made at" and "Built with" hidden ≤768. Rows highlight on hover with `--color-surface-hover`. Page heading "Archive", subtitle "A big list of things I've worked on" in mono accent.
 
 ## PostListItem
-Row: date (mono `sm`, muted, `<time>`), title (`xl`, strong, link), description (`md`, muted), tags. Hover: title turns accent. Home "Writing" section shows the latest 3 plus a "View all posts" button.
+In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (`{ name, href }`), `headingLevel` (3 by default; 2 on pages where the list sits right under the `h1`). Renders an `<article>`; the parent supplies the `<li>`. Row: date (mono `sm`, muted, `<time>`), title (`xl`, strong, link), description (`md`, muted), tags. Hover: title turns accent. Home "Writing" section shows the latest 3 plus a "View all posts" button.
+
+## TechList
+In `apps/site`. A job's or project's technologies: a `<ul>` in mono `xs`, muted. Props: `items`, `variant` (`plain` by default; `dotted` joins items with ` · ` for FeaturedProject).
+
+## ProjectLinks
+In `apps/site`. A project's GitHub and live-site icon links (`<ul>`), each labelled with the project title ("Alpha on GitHub", "Alpha, live site"), with a 40px hit area that sits above a card's stretched link. Renders nothing when the project has neither.
 
 ## PostLayout
 - Header: title (`display-md`), date, reading time, tags.
@@ -166,10 +178,10 @@ Row: date (mono `sm`, muted, `<time>`), title (`xl`, strong, link), description 
 - Footer: previous/next post, "Back to all posts".
 
 ## Tag
-Mono `xs`, accent text, `--color-accent-tint` background, `--radius-sm`, padding `0.25rem 0.5rem`. Links to `blog.marcelramos.com/tags/[tag]`.
+In `packages/ui`. Mono `xs`, accent text, `--color-accent-tint` background, `--radius-sm`, padding `0.25rem 0.5rem`, underline on hover. Links to `blog.marcelramos.com/tags/[tag]/`.
 
 ## Contact
-Centered, max 600px. Overline `05. Contact` (mono, accent, no rule), title "Let's work together" (`display-lg`), paragraph about looking for roles in Canada, big button "Say hello" → `mailto:`.
+Centered, max 600px. Overline `05. Contact` (the `h2`, SectionHeading `overline` variant), title (`display-lg`, from `tagline` in `contact.md`, e.g. "Let's work together"), paragraph about looking for roles in Canada, big button (`cta`, "Say hello") → `mailto:`.
 
 ## Footer
 - Centered, mono `2xs`, muted.
@@ -178,7 +190,7 @@ Centered, max 600px. Overline `05. Contact` (mono, accent, no rule), title "Let'
 - Links: RSS, source code (if the repo is public).
 
 ## ComingSoon
-Temporary one-page site for the first deploy (see [features.md](../features.md#temporary-in-progress-page--p0-first-deploy)). Lives in `apps/wip` and reuses `BaseHead`, `HeroField` (the L1 HeroBackground), `Logo`, `ThemeToggle`, `Button`, `SocialLinks`, `global.css` and `packages/config`, with no local copies; the page adds only its layout and the hero type styles: status line with a pulsing accent dot (static with reduced motion), overline, name, `display-md` line, bio, "Say hello" button, social icons, mono footer. No nav, no rails.
+Temporary one-page site for the first deploy (see [features.md](../features.md#temporary-in-progress-page--p0-first-deploy)). Lives in `apps/wip` and reuses `BaseHead`, `HeroField` (the L1 HeroBackground), `Logo`, `ThemeToggle`, `Button`, `SocialLinks`, `global.css` and `packages/config`, with no local copies; its hero text is the shared `HeroText` (with `decoder`), and the page adds only its layout: status line with a pulsing accent dot (static with reduced motion), overline, name, `display-md` line, bio, "Say hello" button, social icons, mono footer. No nav, no rails.
 
 ## Icon
 Inline SVG components (no icon font), `currentColor`, `aria-hidden="true"` when next to text; parent link carries `aria-label`. Set: GitHub, LinkedIn, X/Twitter, Instagram, Bluesky, CodePen, Dev.to, Mail, External, Folder, Sun, Moon, RSS, Copy, Check, Arrow. Source: Lucide or Simple Icons (both permissive licenses) copied in as Astro components. One `Icon` component with a `name` prop (plus `size`); other attributes such as `class` pass through to the `<svg>`, so parents can style it.

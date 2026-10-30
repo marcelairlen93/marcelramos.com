@@ -1,0 +1,57 @@
+---
+// A project's GitHub and live-site icon links, labelled with the project
+// title. Used by featured projects, project cards and the archive.
+import Icon from "@marcelramos/ui/components/Icon.astro";
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"ul"> & {
+  title: string;
+  github?: string;
+  external?: string;
+};
+
+const { title, github, external, class: className, ...attrs } = Astro.props;
+const links = [
+  github && { href: github, label: `${title} on GitHub`, icon: "github" as const },
+  external && { href: external, label: `${title}, live site`, icon: "external" as const },
+].filter((link) => !!link);
+---
+
+{links.length > 0 && (
+  <ul class:list={["links", className]} {...attrs}>
+    {links.map((link) => (
+      <li>
+        <a class="link" href={link.href} aria-label={link.label}>
+          <Icon name={link.icon} size={20} />
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .links {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* 40px hit area around a 20px icon */
+  .link {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--color-text-strong);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+// Card for a non-featured project. The whole card is clickable through a
+// stretched pseudo-element on the title link; the icon links sit above it.
+// See docs/design-system/components.md#projectcard--projectgrid.
+import Icon from "@marcelramos/ui/components/Icon.astro";
+import type { CollectionEntry } from "astro:content";
+import { projectUrl } from "../../utils/links";
+import ProjectLinks from "./ProjectLinks.astro";
+import TechList from "./TechList.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, description, tech, github, external } = project.data;
+const href = projectUrl(project.data) ?? github;
+const titleId = `card-${project.id}`;
+---
+
+<article class="card" aria-labelledby={titleId}>
+  <div class="top">
+    <Icon class="folder" name="folder" size={40} />
+    <ProjectLinks title={title} github={github} external={external} />
+  </div>
+  <h3 id={titleId}>
+    {href ? (
+      <a class="title-link" href={href}>
+        {title}
+      </a>
+    ) : (
+      title
+    )}
+  </h3>
+  {description && <p class="description">{description}</p>}
+  <TechList class="card-tech" items={tech} />
+</article>
+
+<style>
+  .card {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      box-shadow var(--duration-base) var(--ease-standard);
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-8);
+  }
+
+  .top :global(.folder) {
+    color: var(--color-accent);
+  }
+
+  h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-text-strong);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .card:hover h3 {
+    color: var(--color-accent);
+  }
+
+  /* Stretches the title link over the whole card */
+  .title-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .description {
+    margin: 0 0 var(--space-6);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-muted);
+  }
+
+  /* Tech sits at the bottom of every card in a row */
+  .card :global(.card-tech) {
+    margin-top: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: none;
+    }
+  }
+</style>

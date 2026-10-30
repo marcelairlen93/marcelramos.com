@@ -44,7 +44,7 @@ The blog lives at `blog.marcelramos.com` (decided 2026-10-28). Both sites are se
 
 | Concern | Approach |
 | --- | --- |
-| Shared UI | `packages/ui`: tokens, reset, global CSS, Header, Footer, Button, Icon, SocialLinks, ThemeToggle, Logo, SEO head. Imported as Astro components by both apps and the WIP page |
+| Shared UI | `packages/ui`: tokens, reset, global CSS, Header, Footer, Button, Icon, SocialLinks, ThemeToggle, Logo, HeroText, PostListItem, Tag, SEO head. Imported as Astro components by both apps and the WIP page |
 | Shared content | Repo-level `content/`, filled from the Obsidian vault by `pnpm content:sync`. Schemas live once in `packages/content`; each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/posts`, …) |
 | Cross-site links | Built from `site.url` / `site.blogUrl` in `packages/config`, never hard-coded |
 | Theme preference | Stored in a cookie with `Domain=.marcelramos.com` (plus `localStorage` as a fallback) so the choice carries across subdomains; read by the inline head script on both sites |
@@ -95,23 +95,24 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/
 │   └── ui/
-│       ├── components/            # BaseHead, Header, Footer, Button, Icon, SocialLinks, Logo, ThemeToggle, SkipLink, HeroField, Tag…
+│       ├── components/            # BaseHead, Header, Footer, Button, Icon, SocialLinks, Logo, ThemeToggle, SkipLink, HeroField, HeroText, PostListItem, Tag
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
 │   ├── site/                      # marcelramos.com
 │   │   ├── public/                # favicon.svg, resume.pdf, _redirects, _headers
 │   │   ├── src/
-│   │   │   ├── assets/            # me.jpg, projects/
+│   │   │   ├── assets/            # me.webp (placeholder photo until phase 2)
 │   │   │   ├── components/
 │   │   │   │   ├── layout/        # SideRail, Loader, SkipLink, MobileMenu
 │   │   │   │   ├── sections/      # Hero, About, Experience, Work, Projects, Writing, Contact
-│   │   │   │   └── ui/            # SectionHeading, ProjectCard, FeaturedProject, StacksMarquee, ExperienceStat
+│   │   │   │   └── ui/            # SectionHeading, FeaturedProject, ProjectCard, ProjectLinks, TechList, StacksMarquee
 │   │   │   ├── hero/              # shader.frag, hero-background.ts
 │   │   │   ├── content.config.ts
 │   │   │   ├── layouts/BaseLayout.astro
 │   │   │   ├── pages/             # index, archive, 404, og/[...route].ts
 │   │   │   ├── scripts/           # nav.ts, tabs.ts, reveal.ts, loader.ts, show-more.ts
+│   │   │   ├── utils/             # links.ts: blog post and project URLs
 │   │   ├── astro.config.mjs
 │   │   └── wrangler.jsonc         # Worker name, assets dir, custom domain
 │   └── blog/                      # blog.marcelramos.com

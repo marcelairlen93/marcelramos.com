@@ -1,39 +1,22 @@
 ---
-// Home page. The sections (hero, about, experience, work, projects, writing,
-// contact) are added in the next step; see docs/content-structure.md.
+// Home page: every section in order. See docs/content-structure.md#home-page-sections.
 import { site } from "@marcelramos/config";
+import About from "../components/sections/About.astro";
+import Contact from "../components/sections/Contact.astro";
+import Experience from "../components/sections/Experience.astro";
+import Hero from "../components/sections/Hero.astro";
+import Projects from "../components/sections/Projects.astro";
+import Work from "../components/sections/Work.astro";
+import Writing from "../components/sections/Writing.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title={site.title} description={site.description}>
-  <section class="hero" aria-labelledby="hero-title">
-    <p class="overline mono">{site.role}</p>
-    <h1 id="hero-title">{site.name}</h1>
-  </section>
+  <Hero />
+  <About />
+  <Experience />
+  <Work />
+  <Projects />
+  <Writing />
+  <Contact />
 </BaseLayout>
-
-<style>
-  .hero {
-    min-height: 70vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .overline {
-    margin: 0 0 20px;
-    color: var(--color-accent);
-    font-size: var(--font-size-md);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: var(--font-size-display-xl);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
-    color: var(--color-text-max);
-  }
-</style>

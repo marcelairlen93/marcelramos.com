@@ -40,8 +40,10 @@ const { blogUrl } = siteUrls(import.meta.env.DEV);
 </html>
 
 <style>
+  /* The section counter numbers the home section headings (SectionHeading) */
   main {
-    max-width: 1600px;
+    max-width: var(--container-page);
     margin-inline: auto;
+    counter-reset: section;
   }
 </style>

@@ -136,7 +136,7 @@ Reading time is computed at build time (remark plugin), not stored.
 | --- | --- | --- | --- |
 | `overline` | string | `hero.md` | Above the name; defaults to `site.role` |
 | `name` | string | `hero.md` | Defaults to `site.name` |
-| `tagline` | string | `hero.md` | Line under the name |
+| `tagline` | string | `hero.md`, `contact.md` | Hero: line under the name. Contact: the big title ("Let's work together") |
 | `cta` | string | `hero.md`, `contact.md` | Button label ("See my work", "Say hello") |
 | body | Markdown | all | Hero bio, About paragraphs, Contact text |
 
@@ -147,7 +147,7 @@ The Stacks marquee reads `site.stack` from `packages/config`, not a content file
 | File | What it holds |
 | --- | --- |
 | `schemas.ts` | `jobSchema`, `projectSchema(image, post)`, `postSchema(image)`, `siteSchema`. Each app passes in Astro's `image()` and `reference("posts")`, which only exist inside an Astro build |
-| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`Jan 2023 — Present`), `formatDate(date)` |
+| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`Jan 2023 — Present`), `formatMonth(date)` (`Jan 2023`), `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`) |
 | `required.ts` | `requiredFields()`: each collection's required fields, read from the schemas. `scripts/sync-vault.mjs` uses it, so the sync and the sites can't disagree |
 
 `pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, and the helpers. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.
