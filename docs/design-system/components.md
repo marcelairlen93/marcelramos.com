@@ -2,6 +2,8 @@
 
 Specs for every UI component. "JS" means the component needs a client script; everything else is pure HTML + CSS generated at build time.
 
+Every component follows the [frontend guidelines](../frontend-guidelines.md). When a component needs to look or behave differently somewhere, add a variant (a typed prop) to its spec here instead of creating a near-copy.
+
 ## Inventory
 
 | Component | Where | JS |

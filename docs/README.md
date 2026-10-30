@@ -20,6 +20,7 @@ All project documentation lives in this `docs/` folder. These documents define w
 | [design-system/motion.md](design-system/motion.md) | Easing, durations, loader, reveal and hover animations, reduced motion |
 | [design-system/components.md](design-system/components.md) | Component inventory and specs |
 | [design-system/logo-and-identity.md](design-system/logo-and-identity.md) | Logo concept, construction rules, favicon, OG image |
+| [frontend-guidelines.md](frontend-guidelines.md) | Rules for all UI code: semantic HTML, accessibility, reusable components with variants, simplicity, review checklist |
 | [content-structure.md](content-structure.md) | Sitemap, home page sections, content collections and their schemas |
 | [technology.md](technology.md) | Astro stack, two-site monorepo, hero background tech, tooling |
 | [infrastructure.md](infrastructure.md) | Hosting, DNS, CI/CD, previews, repo settings, dependency updates, license |
@@ -38,7 +39,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | 1 | Shared packages: `packages/config` (site settings), `packages/ui` (tokens, styles, BaseHead, Header, Footer, Button, Icon…) | ✅ Done (#8) |
 | 2 | Content collections: shared Zod schemas in `packages/content`, placeholder content on `development` | ✅ Done |
 | 3 | Vault sync: resolve `[[wikilinks]]` to site URLs, block links to unpublished notes ([rule](content-structure.md#content-source-obsidian-vault)) | ✅ Done |
-| 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections | Next |
+| 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections, following the [frontend guidelines](frontend-guidelines.md) | Next |
 | 4b | Hero background prototypes: L1 (CSS) and L2 (shader) side by side on a preview page; Marcel picks one, the other is removed | Planned |
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images | Planned |
 | 6 | CI, Playwright and Lighthouse for `site` and `blog` | Planned |
@@ -77,6 +78,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Analytics | **Cloudflare Web Analytics** (2026-10-29) |
 | License | **MIT for code**, content all rights reserved (2026-10-29) |
 | Styling | **Plain CSS with tokens** and Astro scoped styles; no Tailwind (2026-10-30) |
+| Frontend rules | **[Frontend guidelines](frontend-guidelines.md)** for all UI code: semantic HTML over `div`/`span`, WCAG 2.2 AA, repetition extracted into components with variants on its second use, simplest code that works; checked through the PR template checklist and the repo `CLAUDE.md` (2026-10-30) |
 | Content source | Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base)) → `pnpm content:sync` → `content/`. `[[wikilinks]]` become site links only for published notes; a link to an unpublished note **blocks the sync**, so private notes leave no trace (2026-10-30) |
 | Placeholders | Fake content only on `development` until phase 2; `main` never gets it (2026-10-30) |
 | Blog scope | Full structure (list, posts, tags, RSS, OG) built in phase 1, launched later (2026-10-30) |
