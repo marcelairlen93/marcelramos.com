@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static assets only: no Worker script. See docs/infrastructure.md#hosting
+  "name": "marcelramos-site",
+  "compatibility_date": "2026-10-29",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  // No custom domain until the launch switch moves marcelramos.com here from
+  // apps/wip; until then the site is reached through Preview URLs only
+  "workers_dev": false,
+  "preview_urls": true,
+  // Required by `wrangler preview`; no preview-specific settings needed
+  "previews": {},
+}

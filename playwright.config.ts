@@ -3,7 +3,10 @@ import { defineConfig, devices } from "@playwright/test";
 
 // One project per app, served from its built dist/ with `astro preview`.
 // Only built apps are tested, so CI tests exactly the apps it built.
-const apps = [{ name: "wip", port: 4320 }].filter(({ name }) => existsSync(`apps/${name}/dist`));
+const apps = [
+  { name: "wip", port: 4320 },
+  { name: "site", port: 4321 },
+].filter(({ name }) => existsSync(`apps/${name}/dist`));
 
 export default defineConfig({
   testDir: "tests",

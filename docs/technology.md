@@ -7,7 +7,7 @@
 | Framework | **Astro** (latest stable at setup time) | `output: 'static'`; no SSR adapter needed |
 | Language | TypeScript (`strict`) | |
 | Content | Astro Content Collections (Content Layer, `glob` loader) + Zod | See [content-structure.md](content-structure.md) |
-| Long-form | `@astrojs/mdx` | Blog posts |
+| Long-form | `@astrojs/mdx` | Blog posts. The portfolio loads it too, so `.mdx` posts appear in its posts collection (the glob loader skips them otherwise) |
 | Styling | Plain CSS: global tokens + Astro scoped `<style>` | See [Styling](#styling) |
 | Client JS | Vanilla TypeScript in Astro `<script>` tags | No UI framework, no islands needed |
 | Images | `astro:assets` (`<Image>`, `<Picture>`) | AVIF/WebP, responsive, build-time |

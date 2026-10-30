@@ -1,0 +1,47 @@
+---
+// Page shell for every portfolio page: head, skip link, top bar, side rails,
+// main content and footer. See docs/design-system/components.md.
+import { site, siteNav, siteUrls } from "@marcelramos/config";
+import BaseHead from "@marcelramos/ui/components/BaseHead.astro";
+import Button from "@marcelramos/ui/components/Button.astro";
+import Footer from "@marcelramos/ui/components/Footer.astro";
+import Header from "@marcelramos/ui/components/Header.astro";
+import SkipLink from "@marcelramos/ui/components/SkipLink.astro";
+import "@marcelramos/ui/styles/global.css";
+import SideRail from "../components/layout/SideRail.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const { blogUrl } = siteUrls(import.meta.env.DEV);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} />
+  </head>
+  <body>
+    <SkipLink />
+    <Header homeHref="/" homeLabel={`${site.name}, home`} links={siteNav(blogUrl)}>
+      <Button slot="actions" variant="small" href={site.resume} external>
+        Resume
+      </Button>
+    </Header>
+    <SideRail />
+    <main id="content" class="wrap">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  main {
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+</style>

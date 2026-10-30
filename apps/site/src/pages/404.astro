@@ -1,0 +1,51 @@
+---
+import { site } from "@marcelramos/config";
+import Button from "@marcelramos/ui/components/Button.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title={`Page not found · ${site.name}`} description="This page doesn't exist.">
+  <section class="not-found" aria-labelledby="not-found-title">
+    <p class="overline mono">404</p>
+    <h1 id="not-found-title">Page not found</h1>
+    <p class="text">This page doesn't exist. It may have moved, or the link may be mistyped.</p>
+    <Button class="home" variant="big" href="/">
+      Go to the home page
+    </Button>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .overline {
+    margin: 0 0 20px;
+    color: var(--color-accent);
+    font-size: var(--font-size-md);
+    letter-spacing: 0.1em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--font-size-display-md);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-text-max);
+  }
+
+  .text {
+    margin: 24px 0 0;
+    max-width: 540px;
+  }
+
+  .home {
+    margin-top: 40px;
+  }
+</style>
