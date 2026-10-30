@@ -75,7 +75,7 @@ export const siteSchema = z.strictObject({
   // Hero: override site.role and site.name from packages/config
   overline: z.string().optional(),
   name: z.string().optional(),
-  // Hero: line under the name
+  // Hero: line under the name. Contact: the big title
   tagline: z.string().optional(),
   // Hero and contact: button label
   cta: z.string().optional(),

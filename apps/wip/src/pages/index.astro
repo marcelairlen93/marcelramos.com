@@ -1,6 +1,7 @@
 ---
 import { site } from "@marcelramos/config";
 import Button from "@marcelramos/ui/components/Button.astro";
+import HeroText from "@marcelramos/ui/components/HeroText.astro";
 import SocialLinks from "@marcelramos/ui/components/SocialLinks.astro";
 import Layout from "../layouts/Layout.astro";
 ---
@@ -11,24 +12,22 @@ import Layout from "../layouts/Layout.astro";
 >
   <section class="hero" aria-labelledby="name">
     <p class="status mono">New site in progress</p>
-    <p class="overline mono">{site.role}</p>
-    <h1 class="name" id="name">
-      <span class="name-text" data-decoder>
-        {site.name}
-      </span>
-      <span class="name-decoded" aria-hidden="true" data-decoder-overlay></span>
-    </h1>
-    <p class="tagline">Something new is taking shape here.</p>
-    <p class="bio">
-      I'm building this site from scratch. While that happens, I'm open to frontend roles in Canada,
-      so my inbox is open.
-    </p>
-    <div class="actions">
-      <Button variant="big" href={`mailto:${site.email}`}>
+    <HeroText
+      id="name"
+      overline={site.role}
+      name={site.name}
+      tagline="Something new is taking shape here."
+      decoder
+    >
+      <p>
+        I'm building this site from scratch. While that happens, I'm open to frontend roles in
+        Canada, so my inbox is open.
+      </p>
+      <Button slot="actions" variant="big" href={`mailto:${site.email}`}>
         Say hello
       </Button>
-      <SocialLinks class="hero-socials" iconSize={22} />
-    </div>
+      <SocialLinks slot="actions" class="hero-socials" iconSize={22} />
+    </HeroText>
   </section>
 </Layout>
 
@@ -107,62 +106,6 @@ import Layout from "../layouts/Layout.astro";
     animation: pulse 2s ease-in-out infinite;
   }
 
-  .overline {
-    margin: 0 0 20px;
-    color: var(--color-accent);
-    font-size: var(--font-size-md);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .name {
-    position: relative;
-    margin: 0;
-    font-size: var(--font-size-display-xl);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
-    color: var(--color-text-max);
-  }
-
-  /* While decoding, the real name keeps its space but is invisible.
-     The delayed animation reveals it anyway if the script never runs. */
-  :global(.decoding) .name-text {
-    color: transparent;
-    animation: show-name 0s 2s forwards;
-  }
-
-  .name-decoded {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .tagline {
-    margin: 16px 0 0;
-    font-size: var(--font-size-display-md);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--color-text-muted);
-  }
-
-  .bio {
-    margin: 32px 0 0;
-    max-width: 540px;
-    font-size: var(--font-size-xl);
-    line-height: 1.6;
-    color: var(--color-text);
-  }
-
-  .actions {
-    margin-top: 48px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px;
-  }
-
   .hero-socials {
     color: var(--color-text-muted);
   }
@@ -175,12 +118,6 @@ import Layout from "../layouts/Layout.astro";
 
     50% {
       opacity: 0.35;
-    }
-  }
-
-  @keyframes show-name {
-    to {
-      color: var(--color-text-max);
     }
   }
 

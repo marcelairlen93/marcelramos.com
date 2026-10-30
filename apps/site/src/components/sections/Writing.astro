@@ -1,0 +1,49 @@
+---
+// Writing: the latest three posts, linking to the blog subdomain.
+import { siteUrls } from "@marcelramos/config";
+import { byDateDesc, isVisible } from "@marcelramos/content";
+import Button from "@marcelramos/ui/components/Button.astro";
+import PostListItem from "@marcelramos/ui/components/PostListItem.astro";
+import { getCollection } from "astro:content";
+import { postUrl } from "../../utils/links";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const { blogUrl } = siteUrls(import.meta.env.DEV);
+const posts = (await getCollection("posts", (post) => isVisible(post, import.meta.env.DEV)))
+  .sort(byDateDesc((post) => post.data.pubDate))
+  .slice(0, 3);
+---
+
+<section class="section writing" aria-labelledby="writing">
+  <SectionHeading id="writing" title="Writing" />
+  <ul class="posts">
+    {posts.map((post) => (
+      <li>
+        <PostListItem
+          href={postUrl(post.id)}
+          title={post.data.title}
+          description={post.data.description}
+          date={post.data.pubDate}
+          tags={post.data.tags.map((tag) => ({ name: tag, href: `${blogUrl}/tags/${tag}/` }))}
+        />
+      </li>
+    ))}
+  </ul>
+  <Button class="all-posts" href={`${blogUrl}/`}>
+    View all posts
+  </Button>
+</section>
+
+<style>
+  .posts {
+    display: grid;
+    gap: var(--space-10);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .writing :global(.all-posts) {
+    margin-top: var(--space-12);
+  }
+</style>

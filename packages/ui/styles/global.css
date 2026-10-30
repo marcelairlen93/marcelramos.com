@@ -47,3 +47,28 @@ body {
 .wrap {
   padding-inline: var(--page-padding);
 }
+
+/* A home-page band: centered, with the section padding; width from a container token */
+.section {
+  max-width: var(--container-section);
+  margin-inline: auto;
+  padding-block: var(--section-padding);
+}
+
+/* Inline link: accent text, underline grows from 0 to full width on hover/focus */
+.inline-link {
+  color: var(--color-accent);
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--duration-base) var(--ease-standard);
+}
+
+.inline-link:hover,
+.inline-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inline-link {
+    transition: none;
+  }
+}

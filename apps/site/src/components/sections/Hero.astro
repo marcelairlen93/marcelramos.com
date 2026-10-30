@@ -1,0 +1,50 @@
+---
+// Home hero: text from content/site/hero.md over the flowing gradient field.
+// See docs/design-system/components.md#hero.
+import { site } from "@marcelramos/config";
+import Button from "@marcelramos/ui/components/Button.astro";
+import HeroField from "@marcelramos/ui/components/HeroField.astro";
+import HeroText from "@marcelramos/ui/components/HeroText.astro";
+import { getEntry, render } from "astro:content";
+
+const hero = await getEntry("site", "hero");
+if (!hero) throw new Error("content/site/hero.md is missing");
+const { Content } = await render(hero);
+const { overline = site.role, name = site.name, tagline = "", cta = "See my work" } = hero.data;
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <HeroField />
+  <div class="text">
+    <HeroText id="hero-title" overline={overline} name={name} tagline={tagline}>
+      <Content />
+      <Button slot="actions" variant="big" href="#work">
+        {cta}
+      </Button>
+    </HeroText>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100svh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-10);
+  }
+
+  /* Above the field (a positioned sibling) */
+  .text {
+    position: relative;
+    max-width: 860px;
+  }
+
+  @media (max-height: 700px) and (min-width: 700px) {
+    .hero {
+      min-height: auto;
+      padding-block: var(--space-25);
+    }
+  }
+</style>

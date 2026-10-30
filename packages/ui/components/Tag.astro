@@ -1,0 +1,34 @@
+---
+// A post tag linking to its tag page on the blog.
+// See docs/design-system/components.md#tag.
+interface Props {
+  name: string;
+  href: string;
+}
+
+const { name, href } = Astro.props;
+---
+
+<a class="tag mono" href={href}>
+  {name}
+</a>
+
+<style>
+  .tag {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-tint);
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    line-height: 1.6;
+  }
+
+  .tag:hover,
+  .tag:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
