@@ -194,6 +194,7 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 
 - [x] Create the Cloudflare API token and add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as repository secrets (done 2026-10-29)
 - [x] Set repo merge settings: squash only (title = PR title, body = PR description), delete branch on merge (done 2026-10-29)
+- [x] Register the account's `workers.dev` subdomain **`marcelramos`**, which Preview URLs need (`<preview>-<worker>.marcelramos.workers.dev`); without it `wrangler preview` returns no URL (done 2026-10-30)
 - [x] Install the Renovate GitHub App on the repo (done 2026-10-29)
 - [x] Merge the Renovate onboarding PR ("Configure Renovate"), which carries the project `renovate.json` (done 2026-10-29)
 - [ ] Before the first production deploy: remove any existing DNS record on the apex `marcelramos.com`, so the Worker Custom Domain can create its own
