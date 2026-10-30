@@ -2,38 +2,12 @@
 // Light/dark toggle. The inline head script in BaseHead applies a stored choice
 // before first paint; this button changes and stores it.
 // See docs/design-system/components.md#themetoggle and colors.md#theme-switching.
+import Icon from "./Icon.astro";
 ---
 
 <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
-  <svg
-    class="icon icon-sun"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="4"></circle>
-    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"></path>
-  </svg>
-  <svg
-    class="icon icon-moon"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-  </svg>
+  <Icon name="sun" class="icon icon-sun" />
+  <Icon name="moon" class="icon icon-moon" />
 </button>
 
 <script>
