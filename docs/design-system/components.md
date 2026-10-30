@@ -82,7 +82,7 @@ SVG component with `title` "Marcel Ramos — home". Stroke uses `currentColor` (
 | Variant | Padding | Size | Hover |
 | --- | --- | --- | --- |
 | `small` | `0.75rem 1rem` | `xs` | `translate(-4px,-4px)`, shadow `3px 3px 0 0` |
-| `default` | `1.25rem 1.75rem` | `xs` | `translate(-5px,-5px)`, shadow `4px 4px 0 0` |
+| `default` | `1.25rem 1.75rem` | `xs` | `translate(-4px,-4px)`, shadow `4px 4px 0 0` |
 | `big` | `1.25rem 1.75rem` | `sm` | same as default |
 
 All: mono, accent text, 1px accent border, transparent, `--radius-sm`, line-height 1. Rendered as `<a>` or `<button>` depending on `href`. External links add `target="_blank" rel="noopener noreferrer"` and a visually-hidden "(opens in new tab)". Reduced motion: no lift; hover and focus keep the shadow and fill with `--color-accent-tint`. A `class` from the parent (e.g. for margins) is merged in.
