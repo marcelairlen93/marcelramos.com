@@ -27,8 +27,9 @@ All tokens and components are drawn on the *Design System* page of the [design c
 2. **Sans for reading, mono for signalling.** Mono is reserved for small labels: section numbers, overlines, dates, tags, buttons.
 3. **Hierarchy through tinted neutrals**, not opacity. Each text level is its own token.
 4. **Motion confirms, never blocks.** Content appears within 2 s on first visit and immediately afterwards; everything respects `prefers-reduced-motion`.
-5. **Accessible by default.** WCAG 2.2 AA minimum; body text targets AAA (7:1).
+5. **Accessible by default.** WCAG 2.2 AA minimum; body text targets AAA (7:1). Rules in [frontend-guidelines.md](../frontend-guidelines.md#2-accessibility).
 6. **Tokens first.** Components use semantic tokens (`--color-accent`), never raw hex values, so both themes work without per-component overrides.
+7. **Semantic and reusable.** Meaningful elements over `div`/`span`; repeated UI becomes one component with variants. See [frontend-guidelines.md](../frontend-guidelines.md).
 
 ## Token naming
 

@@ -70,6 +70,7 @@ Details: [docs/technology.md](docs/technology.md) and [docs/infrastructure.md](d
 | Document | What it covers |
 | --- | --- |
 | [docs/README.md](docs/README.md) | Index and decisions made so far |
+| [docs/frontend-guidelines.md](docs/frontend-guidelines.md) | Rules for UI code: semantic HTML, accessibility, reuse, simplicity |
 | [docs/content-structure.md](docs/content-structure.md) | Sitemap, home sections, content schemas |
 | [docs/features.md](docs/features.md) | Features with acceptance criteria |
 | [docs/technology.md](docs/technology.md) | Stack, monorepo, hero background, tooling |

@@ -136,6 +136,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 
 - `tokens.css` defines every token from [design-system/](design-system/README.md) on `:root` (dark defaults) and overrides under `[data-theme="light"]`, plus `@media (prefers-color-scheme: light) { :root:not([data-theme]) { … } }` for the system default.
 - Components use only tokens.
+- Markup, accessibility and reuse rules for components: [frontend-guidelines.md](frontend-guidelines.md).
 - Global styles: reset, body, selection, scrollbar, focus-visible ring, section counters, `.visually-hidden`.
 - No CSS-in-JS.
 
