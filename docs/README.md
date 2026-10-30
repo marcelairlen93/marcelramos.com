@@ -52,8 +52,8 @@ All project documentation lives in this `docs/` folder. Nothing has been built y
 | First deploy | A single **"New site in progress"** page (WIP page on the canvas) to test hosting and DNS before the full site |
 | Hosting | **Cloudflare Workers** static assets, one Worker per app; apex canonical, `www` → apex 301 (2026-10-29) |
 | Deploys | **GitHub Actions** with **Wrangler** (switched from `cf` 2026-10-29); production from `main` after checks pass, previews for every PR. WIP page stays in production until launch (2026-10-29) |
-| Repository | **Private until launch**, then public with rulesets; **squash-only** PRs with Conventional Commit titles (2026-10-29) |
-| Branches | Feature PRs go to a long-lived **`development`** branch with its own stable preview; it merges into `main` (merge commit) at launch. Deploy URLs are linked on every workflow run (2026-10-30) |
+| Repository | **Private until launch**, then public with rulesets; **squash-merged** PRs with Conventional Commit titles (2026-10-29); **linear history**, branches rebased on their base, no merge commits (2026-10-30) |
+| Branches | Feature PRs go to a long-lived **`development`** branch with its own stable preview; it is rebased onto `main` whenever `main` moves and lands there as a rebase merge at launch. Deploy URLs are linked on every workflow run (2026-10-30) |
 | Tooling | **Node 24 LTS**, plain pnpm (no Turborepo), **Lefthook** pre-commit, **Renovate**, Lighthouse CI on built output (2026-10-29) |
 | Analytics | **Cloudflare Web Analytics** (2026-10-29) |
 | License | **MIT for code**, content all rights reserved (2026-10-29) |

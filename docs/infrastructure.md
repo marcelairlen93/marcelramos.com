@@ -14,7 +14,7 @@ Repository setup, CI/CD, hosting and deployment. All decisions here were made on
 | Previews | **Every PR** gets a `wrangler preview` for each app it changes; URLs posted as a PR comment, previews deleted when the PR closes. Pushes to `development` update a stable `development` preview (2026-10-30). Every preview and production URL is linked in the workflow run (notice + job summary) |
 | Pre-launch | Production serves the **WIP page** until launch; real apps only deploy to previews |
 | Repo visibility | **Private now, public at launch** |
-| Git workflow | Until launch: feature branches → PR to **`development`** (squash); `development` → `main` once, at launch, with a **merge commit** (2026-10-30). See [Git workflow](#git-workflow). Conventional Commit PR titles |
+| Git workflow | Until launch: feature branches → PR to **`development`** (squash); `development` → `main` once, at launch, as a **rebase merge**. **Linear history**: branches are rebased on their base before merging, no merge commits (2026-10-30). See [Git workflow](#git-workflow). Conventional Commit PR titles |
 | Dependency updates | **Renovate** |
 | Node | **Node 24 (Active LTS)**, pinned in `.nvmrc`, `engines` and CI |
 | Package manager | pnpm, version pinned in the root `package.json` `packageManager` field |
@@ -48,14 +48,16 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 | `main` | Repo tooling, CI, docs, Renovate PRs, and `development` at launch | Production (pre-launch: only the WIP page) |
 | `development` | Feature PRs for site, blog, shared packages and placeholder content, branched from and merged back into `development` | The stable `development` preview (`development-<worker>.<subdomain>.workers.dev`) on every push |
 
-- Feature PRs into `development` are **squash** merged (PR title = commit). Changes to the WIP page, CI or repo tooling still go straight to `main`.
-- Keep `development` current by merging `main` into it (Renovate updates, CI changes). Never rebase it: it's shared.
+- **Linear history, no merge commits** (2026-10-30). The repo allows squash and rebase merges only.
+- Feature PRs into `development` are rebased on `development`, then **squash** merged (PR title = commit). Changes to the WIP page, CI or repo tooling still go straight to `main` the same way.
+- When `main` moves (Renovate updates, CI changes), **rebase `development` onto `main`** and push with `--force-with-lease`, then rebase any open feature branches onto `development`. `development` always sits on top of the current `main`.
+- Claude Code may merge PRs and push rebased branches in this repo once CI passes (`.claude/settings.local.json` allows `gh pr merge`, `git rebase` and `git push --force-with-lease`).
 - Placeholder content lives only on `development` and is replaced by synced vault notes (phase 2) before launch, so `main` never gets fake content.
 - The `development` preview isn't removed by `preview-cleanup.yml` (that only runs for PRs). Delete it by hand after launch: `wrangler preview delete --name development` per app.
 
 ### Launch switch
 
-1. Real site is ready on the `development` preview and passes the quality targets. Merge `development` into `main` with a **merge commit** (one commit per feature stays visible on `main`). The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
+1. Real site is ready on the `development` preview and passes the quality targets. Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
 2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc` and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
@@ -104,7 +106,7 @@ Runs `wrangler preview delete --name pr-<number>` for every app. An app without 
 
 ### `pr-title.yml`: on pull request opened/edited
 
-Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `perf:`; optional scope such as `feat(blog):`). Feature PRs are squash merged, so the PR title becomes the commit on `development` or `main`.
+Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `perf:`; optional scope such as `feat(blog):`). Feature PRs are squash merged, so the PR title becomes the commit on `development` or `main` (and, after the launch rebase merge, on `main`).
 
 ### Secrets and environments
 
@@ -193,11 +195,12 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 ## Setup checklist (manual, outside the repo)
 
 - [x] Create the Cloudflare API token and add `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` as repository secrets (done 2026-10-29)
-- [x] Set repo merge settings: squash only (title = PR title, body = PR description), delete branch on merge (done 2026-10-29)
+- [x] Set repo merge settings: squash (title = PR title, body = PR description), delete branch on merge (done 2026-10-29); rebase merge allowed, merge commits off (2026-10-30)
+- [x] Register the account's `workers.dev` subdomain **`marcelramos`**, which Preview URLs need (`<preview>-<worker>.marcelramos.workers.dev`); without it `wrangler preview` returns no URL (done 2026-10-30)
 - [x] Install the Renovate GitHub App on the repo (done 2026-10-29)
 - [x] Merge the Renovate onboarding PR ("Configure Renovate"), which carries the project `renovate.json` (done 2026-10-29)
 - [ ] Before the first production deploy: remove any existing DNS record on the apex `marcelramos.com`, so the Worker Custom Domain can create its own
 - [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
 - [ ] Enable Web Analytics for both hostnames
-- [ ] Allow merge commits next to squash (needed for the `development` → `main` launch merge), and create the `development` branch from `main`
+- [x] Create the `development` branch from `main` (done 2026-10-30)
 - [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, move the Cloudflare secrets into the `production` environment, and add `environment: { name, url }` to the `preview` and `deploy` jobs
