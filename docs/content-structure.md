@@ -53,29 +53,31 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 
 | Export | What it holds |
 | --- | --- |
-| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `company` (`Nitro Software`), `location` (`Porto, Portugal`), `locale`, `yearsOfExperience: 6`, `stack` (technologies with the employers that used them, for the stack table; filled in phase 2; Nitro provisional), `socials` (LinkedIn, GitHub, in the contact card's order) |
+| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `company` (`Nitro Software`), `location` (`Porto, Portugal`), `locale`, `yearsOfExperience: 6`, `stack` (`employers` with start years and `technologies` with the employers that used them, for the stack table: 8 rows from the vault job notes since step 4.2; Nitro provisional), `socials` (LinkedIn, GitHub, in the contact card's order) |
 | `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
 | `siteNav(urls)` | Header links shared by both sites, as absolute URLs: Experience (`/#experience`), Archive (`/archive`), Blog (→ blog). Each has an `id` for `aria-current` |
 
 ## Content collections
 
-All content is Markdown/MDX files in the repo-level `content/` folder, validated with the Zod schemas in `packages/content/schemas.ts` (strict: an unknown field is an error, so typos fail the build). `jobs`, `projects` and `site` are read by the portfolio; `posts` are read by the blog **and** by the portfolio (for "Latest Writing"). Adding a job, project or post means adding one file; no code changes.
+All content is Markdown/MDX files in the repo-level `content/` folder, validated with the Zod schemas in `packages/content/schemas.ts` (strict: an unknown field is an error, so typos fail the build). `jobs`, `projects` and `site` are read by the portfolio; `posts` are read by the blog **and** by the portfolio (for the home Writing section). Adding a job, project or post means adding one file; no code changes.
 
 ### `jobs` — `content/jobs/*.md`
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `company` | string | ✔ | Full name, shown in panel heading |
-| `tabLabel` | string | — | Short name for the tab; defaults to `company` |
+| `company` | string | ✔ | Full name, shown in the Timeline row |
+| `tabLabel` | string | — | Unused since the Paper Timeline replaced the tabs ([open question 69](open-questions.md)) |
 | `title` | string | ✔ | Role |
 | `url` | url | — | Company website |
 | `location` | string | — | "Remote", city |
 | `start` | date | ✔ | Sorting and display |
 | `end` | date \| null | — | `null` = Present |
-| `tech` | string[] | — | Optional tags |
-| body | Markdown | ✔ | Bullet list of achievements |
+| `tech` | string[] | — | Optional tags; not shown on home (the stack table reads `site.stack`) |
+| `note` | string | — | Timeline: short note after the title, or the paragraph under the highlighted role |
+| `highlight` | boolean | — | Timeline: the one taller row (the lead role). Default `false` |
+| body | Markdown | ✔ | Bullet list of achievements; not rendered since the Paper Timeline ([open question 69](open-questions.md)) |
 
-Displayed range format: `Jan 2023 — Present`.
+Displayed range format: years, `2024–2026`, or `2026–now` for the current role.
 
 ```md
 ---
@@ -143,14 +145,14 @@ Reading time is computed at build time (remark plugin), not stored.
 | `cta` | string | `hero.md`, `contact.md` | Button label. Paper's hero button is "Download résumé"; the contact card has no single button |
 | body | Markdown | all | Hero bio, About paragraphs, Contact text |
 
-The stack table reads `site.stack` from `packages/config`, not a content file. `about.md` feeds the home "How I got here" section ([open question 59](open-questions.md)).
+The stack table reads `site.stack` from `packages/config` (`employers` with start years, and `technologies` with the employers that used each), not a content file. `about.md` feeds the home "How I got here" section ([open question 59](open-questions.md)).
 
 ### Shared code (`packages/content`)
 
 | File | What it holds |
 | --- | --- |
 | `schemas.ts` | `jobSchema`, `projectSchema(image, post)`, `postSchema(image)`, `siteSchema`. Each app passes in Astro's `image()` and `reference("posts")`, which only exist inside an Astro build |
-| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`Jan 2023 — Present`), `formatMonth(date)` (`Jan 2023`), `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`) |
+| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`2024–2026`, `2026–now`), `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`) |
 | `required.ts` | `requiredFields()`: each collection's required fields, read from the schemas. `scripts/sync-vault.mjs` uses it, so the sync and the sites can't disagree |
 
 `pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, and the helpers. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.

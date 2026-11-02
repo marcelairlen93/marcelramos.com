@@ -1,11 +1,12 @@
 ---
-// Writing: the latest three posts, linking to the blog subdomain. The Paper
-// teaser (one line until the first post ships) comes with step 4.2.
+// Writing: one ruled teaser line while no post is published, then the latest
+// three posts linking to the blog subdomain.
 // See docs/design-system/components.md#writingteaser.
 import { siteUrls } from "@marcelramos/config";
 import { byDateDesc, isVisible } from "@marcelramos/content";
 import Icon from "@marcelramos/ui/components/Icon.astro";
 import PostListItem from "@marcelramos/ui/components/PostListItem.astro";
+import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
 import { getCollection } from "astro:content";
 import { postUrl } from "../../utils/links";
 
@@ -15,45 +16,82 @@ const posts = (await getCollection("posts", (post) => isVisible(post, import.met
   .slice(0, 3);
 ---
 
-<section class="section" aria-labelledby="writing">
-  <h2 class="section-heading" id="writing">
-    Writing
-  </h2>
-  <ul class="posts">
-    {posts.map((post) => (
-      <li>
-        <PostListItem
-          href={postUrl(post.id)}
-          title={post.data.title}
-          description={post.data.description}
-          date={post.data.pubDate}
-          tags={post.data.tags}
-        />
-      </li>
-    ))}
-  </ul>
-  <a class="text-link all-posts" href={`${blogUrl}/`}>
-    Every post on the blog <Icon name="arrow" size={18} />
-  </a>
+<section class="section" id="writing" aria-labelledby="writing-title">
+  {posts.length === 0 ? (
+    <div class="teaser">
+      <SectionLabel id="writing-title" class="label">
+        Writing
+      </SectionLabel>
+      <p>
+        <strong>First post in [MONTH]:</strong> Reference user stories, how we made estimates
+        predictable. One a month after that, on the blog.
+      </p>
+    </div>
+  ) : (
+    <>
+      <SectionLabel id="writing-title" class="list-label">
+        Writing
+      </SectionLabel>
+      <ul class="posts">
+        {posts.map((post) => (
+          <li>
+            <PostListItem
+              href={postUrl(post.id)}
+              title={post.data.title}
+              description={post.data.description}
+              date={post.data.pubDate}
+              tags={post.data.tags}
+            />
+          </li>
+        ))}
+      </ul>
+      <a class="text-link text-link-standalone all-posts" href={`${blogUrl}/`}>
+        Every post on the blog <Icon name="arrow" size={16} />
+      </a>
+    </>
+  )}
 </section>
 
 <style>
+  .teaser {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3) var(--space-8);
+    padding-block: var(--space-6);
+    border-block: var(--border-width) solid var(--color-border);
+  }
+
+  .teaser :global(.label) {
+    flex: 0 0 150px;
+  }
+
+  .teaser p {
+    flex: 1 1 560px;
+    margin: 0;
+    color: var(--color-text-strong);
+  }
+
+  strong {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .section :global(.list-label) {
+    margin-block-end: var(--space-5);
+  }
+
   .posts {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: var(--border-width) solid var(--color-border);
+    border-block-end: var(--border-width) solid var(--color-border);
   }
 
   .posts li {
-    border-top: var(--border-width) solid var(--color-border);
+    border-block-start: var(--border-width) solid var(--color-border);
   }
 
   .all-posts {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 44px;
     margin-block-start: var(--space-6);
   }
 </style>

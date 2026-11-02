@@ -1,0 +1,169 @@
+---
+// "Same craft, any stack": a real table of technology × employer from
+// site.stack, on the full-bleed surface band (a white box on mobile).
+// A used cell is an accent mark plus a hidden "Yes"; an unused one is a dot
+// and no text, so screen readers hear an empty cell.
+// See docs/design-system/components.md#stacktable.
+import { site } from "@marcelramos/config";
+import SplitSection from "../ui/SplitSection.astro";
+
+const { employers, technologies } = site.stack;
+---
+
+<SplitSection id="stack" title="Same craft, any stack" band>
+  <p slot="intro">
+    Angular at BMW, React at bolttech, both at Nitro, Vue at INSOLE, Kafka at Radix. I pick up what
+    the team needs.
+  </p>
+  <div class="box">
+    <table>
+      <caption>Where I used each technology in production</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="tech-head">
+            <span class="visually-hidden-sm">Technology</span>
+          </th>
+          {employers.map(({ name, start }) => (
+            <th scope="col">
+              {name}
+              <span class="year">{start}</span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {technologies.map(({ name, usedAt }) => (
+          <tr>
+            <th scope="row">{name}</th>
+            {employers.map((employer) => (
+              <td>
+                {usedAt.includes(employer.name) ? (
+                  <>
+                    <span class="mark on" aria-hidden="true" />
+                    <span class="visually-hidden">Yes</span>
+                  </>
+                ) : (
+                  <span class="mark off" aria-hidden="true" />
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</SplitSection>
+
+<style>
+  .box {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: var(--font-size-md);
+    font-variant-numeric: tabular-nums;
+  }
+
+  caption {
+    padding-block-end: var(--space-3);
+    text-align: start;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+
+  thead th {
+    padding: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-muted);
+  }
+
+  .year {
+    display: block;
+    margin-block-start: var(--space-1);
+  }
+
+  thead .tech-head,
+  tbody th {
+    padding-inline: 0;
+    text-align: start;
+  }
+
+  tbody tr {
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  tbody th {
+    padding-block: var(--space-3);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-strong);
+  }
+
+  td {
+    padding: var(--space-3);
+    text-align: center;
+  }
+
+  .mark {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .on {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-mark);
+    background: var(--color-accent);
+  }
+
+  .off {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-mark-off);
+  }
+
+  /* Mobile: a white box, full names in small headers, no years */
+  @media (max-width: 640px) {
+    .box {
+      padding: var(--space-1) var(--space-4) var(--space-2);
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+
+    table {
+      min-width: 0;
+      font-size: var(--font-size-sm);
+    }
+
+    caption {
+      padding-block: var(--space-3) var(--space-1);
+      font-size: var(--font-size-2xs);
+    }
+
+    thead th {
+      padding: var(--space-2) var(--space-1);
+      font-family: var(--font-sans);
+      font-size: var(--font-size-2xs);
+    }
+
+    .year {
+      display: none;
+    }
+
+    tbody th {
+      padding-block: var(--space-2);
+    }
+
+    td {
+      padding: var(--space-2) var(--space-1);
+    }
+  }
+</style>

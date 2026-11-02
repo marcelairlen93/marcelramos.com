@@ -1,0 +1,34 @@
+---
+// A section's h2 set as a mono uppercase label ("Impact", "Writing"). The
+// text stays in sentence case so screen readers don't spell it out.
+// See docs/design-system/components.md#sectionlabel.
+interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+---
+
+<h2 class:list={["section-label", className]} id={id}>
+  <slot />
+</h2>
+
+<style>
+  .section-label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-label);
+    line-height: var(--line-height-base);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .section-label {
+      font-size: var(--font-size-xs);
+    }
+  }
+</style>

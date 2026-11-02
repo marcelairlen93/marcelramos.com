@@ -1,68 +1,68 @@
 ---
-// "Where I've been": every job, newest first, between hairlines. The Paper
-// Timeline (intro column, one highlighted role) comes with step 4.2.
+// "Where I've been": the intro column, then every role newest first between
+// hairlines. Each row is the year range and "Role · Company" with an optional
+// muted note; the highlighted role is taller, with the note as a paragraph.
 // See docs/design-system/components.md#timeline.
-import { byDateDesc, formatMonth, isoDate } from "@marcelramos/content";
-import { getCollection, render } from "astro:content";
-import TechList from "../ui/TechList.astro";
+import { byDateDesc, formatRange } from "@marcelramos/content";
+import Icon from "@marcelramos/ui/components/Icon.astro";
+import { getCollection } from "astro:content";
+import SplitSection from "../ui/SplitSection.astro";
 
-const jobs = (await getCollection("jobs")).sort(byDateDesc((job) => job.data.start));
-const panels = await Promise.all(
-  jobs.map(async (job) => ({ ...job.data, id: job.id, Content: (await render(job)).Content })),
-);
+const jobs = (await getCollection("jobs"))
+  .map((job) => ({ ...job.data, id: job.id }))
+  .sort(byDateDesc((job) => job.start));
 ---
 
-<section class="section" aria-labelledby="experience">
-  <h2 class="section-heading" id="experience">
-    Where I've been
-  </h2>
-  <ol class="jobs">
-    {panels.map(({ id, title, company, url, start, end, tech, Content }) => (
-      <li class="job">
-        <p class:list={["range", { current: !end }]}>
-          <time datetime={isoDate(start)}>{formatMonth(start)}</time>–
-          {end ? <time datetime={isoDate(end)}>{formatMonth(end)}</time> : "now"}
-        </p>
-        <article class="role" aria-labelledby={`job-${id}`}>
+<SplitSection id="experience" title="Where I've been">
+  <Fragment slot="intro">
+    <p>
+      Many stacks along the way, and the same habits: tests by default, honest reviews, knowledge
+      shared.
+    </p>
+    <a class="text-link text-link-standalone" href="/archive">
+      Every project in the archive <Icon name="arrow" size={16} />
+    </a>
+  </Fragment>
+  <ol class="roles">
+    {jobs.map(({ id, title, company, start, end, note, highlight }) => (
+      <li class:list={["role", { highlight }]}>
+        <p class:list={["range", { current: !end }]}>{formatRange(start, end)}</p>
+        <article class="body" aria-labelledby={`job-${id}`}>
           <h3 id={`job-${id}`}>
-            {title} ·{" "}
-            {url ? (
-              <a class="text-link" href={url}>
-                {company}
-              </a>
-            ) : (
-              company
-            )}
+            {title} · {company}
+            {note && !highlight && <span class="note"> — {note}</span>}
           </h3>
-          <div class="body">
-            <Content />
-          </div>
-          {tech && <TechList items={tech} />}
+          {note && highlight && <p class="paragraph">{note}</p>}
         </article>
       </li>
     ))}
   </ol>
-</section>
+</SplitSection>
 
 <style>
-  .jobs {
+  .roles {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: var(--border-width) solid var(--color-border);
+    border-block-start: var(--border-width) solid var(--color-border);
   }
 
-  .job {
+  .role {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-5);
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+
+  .role.highlight {
     padding-block: var(--space-7);
-    border-top: var(--border-width) solid var(--color-border);
   }
 
   .range {
     flex: 0 0 150px;
     margin: 0;
+    padding-block-start: var(--space-1);
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--font-size-sm);
@@ -73,24 +73,61 @@ const panels = await Promise.all(
     color: var(--color-accent);
   }
 
-  .role {
+  .body {
+    display: flex;
     flex: 1 1 420px;
+    flex-direction: column;
+    gap: var(--space-2);
   }
 
   h3 {
-    margin: 0 0 var(--space-3);
+    margin: 0;
     font-family: var(--font-sans);
-    font-size: 19px;
+    font-size: var(--font-size-prose);
     font-weight: var(--font-weight-semibold);
     letter-spacing: normal;
+    line-height: var(--line-height-base);
   }
 
-  .body :global(ul) {
-    margin: 0 0 var(--space-4);
-    padding-inline-start: 1.25em;
+  .highlight h3 {
+    font-size: var(--font-size-2xl);
   }
 
-  .body :global(li + li) {
-    margin-block-start: var(--space-2);
+  .note {
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-muted);
+  }
+
+  .paragraph {
+    margin: 0;
+  }
+
+  /* Mobile: the date above the title */
+  @media (max-width: 640px) {
+    .role,
+    .role.highlight {
+      flex-direction: column;
+      gap: var(--space-1);
+      padding-block: var(--space-4);
+    }
+
+    .range {
+      flex-basis: auto;
+      padding: 0;
+      font-size: var(--font-size-xs);
+    }
+
+    .body {
+      flex-basis: auto;
+    }
+
+    h3,
+    .highlight h3 {
+      font-size: var(--font-size-lg);
+    }
+
+    .paragraph {
+      font-size: var(--font-size-sm);
+    }
   }
 </style>

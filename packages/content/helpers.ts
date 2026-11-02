@@ -15,21 +15,10 @@ export function byDateDesc<T>(getDate: (entry: T) => Date) {
   return (a: T, b: T) => getDate(b).getTime() - getDate(a).getTime();
 }
 
-// Frontmatter dates are calendar days, so format them in UTC.
-const monthYear = new Intl.DateTimeFormat(site.locale, {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-// "Jan 2023"
-export function formatMonth(date: Date): string {
-  return monthYear.format(date);
-}
-
-// "Jan 2023 — Present"
+// "2024–2026", or "2026–now" for a current role (typography.md#dates-and-ranges).
+// Frontmatter dates are calendar days, so read the year in UTC.
 export function formatRange(start: Date, end?: Date | null): string {
-  return `${formatMonth(start)} — ${end ? formatMonth(end) : "Present"}`;
+  return `${start.getUTCFullYear()}–${end ? end.getUTCFullYear() : "now"}`;
 }
 
 // "2023-01-01", for <time datetime>
