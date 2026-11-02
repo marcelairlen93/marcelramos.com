@@ -55,7 +55,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Fonts | **Bricolage Grotesque** (display), **Hanken Grotesk** (text), **JetBrains Mono** (data, code) (2026-11-02) |
 | Logo | **Concept A**: M in a rounded square with one cut corner (chosen 2026-10-30 from concepts A–D on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb)) |
 | Hero | Name and "Senior Frontend Engineer at Nitro Software · Porto, Portugal" above the tagline, bio, **"Download résumé"** + email with Copy, full-color portrait. No loader, decoder or animated background (2026-11-02) |
-| Home sections | Hero, Impact (four ruled numbers), Where I've been (timeline), Same craft, any stack (stack × employer table), Writing (one line until the first post). No Projects section until a real one ships (2026-11-02) |
+| Home sections | Hero, Impact (four ruled numbers), How I got here (About copy with a pull quote), Where I've been (timeline), Same craft, any stack (stack × employer table), Writing (one line until the first post). No Projects section until a real one ships (2026-11-02) |
 | Copy | Name **Marcel Ramos**; own short section headings; **no job-search, relocation or sponsorship messaging** on the sites (2026-11-02) |
 | Socials | GitHub, LinkedIn |
 | Header / nav | **One header on both sites**: Experience · Archive · Blog · Résumé (PDF); static; no numbers anywhere (2026-11-02) |

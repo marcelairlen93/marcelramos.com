@@ -47,7 +47,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 - **Two static sites, one design system and one repo.** Astro, plain CSS with tokens, and vanilla TypeScript with no UI framework. Hosted on Cloudflare Workers. Details are in `docs/technology.md`.
 - **Content comes from the Obsidian vault**, through `pnpm content:sync` into `content/` and then the Astro collections. Wikilinks to unpublished notes block the sync.
 - **Sitemap.**
-  - Portfolio: home (hero, Impact, Experience, Stack, Writing, contact card; Projects returns once a real one ships), `/archive`, `/resume.pdf` and a 404.
+  - Portfolio: home (hero, Impact, About, Experience, Stack, Writing, contact card; Projects returns once a real one ships), `/archive`, `/resume.pdf` and a 404.
   - Blog: post list, posts, tags, RSS, Open Graph images and a 404. See `docs/content-structure.md`.
 - **English only.**
 - **Public facts:**

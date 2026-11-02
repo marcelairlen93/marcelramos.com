@@ -38,6 +38,7 @@ Paper layout (2026-11-02, [components.md](design-system/components.md)). No sect
 | --- | --- | --- | --- | --- |
 | Hero | `#main` | — | Name (`h1`) | `content/site/hero.md` + photo |
 | Impact | — | — | "Impact" (label) | Four numbers from the brag document (in the component until a content file is needed) |
+| About | `#about` | — | "How I got here" | `content/site/about.md` (pull quote and caption in the component) |
 | Experience | `#experience` | Experience | "Where I've been" | `jobs` collection |
 | Stack | `#stack` | — | "Same craft, any stack" | `site.stack` (technology × employer) |
 | Writing | `#writing` | — | "Writing" (label) | One "First post in [MONTH]" line until a post exists; then `posts`, latest 3, linking to `blog.marcelramos.com/[slug]` |
@@ -142,7 +143,7 @@ Reading time is computed at build time (remark plugin), not stored.
 | `cta` | string | `hero.md`, `contact.md` | Button label. Paper's hero button is "Download résumé"; the contact card has no single button |
 | body | Markdown | all | Hero bio, About paragraphs, Contact text |
 
-The stack table reads `site.stack` from `packages/config`, not a content file. Paper's home has no About section, so `about.md` isn't shown yet ([open question 59](open-questions.md)).
+The stack table reads `site.stack` from `packages/config`, not a content file. `about.md` feeds the home "How I got here" section ([open question 59](open-questions.md)).
 
 ### Shared code (`packages/content`)
 

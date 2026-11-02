@@ -27,6 +27,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | SectionLabel | Home, blog, post TOC | — |
 | Hero | Home | — |
 | ImpactGrid | Home | — |
+| AboutSection | Home | — |
 | Timeline | Home | — |
 | StackTable | Home | — |
 | WritingTeaser | Home | — |
@@ -121,6 +122,13 @@ Home section labelled "Impact" (SectionLabel). A `<ul>` of 4 ruled cells (`auto-
 - Numeral: Display 800, `stat` size, `text-strong`, with the meaningful symbol in `accent` (`9→2 min`, `30%+`, `+35%`); a zero outcome is fully `accent` (`0`). Units in Display 600 24px `text-muted`.
 - Label: one sentence that names the source of the number ("CI time after moving 3,000+ tests from Jest to Vitest"). Mobile keeps the full sentence at 14px; no shortened labels.
 - Numbers come only from the brag document ([PRODUCT.md](../../PRODUCT.md#evidence-on-hand)).
+
+## AboutSection
+Home section "How I got here" (`id="about"`), between ImpactGrid and Timeline (decided 2026-11-02). Same two-column layout as the other sections.
+- Left: `h2` (`heading` size), then a 1px rule and a `<figure>` with the pull quote "Knowledge that isn't shared has no value." (Display 600, 32px desktop / 26px mobile, `text-strong`, not accent: the tagline keeps the page's one accent phrase) and a `figcaption` in `text-muted` 16px: "Why I mentored juniors to on-call and mid/senior level, and taught backend engineers Angular."
+- Right: the paragraphs of `content/site/about.md` at body size, max 680px. The last paragraph ("Outside work…") renders as a separate line under a 1px rule, 16px `text-muted`, with "Outside work:" in `text-strong` weight 600.
+- Mobile: one column in the same order (heading, quote, paragraphs, outside-work line).
+- Because the story covers Recife → Porto, the Timeline intro starts at "Four stacks along the way…".
 
 ## Timeline
 Home section "Where I've been" (`id="experience"`): intro column (heading, one paragraph, TextLink "Every project in the archive →") + an `<ol>` of roles, newest first, between hairlines.
