@@ -5,18 +5,20 @@
 export interface NavLink {
   label: string;
   href: string;
-  external?: boolean;
+  // Which link is aria-current on the matching pages
+  id: "archive" | "blog" | "experience";
 }
 
 export interface Social {
   name: string;
   url: string;
-  icon: "github" | "linkedin";
 }
 
 export const site = {
   name: "Marcel Ramos",
   role: "Senior Frontend Engineer",
+  company: "Nitro Software",
+  location: "Porto, Portugal",
   title: "Marcel Ramos — Senior Frontend Engineer",
   description:
     "Marcel Ramos, Senior Frontend Engineer with 6+ years building fast, accessible web products. Based in Porto, Portugal.",
@@ -26,11 +28,11 @@ export const site = {
   resume: "/resume.pdf",
   locale: "en-US",
   yearsOfExperience: 6,
-  // Stacks marquee; filled in with the content (phase 2)
+  // Stack table rows; filled in with the content (phase 2)
   stack: [] as string[],
   socials: [
-    { name: "GitHub", url: "https://github.com/marcelairlen93", icon: "github" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/marcelsoouza/", icon: "linkedin" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/marcelsoouza/" },
+    { name: "GitHub", url: "https://github.com/marcelairlen93" },
   ] as Social[],
 } as const;
 
@@ -45,14 +47,12 @@ export function siteUrls(dev: boolean): { url: string; blogUrl: string } {
   return dev ? devUrls : { url: site.url, blogUrl: site.blogUrl };
 }
 
-// Portfolio header links. Hash links point at the home page sections from any
-// page of the portfolio; Writing leaves for the blog.
-export function siteNav(blogUrl: string): NavLink[] {
+// Header links, the same on both sites (components.md#siteheader--navlink).
+// Absolute URLs, so the blog's header reaches the portfolio.
+export function siteNav(urls: { url: string; blogUrl: string }): NavLink[] {
   return [
-    { label: "About", href: "/#about" },
-    { label: "Experience", href: "/#experience" },
-    { label: "Work", href: "/#work" },
-    { label: "Writing", href: blogUrl, external: true },
-    { label: "Contact", href: "/#contact" },
+    { id: "experience", label: "Experience", href: `${urls.url}/#experience` },
+    { id: "archive", label: "Archive", href: `${urls.url}/archive` },
+    { id: "blog", label: "Blog", href: urls.blogUrl },
   ];
 }

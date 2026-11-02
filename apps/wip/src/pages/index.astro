@@ -1,8 +1,8 @@
 ---
+// "New site in progress": name and role, one line, then the contact card
+// from the layout. See docs/design-system/components.md#comingsoon.
 import { site } from "@marcelramos/config";
-import Button from "@marcelramos/ui/components/Button.astro";
-import HeroText from "@marcelramos/ui/components/HeroText.astro";
-import SocialLinks from "@marcelramos/ui/components/SocialLinks.astro";
+import NameRole from "@marcelramos/ui/components/NameRole.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
@@ -10,118 +10,28 @@ import Layout from "../layouts/Layout.astro";
   title={`${site.name} · ${site.role}`}
   description={`${site.name}, ${site.role}. A new site is taking shape here.`}
 >
-  <section class="hero" aria-labelledby="name">
-    <p class="status mono">New site in progress</p>
-    <HeroText
-      id="name"
-      overline={site.role}
-      name={site.name}
-      tagline="Something new is taking shape here."
-      decoder
-    >
-      <p>I'm building this site from scratch. While that happens, my inbox is open.</p>
-      <Button slot="actions" variant="big" href={`mailto:${site.email}`}>
-        Say hello
-      </Button>
-      <SocialLinks slot="actions" class="hero-socials" iconSize={22} />
-    </HeroText>
+  <section class="intro" aria-labelledby="name">
+    <NameRole id="name" />
+    <p class="line">A new site is taking shape here.</p>
+    <p class="lead">I'm building it from scratch. While that happens, my inbox is open.</p>
   </section>
 </Layout>
 
-<script>
-  // Decoder: the name resolves from random glyphs, left to right, in ~800ms,
-  // on load and again whenever the pointer enters the name. The real text
-  // stays in the DOM (and in the layout) the whole time; the scrambled copy is
-  // an aria-hidden overlay. Never runs with reduced motion (the head script
-  // then skips `.decoding`).
-  const DURATION_MS = 800;
-  const TICK_MS = 40;
-  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-
-  const root = document.documentElement;
-  const name = document.querySelector<HTMLElement>(".name");
-  const text = document.querySelector<HTMLElement>("[data-decoder]")?.textContent ?? "";
-  const overlay = document.querySelector<HTMLElement>("[data-decoder-overlay]");
-
-  if (name && overlay && text && root.classList.contains("decoding")) {
-    let playing = false;
-
-    const scramble = (resolved: number) =>
-      [...text]
-        .map((char, i) =>
-          i < resolved || char === " " ? char : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
-        )
-        .join("");
-
-    const play = () => {
-      if (playing) return;
-      playing = true;
-      root.classList.add("decoding");
-      const start = performance.now();
-      const render = () => {
-        const progress = (performance.now() - start) / DURATION_MS;
-        overlay.textContent = scramble(Math.floor(progress * text.length));
-        if (progress < 1) {
-          window.setTimeout(render, TICK_MS);
-        } else {
-          overlay.textContent = "";
-          root.classList.remove("decoding");
-          playing = false;
-        }
-      };
-      render();
-    };
-
-    name.addEventListener("pointerenter", play);
-    play();
-  }
-</script>
-
 <style>
-  .hero {
-    max-width: 860px;
-    display: flex;
-    flex-direction: column;
+  .line {
+    margin: var(--space-8) 0 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-display-lg);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-display);
+    line-height: 1.04;
+    color: var(--color-text-strong);
+    text-wrap: balance;
   }
 
-  .status {
-    margin: 0 0 28px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: var(--font-size-xs);
-    color: var(--color-text-muted);
-  }
-
-  /* Pulsing accent dot before the status text */
-  .status::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  .hero-socials {
-    color: var(--color-text-muted);
-  }
-
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 1;
-    }
-
-    50% {
-      opacity: 0.35;
-    }
-  }
-
-  /* The dot stays static; nothing loops */
-  @media (prefers-reduced-motion: reduce) {
-    .status::before {
-      animation: none;
-    }
+  .lead {
+    max-width: var(--container-text);
+    margin: var(--space-6) 0 0;
+    font-size: var(--font-size-xl);
   }
 </style>

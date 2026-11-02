@@ -1,86 +1,71 @@
 ---
-// Footer shared by both sites: socials (small screens), credits, extra links.
+// Legal row under the ContactCard, shared by both sites. No design credit.
 // See docs/design-system/components.md#footer.
 import { site } from "@marcelramos/config";
-import Icon from "./Icon.astro";
-import SocialLinks from "./SocialLinks.astro";
 
 interface Props {
-  rssHref?: string;
-  // The side rails show socials on wide screens; show them here everywhere
-  // on pages without rails (the blog)
-  alwaysShowSocials?: boolean;
+  urls: { url: string; blogUrl: string };
 }
 
-const { rssHref, alwaysShowSocials = false } = Astro.props;
+const { urls } = Astro.props;
+const links = [
+  { label: "Archive", href: `${urls.url}/archive` },
+  { label: "Blog", href: urls.blogUrl },
+  { label: "RSS", href: `${urls.blogUrl}/rss.xml` },
+];
 ---
 
-<footer class="footer mono">
-  <SocialLinks class:list={["footer-socials", { always: alwaysShowSocials }]} />
-  <p class="credit">
-    <!-- Explicit spaces: Astro drops the line breaks around inline links -->
-    Designed &amp; built by {site.name} · Inspired by{" "}
-    <a class="inline-link" href="https://hamishw.com">
-      Hamish Williams
-    </a>{" "}
-    and{" "}
-    <a class="inline-link" href="https://brittanychiang.com">
-      Brittany Chiang
-    </a>
+<footer class="container footer">
+  <p>
+    © {site.name} · Based in {site.location}
   </p>
-  {rssHref && (
-    <a class="rss" href={rssHref}>
-      <Icon name="rss" size={14} />
-      RSS
-    </a>
-  )}
+  <ul class="links">
+    {links.map((link) => (
+      <li>
+        <a href={link.href}>{link.label}</a>
+      </li>
+    ))}
+  </ul>
 </footer>
 
 <style>
   .footer {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
-    padding: 28px var(--page-padding);
-    background: var(--color-bg-deep);
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-6) var(--space-8);
     color: var(--color-text-muted);
-    font-size: var(--font-size-2xs);
-    text-align: center;
+    font-size: 15px;
   }
 
-  /* Hidden where the side rails show the socials */
-  .footer .footer-socials {
-    display: none;
-  }
-
-  .footer .footer-socials.always {
-    display: flex;
-  }
-
-  @media (max-width: 768px) {
-    .footer .footer-socials {
-      display: flex;
-    }
-  }
-
-  .credit {
+  p {
     margin: 0;
   }
 
-  /* Credit links stay muted; only their accent underline shows on hover */
-  .credit .inline-link {
-    color: inherit;
+  .links {
+    display: flex;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .rss {
+  a {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    transition: color var(--duration-fast) var(--ease-standard);
+    min-height: 44px;
+    padding-inline: var(--space-2);
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: var(--transition-colors);
   }
 
-  .rss:hover {
-    color: var(--color-accent);
+  a:hover {
+    color: var(--color-text-strong);
+    text-decoration-thickness: 2px;
   }
 </style>

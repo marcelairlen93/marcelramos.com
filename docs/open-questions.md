@@ -113,3 +113,5 @@ Not blocking the mockups (placeholders are used):
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 | 58b | Confirm the Nitro stack (React and Angular for now) | React · Angular |
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |
+| 64 | Hero tagline accent: should `hero.md` mark the accent half explicitly (a new field) instead of the code coloring the text after ", and "? | The code splits at the last ", and " (step 4b.1) |
+| 65 | `cta` in `content/site/hero.md` ("See my work") and `contact.md` ("Say hello") is unused since Paper; remove it in the vault, or use it for the hero button? | The hero button reads "Download résumé" from the spec |

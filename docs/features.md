@@ -25,8 +25,8 @@ Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD
 
 ### Temporary "in progress" page — P0 (first deploy)
 - Single static page deployed before the full site to test hosting, DNS and HTTPS for `marcelramos.com`. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
-- Content: "New site in progress" status, "Senior Frontend Engineer" overline, name with decoder, "Something new is taking shape here.", short note about rebuilding the site with an open inbox (no job-search messaging, 2026-11-02), "Say hello" `mailto:` button, GitHub + LinkedIn, footer with © year and email (`hello@marcelramos.com`).
-- Built with the previous direction (tokens, Geist, theme toggle, decoder, hero gradient field at L1). It is restyled to Paper when `packages/ui` moves to Paper ([components.md](design-system/components.md#comingsoon)).
+- Content: logo and name, the name with "Senior Frontend Engineer at Nitro Software · Porto, Portugal", "A new site is taking shape here.", a short note about rebuilding the site with an open inbox (no job-search messaging, 2026-11-02), the "Write to me. I answer." card with the email + Copy, LinkedIn and GitHub, and the footer location line.
+- In Paper since step 4b.1 ([components.md](design-system/components.md#comingsoon)).
 - `noindex` is **not** set (it should be findable by name); replaced by the full site on launch.
 - Lives in `apps/wip` as its own Worker on `marcelramos.com` until launch ([infrastructure.md](infrastructure.md#launch-switch)).
 

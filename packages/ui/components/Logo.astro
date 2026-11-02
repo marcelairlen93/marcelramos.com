@@ -1,13 +1,12 @@
 ---
-// Logo concept A: an M drawn as one stroke inside a square with a cut corner.
-// Two layers (.logo-container, .logo-mark) so a hover can offset them separately.
+// Logo concept A: an M drawn as one stroke inside a rounded square with one
+// cut corner. Decorative; the brand link around it carries the name.
 // See docs/design-system/logo-and-identity.md.
 interface Props {
   size?: number;
-  label?: string;
 }
 
-const { size = 42, label } = Astro.props;
+const { size = 38 } = Astro.props;
 ---
 
 <svg
@@ -19,14 +18,8 @@ const { size = 42, label } = Astro.props;
   stroke-width="3"
   stroke-linecap="round"
   stroke-linejoin="round"
-  role={label ? "img" : undefined}
-  aria-label={label}
-  aria-hidden={label ? undefined : "true"}
+  aria-hidden="true"
 >
-  <g class="logo-container">
-    <path d="M8 4H34L44 14V40a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z"></path>
-  </g>
-  <g class="logo-mark">
-    <path d="M15 33V15l9 11 9-11v18"></path>
-  </g>
+  <path d="M8 4H34L44 14V40A4 4 0 0 1 40 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z"></path>
+  <path d="M16 33V16L24 27L32 16V33"></path>
 </svg>

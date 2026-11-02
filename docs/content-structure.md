@@ -53,9 +53,9 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 
 | Export | What it holds |
 | --- | --- |
-| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `locale`, `yearsOfExperience: 6`, `stack` (technologies with the employers that used them, for the stack table; filled in phase 2; Nitro provisional), `socials` (GitHub, LinkedIn) |
+| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `company` (`Nitro Software`), `location` (`Porto, Portugal`), `locale`, `yearsOfExperience: 6`, `stack` (technologies with the employers that used them, for the stack table; filled in phase 2; Nitro provisional), `socials` (LinkedIn, GitHub, in the contact card's order) |
 | `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
-| `siteNav(blogUrl)` | Header links today: About, Experience, Work (`/#…`), Writing (→ blog), Contact. With Paper (step 4b): Experience (`/#experience`), Archive (`/archive`), Blog (→ blog), shared by both sites |
+| `siteNav(urls)` | Header links shared by both sites, as absolute URLs: Experience (`/#experience`), Archive (`/archive`), Blog (→ blog). Each has an `id` for `aria-current` |
 
 ## Content collections
 
@@ -103,7 +103,7 @@ One collection serves featured projects, the cards grid and the archive.
 | `github` | url | — | |
 | `external` | url | — | Live site |
 | `company` | string | — | Archive "Made at" |
-| `featured` | boolean | — | Appears in Work section; default `false` |
+| `featured` | boolean | — | Marks a project for a future home highlight; unused while the home has no Projects section; default `false` |
 | `order` | number | — | Order among featured |
 | `cover` | image | featured only | Screenshot, ≥ 1400px wide |
 | `coverAlt` | string | featured only | |
