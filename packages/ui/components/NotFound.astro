@@ -56,7 +56,7 @@ const { homeHref, resumeHref } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-10) var(--space-16);
-    padding-top: var(--space-20);
+    padding-block-start: var(--space-20);
   }
 
   .text {
@@ -79,7 +79,7 @@ const { homeHref, resumeHref } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-top: var(--space-10);
+    margin-block-start: var(--space-10);
   }
 
   .request {
@@ -112,7 +112,7 @@ const { homeHref, resumeHref } = Astro.props;
 
   @media (max-width: 768px) {
     .not-found {
-      padding-top: var(--page-top);
+      padding-block-start: var(--page-top);
     }
   }
 </style>

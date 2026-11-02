@@ -2,10 +2,10 @@
 // Shell of the temporary "new site in progress" page, in Paper: logo and
 // name, the page content, the contact card (without the résumé) and a
 // one-line footer. See docs/design-system/components.md#comingsoon.
-import { site } from "@marcelramos/config";
 import Brand from "@marcelramos/ui/components/Brand.astro";
 import BaseHead from "@marcelramos/ui/components/BaseHead.astro";
 import ContactCard from "@marcelramos/ui/components/ContactCard.astro";
+import Footer from "@marcelramos/ui/components/Footer.astro";
 import SkipLink from "@marcelramos/ui/components/SkipLink.astro";
 import "@marcelramos/ui/styles/global.css";
 
@@ -35,11 +35,7 @@ const { title, description } = Astro.props;
     <div class="container end">
       <ContactCard title="Write to me. I answer." />
     </div>
-    <footer class="container footer">
-      <p>
-        © {site.name} · Based in {site.location}
-      </p>
-    </footer>
+    <Footer />
   </body>
 </html>
 
@@ -53,26 +49,16 @@ const { title, description } = Astro.props;
   }
 
   .main {
-    padding-top: var(--space-20);
+    padding-block-start: var(--space-20);
   }
 
   .end {
-    margin-top: var(--footer-gap);
-  }
-
-  .footer {
-    padding-block: var(--space-6) var(--space-8);
-    color: var(--color-text-muted);
-    font-size: 15px;
-  }
-
-  .footer p {
-    margin: 0;
+    margin-block-start: var(--footer-gap);
   }
 
   @media (max-width: 768px) {
     .main {
-      padding-top: var(--page-top);
+      padding-block-start: var(--page-top);
     }
   }
 </style>

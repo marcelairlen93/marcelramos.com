@@ -99,7 +99,7 @@ h3 {
 
 /* A home section: the gap above it and its heading (typography.md#section-heading) */
 .section {
-  margin-top: var(--section-gap);
+  margin-block-start: var(--section-gap);
 }
 
 .section-heading {

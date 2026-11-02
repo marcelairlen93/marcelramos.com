@@ -1,31 +1,35 @@
 ---
-// Legal row under the ContactCard, shared by both sites. No design credit.
+// Legal row under the ContactCard, shared by both sites and the WIP page.
+// No design credit. Without `urls` (WIP) it shows only the legal line.
 // See docs/design-system/components.md#footer.
-import { site } from "@marcelramos/config";
+import { site, siteNav } from "@marcelramos/config";
 
 interface Props {
-  urls: { url: string; blogUrl: string };
+  urls?: { url: string; blogUrl: string };
 }
 
 const { urls } = Astro.props;
-const links = [
-  { label: "Archive", href: `${urls.url}/archive` },
-  { label: "Blog", href: urls.blogUrl },
-  { label: "RSS", href: `${urls.blogUrl}/rss.xml` },
-];
+const links = urls
+  ? [
+      ...siteNav(urls).filter((link) => link.id !== "experience"),
+      { label: "RSS", href: `${urls.blogUrl}/rss.xml` },
+    ]
+  : [];
 ---
 
 <footer class="container footer">
   <p>
     © {site.name} · Based in {site.location}
   </p>
-  <ul class="links">
-    {links.map((link) => (
-      <li>
-        <a href={link.href}>{link.label}</a>
-      </li>
-    ))}
-  </ul>
+  {links.length > 0 && (
+    <ul class="links">
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  )}
 </footer>
 
 <style>

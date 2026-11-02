@@ -115,3 +115,4 @@ Not blocking the mockups (placeholders are used):
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |
 | 64 | Hero tagline accent: should `hero.md` mark the accent half explicitly (a new field) instead of the code coloring the text after ", and "? | The code splits at the last ", and " (step 4b.1) |
 | 65 | `cta` in `content/site/hero.md` ("See my work") and `contact.md` ("Say hello") is unused since Paper; remove it in the vault, or use it for the hero button? | The hero button reads "Download résumé" from the spec |
+| 66 | Metric-adjusted fallback fonts (`size-adjust`, `ascent-override`, [typography.md](design-system/typography.md#loading)): when? | Not yet; the Latin body and display files are preloaded since step 4b.1. Planned with the launch polish |

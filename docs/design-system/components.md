@@ -110,6 +110,7 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 | Copied | — | Check icon + "Copied" in `accent` for 2s, label "Email address copied"; the status element announces "Copied" |
 
 - JS: `navigator.clipboard.writeText`. Without JS or without clipboard access the copy button is hidden and the mailto link remains.
+- Props: `size` (`default` 44px | `large` 52px).
 
 ## TextLink / BackLink
 - **TextLink:** `accent`, 1px underline, offset 4px. Hover `accent-hover` + 2px underline; pressed `accent-active`; focus ring with 4px radius. Optional trailing arrow icon ("Every project in the archive →", "Read the case study →"), then 44px tall as a standalone link.
@@ -195,9 +196,10 @@ The end of every page on both sites, above the Footer (replaces the Contact sect
 - `warm` card, `on-warm` text, `--radius-2xl` on home (`--radius-xl` elsewhere, `--radius-lg` on mobile), `44px 52px` padding.
 - Left: "Write to me. I answer." (`display-sm`, Display 700) and EmailCopy. Right: `nav aria-label="Elsewhere"` with `dark` Buttons LinkedIn, GitHub and Résumé (PDF, download icon). The 404 leaves out the résumé button because its own actions offer it.
 - Copy from `content/site/contact.md`.
+- Props: `title`, `variant` (`home` | `page`, for the radius), optional `resumeHref` (left out on the 404 and the WIP page).
 
 ## Footer
-Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)).
+Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)). The links come from `siteNav` plus RSS; without the `urls` prop (WIP page) only the legal line shows.
 
 ## NotFound
 Same header, ContactCard and Footer.
