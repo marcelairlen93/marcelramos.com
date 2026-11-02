@@ -19,6 +19,8 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | SkipLink | All pages | — |
 | SiteHeader + NavLink | All pages, both sites | — |
 | Logo | Header, favicon, OG images | — |
+| Brand | SiteHeader, WIP page | — |
+| NameRole | Hero, WIP page | — |
 | MobileMenu | Header ≤ 768 | ✔ |
 | Button (primary / secondary / dark pill) | Everywhere | — |
 | IconButton | Mobile menu toggle | — (toggle via MobileMenu) |
@@ -64,6 +66,12 @@ One header for **both sites** (decided 2026-11-02; replaces the blog-specific he
 | Focus-visible | Ring only, no fill |
 | Current (`aria-current="page"`) | `surface` fill, inset 1px `border`, `text-strong`. Archive on `/archive`, Blog on every blog page. No current item on the home page |
 
+## Brand
+The Logo and "Marcel Ramos" (Display 700, 18px, `text-strong`) as one home link, `aria-label="Marcel Ramos, home"`, 44px tall; the logo is 38px (34px ≤ 768). Prop: `href` (the portfolio home). Used by SiteHeader and the WIP page.
+
+## NameRole
+The hero's `hgroup`: the `h1` name and the role line "{role} at {company} · {location}" ([typography.md](typography.md#hero)), the location part in `text-muted`. Props: `id` (for `aria-labelledby`), optional `name` and `role` (the hero passes the values from `hero.md`); company and location come from `packages/config`. Used by the Hero and the WIP page.
+
 ## Logo
 SVG component, decorative inside the brand link (`aria-hidden`); the link carries the accessible name. Stroke `currentColor` (accent). See [logo-and-identity.md](logo-and-identity.md).
 
@@ -102,6 +110,7 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 | Copied | — | Check icon + "Copied" in `accent` for 2s, label "Email address copied"; the status element announces "Copied" |
 
 - JS: `navigator.clipboard.writeText`. Without JS or without clipboard access the copy button is hidden and the mailto link remains.
+- Props: `size` (`default` 44px | `large` 52px).
 
 ## TextLink / BackLink
 - **TextLink:** `accent`, 1px underline, offset 4px. Hover `accent-hover` + 2px underline; pressed `accent-active`; focus ring with 4px radius. Optional trailing arrow icon ("Every project in the archive →", "Read the case study →"), then 44px tall as a standalone link.
@@ -187,13 +196,15 @@ The end of every page on both sites, above the Footer (replaces the Contact sect
 - `warm` card, `on-warm` text, `--radius-2xl` on home (`--radius-xl` elsewhere, `--radius-lg` on mobile), `44px 52px` padding.
 - Left: "Write to me. I answer." (`display-sm`, Display 700) and EmailCopy. Right: `nav aria-label="Elsewhere"` with `dark` Buttons LinkedIn, GitHub and Résumé (PDF, download icon). The 404 leaves out the résumé button because its own actions offer it.
 - Copy from `content/site/contact.md`.
+- Props: `title`, `variant` (`home` | `page`, for the radius), optional `resumeHref` (left out on the 404 and the WIP page).
 
 ## Footer
-Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)).
+Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)). The links come from `siteNav` plus RSS; without the `urls` prop (WIP page) only the legal line shows.
 
 ## NotFound
 Same header, ContactCard and Footer.
-- Text column: `h1` "This page doesn't exist.", one sentence ("Maybe it moved, or the link has a typo. Start from the home page, or grab the résumé."), primary "Go home" + secondary "Download résumé" (both `large`), then a mono `text-muted` line "GET /requested/path · 404 Not Found" with the real path.
+- Text column: `h1` "This page doesn't exist.", one sentence ("Maybe it moved, or the link has a typo. Start from the home page, or grab the résumé."), primary "Go home" + secondary "Download résumé" (both `large`), then a mono `text-muted` line "GET /requested/path · 404 Not Found" with the real path (filled in by a small script; without JS the line shows only "404 Not Found").
+- Props: `homeHref`, optional `resumeHref`. The WIP site leaves the résumé out (the button and the "or grab the résumé" clause).
 - Beside it (above on mobile): the decorative `aria-hidden` "4", logo container outline in `accent`, "4" at the `404` size.
 - The blog's 404 is the same component with Blog as the current nav item.
 
@@ -201,4 +212,4 @@ Same header, ContactCard and Footer.
 Inline SVG components (no icon font), `currentColor`, 2px stroke, round caps and joins, `aria-hidden="true"` next to text; icon-only controls carry `aria-label`. Set: Arrow (right, left), Download, Copy, Check, Menu, Close, GitHub, LinkedIn, RSS. Source: Lucide (ISC) for UI icons, Simple Icons for brand marks, copied in as Astro components. One `Icon` component with `name` and `size`; other attributes such as `class` pass through to the `<svg>`.
 
 ## ComingSoon
-The temporary "new site in progress" page in `apps/wip` ([features.md](../features.md#temporary-in-progress-page--p0-first-deploy)). It still uses the previous direction (dark/light tokens, decoder, gradient field) and is restyled to Paper with the shared tokens, Logo, Button and EmailCopy when `packages/ui` moves to Paper: logo, name and role, one line, the "Write to me. I answer." card, GitHub and LinkedIn. It stays until the launch switch.
+The temporary "new site in progress" page in `apps/wip` ([features.md](../features.md#temporary-in-progress-page--p0-first-deploy)), in Paper since step 4b.1: Brand, NameRole, one display line ("A new site is taking shape here."), a short note, the ContactCard without the résumé button (the WIP Worker serves no PDF) and a footer with the location line. Its 404 is NotFound without the résumé button. It stays until the launch switch.

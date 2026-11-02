@@ -1,0 +1,118 @@
+---
+// 404 body for both sites: heading, one sentence, Go home and the résumé,
+// the requested path, and the decorative "4[logo]4". The path is filled in
+// by a script; without JS the line shows only the status.
+// See docs/design-system/components.md#notfound.
+import Button from "./Button.astro";
+
+interface Props {
+  homeHref: string;
+  // Left out on the WIP site, which has no résumé
+  resumeHref?: string;
+}
+
+const { homeHref, resumeHref } = Astro.props;
+---
+
+<section class="not-found" aria-labelledby="not-found-title">
+  <div class="text">
+    <h1 id="not-found-title">This page doesn't exist.</h1>
+    <p class="lead">
+      Maybe it moved, or the link has a typo. Start from the home page
+      {resumeHref ? ", or grab the résumé" : ""}.
+    </p>
+    <div class="actions">
+      <Button size="large" href={homeHref}>
+        Go home
+      </Button>
+      {resumeHref && (
+        <Button size="large" variant="secondary" href={resumeHref} icon="download">
+          Download résumé
+        </Button>
+      )}
+    </div>
+    <p class="request">
+      <span data-request-path></span>404 Not Found
+    </p>
+  </div>
+  <p class="mark" aria-hidden="true">
+    4
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M8 4H34L44 14V40A4 4 0 0 1 40 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z"></path>
+    </svg>
+    4
+  </p>
+</section>
+
+<script>
+  const target = document.querySelector("[data-request-path]");
+  if (target) target.textContent = `GET ${location.pathname} · `;
+</script>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-10) var(--space-16);
+    padding-block-start: var(--space-20);
+  }
+
+  .text {
+    flex: 999 1 480px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--font-size-display-md);
+    line-height: 1.04;
+  }
+
+  .lead {
+    max-width: var(--container-text);
+    margin: var(--space-6) 0 0;
+    font-size: var(--font-size-xl);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-10);
+  }
+
+  .request {
+    margin: var(--space-8) 0 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .mark {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.04em;
+    margin: 0;
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: var(--font-size-404);
+    font-weight: var(--font-weight-heavy);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .mark svg {
+    width: 0.62em;
+    height: 0.62em;
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 768px) {
+    .not-found {
+      padding-block-start: var(--page-top);
+    }
+  }
+</style>

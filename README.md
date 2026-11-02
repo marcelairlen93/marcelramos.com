@@ -31,7 +31,7 @@ Needs Node 24 (`nvm use 24`) and pnpm via Corepack (`corepack enable pnpm`).
 | `pnpm test:unit` | Node unit tests: content files against the schemas, helpers, vault sync against fixture vaults |
 | `LHCI_APP=site pnpm exec lhci autorun` | Lighthouse CI on one built app |
 | `pnpm content:sync` | Copy published notes from the Obsidian vault (`../knowledge-base`) into `content/` |
-| `pnpm --filter wip icons` | Regenerate the favicon.ico and PNG icons from the logo |
+| `pnpm --filter wip icons` | Regenerate the favicon.ico and PNG icons from the logo (copy them to `apps/site/public/` too) |
 
 Every change (features, docs, CI, tooling) branches from `development` and opens a PR into it, with its docs updated in the same PR; every PR gets CI and a preview, every push to `development` updates the stable `development` preview, and `development` reaches `main` (production) only when Marcel decides. History stays linear (rebase, then squash). See [docs/infrastructure.md](docs/infrastructure.md#git-workflow).
 

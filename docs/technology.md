@@ -11,7 +11,7 @@
 | Styling | Plain CSS: global tokens + Astro scoped `<style>` | See [Styling](#styling) |
 | Client JS | Vanilla TypeScript in Astro `<script>` tags | No UI framework, no islands needed |
 | Images | `astro:assets` (`<Image>`, `<Picture>`) | AVIF/WebP, responsive, build-time |
-| Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02; the code still loads Geist until `packages/ui` moves to Paper |
+| Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis) |
 | Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page |
 | SEO | `@astrojs/sitemap`, custom `<SEO>` head component, JSON-LD `Person` | |
 | RSS | `@astrojs/rss` | |
@@ -43,7 +43,7 @@ The blog lives at `blog.marcelramos.com` (decided 2026-10-28). Both sites are se
 
 | Concern | Approach |
 | --- | --- |
-| Shared UI | `packages/ui`: tokens, reset, global CSS, Header, Footer, Button, Icon, SocialLinks, ThemeToggle, Logo, HeroText, PostListItem, Tag, SEO head (today). With Paper it becomes SiteHeader, MobileMenu, Button, EmailCopy, ContactCard, Footer, TagChip, PostListItem, Icon, Logo and the SEO head ([components.md](design-system/components.md#inventory)). Imported as Astro components by both apps and the WIP page |
+| Shared UI | `packages/ui`: tokens, reset, global and prose CSS, SiteHeader, Brand, NameRole, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, Icon, Logo, SkipLink and the SEO head (BaseHead). MobileMenu and TagChip come with steps 4.4 and 5 ([components.md](design-system/components.md#inventory)). Imported as Astro components by both apps and the WIP page |
 | Shared content | Repo-level `content/`, filled from the Obsidian vault by `pnpm content:sync`. Schemas live once in `packages/content`; each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/posts`, …) |
 | Cross-site links | Built from `site.url` / `site.blogUrl` in `packages/config`, never hard-coded |
 | Theme | Light only since 2026-11-02, so there is no preference to share. The current theme cookie and toggle are removed when `packages/ui` moves to Paper |
@@ -80,7 +80,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/
 │   └── ui/
-│       ├── components/            # Paper target: BaseHead, SiteHeader, MobileMenu, SkipLink, Footer, ContactCard, Button, EmailCopy, Icon, Logo, PostListItem, TagChip
+│       ├── components/            # BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, Icon, Logo, PostListItem (MobileMenu, TagChip later)
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
@@ -89,13 +89,13 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   │   ├── src/
 │   │   │   ├── assets/            # me.webp (placeholder photo until phase 2)
 │   │   │   ├── components/
-│   │   │   │   ├── sections/      # Paper target: Hero, Impact, Experience (timeline), Stack, Writing
-│   │   │   │   └── ui/            # ArchiveTable, StackTable, TechList, ProjectLinks
+│   │   │   │   ├── sections/      # Hero, About, Experience, Writing (Impact and Stack come in step 4.2)
+│   │   │   │   └── ui/            # TechList (ArchiveTable, StackTable later)
 │   │   │   ├── content.config.ts
 │   │   │   ├── layouts/BaseLayout.astro
 │   │   │   ├── pages/             # index, archive, 404, og/[...route].ts
-│   │   │   ├── scripts/           # email-copy.ts (menu.ts lives in packages/ui)
-│   │   │   ├── utils/             # links.ts: blog post and project URLs
+│   │   │   ├── scripts/           # planned; EmailCopy's script lives in its component
+│   │   │   ├── utils/             # links.ts: blog post URLs
 │   │   ├── astro.config.mjs
 │   │   └── wrangler.jsonc         # Worker name, assets dir, custom domain
 │   └── blog/                      # blog.marcelramos.com
@@ -120,7 +120,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 
 ## Styling
 
-- `tokens.css` defines every token from [design-system/](design-system/README.md) on `:root`. Paper has one (light) theme, so there are no theme overrides. (Until the Paper restyle, the file still holds the old dark defaults and `[data-theme="light"]` overrides.)
+- `tokens.css` defines every token from [design-system/](design-system/README.md) on `:root`. Paper has one (light) theme, so there are no theme overrides.
 - Components use only tokens.
 - Markup, accessibility and reuse rules for components: [frontend-guidelines.md](frontend-guidelines.md).
 - Global styles: reset, body, `::selection`, scrollbar, `color-scheme: light`, `accent-color`, focus-visible ring, skip link, `.visually-hidden`.
@@ -135,14 +135,14 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 | `toc` (blog) | < 0.5 KB | Mark the current section in the post TOC |
 | `copy-code` (blog) | < 0.5 KB | Copy a code block |
 
-Paper has no theme script, loader, reveal, tabs, show-more or hero background (dropped 2026-11-02). The current code still ships the old scripts until the Paper restyle.
+Paper has no theme script, loader, reveal, tabs, show-more or hero background (dropped 2026-11-02). Since step 4b.1 the only client scripts are EmailCopy and the NotFound path line.
 
 ## Quality targets
 
 | Metric | Target |
 | --- | --- |
 | Lighthouse Performance / Accessibility / Best Practices / SEO | ≥ 95 / 100 / 100 / 100 (mobile) |
-| LCP (4G, mid-range phone) | < 1.8 s |
+| LCP (4G, mid-range phone) | ≤ 2.0 s (raised from 1.8 s on 2026-11-02 to keep Bricolage's optical sizes; the CSS is inlined to start the font downloads early) |
 | CLS | < 0.05 |
 | Total JS on home | < 5 KB gzipped |
 | Total home page weight | < 500 KB first load |

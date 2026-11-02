@@ -1,50 +1,153 @@
 ---
-// Home hero: text from content/site/hero.md over the flowing gradient field.
+// Home hero: name and role, the tagline with its accent half, the bio from
+// content/site/hero.md, the résumé and email, and the portrait.
 // See docs/design-system/components.md#hero.
 import { site } from "@marcelramos/config";
+import EmailCopy from "@marcelramos/ui/components/EmailCopy.astro";
 import Button from "@marcelramos/ui/components/Button.astro";
-import HeroField from "@marcelramos/ui/components/HeroField.astro";
-import HeroText from "@marcelramos/ui/components/HeroText.astro";
+import NameRole from "@marcelramos/ui/components/NameRole.astro";
+import { Picture } from "astro:assets";
 import { getEntry, render } from "astro:content";
+import photo from "../../assets/me.webp";
 
 const hero = await getEntry("site", "hero");
 if (!hero) throw new Error("content/site/hero.md is missing");
 const { Content } = await render(hero);
-const { overline = site.role, name = site.name, tagline = "", cta = "See my work" } = hero.data;
+const { overline = site.role, name = site.name, tagline = "" } = hero.data;
+
+// The part after ", and " is the page's one accent phrase (colors.md#usage-rules)
+const split = tagline.lastIndexOf(", and ");
+const [lead, accent] =
+  split === -1 ? [tagline, ""] : [tagline.slice(0, split + 6), tagline.slice(split + 6)];
 ---
 
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <HeroField />
-  <div class="text">
-    <HeroText id="hero-title" overline={overline} name={name} tagline={tagline}>
-      <Content />
-      <Button slot="actions" variant="big" href="#work">
-        {cta}
-      </Button>
-    </HeroText>
+<section class="hero" aria-labelledby="hero-title">
+  <NameRole class="id" id="hero-title" name={name} role={overline} />
+  <p class="tagline">
+    {lead}
+    {accent && <span class="accent">{accent}</span>}
+  </p>
+  <div class="bio">
+    <Content />
   </div>
+  <div class="actions">
+    <Button size="large" href={site.resume} icon="download">
+      Download résumé
+    </Button>
+    <EmailCopy size="large" />
+  </div>
+  <figure class="portrait">
+    <Picture
+      src={photo}
+      alt={`${site.name} smiling at the camera`}
+      formats={["avif", "webp"]}
+      widths={[192, 340, 680]}
+      sizes="(max-width: 768px) 96px, 340px"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </figure>
 </section>
 
 <style>
   .hero {
-    position: relative;
-    isolation: isolate;
-    min-height: calc(100svh - var(--nav-height));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    grid-template-areas:
+      "id portrait"
+      "tagline portrait"
+      "bio portrait"
+      "actions portrait";
+    align-content: start;
+    column-gap: var(--space-16);
+    padding-block: var(--space-20) var(--space-24);
+  }
+
+  .hero :global(.id) {
+    grid-area: id;
+  }
+
+  .tagline {
+    grid-area: tagline;
+    margin: var(--space-8) 0 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-display-lg);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-display);
+    line-height: 1.04;
+    color: var(--color-text-strong);
+    text-wrap: balance;
+  }
+
+  .accent {
+    color: var(--color-accent);
+  }
+
+  .bio {
+    grid-area: bio;
+    max-width: var(--container-text);
+    margin-block-start: var(--space-6);
+    font-size: var(--font-size-xl);
+  }
+
+  .bio :global(p) {
+    margin: 0;
+  }
+
+  .actions {
+    grid-area: actions;
     display: flex;
-    align-items: center;
-    padding-block: var(--space-10);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-10);
   }
 
-  /* Above the field (a positioned sibling) */
-  .text {
-    position: relative;
-    max-width: 860px;
+  .portrait {
+    grid-area: portrait;
+    align-self: center;
+    margin: 0;
   }
 
-  @media (max-height: 700px) and (min-width: 700px) {
+  .portrait :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-signature);
+  }
+
+  @media (max-width: 768px) {
     .hero {
-      min-height: auto;
-      padding-block: var(--space-25);
+      grid-template-columns: 96px minmax(0, 1fr);
+      grid-template-areas:
+        "portrait id"
+        "tagline tagline"
+        "bio bio"
+        "actions actions";
+      column-gap: var(--space-4);
+      padding-block: var(--page-top) var(--space-16);
+    }
+
+    .hero :global(.id) {
+      align-self: center;
+    }
+
+    .tagline {
+      margin-block-start: var(--space-6);
+    }
+
+    .bio {
+      font-size: var(--font-size-lg);
+    }
+
+    .portrait :global(img) {
+      border-radius: 20px 20px 20px 46px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .actions {
+      flex-direction: column;
+      align-items: stretch;
     }
   }
 </style>

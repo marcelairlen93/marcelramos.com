@@ -1,28 +1,28 @@
 ---
-// First focusable element; jumps past the header to <main id="content">.
+// First focusable element; jumps past the header to <main id="main">.
+// See docs/design-system/components.md#skiplink.
 ---
 
-<a class="skip-link mono" href="#content">
+<a class="skip-link" href="#main">
   Skip to content
 </a>
 
 <style>
   .skip-link {
     position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 100;
-    padding: 0.75rem 1rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-accent);
-    color: var(--color-bg);
-    font-size: var(--font-size-xs);
-    transform: translateY(-120%);
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    z-index: var(--z-skip-link);
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    translate: 0 calc(-100% - var(--space-6));
   }
 
   .skip-link:focus-visible {
-    top: 12px;
-    left: 12px;
-    transform: none;
+    translate: none;
   }
 </style>

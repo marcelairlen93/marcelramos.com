@@ -1,14 +1,14 @@
 // Generates the raster icons in public/ from the logo (concept A):
 // favicon.ico (32×32), apple-touch-icon.png (180×180) and the manifest icons
-// (192×192, 512×512): the amber mark on the dark background, with padding.
+// (192×192, 512×512): the amber mark on the Paper background, with padding.
 // Run with `pnpm --filter wip icons` after changing the logo.
 import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const BG = "#111111";
-const ACCENT = "#FFB547";
+const BG = "#F2F2F2";
+const ACCENT = "#9A4507";
 const LOGO_PATHS =
-  '<path d="M8 4H34L44 14V40a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z"/><path d="M15 33V15l9 11 9-11v18"/>';
+  '<path d="M8 4H34L44 14V40A4 4 0 0 1 40 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z"/><path d="M16 33V16L24 27L32 16V33"/>';
 
 // `padding` is the share of the icon left empty around the logo
 function iconSvg(size, padding, strokeWidth) {

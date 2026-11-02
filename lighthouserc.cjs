@@ -15,7 +15,7 @@ module.exports = {
         "categories:best-practices": ["error", { minScore: 1 }],
         "categories:seo": ["error", { minScore: 1 }],
         "cumulative-layout-shift": ["error", { maxNumericValue: 0.05 }],
-        "largest-contentful-paint": ["error", { maxNumericValue: 1800 }],
+        "largest-contentful-paint": ["error", { maxNumericValue: 2000 }],
       },
     },
     upload: {

@@ -1,12 +1,13 @@
 ---
-// Writing: the latest three posts, linking to the blog subdomain.
+// Writing: the latest three posts, linking to the blog subdomain. The Paper
+// teaser (one line until the first post ships) comes with step 4.2.
+// See docs/design-system/components.md#writingteaser.
 import { siteUrls } from "@marcelramos/config";
 import { byDateDesc, isVisible } from "@marcelramos/content";
-import Button from "@marcelramos/ui/components/Button.astro";
+import Icon from "@marcelramos/ui/components/Icon.astro";
 import PostListItem from "@marcelramos/ui/components/PostListItem.astro";
 import { getCollection } from "astro:content";
 import { postUrl } from "../../utils/links";
-import SectionHeading from "../ui/SectionHeading.astro";
 
 const { blogUrl } = siteUrls(import.meta.env.DEV);
 const posts = (await getCollection("posts", (post) => isVisible(post, import.meta.env.DEV)))
@@ -14,8 +15,10 @@ const posts = (await getCollection("posts", (post) => isVisible(post, import.met
   .slice(0, 3);
 ---
 
-<section class="section writing" aria-labelledby="writing">
-  <SectionHeading id="writing" title="Writing" />
+<section class="section" aria-labelledby="writing">
+  <h2 class="section-heading" id="writing">
+    Writing
+  </h2>
   <ul class="posts">
     {posts.map((post) => (
       <li>
@@ -24,26 +27,33 @@ const posts = (await getCollection("posts", (post) => isVisible(post, import.met
           title={post.data.title}
           description={post.data.description}
           date={post.data.pubDate}
-          tags={post.data.tags.map((tag) => ({ name: tag, href: `${blogUrl}/tags/${tag}/` }))}
+          tags={post.data.tags}
         />
       </li>
     ))}
   </ul>
-  <Button class="all-posts" href={`${blogUrl}/`}>
-    View all posts
-  </Button>
+  <a class="text-link all-posts" href={`${blogUrl}/`}>
+    Every post on the blog <Icon name="arrow" size={18} />
+  </a>
 </section>
 
 <style>
   .posts {
-    display: grid;
-    gap: var(--space-10);
     margin: 0;
     padding: 0;
     list-style: none;
+    border-bottom: var(--border-width) solid var(--color-border);
   }
 
-  .writing :global(.all-posts) {
-    margin-top: var(--space-12);
+  .posts li {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .all-posts {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    margin-block-start: var(--space-6);
   }
 </style>

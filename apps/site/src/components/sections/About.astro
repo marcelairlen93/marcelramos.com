@@ -1,143 +1,29 @@
 ---
-// About: text from content/site/about.md, the years-of-experience stat and
-// the photo (duotone until hovered). See docs/design-system/components.md#about--photo.
-import { site } from "@marcelramos/config";
-import { Picture } from "astro:assets";
+// "How I got here": the paragraphs of content/site/about.md. The pull quote
+// and two-column layout of the Paper AboutSection come with step 4.2; the
+// portrait moved to the hero. See docs/design-system/components.md#aboutsection.
 import { getEntry, render } from "astro:content";
-import photo from "../../assets/me.webp";
-import SectionHeading from "../ui/SectionHeading.astro";
 
 const about = await getEntry("site", "about");
 if (!about) throw new Error("content/site/about.md is missing");
 const { Content } = await render(about);
 ---
 
-<section class="section about" aria-labelledby="about">
-  <SectionHeading id="about" title="About" />
-  <div class="grid">
-    <div class="text">
-      <Content />
-      <dl class="stat">
-        <dt class="mono">years of experience</dt>
-        <dd>{site.yearsOfExperience}+</dd>
-      </dl>
-    </div>
-    <figure class="photo">
-      <Picture
-        src={photo}
-        alt={`Portrait of ${site.name}`}
-        formats={["avif", "webp"]}
-        widths={[300, 600]}
-        sizes="300px"
-      />
-    </figure>
+<section class="section" aria-labelledby="about">
+  <h2 class="section-heading" id="about">
+    How I got here
+  </h2>
+  <div class="text">
+    <Content />
   </div>
 </section>
 
 <style>
-  .about {
-    max-width: var(--container-about);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 50px;
+  .text {
+    max-width: 680px;
   }
 
   .text :global(p) {
     margin: 0 0 var(--space-4);
-  }
-
-  /* Label under the number: column-reverse keeps dt before dd in the markup */
-  .stat {
-    display: flex;
-    flex-direction: column-reverse;
-    margin: var(--space-8) 0 0;
-  }
-
-  .stat dd {
-    margin: 0;
-    font-size: var(--font-size-display-lg);
-    font-weight: 300;
-    line-height: 1;
-    color: var(--color-text-max);
-  }
-
-  .stat dt {
-    margin-top: var(--space-2);
-    font-size: var(--font-size-xs);
-    color: var(--color-accent);
-  }
-
-  /* Duotone: grayscale photo multiplied over the accent, with an offset frame */
-  .photo {
-    position: relative;
-    isolation: isolate;
-    align-self: start;
-    max-width: 300px;
-    margin: 0;
-    border-radius: var(--radius-sm);
-    background: var(--color-accent);
-  }
-
-  .photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: 2px solid var(--color-accent);
-    border-radius: var(--radius-sm);
-    transform: translate(14px, 14px);
-    transition: transform var(--duration-base) var(--ease-standard);
-  }
-
-  .photo :global(picture) {
-    display: block;
-  }
-
-  .photo :global(img) {
-    border-radius: var(--radius-sm);
-    filter: grayscale(100%) contrast(1);
-    mix-blend-mode: multiply;
-    transition:
-      filter var(--duration-base) var(--ease-standard),
-      transform var(--duration-base) var(--ease-standard);
-  }
-
-  .photo:hover :global(img) {
-    filter: none;
-    mix-blend-mode: normal;
-    transform: translateY(-4px);
-  }
-
-  .photo:hover::after {
-    transform: translate(22px, 22px);
-  }
-
-  @media (max-width: 768px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-
-    .photo {
-      margin: var(--space-12) auto 0;
-      width: 70%;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .photo::after,
-    .photo :global(img) {
-      transition: none;
-    }
-
-    .photo:hover :global(img) {
-      transform: none;
-    }
-
-    .photo:hover::after {
-      transform: translate(14px, 14px);
-    }
   }
 </style>

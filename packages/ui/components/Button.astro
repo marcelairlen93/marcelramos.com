@@ -1,84 +1,102 @@
 ---
-// Outlined accent button; an <a> with `href`, otherwise a <button>.
-// See docs/design-system/components.md#button.
+// Pill button; an <a> with `href`, otherwise a <button>. External links open
+// in the same tab. See docs/design-system/components.md#button.
 import type { HTMLAttributes } from "astro/types";
+import Icon, { type IconName } from "./Icon.astro";
 
 type Props = (HTMLAttributes<"a"> | HTMLAttributes<"button">) & {
-  variant?: "small" | "default" | "big";
+  variant?: "primary" | "secondary" | "dark";
+  size?: "default" | "large";
+  icon?: IconName;
   href?: string;
-  external?: boolean;
 };
 
-const { variant = "default", href, external = false, class: className, ...attrs } = Astro.props;
-const classes = ["button", "mono", `button-${variant}`, className];
+const {
+  variant = "primary",
+  size = "default",
+  icon,
+  href,
+  class: className,
+  ...attrs
+} = Astro.props;
+const classes = ["button", variant, size, className];
 ---
 
 {href ? (
-  <a
-    class:list={classes}
-    href={href}
-    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    {...(attrs as HTMLAttributes<"a">)}
-  >
+  <a class:list={classes} href={href} {...(attrs as HTMLAttributes<"a">)}>
+    {icon && <Icon name={icon} size={18} />}
     <slot />
-    {external && <span class="visually-hidden"> (opens in new tab)</span>}
   </a>
 ) : (
   <button class:list={classes} type="button" {...(attrs as HTMLAttributes<"button">)}>
+    {icon && <Icon name={icon} size={18} />}
     <slot />
   </button>
 )}
 
 <style>
   .button {
-    display: inline-block;
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--color-accent);
-    font-size: var(--font-size-xs);
-    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0 22px;
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-md);
+    line-height: 1.2;
+    white-space: nowrap;
     cursor: pointer;
-    transition:
-      transform var(--duration-base) var(--ease-standard),
-      box-shadow var(--duration-base) var(--ease-standard);
+    transition: var(--transition-colors);
   }
 
-  .button-small {
-    padding: 0.75rem 1rem;
+  .large {
+    min-height: 52px;
   }
 
-  .button-default,
-  .button-big {
-    padding: 1.25rem 1.75rem;
+  .primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: var(--font-weight-semibold);
   }
 
-  .button-big {
-    font-size: var(--font-size-sm);
+  .primary:hover {
+    background: var(--color-accent-hover);
   }
 
-  .button:hover,
-  .button:focus-visible {
-    transform: translate(-4px, -4px);
-    box-shadow: 4px 4px 0 0 var(--color-accent);
+  .primary:active {
+    background: var(--color-accent-active);
   }
 
-  .button-small:hover,
-  .button-small:focus-visible {
-    transform: translate(-4px, -4px);
-    box-shadow: 3px 3px 0 0 var(--color-accent);
+  .secondary {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-medium);
   }
 
-  /* Hover lifts become shadow and color changes only (motion.md) */
-  @media (prefers-reduced-motion: reduce) {
-    .button {
-      transition: none;
-    }
+  .secondary:hover {
+    border-color: var(--color-border-strong);
+  }
 
-    .button:hover,
-    .button:focus-visible {
-      transform: none;
-      background: var(--color-accent-tint);
-    }
+  .secondary:active {
+    background: var(--color-surface-hover);
+  }
+
+  .dark {
+    background: var(--color-on-warm);
+    color: var(--color-warm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .dark:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .dark:active {
+    background: var(--color-warm-text);
+    color: var(--color-on-accent);
   }
 </style>

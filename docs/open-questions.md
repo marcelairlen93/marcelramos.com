@@ -100,6 +100,7 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | 61 | FITec on the site | **Yes:** a timeline row (2018–2019, Web Development Intern, remote control of MRI rooms for General Electric) and an archive row (AngularJS · Java EE · Spring Boot · MySQL). Full name FITec (Fundação para Inovações Tecnológicas); the LinkedIn title stays |
 | 62 | Winner Sports on the site | **Yes:** a timeline row (2020–2021, freelance) and an archive row, as on the résumé |
 | 63 | bolttech and Radix dates and places | **bolttech from Jun 2022** (Adentis from Mar 2022, with an energy-sector client first); **Radix: remote from Recife** |
+| 67 | LCP budget vs. Bricolage's optical sizes | **Keep the optical sizes; budget raised to 2.0 s** (Marcel, 2026-11-02). The 77 KB `opsz` file put the hero tagline at ~1.96 s; inlining the CSS brings it to ~1.8 s. The 41 KB weight-only file (1.65 s) was rejected because it loosens the headlines |
 
 ## Still open
 
@@ -113,3 +114,6 @@ Not blocking the mockups (placeholders are used):
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 | 58b | Confirm the Nitro stack (React and Angular for now) | React · Angular |
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |
+| 64 | Hero tagline accent: should `hero.md` mark the accent half explicitly (a new field) instead of the code coloring the text after ", and "? | The code splits at the last ", and " (step 4b.1) |
+| 65 | `cta` in `content/site/hero.md` ("See my work") and `contact.md` ("Say hello") is unused since Paper; remove it in the vault, or use it for the hero button? | The hero button reads "Download résumé" from the spec |
+| 66 | Metric-adjusted fallback fonts (`size-adjust`, `ascent-override`, [typography.md](design-system/typography.md#loading)): when? | Not yet; the Latin body and display files are preloaded since step 4b.1. Planned with the launch polish |

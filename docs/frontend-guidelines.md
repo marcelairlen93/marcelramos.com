@@ -33,14 +33,14 @@ Rules:
 <!-- Don't -->
 <div class="hero">
   <div class="actions">
-    <span class="button" onclick="…">Say hello</span>
+    <span class="button" onclick="…">Download résumé</span>
   </div>
 </div>
 
 <!-- Do -->
 <section class="hero" aria-labelledby="hero-title">
   <h1 id="hero-title">{site.name}</h1>
-  <Button variant="big" href={`mailto:${site.email}`}>Say hello</Button>
+  <Button size="large" href={site.resume} icon="download">Download résumé</Button>
 </section>
 ```
 
@@ -82,7 +82,7 @@ Checked by: ESLint `jsx-a11y` rules, Playwright + axe (0 violations), Lighthouse
 
 - **HTML and CSS first, JS last.** Add a script only for behavior CSS and native elements can't do, and stay inside the [JS budget](technology.md#client-scripts).
 - **Small components with typed `Props`.** No speculative props or options nobody uses yet; no abstraction around a single use when nothing is shared.
-- **Plain names** for components, props and classes (`ProjectCard`, `variant`, `.title`).
+- **Plain names** for components, props and classes (`ContactCard`, `variant`, `.title`).
 - **Tokens only:** no raw hex values, and no ad-hoc sizes when a spacing, size or radius token exists. Use logical properties (`margin-block`, `padding-inline`) and `gap` for spacing between siblings, never empty spacer elements.
 - **No dead code:** no commented-out blocks, unused props, styles or exports.
 - **Comments explain why**, in the style of the existing files (a short header saying what the component is, plus notes on anything non-obvious).
