@@ -97,6 +97,9 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | 57 | bolttech job title | **Senior Full Stack Developer** (Marcel, 2026-11-02) |
 | 58 | Nitro stack | **React and Angular**, provisional until Marcel confirms |
 | 59 | Where the About copy goes | **A "How I got here" section on home**, between Impact and Experience: the pull quote "Knowledge that isn't shared has no value." with a mentoring caption, the four paragraphs of `about.md`, and an "Outside work" line. The repeated quote was removed from the last paragraph. Drawn as "Home, with About (option 1)" on Round 5 |
+| 61 | FITec on the site | **Yes:** a timeline row (2018–2019, Web Development Intern, remote control of MRI rooms for General Electric) and an archive row (AngularJS · Java EE · Spring Boot · MySQL). Full name FITec (Fundação para Inovações Tecnológicas); the LinkedIn title stays |
+| 62 | Winner Sports on the site | **Yes:** a timeline row (2020–2021, freelance) and an archive row, as on the résumé |
+| 63 | bolttech and Radix dates and places | **bolttech from Jun 2022** (Adentis from Mar 2022, with an energy-sector client first); **Radix: remote from Recife** |
 
 ## Still open
 
