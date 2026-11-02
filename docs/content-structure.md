@@ -181,7 +181,7 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 | Email | **`hello@marcelramos.com`** ✔ |
 | GitHub + LinkedIn URLs | Needed (profiles chosen) |
 | Years of experience | **6+** ✔ (full-time since Jul 2020) |
-| Location | **"Based in Porto, Portugal."** ✔ No mention of Canada, relocation or sponsorship (2026-11-02) |
+| Location | **"Based in Porto, Portugal."** ✔ No job-search, relocation or sponsorship messaging (2026-11-02) |
 | Tech stack list for the Stacks marquee (10–20 items) | Needed |
 | 1–3 initial blog posts (or launch with the section hidden until the first post) | Needed |
 

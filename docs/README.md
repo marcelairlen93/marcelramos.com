@@ -57,7 +57,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Logo | **Concept A**: M in a rounded square with one cut corner (chosen 2026-10-30 from concepts A–D on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb)) |
 | Hero | Overline "Frontend Engineer", name with **decoder** reveal, tagline, bio, **"See my work"**; **flowing gradient field** behind, pointer-reactive; weight (CSS L1 vs 2D shader L2) chosen by Marcel from side-by-side prototypes on a preview |
 | About | Real duotone photo, **"8+ years of experience"** stat, animated Stacks marquee; no bento, no WakaTime, no illustrated avatar |
-| Copy | Name **Marcel Ramos**; own short section headings; **no mention of Canada, relocation or sponsorship** on the sites (2026-11-02, replaces "looking for opportunities in Canada") |
+| Copy | Name **Marcel Ramos**; own short section headings; **no job-search, relocation or sponsorship messaging** on the sites (2026-11-02) |
 | Socials | GitHub, LinkedIn |
 | Featured projects | Hamish-style numbered blocks (`01`, `02`…) with static device-frame previews |
 | Header / nav | Top bar (not a side nav); **lean links without `01.`–`05.` numbers** (decided 2026-10-29). Section headings keep their numbers |

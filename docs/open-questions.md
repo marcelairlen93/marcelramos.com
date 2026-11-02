@@ -19,7 +19,7 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | 22 | Coding hours | **No WakaTime.** Show **"8+ years of experience"** instead |
 | 5 | Display name | **Marcel Ramos** |
 | 4 | Microcopy | **Our own, short headings** (About, Experience, Selected work, Writing, Contact) |
-| 11 | Availability | **Looking for opportunities in Canada** |
+| 11 | Availability | Superseded by 11b (2026-11-02) |
 | 7 | Socials | **GitHub, LinkedIn** |
 
 ## Answered on 2026-10-29
@@ -74,7 +74,7 @@ Recorded in [PRODUCT.md](../PRODUCT.md). Facts come from the vault's `10 Career/
 | --- | --- | --- |
 | 9b | Photo | **Yes**: a square 1200×1200 portrait in the vault (`Attachments/marcel-ramos-portrait.jpg`) |
 | 10 | Name the employers? | **Yes**: Nitro Software (current) and all past employers |
-| 11b | Location and work type | "Based in **Porto, Portugal**." Canada, relocation and sponsorship are **not** mentioned on the site while Marcel starts at Nitro Software (revised the same day; replaces the 2026-10-31 relocation line). Hybrid or remote preferred |
+| 11b | Location and work type | "Based in **Porto, Portugal**." No job-search, relocation or sponsorship messaging on the sites (revised 2026-11-02). Hybrid or remote preferred |
 | 22b | Years of experience | **6+ years** of professional experience (full-time since Jul 2020), replacing "8+". `site.yearsOfExperience` set to 6 (2026-11-02) |
 | 47 | Visual direction | **Redesign**: after the 2026-10-31 critique of the design canvas, the visual direction (Chiang/Hamish-derived structure, Graphite & Amber, Geist) is reopened. The current `docs/design-system/` stays until the redesign replaces it |
 | 48 | Which redesign direction? | **"Paper"**, version 2 of round 2 on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD): light Graphite & Amber, A's structure with B's cleanliness. Blue palettes (round 1) and the disruptive concepts (code review, journey, command palette) were not chosen |
