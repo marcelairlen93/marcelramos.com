@@ -14,7 +14,7 @@ Why these: Bricolage's optical sizes give the big headlines and numerals charact
 
 ### Loading
 - Self-hosted with Fontsource (`@fontsource-variable/bricolage-grotesque`, `@fontsource-variable/hanken-grotesk`, `@fontsource-variable/jetbrains-mono`). No Google Fonts request; the canvas mockups load Google Fonts only for convenience.
-- Subset to Latin (with Latin Extended for "é" in "Résumé"); `font-display: swap`.
+- Subset to Latin and Latin Extended; `font-display: swap`. `packages/ui/styles/fonts.css` declares only those faces, generated from the Fontsource packages' own rules (their default CSS also declares Cyrillic, Greek and Vietnamese, which made the inlined CSS 4.5 KB gzipped). Regenerate it when a package renames its files.
 - Preload Hanken Grotesk (body) and Bricolage Grotesque (hero). Mono loads normally.
 - Metric-adjusted fallbacks (`size-adjust`, `ascent-override`) to limit layout shift.
 
