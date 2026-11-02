@@ -11,7 +11,7 @@
 | Styling | Plain CSS: global tokens + Astro scoped `<style>` | See [Styling](#styling) |
 | Client JS | Vanilla TypeScript in Astro `<script>` tags | No UI framework, no islands needed |
 | Images | `astro:assets` (`<Image>`, `<Picture>`) | AVIF/WebP, responsive, build-time |
-| Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis) |
+| Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis). Since step 4.2 through `packages/ui/styles/fonts.css`: the packages' Latin and Latin Extended `@font-face` rules only, which keeps the inlined CSS (and the home HTML) inside the first network round trip |
 | Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page |
 | SEO | `@astrojs/sitemap`, custom `<SEO>` head component, JSON-LD `Person` | |
 | RSS | `@astrojs/rss` | |

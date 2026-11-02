@@ -1,7 +1,5 @@
 /* Entry stylesheet for both sites: fonts, tokens, reset and base styles. */
-@import "@fontsource-variable/bricolage-grotesque/opsz.css";
-@import "@fontsource-variable/hanken-grotesk";
-@import "@fontsource-variable/jetbrains-mono";
+@import "./fonts.css";
 @import "./tokens.css";
 @import "./reset.css";
 
