@@ -1,8 +1,8 @@
 ---
 overline: Senior Frontend Engineer
 name: Marcel Ramos
-tagline: Placeholder tagline about building interfaces.
+tagline: Building products with impact, and lifting the people around me.
 cta: See my work
 ---
 
-Placeholder bio: Senior Frontend Engineer with 6+ years of experience, based in Porto, Portugal.
+I'm Marcel, a Senior Frontend Engineer with 6+ years building web products, from startups to the BMW Group. Based in Porto, Portugal, and currently at Nitro Software.
