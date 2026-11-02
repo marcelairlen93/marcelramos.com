@@ -30,6 +30,7 @@ jobs:
             refactor
             test
             perf
+            content
 
       - name: Write job summary
         if: always()
@@ -51,7 +52,7 @@ jobs:
               echo
               [[ -n "$ERROR" ]] && printf '%s\n\n' "$ERROR"
               echo "Use \`<type>(<optional scope>): <description>\`, for example \`feat(blog): add RSS feed\`."
-              echo "Allowed types: \`feat\`, \`fix\`, \`docs\`, \`chore\`, \`ci\`, \`refactor\`, \`test\`, \`perf\`."
+              echo "Allowed types: \`feat\`, \`fix\`, \`docs\`, \`chore\`, \`ci\`, \`refactor\`, \`test\`, \`perf\`, \`content\`."
               echo
               echo "Edit the PR title; this check runs again automatically."
             fi
