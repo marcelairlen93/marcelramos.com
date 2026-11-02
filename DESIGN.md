@@ -14,6 +14,6 @@ The design system for marcelramos.com and blog.marcelramos.com is documented in 
 | Tokens (code) | [packages/ui/styles/tokens.css](packages/ui/styles/tokens.css) |
 | Rules for UI code | [docs/frontend-guidelines.md](docs/frontend-guidelines.md) |
 
-Mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
+Mockups of the original direction are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb). The redesign ("Paper", chosen 2026-11-02) is on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), page "Round 3 · Paper". Until the specs above are rewritten from it, [PRODUCT.md](PRODUCT.md#brand-commitments) summarizes the new direction.
 
 When the design changes, update the files above, not this one.

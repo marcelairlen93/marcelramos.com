@@ -57,7 +57,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Logo | **Concept A**: M in a rounded square with one cut corner (chosen 2026-10-30 from concepts A–D on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb)) |
 | Hero | Overline "Frontend Engineer", name with **decoder** reveal, tagline, bio, **"See my work"**; **flowing gradient field** behind, pointer-reactive; weight (CSS L1 vs 2D shader L2) chosen by Marcel from side-by-side prototypes on a preview |
 | About | Real duotone photo, **"8+ years of experience"** stat, animated Stacks marquee; no bento, no WakaTime, no illustrated avatar |
-| Copy | Name **Marcel Ramos**; own short section headings; **looking for opportunities in Canada** |
+| Copy | Name **Marcel Ramos**; own short section headings; **no mention of Canada, relocation or sponsorship** on the sites (2026-11-02, replaces "looking for opportunities in Canada") |
 | Socials | GitHub, LinkedIn |
 | Featured projects | Hamish-style numbered blocks (`01`, `02`…) with static device-frame previews |
 | Header / nav | Top bar (not a side nav); **lean links without `01.`–`05.` numbers** (decided 2026-10-29). Section headings keep their numbers |
@@ -76,8 +76,8 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Docs | **Mandatory in every change**: each PR updates the docs it makes outdated, enforced by Claude Code's docs guard hook and `docs-sync` skill (2026-10-30) |
 | Tooling | **Node 24 LTS**, plain pnpm (no Turborepo), **Lefthook** pre-commit, **Renovate**, Lighthouse CI on built output (2026-10-29) |
 | Claude Code | **Project config in the repo**: Astro docs MCP, hooks that ask before editing `content/` or the lockfile and run Prettier after edits, `/content-pr` and `/new-component` skills, a `design-system-reviewer` agent; `DESIGN.md` points design tools at `docs/design-system/` ([details](infrastructure.md#claude-code), 2026-10-31); `PRODUCT.md` holds the product record (2026-11-02) |
-| Product record | **[PRODUCT.md](../PRODUCT.md)**: both audiences (recruiters and hiring managers) equally, positioning, "6+ years", location line (Porto, relocating to Canada, needs sponsorship), evidence on hand (2026-11-02) |
-| Redesign | **Visual direction reopened** after the 2026-10-31 critique of the design canvas; the current design system stays until replaced ([open questions](open-questions.md#answered-on-2026-11-02), 2026-11-02) |
+| Product record | **[PRODUCT.md](../PRODUCT.md)**: both audiences (recruiters and hiring managers) equally, positioning, "6+ years", location line ("Based in Porto, Portugal"), evidence on hand (2026-11-02) |
+| Redesign | **"Paper"** chosen on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD): light Graphite & Amber, logo Concept A kept. The current design system stays until it is rewritten from Paper ([open questions](open-questions.md#answered-on-2026-11-02), 2026-11-02) |
 | Analytics | **Cloudflare Web Analytics** (2026-10-29) |
 | License | **MIT for code**, content all rights reserved (2026-10-29) |
 | Styling | **Plain CSS with tokens** and Astro scoped styles; no Tailwind (2026-10-30) |
