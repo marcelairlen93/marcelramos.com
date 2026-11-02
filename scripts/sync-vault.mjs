@@ -220,6 +220,13 @@ for (const { file, note, published, collection, slug } of new Set(notes.values()
     else errors.push(`${source}: caseStudy [[${caseStudy[1]}]] is not a published post`);
   }
 
+  // Jobs are frontmatter only: the site shows no job body, and the vault's job
+  // notes hold private detail that must not reach the public repo.
+  if (collection === "jobs") {
+    outputs.set(target, { data: frontmatter, body: "", images, source });
+    continue;
+  }
+
   let body = mapProse(note.body, (text, index) => {
     const where = `${source}:${note.bodyLine + index}`;
     return text
