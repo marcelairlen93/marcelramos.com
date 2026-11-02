@@ -30,6 +30,7 @@ Why these: Bricolage's optical sizes give the big headlines and numerals charact
 | `--font-size-prose` | 19px | Text | **Blog post body** |
 | `--font-size-xl` | 20px | Text | Lead paragraphs, hero bio, hero role line |
 | `--font-size-2xl` | 22px | Text / Display | Post description, timeline lead role, author name |
+| `--font-size-3xl` | 24px | Display 600 | Impact units ("min") |
 | `--font-size-name` | `clamp(24px, 3vw, 30px)` | Display 700 | Hero name (`h1`) |
 | `--font-size-heading-sm` | `clamp(24px, 3vw, 28px)` | Display 700 | Post list titles, prose `h2` (32px in posts) |
 | `--font-size-heading` | `clamp(32px, 4vw, 48px)` | Display 700 | Section headings ("Where I've been") |
@@ -37,6 +38,7 @@ Why these: Bricolage's optical sizes give the big headlines and numerals charact
 | `--font-size-display-md` | `clamp(40px, 5.5vw, 64px)` | Display 700 | Page titles: archive, blog, 404, post (58px) |
 | `--font-size-display-lg` | `clamp(40px, 6vw, 72px)` | Display 700 | Home tagline |
 | `--font-size-stat` | `clamp(38px, 5vw, 64px)` | Display 800 | Impact numerals |
+| `--font-size-quote` | `clamp(26px, 3vw, 32px)` | Display 600 | Home pull quote (About) |
 | `--font-size-404` | `clamp(120px, 18vw, 220px)` | Display 800 | The decorative "404" |
 
 Display text never exceeds 6rem except the decorative, `aria-hidden` 404 numeral.
@@ -83,7 +85,7 @@ Mono `sm`. Ranges use an en dash without spaces: `2024–2026`, `2026–now`. Th
 `accent`, 1px underline, `text-underline-offset: 4px`. Hover: `accent-hover` and a 2px underline. Visited links are not styled differently.
 
 ### Pull quote
-Display 600, 28px, `text-strong`, no border or quote marks.
+Display 600, `text-strong`, no border or quote marks: 28px in posts, `--font-size-quote` (26–32px) on the home About section.
 
 ### Inline code
 Mono 16px, `surface` background, 1px `border`, 6px radius, `text-strong`.

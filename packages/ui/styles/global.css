@@ -56,6 +56,21 @@ h3 {
   border: 0;
 }
 
+/* Visually hidden on phones only, e.g. a table header the layout drops there */
+@media (max-width: 640px) {
+  .visually-hidden-sm {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
 /* The page container: header, sections and footer share one width */
 .container {
   width: 100%;
@@ -81,6 +96,15 @@ h3 {
 
 .text-link:active {
   color: var(--color-accent-active);
+}
+
+/* A TextLink on its own line, with a trailing arrow: 44px tall */
+.text-link-standalone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: var(--font-weight-medium);
 }
 
 @media (max-width: 480px) {

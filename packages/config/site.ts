@@ -14,6 +14,11 @@ export interface Social {
   url: string;
 }
 
+export interface Stack {
+  employers: { name: string; start: number }[];
+  technologies: { name: string; usedAt: string[] }[];
+}
+
 export const site = {
   name: "Marcel Ramos",
   role: "Senior Frontend Engineer",
@@ -28,8 +33,28 @@ export const site = {
   resume: "/resume.pdf",
   locale: "en-US",
   yearsOfExperience: 6,
-  // Stack table rows; filled in with the content (phase 2)
-  stack: [] as string[],
+  // Stack table (components.md#stacktable): employers in chronological order,
+  // and where each technology was used in production. From the vault's job
+  // notes; Nitro is provisional until Marcel confirms it.
+  stack: {
+    employers: [
+      { name: "INSOLE", start: 2019 },
+      { name: "Radix", start: 2021 },
+      { name: "bolttech", start: 2022 },
+      { name: "BMW Group", start: 2024 },
+      { name: "Nitro", start: 2026 },
+    ],
+    technologies: [
+      { name: "Angular", usedAt: ["BMW Group", "Nitro"] },
+      { name: "React", usedAt: ["INSOLE", "bolttech", "Nitro"] },
+      { name: "Vue.js", usedAt: ["INSOLE"] },
+      { name: "Next.js", usedAt: ["bolttech"] },
+      { name: "Node.js · NestJS", usedAt: ["INSOLE", "bolttech"] },
+      { name: "Java · Quarkus", usedAt: ["BMW Group"] },
+      { name: "Kafka", usedAt: ["Radix"] },
+      { name: "Kubernetes · AWS", usedAt: ["BMW Group"] },
+    ],
+  } as Stack,
   socials: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/marcelsoouza/" },
     { name: "GitHub", url: "https://github.com/marcelairlen93" },

@@ -18,9 +18,13 @@ export const jobSchema = z.strictObject({
   url: z.url().optional(),
   location: z.string().optional(),
   start: date,
-  // `null` (or no `end`) means the job is current: "Present"
+  // `null` (or no `end`) means the job is current: "2026–now"
   end: date.nullable().optional(),
   tech: z.array(z.string()).optional(),
+  // Timeline: a short note after the title, or the paragraph of the highlighted role
+  note: z.string().optional(),
+  // Timeline: the one taller row (the lead role)
+  highlight: z.boolean().default(false),
 });
 
 export function projectSchema<Image extends Schema, Post extends Schema>(

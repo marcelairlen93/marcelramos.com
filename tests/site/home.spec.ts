@@ -28,18 +28,46 @@ test("the tagline's second half is the page's accent phrase", async ({ page }) =
   await expect(page.locator(".tagline .accent")).toHaveText("lifting the people around me.");
 });
 
-test("experience lists every job, newest first", async ({ page }) => {
+test("impact shows four numbers, each with its source", async ({ page }) => {
   await page.goto("/");
-  const jobs = page.locator("#experience ~ ol > li h3");
-  await expect(jobs).toHaveCount(3);
-  await expect(jobs.first()).toContainText("Placeholder Company One");
+  const impact = page.getByRole("region", { name: "Impact" });
+  await expect(impact.getByRole("listitem")).toHaveCount(4);
+  await expect(impact).toContainText("From 9 to 2 minutes");
+});
+
+test("about shows the pull quote and the about copy", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator("#about");
+  await expect(about.getByRole("heading", { level: 2 })).toHaveText("How I got here");
+  await expect(about.locator("blockquote")).toHaveText("Knowledge that isn't shared has no value.");
+  await expect(about).toContainText("It started with my godfather.");
+});
+
+test("experience lists every job, newest first, with one highlighted role", async ({ page }) => {
+  await page.goto("/");
+  const roles = page.locator("#experience ol > li");
+  await expect(roles).toHaveCount(3);
+  await expect(roles.first().locator("h3")).toContainText("Placeholder Company One");
+  await expect(roles.first().locator(".range")).toHaveText("2022–now");
+  await expect(page.locator("#experience .highlight")).toHaveCount(1);
+  await expect(
+    page.locator("#experience").getByRole("link", { name: "Every project in the archive" }),
+  ).toHaveAttribute("href", "/archive");
+});
+
+test("the stack table marks where each technology was used", async ({ page }) => {
+  await page.goto("/");
+  const table = page.getByRole("table", { name: "Where I used each technology in production" });
+  await expect(table.getByRole("columnheader")).toHaveCount(6);
+  const angular = table.getByRole("row", { name: /^Angular/ });
+  await expect(angular.getByRole("cell")).toHaveText(["", "", "", "Yes", "Yes"]);
 });
 
 test("writing lists the latest three posts on the blog", async ({ page }) => {
   await page.goto("/");
-  const titles = page.locator("#writing ~ ul h3 a");
+  const titles = page.locator("#writing ul h3 a");
   await expect(titles).toHaveCount(3);
-  await expect(page.locator("#writing").locator("..")).not.toContainText("Placeholder Draft");
+  await expect(page.locator("#writing")).not.toContainText("Placeholder Draft");
   for (const href of await titles.evaluateAll((links) => links.map((a) => a.getAttribute("href"))))
     expect(href).toMatch(/^https:\/\/blog\.marcelramos\.com\/[a-z0-9-]+\/$/);
 });

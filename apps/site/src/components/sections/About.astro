@@ -1,29 +1,79 @@
 ---
-// "How I got here": the paragraphs of content/site/about.md. The pull quote
-// and two-column layout of the Paper AboutSection come with step 4.2; the
-// portrait moved to the hero. See docs/design-system/components.md#aboutsection.
+// "How I got here": the pull quote and its caption on the left, the
+// paragraphs of content/site/about.md on the right. The last paragraph
+// ("Outside work…") sits under a rule as a smaller muted line.
+// See docs/design-system/components.md#aboutsection.
 import { getEntry, render } from "astro:content";
+import SplitSection from "../ui/SplitSection.astro";
 
 const about = await getEntry("site", "about");
 if (!about) throw new Error("content/site/about.md is missing");
 const { Content } = await render(about);
 ---
 
-<section class="section" aria-labelledby="about">
-  <h2 class="section-heading" id="about">
-    How I got here
-  </h2>
+<SplitSection id="about" title="How I got here" narrow>
+  <figure class="quote" slot="intro">
+    <blockquote>Knowledge that isn't shared has no value.</blockquote>
+    <figcaption>
+      Why I mentored juniors to on-call and mid/senior level, and taught backend engineers Angular.
+    </figcaption>
+  </figure>
   <div class="text">
     <Content />
   </div>
-</section>
+</SplitSection>
 
 <style>
+  .quote {
+    align-self: stretch;
+    margin: var(--space-3) 0 0;
+    padding-block-start: var(--space-6);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-quote);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-display);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-strong);
+    text-wrap: balance;
+  }
+
+  figcaption {
+    margin-block-start: var(--space-3);
+    font-size: var(--font-size-md);
+    color: var(--color-text-muted);
+  }
+
   .text {
-    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
   }
 
   .text :global(p) {
-    margin: 0 0 var(--space-4);
+    margin: 0;
+  }
+
+  .text :global(p:last-child) {
+    margin-block-start: var(--space-2);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--border-width) solid var(--color-border);
+    font-size: var(--font-size-md);
+    color: var(--color-text-muted);
+  }
+
+  .text :global(p:last-child strong) {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-strong);
+  }
+
+  @media (max-width: 640px) {
+    .quote {
+      margin-block-start: 0;
+    }
   }
 </style>
