@@ -11,7 +11,7 @@ Read [docs/frontend-guidelines.md](docs/frontend-guidelines.md) and the spec in 
 - Reuse `packages/ui` and `packages/config` first; on the second copy of anything, extract a component with variants.
 - Simplest code that works: tokens only, no speculative props, no dead code.
 
-Product facts (audiences, positioning, public wording such as "6+ years" and the location line, evidence that exists) are in [PRODUCT.md](PRODUCT.md); never invent claims beyond it. The design system in `docs/design-system/` (indexed by [DESIGN.md](DESIGN.md)) wins over any design skill. Its visual direction is being redesigned (2026-11-02), so check with Marcel before extending it with new visual patterns. Use `/new-component` for components, Impeccable (`/impeccable critique`, `audit`, `polish`) to review and refine, and Taste or frontend-design only for new visual directions that the specs don't cover yet. Before a UI PR, run the `design-system-reviewer` agent.
+Product facts (audiences, positioning, public wording such as "6+ years" and the location line, evidence that exists) are in [PRODUCT.md](PRODUCT.md); never invent claims beyond it. The design system in `docs/design-system/` (indexed by [DESIGN.md](DESIGN.md)) wins over any design skill. It describes the "Paper" direction (specced 2026-11-02); the code is restyled to it in build step 4b, so follow the spec, not the old styles in `packages/ui`. Check with Marcel before adding visual patterns the spec doesn't cover. Use `/new-component` for components, Impeccable (`/impeccable critique`, `audit`, `polish`) to review and refine, and Taste or frontend-design only for new visual directions that the specs don't cover yet. Before a UI PR, run the `design-system-reviewer` agent.
 
 ## Claude Code setup
 

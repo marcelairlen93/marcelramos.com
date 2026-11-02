@@ -32,17 +32,19 @@ Pagination of the post list is deferred until there are more than ~20 posts.
 
 ## Home page sections
 
-| # | Section | Anchor | Nav label | Heading | Source |
-| --- | --- | --- | --- | --- | --- |
-| — | Hero | `#top` | — | — | `content/site/hero.md` |
-| 01 | About | `#about` | About | About | `content/site/about.md` + photo + "6+ years" stat + Stacks marquee |
-| 02 | Experience | `#experience` | Experience | Experience | `jobs` collection |
-| 03 | Work | `#work` | Work | Selected work | `projects` where `featured: true` (numbered blocks) |
-| — | Other projects | `#projects` | — | More projects | `projects` where `featured: false` and `showOnHome: true` |
-| 04 | Writing | `#writing` | Writing ↗ (links to the blog subdomain) | Writing | `posts`, latest 3, linking to `blog.marcelramos.com/[slug]` |
-| 05 | Contact | `#contact` | Contact | Contact | `content/site/contact.md` |
+Paper layout (2026-11-02, [components.md](design-system/components.md)). No section numbers.
 
-Headings are our own short labels (decided 2026-10-28), not v4's phrases.
+| Section | Anchor | Nav label | Heading | Source |
+| --- | --- | --- | --- | --- |
+| Hero | `#main` | — | Name (`h1`) | `content/site/hero.md` + photo |
+| Impact | — | — | "Impact" (label) | Four numbers from the brag document (in the component until a content file is needed) |
+| Experience | `#experience` | Experience | "Where I've been" | `jobs` collection |
+| Stack | `#stack` | — | "Same craft, any stack" | `site.stack` (technology × employer) |
+| Writing | `#writing` | — | "Writing" (label) | One "First post in [MONTH]" line until a post exists; then `posts`, latest 3, linking to `blog.marcelramos.com/[slug]` |
+| Projects | — | — | — | **Not shown until a real project ships**; the archive (`projects`) is linked from Experience |
+| Contact card | — | — | "Write to me. I answer." | `content/site/contact.md`; on every page of both sites |
+
+The header links (Experience · Archive · Blog · Résumé) are the same on both sites. Headings are our own short labels.
 
 ## Site configuration (`packages/config/site.ts`, shared by both sites)
 
@@ -50,9 +52,9 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 
 | Export | What it holds |
 | --- | --- |
-| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `locale`, `yearsOfExperience: 6`, `stack` (Stacks marquee, filled in phase 2), `socials` (GitHub, LinkedIn) |
+| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `locale`, `yearsOfExperience: 6`, `stack` (technologies with the employers that used them, for the stack table; filled in phase 2; Nitro provisional), `socials` (GitHub, LinkedIn) |
 | `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
-| `siteNav(blogUrl)` | Portfolio header links: About, Experience, Work (`/#…`), Writing (→ blog, external), Contact. The blog defines its own links |
+| `siteNav(blogUrl)` | Header links today: About, Experience, Work (`/#…`), Writing (→ blog), Contact. With Paper (step 4b): Experience (`/#experience`), Archive (`/archive`), Blog (→ blog), shared by both sites |
 
 ## Content collections
 
@@ -136,11 +138,11 @@ Reading time is computed at build time (remark plugin), not stored.
 | --- | --- | --- | --- |
 | `overline` | string | `hero.md` | Above the name; defaults to `site.role` |
 | `name` | string | `hero.md` | Defaults to `site.name` |
-| `tagline` | string | `hero.md`, `contact.md` | Hero: line under the name. Contact: the big title ("Let's work together") |
-| `cta` | string | `hero.md`, `contact.md` | Button label ("See my work", "Say hello") |
+| `tagline` | string | `hero.md`, `contact.md` | Hero: the display line under the name and role. Contact: the card title ("Write to me. I answer.") |
+| `cta` | string | `hero.md`, `contact.md` | Button label. Paper's hero button is "Download résumé"; the contact card has no single button |
 | body | Markdown | all | Hero bio, About paragraphs, Contact text |
 
-The Stacks marquee reads `site.stack` from `packages/config`, not a content file.
+The stack table reads `site.stack` from `packages/config`, not a content file. Paper's home has no About section, so `about.md` isn't shown yet ([open question 59](open-questions.md)).
 
 ### Shared code (`packages/content`)
 
@@ -182,16 +184,15 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 | GitHub + LinkedIn URLs | Needed (profiles chosen) |
 | Years of experience | **6+** ✔ (full-time since Jul 2020) |
 | Location | **"Based in Porto, Portugal."** ✔ No job-search, relocation or sponsorship messaging (2026-11-02) |
-| Tech stack list for the Stacks marquee (10–20 items) | Needed |
+| Tech stack list for the stack table (8–12 items, with employers) | Needed |
 | 1–3 initial blog posts (or launch with the section hidden until the first post) | Needed |
 
 ## Draft copy (placeholder, to rewrite with Marcel)
 
-- **Overline:** Senior Frontend Engineer
-- **Name:** Marcel Ramos (decoder effect)
-- **Tagline:** I build interfaces people enjoy using.
-- **Bio:** Senior Frontend Engineer with 6+ years building web products, from startups to the BMW Group. Based in Porto, Portugal, and currently at Nitro Software.
-- **CTA:** See my work
-- **About stat:** 6+ years of experience
+Superseded by the approved copy in `content/site/` (2026-11-02) and the Paper mockups:
+
+- **Name and role:** Marcel Ramos · Senior Frontend Engineer at Nitro Software · Porto, Portugal
+- **Tagline:** Building products with impact, and lifting the people around me.
+- **Bio:** I'm Marcel, a Senior Frontend Engineer with 6+ years building web products, from startups to the BMW Group. Based in Porto, Portugal, and currently at Nitro Software.
+- **Hero button:** Download résumé
 - **Contact:** Write to me. I answer.
-- **Contact button:** Say hello

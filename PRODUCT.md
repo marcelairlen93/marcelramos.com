@@ -47,7 +47,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 - **Two static sites, one design system and one repo.** Astro, plain CSS with tokens, and vanilla TypeScript with no UI framework. Hosted on Cloudflare Workers. Details are in `docs/technology.md`.
 - **Content comes from the Obsidian vault**, through `pnpm content:sync` into `content/` and then the Astro collections. Wikilinks to unpublished notes block the sync.
 - **Sitemap.**
-  - Portfolio: home (hero, About, Experience, Work, More projects, Writing, Contact), `/archive`, `/resume.pdf` and a 404.
+  - Portfolio: home (hero, Impact, Experience, Stack, Writing, contact card; Projects returns once a real one ships), `/archive`, `/resume.pdf` and a 404.
   - Blog: post list, posts, tags, RSS, Open Graph images and a 404. See `docs/content-structure.md`.
 - **English only.**
 - **Public facts:**
@@ -73,7 +73,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 - **Voice:** technical, light, detail-oriented. First person, plain words, honest numbers, no buzzwords and no overstatement. Avoid "expert" and "principal". Firm but playful.
 - **Logo Concept A** (an M in a rounded square with one cut corner, chosen 2026-10-30) stays. Marcel compared it with five new marks on 2026-11-02 and kept it as the cleanest.
 - **Credits:** reference designers are credited in the footer whenever the design is derived from their work.
-- **Visual direction: "Paper"** (chosen 2026-11-02 after three rounds on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD)). Light Graphite & Amber surfaces (`#F2F2F2` ground, white surfaces, `#9A4507` accent), clean and professional: hairline rules and mono labels, ruled impact cells, a stack × employer table, pill buttons, and a warm "Write to me. I answer." contact card. Mockup fonts: Bricolage Grotesque, Hanken Grotesk, JetBrains Mono. `docs/design-system/` still describes the old direction until it is rewritten from Paper.
+- **Visual direction: "Paper"** (chosen 2026-11-02 after three rounds on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD)). Light Graphite & Amber surfaces (`#F2F2F2` ground, white surfaces, `#9A4507` accent), clean and professional: hairline rules and mono labels, ruled impact cells, a stack × employer table, pill buttons, and a warm "Write to me. I answer." contact card. Fonts: Bricolage Grotesque, Hanken Grotesk, JetBrains Mono. Light only, with calm motion (hover and focus only). Specced in `docs/design-system/` on 2026-11-02 from Round 5 of the canvas.
 
 ## Evidence on Hand
 

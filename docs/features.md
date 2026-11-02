@@ -2,75 +2,51 @@
 
 Priority: **P0** = launch blocker, **P1** = at launch if possible, **P2** = later.
 
-## Core (from the v4 reference)
+## Core pages (Paper, 2026-11-02)
+
+Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), page "Round 5 · Critique fixes"; specs in [design-system/components.md](design-system/components.md).
 
 | Feature | Priority | Acceptance criteria |
 | --- | --- | --- |
-| One-page home with numbered sections | P0 | Sections render in order with `01.`–`05.` numbering from CSS counters; all anchors work; content comes from collections |
-| Sticky header with lean nav (no numbers) + Resume | P0 | Shrinks after 50px, hides on scroll down, shows on scroll up; Resume opens `/resume.pdf` in a new tab |
-| Mobile menu | P0 | ≤768px; focus trap; Esc, outside click, link click and resize close it; background is `inert` |
-| Side rails | P0 | Socials left, vertical email right, hidden ≤768 with socials moving to footer |
-| Hero | P0 | Full-height; "Senior Frontend Engineer" overline, name with decoder effect, tagline, bio, "See my work" button; staggered entrance. Layout in [references/hero-and-header-inspiration.md](references/hero-and-header-inspiration.md#chosen-direction) |
-| About with photo | P0 | Duotone photo with hover reveal; "6+ years of experience" stat; Stacks marquee instead of a skills list (no bento) |
-| Experience tabs | P0 | Full WAI-ARIA tabs keyboard support; vertical/horizontal layouts; no layout jump; no-JS fallback |
-| Featured projects | P0 | Hamish-style numbered blocks (`01`–`0n`) with drawing divider, alternating sides, device-frame previews; stacked on mobile |
-| Other projects grid | P0 | 6 shown, Show More/Less; whole-card click; hover lift |
-| Contact | P0 | `mailto:` button |
-| Scroll reveal | P1 | Runs once; disabled with reduced motion; content visible without JS |
-| Skip link + focus-visible ring | P0 | First Tab focuses "Skip to content" |
+| One-page home | P0 | Hero, Impact, Where I've been (`#experience`), Same craft, any stack (`#stack`), Writing (`#writing`), contact card; all anchors work; content comes from collections |
+| Shared header | P0 | Same on both sites: logo + name → portfolio home; Experience · Archive · Blog; "Résumé (PDF)" button → `/resume.pdf`; current page marked; static (not sticky) |
+| Mobile menu | P0 | ≤768px; big links, résumé and email at the bottom; focus trap; Esc, link click and resize close it; background is `inert`; without JS the links stay in the header |
+| Hero | P0 | Name (`h1`) and "Senior Frontend Engineer at Nitro Software · Porto, Portugal" above the tagline; bio; "Download résumé" + email with Copy; full-color portrait with the signature radius |
+| Impact | P0 | Four ruled cells with real numbers from the brag document, each with its full one-line source, on mobile too |
+| Experience timeline | P0 | Every role newest first, date ranges with en dashes, current role in accent; link to the archive. No tabs, no JS |
+| Stack table | P0 | Technology × employer `<table>` with caption, chronological columns (Nitro last), screen-reader text "Yes" for used cells |
+| Writing teaser | P0 | One line "First post in [MONTH]: …" until a post exists; then the latest 3 posts |
+| Projects on home | — | **Not shown until a real project ships** (decided 2026-11-02) |
+| Email with Copy | P0 | Every email address has a Copy button with a "Copied" confirmation announced to screen readers; without JS only the `mailto:` link shows |
+| Contact card | P0 | "Write to me. I answer.", email with Copy, LinkedIn, GitHub, Résumé; at the end of every page on both sites |
+| Skip link + focus-visible ring | P0 | First Tab focuses "Skip to content"; every control shows the same accent ring |
 
 ## Added for this project
 
 ### Temporary "in progress" page — P0 (first deploy)
 - Single static page deployed before the full site to test hosting, DNS and HTTPS for `marcelramos.com`. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
 - Content: "New site in progress" status, "Senior Frontend Engineer" overline, name with decoder, "Something new is taking shape here.", short note about rebuilding the site with an open inbox (no job-search messaging, 2026-11-02), "Say hello" `mailto:` button, GitHub + LinkedIn, footer with © year and email (`hello@marcelramos.com`).
-- Uses the real tokens, fonts, logo and theme toggle; hero gradient field at L1 (CSS) weight.
+- Built with the previous direction (tokens, Geist, theme toggle, decoder, hero gradient field at L1). It is restyled to Paper when `packages/ui` moves to Paper ([components.md](design-system/components.md#comingsoon)).
 - `noindex` is **not** set (it should be findable by name); replaced by the full site on launch.
 - Lives in `apps/wip` as its own Worker on `marcelramos.com` until launch ([infrastructure.md](infrastructure.md#launch-switch)).
 
-### Intro loader — P1
-- Shows the logo drawing animation once per browser session on the home page.
-- ≤ 1.8 s; never shown with reduced motion or without JS.
-- Hero and nav entrance start when it finishes.
+### Theme — P0
+- **Light only** (decided 2026-11-02). No dark theme and no toggle; `color-scheme: light`.
+- Passes the contrast table in [design-system/colors.md](design-system/colors.md). Code blocks stay dark on the light page.
 
-### Animated hero background — P1
-Reference: [Hamish Williams](references/hamish-williams.md).
-- **Flowing gradient field** (decided 2026-10-28) behind the hero text, no defined shape; flows slowly and bends toward the pointer (spring easing).
-- Weight level not decided: prototype L1 (CSS) and L2 (2D shader) first; real 3D only if needed ([options](references/hero-and-header-inspiration.md#background-weight-options)).
-- Uses the active theme's accent colors and updates on theme change.
-- Loaded after first paint (`requestIdleCallback` or after the loader); a static CSS gradient/SVG is shown first and stays if WebGL is unavailable.
-- Renders only while the hero is in view; one static frame with reduced motion; no pointer tracking on touch devices.
-- Hero text stays readable over it (contrast checked against the brightest frame).
-- Budget: ≤ 25 KB gzipped extra JS, not counted in the 10 KB core budget; no effect on LCP (LCP element is the name text).
-
-### Stacks marquee — P1
-Reference: [Nelson Lai](references/nelson-lai.md#stacks-srccomponentshomestacks-cardtsx).
-- In the About section, **not in a card/bento**: two full-width rows of tech icons + names scrolling in opposite directions, CSS-only. Replaces the skills list.
-- Pauses on hover and keyboard focus; reduced motion shows a static wrapped grid.
-- Icons have accessible names (visually hidden list of the tech names); duplicated items for the loop are `aria-hidden`.
-- Items come from `site.stack`.
-
-### Experience stat — P0
-- "6+ years of experience" shown as a large number in the About section, from `site.yearsOfExperience`.
-- Replaces the Coding hours card (no WakaTime, decided 2026-10-28).
-
-### Light/dark theme — P0
-- Defaults to OS preference; toggle in header and mobile drawer persists the choice.
-- No flash of the wrong theme on load (inline head script).
-- The choice is shared between `marcelramos.com` and `blog.marcelramos.com` (cookie on `.marcelramos.com`; `localStorage` alone is per subdomain).
-- Both themes pass the contrast table in [design-system/colors.md](design-system/colors.md).
-- Code blocks, duotone images and favicon adapt to the theme; OG images stay dark.
+Dropped with the Paper redesign (2026-11-02): intro loader, animated hero background, Stacks marquee, experience stat, side rails, numbered sections and project blocks, experience tabs, other-projects grid, scroll reveal, hide-on-scroll header ([open questions #51](open-questions.md)).
 
 ### Project archive — P1
-- `/archive` lists every non-draft project, newest first, as a table.
-- Columns collapse on small screens.
-- Linked from the projects section and the footer.
+- `/archive` lists every non-draft project, newest first, as a table: Year · Project (with an optional case-study link) · Made at · Built with.
+- ≤640px: "Made at" folds under the title and "Built with" is hidden.
+- Linked from the header, the experience timeline and the footer.
 
 ### Blog — P1
 - Separate site at **`blog.marcelramos.com`**: `/` list, `/[slug]` posts, `/tags/[tag]`.
-- Same header, footer, fonts and tokens as the main site. Logo links to the blog home, and a "marcelramos.com" link returns to the portfolio. No side rails on the blog (reading focus); socials in the footer.
+- Same header, contact card, footer, fonts and tokens as the main site (one shared header since 2026-11-02: the logo goes to the portfolio home and Blog is the current nav item).
+- Blog home: tag filter chips, the latest post as a card, then all posts as rows, then an RSS line.
 - `marcelramos.com/blog/*` redirects (301) to the subdomain.
-- Markdown/MDX with Shiki highlighting (dual theme), copy-code button, heading anchors, optional TOC.
+- Markdown/MDX with Shiki highlighting (one dark code theme from the code tokens), copy-code button, heading anchors, optional TOC; author box with the résumé.
 - Reading time, published/updated dates.
 - Drafts visible only in dev.
 - RSS feed at `blog.marcelramos.com/rss.xml`, linked in `<head>` and footer of **both** sites.
@@ -86,17 +62,19 @@ Reference: [Nelson Lai](references/nelson-lai.md#stacks-srccomponentshomestacks-
 - Each site has its own sitemap and `robots.txt`; both are added to Google Search Console as separate properties.
 
 ### Footer — P0
-- "Designed & built by Marcel Ramos", "Inspired by Hamish Williams and Brittany Chiang" links (both authors ask for credit when their designs are reused), RSS link, socials on mobile.
+- Contact card ("Write to me. I answer.", email with Copy, LinkedIn, GitHub, Résumé), then a legal row: "© Marcel Ramos · Based in Porto, Portugal" and Archive · Blog · RSS links.
+- No design credit: Paper isn't derived from another designer's work (2026-11-02).
 
 ### 404 page — P1
-Big "404", short message, "Go home" button. Same layout chrome.
+"This page doesn't exist.", one sentence, "Go home" and "Download résumé", the requested path as `GET /path · 404 Not Found`, and a decorative 404 whose "0" is the logo outline. Same header, contact card and footer; the blog uses the same page.
 
 ## Later (P2, not in initial scope)
 
 | Idea | Note |
 | --- | --- |
 | Analytics | **Decided:** Cloudflare Web Analytics, added at launch ([infrastructure.md](infrastructure.md#analytics)) |
-| View Transitions between pages | Astro `<ClientRouter />`; check that it doesn't conflict with loader and scroll scripts |
+| View Transitions between pages | Astro `<ClientRouter />` |
+| Dark theme | A dark Paper theme, designed on the canvas first (light only at launch) |
 | `/uses` page | Hardware, editor, tools |
 | Command palette (⌘K) navigation | Nice-to-have |
 | Newsletter signup | Needs a third-party service |

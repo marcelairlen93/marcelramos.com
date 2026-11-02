@@ -2,93 +2,88 @@
 
 ## Typefaces
 
-| Role | Proposed | Fallback stack | License | v4 used |
+Confirmed 2026-11-02 (replacing Geist Sans and Geist Mono).
+
+| Role | Family | Fallback stack | Weights used | License |
 | --- | --- | --- | --- | --- |
-| Sans (body, headings) | **Geist Sans** (variable) | `"Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif` | SIL OFL | Calibre (commercial) |
-| Mono (labels, code) | **Geist Mono** (variable) | `"Geist Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace` | SIL OFL | SF Mono |
+| Display (headlines, numerals, card titles) | **Bricolage Grotesque** (variable, `opsz` 12–96) | `"Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif` | 600, 700, 800 | SIL OFL |
+| Text (body, UI, buttons, nav) | **Hanken Grotesk** (variable) | `"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif` | 400, 500, 600, italic 400 (blog) | SIL OFL |
+| Mono (data, labels, code) | **JetBrains Mono** (variable) | `"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace` | 400, 500 | SIL OFL |
 
-Why Geist: open license, a matched sans/mono pair from the same family (consistent x-height and rhythm), variable weights in one file, and it does not look like Calibre.
-
-**Alternatives** if Geist feels too close to the Vercel brand:
-- Sans: *Inter*, *Manrope*, *General Sans* (free for personal use, check license)
-- Mono: *JetBrains Mono*, *IBM Plex Mono*
+Why these: Bricolage's optical sizes give the big headlines and numerals character without a costume, Hanken Grotesk is a quiet, very legible text face, and JetBrains Mono reads well at 12–14px for dates and tables.
 
 ### Loading
-- Self-hosted via Fontsource packages (no Google Fonts request).
-- Subset to Latin; `font-display: swap`.
-- Preload only the sans variable file; mono loads normally.
-- Define a metric-adjusted fallback (`size-adjust`, `ascent-override`) to limit layout shift.
+- Self-hosted with Fontsource (`@fontsource-variable/bricolage-grotesque`, `@fontsource-variable/hanken-grotesk`, `@fontsource-variable/jetbrains-mono`). No Google Fonts request; the canvas mockups load Google Fonts only for convenience.
+- Subset to Latin (with Latin Extended for "é" in "Résumé"); `font-display: swap`.
+- Preload Hanken Grotesk (body) and Bricolage Grotesque (hero). Mono loads normally.
+- Metric-adjusted fallbacks (`size-adjust`, `ascent-override`) to limit layout shift.
 
 ## Type scale
 
-Base size is larger than usual, as in v4, to give the long page a calm, editorial feel.
+| Token | Size | Family | Use |
+| --- | --- | --- | --- |
+| `--font-size-2xs` | 12px | Mono | TOC label, prev/next labels, mobile table caption |
+| `--font-size-xs` | 13px | Mono | Table headers, section labels on mobile, tag lists |
+| `--font-size-sm` | 14px | Mono / Text | Dates, tech lists, chips, `GET … 404` line; mobile impact labels |
+| `--font-size-md` | 16px | Text | Nav, buttons, captions, author box, small body |
+| `--font-size-lg` | 18px | Text | **Portfolio body** (mobile 16px) |
+| `--font-size-prose` | 19px | Text | **Blog post body** |
+| `--font-size-xl` | 20px | Text | Lead paragraphs, hero bio, hero role line |
+| `--font-size-2xl` | 22px | Text / Display | Post description, timeline lead role, author name |
+| `--font-size-name` | `clamp(24px, 3vw, 30px)` | Display 700 | Hero name (`h1`) |
+| `--font-size-heading-sm` | `clamp(24px, 3vw, 28px)` | Display 700 | Post list titles, prose `h2` (32px in posts) |
+| `--font-size-heading` | `clamp(32px, 4vw, 48px)` | Display 700 | Section headings ("Where I've been") |
+| `--font-size-display-sm` | `clamp(36px, 4.5vw, 56px)` | Display 700 | "Write to me. I answer." (44px on inner pages, 56px on home) |
+| `--font-size-display-md` | `clamp(40px, 5.5vw, 64px)` | Display 700 | Page titles: archive, blog, 404, post (58px) |
+| `--font-size-display-lg` | `clamp(40px, 6vw, 72px)` | Display 700 | Home tagline |
+| `--font-size-stat` | `clamp(38px, 5vw, 64px)` | Display 800 | Impact numerals |
+| `--font-size-404` | `clamp(120px, 18vw, 220px)` | Display 800 | The decorative "404" |
 
-| Token | Size | Use |
-| --- | --- | --- |
-| `--font-size-2xs` | 12px | Footer, small mono labels |
-| `--font-size-xs` | 13px | Nav links, buttons, tech tags, tabs, overlines |
-| `--font-size-sm` | 14px | Big button, dates, archive table |
-| `--font-size-md` | 16px | Small body, captions |
-| `--font-size-lg` | 18px | Card descriptions, lists, body ≤480px |
-| `--font-size-xl` | 20px | **Body** |
-| `--font-size-2xl` | 22px | Lead paragraphs |
-| `--font-size-heading` | `clamp(26px, 5vw, 32px)` | Numbered section headings |
-| `--font-size-display-md` | `clamp(40px, 8vw, 60px)` | Contact title, page titles |
-| `--font-size-display-lg` | `clamp(40px, 8vw, 80px)` | Hero name and tagline |
+Display text never exceeds 6rem except the decorative, `aria-hidden` 404 numeral.
 
-Blog post body uses `--font-size-lg` (18px) with a 68ch measure for comfortable long-form reading.
-
-### Hamish-style display scale (adopted 2026-10-28 with Geist)
-
-[Hamish Williams](../references/hamish-williams.md#visual-style-from-appcomponentstheme-providerthemejs), the main style reference, uses much bigger, lighter display type than v4. Proposed changes to the scale above:
-
-| Token | Current | Proposal |
-| --- | --- | --- |
-| `--font-size-display-xl` *(new, hero name)* | — | `clamp(42px, 9vw, 120px)` |
-| `--font-size-display-lg` | `clamp(40px, 8vw, 80px)` | `clamp(38px, 6.5vw, 80px)` (project titles, page titles) |
-| `--font-size-display-md` | `clamp(40px, 8vw, 60px)` | `clamp(28px, 4vw, 58px)` (section titles) |
-| Display weight | 600 | **400–500**, `letter-spacing: -0.03em` |
-| `--line-height-base` | 1.5 | **1.6** |
-
-Validate in the browser with Geist; light weights at 120px need the variable font's optical quality.
-
-## Weights and line heights
+## Weights, line heights, tracking
 
 | Token | Value |
 | --- | --- |
 | `--font-weight-regular` | 400 |
-| `--font-weight-medium` | 500 |
-| `--font-weight-semibold` | 600 (all headings) |
-| `--line-height-tight` | 1.1 (headings, display) |
-| `--line-height-base` | 1.5 (body; v4 uses 1.3, which is tight for 20px) |
+| `--font-weight-medium` | 500 (nav, secondary buttons, links in rows) |
+| `--font-weight-semibold` | 600 (primary buttons, titles in lists, timeline roles) |
+| `--font-weight-bold` | 700 (all display headings) |
+| `--font-weight-heavy` | 800 (impact numerals, 404) |
+| `--line-height-tight` | 1.02–1.1 (display; 1.04 for page titles, 1.15 for list titles) |
+| `--line-height-base` | 1.6 |
 | `--line-height-prose` | 1.7 (blog posts) |
+| `--letter-spacing-display` | `-0.025em` (`-0.03em` for numerals, `-0.02em` for the contact line) |
+| `--letter-spacing-label` | `0.04em` (mono labels) |
 
-Display headings use `letter-spacing: -0.02em`.
+Headings use `text-wrap: balance`. Tables and dates use `font-variant-numeric: tabular-nums`.
 
 ## Patterns
 
-### Overline
-Mono, `xs`–`md`, accent, weight 400. Used for: hero role (`Frontend Engineer`), project index numbers, contact `05. Contact`.
-
-### Numbered section heading
-```
-05. Writing ───────────────
-```
-- Number: mono, accent, `clamp(16px, 3vw, 20px)`, generated with a CSS counter on `<main>`.
-- Title: sans semibold, `--font-size-heading`, `--color-text-strong`.
-- Rule: 1px `--color-border`, 300px wide (200px ≤1080px, fills remaining width ≤768px), 20px gap (10px ≤600px).
-- Semantic element: `<h2>`. The number is decorative and generated by CSS, so screen readers read only the title.
-
 ### Hero
-| Line | Style |
-| --- | --- |
-| `Frontend Engineer` | Overline, accent mono `clamp(14px, 5vw, 16px)`, uppercase, letter-spacing 0.1em |
-| `Marcel Ramos` | `display-xl`, weight 400–500, `text-max`, decoder reveal |
-| `I build interfaces people enjoy using.` *(draft)* | `display-md`, `text-muted` |
-| Bio paragraph | `xl`, `text`, max-width 540px |
+| Line | Element | Style |
+| --- | --- | --- |
+| `Marcel Ramos` | `h1` | `name` size, Display 700, `text-strong` |
+| `Senior Frontend Engineer at Nitro Software · Porto, Portugal` | `p` | `xl`, weight 500, `text-strong`; the location part in `text-muted`, weight 400 |
+| `Building products with impact, and lifting the people around me.` | `p` | `display-lg`, Display 700, `text-strong`; the second half in `accent` (the page's one accent phrase) |
+| Bio | `p` | `xl`, `text`, max 580px |
 
-### Lists
-"Fancy list": `▹` marker in accent, 30px indent (20px for the compact skills list), `lg` size.
+The name and role sit above the tagline so a recruiter reading the strongest text learns who and what first (critique fix, 2026-11-02). No eyebrow label or status pill above the heading.
+
+### Section label
+Mono, `sm` (desktop) / `xs` (mobile), weight 500, `text-muted`, `letter-spacing-label`, `text-transform: uppercase` (the source text stays in sentence case so screen readers don't spell it out). Used as the `h2` itself for "Impact", "Writing", "Latest", "All posts" and "On this page". Never as a kicker above another heading.
+
+### Section heading
+`h2`, `heading` size, Display 700, `text-strong`, beside or above a one-paragraph intro.
+
+### Dates and ranges
+Mono `sm`. Ranges use an en dash without spaces: `2024–2026`, `2026–now`. The current role's date is `accent`; the others `text-muted`.
 
 ### Links in prose
-Accent color; underline appears from 0 to full width on hover/focus (opacity 0.5). Visited links are not styled differently.
+`accent`, 1px underline, `text-underline-offset: 4px`. Hover: `accent-hover` and a 2px underline. Visited links are not styled differently.
+
+### Pull quote
+Display 600, 28px, `text-strong`, no border or quote marks.
+
+### Inline code
+Mono 16px, `surface` background, 1px `border`, 6px radius, `text-strong`.

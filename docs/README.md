@@ -13,21 +13,21 @@ All project documentation lives in this `docs/` folder. These documents define w
 | [references/nelson-lai.md](references/nelson-lai.md) | Teardown of nelsonlai.dev: Coding hours, Stacks, colors |
 | [references/robb-owen.md](references/robb-owen.md) | Teardown of robbowen.digital: layered SVG avatar that follows the mouse |
 | [references/visual-identity-inspiration.md](references/visual-identity-inspiration.md) | Logo, monogram and visual-identity references (Dribbble, Mobbin, galleries, other developer sites) |
-| [design-system/README.md](design-system/README.md) | Design system overview and principles |
-| [design-system/colors.md](design-system/colors.md) | Color tokens for dark and light themes, contrast checks |
+| [design-system/README.md](design-system/README.md) | Design system overview and principles ("Paper") |
+| [design-system/colors.md](design-system/colors.md) | Color tokens (light only), contrast checks |
 | [design-system/typography.md](design-system/typography.md) | Typefaces, type scale, heading patterns |
-| [design-system/layout-and-spacing.md](design-system/layout-and-spacing.md) | Breakpoints, grid, spacing scale, page chrome |
-| [design-system/motion.md](design-system/motion.md) | Easing, durations, loader, reveal and hover animations, reduced motion |
-| [design-system/components.md](design-system/components.md) | Component inventory and specs |
-| [design-system/logo-and-identity.md](design-system/logo-and-identity.md) | Logo concept, construction rules, favicon, OG image |
+| [design-system/layout-and-spacing.md](design-system/layout-and-spacing.md) | Breakpoints, container, spacing scale, radii, grids |
+| [design-system/motion.md](design-system/motion.md) | Hover and focus transitions, reduced motion |
+| [design-system/components.md](design-system/components.md) | Component inventory and specs, with every state |
+| [design-system/logo-and-identity.md](design-system/logo-and-identity.md) | Logo, signature cut corner, favicon, OG image, voice |
 | [frontend-guidelines.md](frontend-guidelines.md) | Rules for all UI code: semantic HTML, accessibility, reusable components with variants, simplicity, review checklist |
 | [content-structure.md](content-structure.md) | Sitemap, home page sections, content collections and their schemas |
-| [technology.md](technology.md) | Astro stack, two-site monorepo, hero background tech, tooling |
+| [technology.md](technology.md) | Astro stack, two-site monorepo, tooling |
 | [infrastructure.md](infrastructure.md) | Hosting, DNS, CI/CD, previews, repo settings, dependency updates, license |
 | [features.md](features.md) | Feature list with acceptance criteria |
 | [open-questions.md](open-questions.md) | Decisions still pending |
 
-**Mockups:** the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) has three pages: *Portfolio Mockup* (home desktop and mobile, archive, blog home, blog post, 404, logo concepts, OG image), *Design System* (colors, typography, spacing/layout/motion, components) and *WIP* (temporary "new site in progress" page for the first test deploy).
+**Mockups:** the current design ("Paper") is on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), page *Round 5 · Critique fixes*: home desktop and mobile, blog post, archive, blog index, 404, mobile menu and the interaction-states sheet. Rounds 1–4 are kept for history. The original [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) holds the previous direction, the logo concepts and the WIP page design.
 
 ## Build plan
 
@@ -40,7 +40,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | 2 | Content collections: shared Zod schemas in `packages/content`, placeholder content on `development` | ✅ Done |
 | 3 | Vault sync: resolve `[[wikilinks]]` to site URLs, block links to unpublished notes ([rule](content-structure.md#content-source-obsidian-vault)) | ✅ Done |
 | 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections, following the [frontend guidelines](frontend-guidelines.md). PRs: 4.1 skeleton and layout, 4.2 home sections, 4.3 archive, 4.4 tabs, show more, mobile menu, nav scroll | In progress (4.1 #18 ✅, 4.2) |
-| 4b | Hero background prototypes: L1 (CSS) and L2 (shader) side by side on a preview page; Marcel picks one, the other is removed | Planned |
+| 4b | Restyle `packages/ui`, `apps/site` and `apps/wip` to Paper: tokens, fonts, shared header, contact card, EmailCopy; remove the theme toggle, hero field, decoder and side rails ([design system](design-system/README.md)) | Planned |
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images | Planned |
 | 6 | CI, Playwright and Lighthouse for `site` and `blog` (`site` is in CI with previews, smoke tests and Lighthouse budgets since step 4) | Planned |
 | Phase 2 | Real content in the vault, synced; placeholders removed | Later |
@@ -50,23 +50,23 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 
 | Topic | Decision |
 | --- | --- |
-| Reference | [v4.brittanychiang.com](https://v4.brittanychiang.com/) for **side contact rails, animations/transitions and section organisation**; own palette, fonts and logo |
-| Visual style | **[Hamish Williams](references/hamish-williams.md)**: neutral surfaces, one accent, big light type, generous space |
-| Palette | **Amber** accent on **neutral gray** surfaces, both themes ("Graphite & Amber") |
-| Fonts | Geist Sans + Geist Mono, Hamish-style large light display scale |
+| Visual direction | **"Paper"** (2026-11-02, [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD)): light Graphite & Amber, hairline rules, mono labels, pill buttons, warm contact card. Our own design; the earlier Chiang/Hamish-derived direction was dropped |
+| Palette | **`#9A4507` amber** on **`#F2F2F2` / white**, plus warm cream `#FDE7C2`. **Light only**, no theme toggle (2026-11-02) |
+| Fonts | **Bricolage Grotesque** (display), **Hanken Grotesk** (text), **JetBrains Mono** (data, code) (2026-11-02) |
 | Logo | **Concept A**: M in a rounded square with one cut corner (chosen 2026-10-30 from concepts A–D on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb)) |
-| Hero | Overline "Frontend Engineer", name with **decoder** reveal, tagline, bio, **"See my work"**; **flowing gradient field** behind, pointer-reactive; weight (CSS L1 vs 2D shader L2) chosen by Marcel from side-by-side prototypes on a preview |
-| About | Real duotone photo, **"8+ years of experience"** stat, animated Stacks marquee; no bento, no WakaTime, no illustrated avatar |
+| Hero | Name and "Senior Frontend Engineer at Nitro Software · Porto, Portugal" above the tagline, bio, **"Download résumé"** + email with Copy, full-color portrait. No loader, decoder or animated background (2026-11-02) |
+| Home sections | Hero, Impact (four ruled numbers), Where I've been (timeline), Same craft, any stack (stack × employer table), Writing (one line until the first post). No Projects section until a real one ships (2026-11-02) |
 | Copy | Name **Marcel Ramos**; own short section headings; **no job-search, relocation or sponsorship messaging** on the sites (2026-11-02) |
 | Socials | GitHub, LinkedIn |
-| Featured projects | Hamish-style numbered blocks (`01`, `02`…) with static device-frame previews |
-| Header / nav | Top bar (not a side nav); **lean links without `01.`–`05.` numbers** (decided 2026-10-29). Section headings keep their numbers |
+| Header / nav | **One header on both sites**: Experience · Archive · Blog · Résumé (PDF); static; no numbers anywhere (2026-11-02) |
+| Contact | "Write to me. I answer." card with **email + Copy**, LinkedIn, GitHub and Résumé at the end of every page (2026-11-02) |
+| Credits | No design credit in the footer (2026-11-02) |
 | Blog | Separate site at **`blog.marcelramos.com`**, same repo and design system |
 | UI effects library | **Rebuilt in vanilla CSS/JS**; [Aceternity UI](https://ui.aceternity.com/) is only a visual reference, no React or Tailwind islands (2026-10-30) |
 | Framework | Astro, fully static output |
 | Language | English only |
 | Role / positioning | Frontend engineer |
-| Extra features | Blog, project archive, light/dark theme toggle, intro loader animation |
+| Extra features | Blog, project archive |
 | First deploy | A single **"New site in progress"** page (WIP page on the canvas) to test hosting and DNS before the full site |
 | Hosting | **Cloudflare Workers** static assets, one Worker per app; apex canonical, `www` → apex 301 (2026-10-29) |
 | Deploys | **GitHub Actions** with **Wrangler** (switched from `cf` 2026-10-29); production from `main` after checks pass, previews for every PR. WIP page stays in production until launch (2026-10-29) |

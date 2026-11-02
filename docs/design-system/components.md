@@ -1,196 +1,196 @@
 # Components
 
-Specs for every UI component. "JS" means the component needs a client script; everything else is pure HTML + CSS generated at build time.
+Specs for every UI component in the Paper direction. "JS" means the component needs a client script; everything else is plain HTML + CSS generated at build time. Every page works without JS.
 
 Every component follows the [frontend guidelines](../frontend-guidelines.md). When a component needs to look or behave differently somewhere, add a variant (a typed prop) to its spec here instead of creating a near-copy.
+
+The drawn reference for each component is on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), page "Round 5 · Critique fixes". Hover, focus, pressed and current states are on its **interaction-states sheet**; the table under each component here repeats the values.
+
+**Shared rules:**
+- Focus: `outline: 2px solid var(--color-accent); outline-offset: 3px` on `:focus-visible`, for every control.
+- Transitions: `--transition-colors` ([motion.md](motion.md)); none with reduced motion.
+- Targets: at least 44 × 44px.
+- Icons: the `Icon` component (drawn SVG, 2px stroke), never Unicode arrows or emoji.
 
 ## Inventory
 
 | Component | Where | JS |
 | --- | --- | --- |
 | SkipLink | All pages | — |
-| Header / Nav | All pages | Scroll behavior |
-| Logo | Header, loader, favicon | — |
-| ThemeToggle | Header, mobile drawer | ✔ |
-| MobileMenu | Header ≤768 | ✔ |
-| SideRail (Social, Email) | All pages >768 | — |
-| SocialLinks | Footer, SideRail, ComingSoon | — |
-| Loader | Home | ✔ |
-| Button (small / default / big) | Everywhere | — |
-| Link / InlineLink (`.inline-link`) | Everywhere | — |
-| SectionHeading (numbered) | Home sections | — |
-| Hero (+ HeroText) | Home, ComingSoon | Entrance, decoder text |
-| HeroBackground | Home | ✔ (lazy WebGL) |
-| Divider (line + notch) | FeaturedProject | — (CSS reveal) |
-| About + Photo | Home | — |
-| StacksMarquee | Home (About) | — |
-| ExperienceStat | Home (About) | — |
-| ExperienceTabs | Home | ✔ |
-| FeaturedProject | Home | — |
-| ProjectCard + ProjectGrid | Home | Show more |
+| SiteHeader + NavLink | All pages, both sites | — |
+| Logo | Header, favicon, OG images | — |
+| MobileMenu | Header ≤ 768 | ✔ |
+| Button (primary / secondary / dark pill) | Everywhere | — |
+| IconButton | Mobile menu toggle | — (toggle via MobileMenu) |
+| EmailCopy | Hero, contact card, mobile menu | ✔ (progressive) |
+| TextLink / BackLink | Everywhere | — |
+| SectionLabel | Home, blog, post TOC | — |
+| Hero | Home | — |
+| ImpactGrid | Home | — |
+| Timeline | Home | — |
+| StackTable | Home | — |
+| WritingTeaser | Home | — |
 | ArchiveTable | `/archive` | — |
-| PostListItem | Home, blog home, tag pages | — |
-| TechList | Experience, FeaturedProject, ProjectCard | — |
-| ProjectLinks | FeaturedProject, ProjectCard, ArchiveTable | — |
-| PostLayout (prose, TOC, meta) | blog `/[slug]` | Copy-code button |
-| Tag | Blog | — |
-| Contact | Home | — |
-| Footer | All pages | — |
-| ComingSoon | Temporary first deploy | Decoder text, theme toggle |
+| TagChip + TagFilter | Blog index, tag pages, post header | — |
+| FeaturedPost | Blog index | — |
+| PostListItem | Blog index, tag pages | — |
+| PostLayout (header, prose, code block, pull quote, author box, prev/next, TOC) | Blog `/[slug]` | Copy-code button |
+| ContactCard | End of every page | (EmailCopy) |
+| Footer (legal row) | All pages | — |
+| NotFound | 404 on both sites | — |
 | Icon | Everywhere | — |
+| ComingSoon | `apps/wip` until launch | — |
+
+Removed with the previous direction (2026-11-02): ThemeToggle, SideRail, Loader, HeroBackground / HeroField, decoder text, StacksMarquee, SectionHeading (numbered), Divider, ExperienceTabs, FeaturedProject blocks, ProjectCard grid, ExperienceStat, About + duotone photo. The Contact section becomes the ContactCard.
 
 ---
 
 ## SkipLink
-First focusable element, "Skip to content" → `#content`. Visually hidden until focused, then shown top-left as a small button.
+First focusable element, "Skip to content" → `#main`. Off-screen until focused, then shown 12px from the top-left as an `inverse` pill (white text, weight 600, `10px 18px`). Every page has one.
 
-## Header / Nav
-- Layout: Logo left; right side: list of links, Resume button, ThemeToggle.
-- Links: `About`, `Experience`, `Work`, `Writing`, `Contact`, sans `xs`, `--color-text-strong`, accent on hover. **No `01.`–`05.` prefixes** (decided 2026-10-29: keep the header lean). Section headings keep their numbers.
-- Always a **top bar** (not a side nav).
-- On the home page links are hash anchors (`/#about`); on other pages they point back to `/#…`, except **Writing**, which goes to `https://blog.marcelramos.com` with a small ↗ icon.
-- Active section highlighted (accent label) using an `IntersectionObserver` on the home page.
-- **On the blog:** same component; logo → blog home; links: Posts, Tags, "marcelramos.com" (back to portfolio), RSS, ThemeToggle. No section numbers.
-- Scroll behavior per [motion.md](motion.md#nav-on-scroll).
-- Background `--color-nav-bg` + `backdrop-filter: blur(10px)`.
+## SiteHeader + NavLink
+One header for **both sites** (decided 2026-11-02; replaces the blog-specific header).
+- Layout: inside the page container, 22px vertical padding, 1px `border` rule below. Logo + "Marcel Ramos" left (one link, `aria-label="Marcel Ramos, home"`, always to the portfolio home). Right: `nav aria-label="Main"` with NavLinks **Experience · Archive · Blog**, then a primary Button **Résumé (PDF)**.
+- Links: Experience → `https://marcelramos.com/#experience`, Archive → `/archive`, Blog → `https://blog.marcelramos.com` (same tab, no ↗ icon), Résumé → `/resume.pdf` (opens in the same tab; the PDF viewer has its own back).
+- Static, not sticky. No scroll script.
+- ≤ 768: logo + name, a compact primary "Résumé" button and the IconButton that opens the MobileMenu.
+
+| NavLink state | Style |
+| --- | --- |
+| Default | `text`, 16px, 44px tall, `0 14px` padding, pill |
+| Hover | `surface-hover` fill, `text-strong` |
+| Pressed | `surface-active` fill |
+| Focus-visible | Ring only, no fill |
+| Current (`aria-current="page"`) | `surface` fill, inset 1px `border`, `text-strong`. Archive on `/archive`, Blog on every blog page. No current item on the home page |
 
 ## Logo
-SVG component with `title` "Marcel Ramos — home". Stroke uses `currentColor` (accent). Size 42×42 in nav. See [logo-and-identity.md](logo-and-identity.md).
-
-## ThemeToggle
-- `<button aria-label="Switch to light theme">`, label updates with state.
-- Icon only (sun / moon), 20px, inside a 40×40 hit area.
-- Icons come from `Icon` (`sun`, `moon`); both share one grid cell and morph between themes.
-- Cycles **light ↔ dark**. "System" is the initial default; once toggled, the explicit choice persists.
-- Also present in the mobile drawer.
+SVG component, decorative inside the brand link (`aria-hidden`); the link carries the accessible name. Stroke `currentColor` (accent). See [logo-and-identity.md](logo-and-identity.md).
 
 ## MobileMenu
-- Hamburger button: `aria-expanded`, `aria-controls="mobile-menu"`, label "Menu".
-- Drawer: `<aside>` right side, `width: min(75vw, 400px)`, `--color-surface`, links stacked and centered (no numbers), Resume button, ThemeToggle.
-- Behavior: focus trap, `Esc` closes and returns focus to the button, click outside closes, link click closes, resize >768 closes, background `inert` + blurred, body scroll locked.
-
-## SideRail
-- Left: vertical list of social icon links (20px icons, 20px gap), then a 1px × 90px line down to the viewport bottom.
-- Right: email in mono `xs`, `writing-mode: vertical-rl`, letter-spacing 0.1em, line below.
-- Hover: icon/email turns accent and lifts 3px.
-- Hidden ≤768px; socials then appear in the footer.
-
-## SocialLinks
-- `<ul>` of icon links built from `site.socials`; each link has `aria-label` (the network name) and `rel="me"`, and the `Icon` is decorative.
-- 44×44 hit area, accent and 3px lift on hover/focus (no lift with reduced motion).
-- Props: `iconSize` (default 20). Visibility, spacing and color come from the parent through `class`.
+- Toggle: IconButton in the header, `aria-expanded`, `aria-controls="mobile-menu"`, label "Open menu" / "Close menu". Closed: bars icon, `surface` with `border`. Open: close icon on `inverse`.
+- Panel: full width under the header, `bg` background, filling the viewport height. Links stacked as 68px rows with hairlines: **Experience, Archive, Blog**, each in Display 700 32px with an arrow icon in `text-muted`; the current page in `accent`.
+- Bottom (thumb zone): primary "Download résumé" (52px), EmailCopy, then LinkedIn and GitHub as plain text links.
+- Behavior: focus moves into the panel; Tab is trapped; `Esc` closes and returns focus to the toggle; a link click closes; resizing above 768 closes; the rest of the page is `inert`; body scroll locked.
+- Without JS: the nav links stay visible in the header row (they wrap), and the toggle is hidden.
 
 ## Button
-| Variant | Padding | Size | Hover |
-| --- | --- | --- | --- |
-| `small` | `0.75rem 1rem` | `xs` | `translate(-4px,-4px)`, shadow `3px 3px 0 0` |
-| `default` | `1.25rem 1.75rem` | `xs` | `translate(-4px,-4px)`, shadow `4px 4px 0 0` |
-| `big` | `1.25rem 1.75rem` | `sm` | same as default |
+Rendered as `<a>` or `<button>` depending on `href`. Text 16px, 44px tall (`large`: 52px), `0 22px` padding, pill, optional leading icon (download, arrow) at 16–18px. A `class` from the parent (for margins) is merged in.
 
-All: mono, accent text, 1px accent border, transparent, `--radius-sm`, line-height 1. Rendered as `<a>` or `<button>` depending on `href`. External links add `target="_blank" rel="noopener noreferrer"` and a visually-hidden "(opens in new tab)". Reduced motion: no lift; hover and focus keep the shadow and fill with `--color-accent-tint`. A `class` from the parent (e.g. for margins) is merged in.
+| Variant | Default | Hover | Pressed | Use |
+| --- | --- | --- | --- | --- |
+| `primary` | `accent` fill, `on-accent` text, weight 600 | `accent-hover` | `accent-active` | Résumé, Go home. One per view |
+| `secondary` | `surface` fill, 1px `border`, `text-strong`, weight 500 | Border `border-strong` | `surface-hover` fill | Download résumé on the 404, Subscribe via RSS, author box |
+| `dark` | `on-warm` fill, `warm` text, weight 500 | `accent` fill, white text | `warm-text` fill | Only on the ContactCard: LinkedIn, GitHub, Résumé (PDF) |
 
-## SectionHeading
-Props: `title`, `id`, `variant` (`rule` default; `overline` for Contact: centered, mono, accent, no rule). Renders an `<h2>` that increments the `section` counter (reset on `<main>` in `BaseLayout`); the `01.` number is a `::before`, so screen readers read only the title. "More projects" is a plain `h2`, so it isn't numbered. Spec in [typography.md](typography.md#numbered-section-heading).
+Props: `variant`, `size` (`default` | `large`), `icon`, `href`. External links (LinkedIn, GitHub) open in the same tab.
+
+## IconButton
+44 × 44 circle, `surface`, 1px `border`, `text-strong` icon at 20px. Hover: border `border-strong`. Pressed: `surface-hover`. Expanded (menu open): `inverse` fill with the close icon. Always has `aria-label`.
+
+## EmailCopy
+The address and a copy button joined in one pill (critique fix 2026-11-02: recruiters often have no mail client, so `mailto:` alone fails them).
+- Markup: a wrapper `span` with the `mailto:` link (`hello@marcelramos.com`, mono 15px, `text-strong`) and a `<button type="button" aria-label="Copy email address">` with the copy icon and the word "Copy" (14px, weight 500, `text`), separated by a 1px `border`. A visually hidden `role="status"` element sits next to it.
+- 44px tall (52px in the hero), `surface` fill, 1px `border`, pill. Two tab stops.
+- On the ContactCard it keeps the white fill on cream.
+
+| State | Link half | Copy half |
+| --- | --- | --- |
+| Hover | Underline, offset 4px | `bg` fill, `text-strong` |
+| Pressed | — | `surface-hover` fill |
+| Focus-visible | Ring on that half | Ring on that half |
+| Copied | — | Check icon + "Copied" in `accent` for 2s, label "Email address copied"; the status element announces "Copied" |
+
+- JS: `navigator.clipboard.writeText`. Without JS or without clipboard access the copy button is hidden and the mailto link remains.
+
+## TextLink / BackLink
+- **TextLink:** `accent`, 1px underline, offset 4px. Hover `accent-hover` + 2px underline; pressed `accent-active`; focus ring with 4px radius. Optional trailing arrow icon ("Every project in the archive →", "Read the case study →"), then 44px tall as a standalone link.
+- **BackLink:** "All posts" with a leading arrow-left icon, `accent`, weight 500, 44px tall, no underline at rest; hover `accent-hover` + underline.
+
+## SectionLabel
+The mono uppercase `h2` described in [typography.md](typography.md#section-label). Props: `level` (default 2), `as` for the TOC `h2`.
 
 ## Hero
-Direction: [../references/hero-and-header-inspiration.md](../references/hero-and-header-inspiration.md#chosen-direction).
+Home only, inside the container, `80px` top / `96px` bottom.
+- Text column: `h1` name → role line → tagline (display, accent half) → bio → actions. See [typography.md](typography.md#hero).
+- Actions: primary Button `large` "Download résumé" (download icon) + EmailCopy (52px). Stacked full width on mobile.
+- Portrait: `<figure>` with the real photo (`astro:assets`, AVIF/WebP, responsive sizes), `aspect-ratio: 1`, `--radius-signature`, max 340px; alt "Marcel Ramos smiling at the camera". On mobile it shrinks to a 96px avatar beside the name and role (`20px 20px 20px 46px` radius).
+- Copy comes from `content/site/hero.md`.
 
-Full viewport height (except the "short" breakpoint). Text column on the left, `HeroBackground` (flowing gradient field) behind it. Lines:
-1. Overline "Frontend Engineer" (mono, accent).
-2. Name "Marcel Ramos" (`display-xl`, light weight) with the decoder reveal.
-3. Tagline (`display-md`, `text-muted`).
-4. Bio paragraph (`xl`, max 540px).
-5. Big button "See my work" → `#work`.
-6. Scroll hint (with the launch polish; not built yet).
+## ImpactGrid
+Home section labelled "Impact" (SectionLabel). A `<ul>` of 4 ruled cells (`auto-fit`, min 250px; 2 × 2 on mobile).
+- Numeral: Display 800, `stat` size, `text-strong`, with the meaningful symbol in `accent` (`9→2 min`, `30%+`, `+35%`); a zero outcome is fully `accent` (`0`). Units in Display 600 24px `text-muted`.
+- Label: one sentence that names the source of the number ("CI time after moving 3,000+ tests from Jest to Vitest"). Mobile keeps the full sentence at 14px; no shortened labels.
+- Numbers come only from the brag document ([PRODUCT.md](../../PRODUCT.md#evidence-on-hand)).
 
-Lines 1–5 are the shared `HeroText` component in `packages/ui`, also used by ComingSoon. Props: `id` (for the `h1`), `overline`, `name`, `tagline`, `decoder` (adds the decoder markup); the bio goes in the default slot, buttons in the `actions` slot. Copy comes from `content/site/hero.md`. Until step 4b, the background is the L1 `HeroField`.
+## Timeline
+Home section "Where I've been" (`id="experience"`): intro column (heading, one paragraph, TextLink "Every project in the archive →") + an `<ol>` of roles, newest first, between hairlines.
+- Row: date range (mono `sm`; `accent` for the current role) + `h3` "Role · Company" (19px, weight 600, `text-strong`) with an optional short note in `text-muted`, weight 400.
+- One highlighted row (the lead role, currently Critical TechWorks) is taller: 22px title plus a paragraph.
+- Mobile shows every role, including the oldest; the date sits above the title.
+- Replaces ExperienceTabs: no tabs, no JS.
 
-No rotating role word, no terminal card (decided 2026-10-28).
+## StackTable
+Home section "Same craft, any stack" (`id="stack"`) on the full-bleed `surface` band.
+- Real `<table>` with a visible `<caption>` ("Where I used each technology in production", mono 13px `text-muted`). Columns: Technology, then one per employer in chronological order with name and start year (INSOLE 2019, Radix 2021, bolttech 2022, BMW Group 2024, Nitro 2026). Rows: technologies from `site.stack`.
+- Cell "used": a 14px `accent` square with `--radius-mark` (`aria-hidden`) plus visually hidden "Yes". "Not used": a 6px `mark-off` dot (`aria-hidden`), no text, so screen readers hear an empty cell.
+- Rows separated by hairlines; `tabular-nums`; inside an `overflow-x: auto` box with `min-width: 560px` on desktop.
+- Mobile: inside a white `--radius-lg` box with full employer names in 12px headers (no abbreviations), and a visually hidden "Technology" header.
+- Nitro's column is provisional (React and Angular, 2026-11-02) until Marcel confirms it.
 
-## HeroBackground
-- `<canvas aria-hidden="true">` absolutely positioned behind the hero, `pointer-events: none` (pointer is read from `window`).
-- First paint: a CSS radial-gradient placeholder in accent/bg tokens; the canvas fades in over it when ready.
-- Reads colors from computed CSS tokens, re-reads on theme change.
-- ≤768: smaller shape, centered behind the text at reduced opacity so text contrast holds; no pointer tracking on touch.
-- Behavior in [motion.md](motion.md#hero-background).
+## WritingTeaser
+Home, `id="writing"`. Shown while no post is published (decided 2026-11-02): one ruled row with the SectionLabel "Writing" and one sentence, "**First post in [MONTH]:** Reference user stories, how we made estimates predictable. One a month after that, on the blog." Not a link. Once posts exist it becomes a list of the latest 3 PostListItems plus a TextLink to the blog.
 
-## StacksMarquee
-- Not a card: two full-width rows inside the About section, under the text. Each item is a 32px icon (Simple Icons, `currentColor`) + name in mono `xs`, `--color-text-muted`; accent on hover.
-- Rows scroll in opposite directions; edges fade with `mask-image`.
-- Markup: one real `<ul>` with the tech names, plus an `aria-hidden` duplicate for the seamless loop.
-- Behavior in [motion.md](motion.md#stacks-marquee).
-- Not built yet: it comes with the launch polish, once `site.stack` is filled in (phase 2).
-
-## ExperienceStat
-- Big number "8+" (`display-lg`, light weight, `text-max`) with the label "years of experience" (mono `xs`, accent) underneath. Value from `site.yearsOfExperience`.
-- Markup: a `<dl>` (`dt` label, `dd` number), shown number first with `column-reverse`.
-- Sits next to the bio text in About (above the photo on mobile).
-
-## About + Photo
-- Heading "About". Grid 3fr / 2fr. Left: 2–4 paragraphs + ExperienceStat. Right: photo.
-- Under the grid, full width: StacksMarquee (replaces the v4 skills list). No bento grid (decided 2026-10-28).
-- Photo: real photo (the illustrated avatar was dropped), max 300px, duotone treatment with offset accent border (14px), hover reveals full color. Image generated by `astro:assets` (AVIF/WebP, responsive sizes). Meaningful `alt`.
-
-## ExperienceTabs
-- Heading "Experience".
-- Implements the [WAI-ARIA Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): `role="tablist"` (orientation vertical on desktop, horizontal ≤600), roving `tabindex`, ↑/↓/←/→ move focus **and** activate (automatic activation), Home/End jump.
-- Tab: company short name, mono `xs`, `--tab-height` 42px; active = accent + indicator; hover = `--color-accent-tint` background.
-- Indicator: 2px accent bar moved with `transform` based on index.
-- Panel: `h3` "Role **@ Company**" (company link in accent), dates in mono `sm` muted as two `<time>` elements, fancy bullet list from Markdown, optional `TechList`.
-- `min-height` set to the tallest panel to prevent layout jumps.
-- **No-JS:** all panels render stacked as a simple list; the script upgrades them to tabs.
-
-## FeaturedProject
-Numbered block layout from [Hamish Williams](../references/hamish-williams.md) (decided 2026-10-28; replaces v4's overlapping card).
-- Each project is a near-full-height block (`min-height: 90vh` desktop), two columns: details (≈ 40%) and preview (≈ 60%). Alternates sides on even items.
-- **Index:** `Divider` (1px line in `--color-border`, accent notch 10×4px at its end) + number `01` in mono `sm`, accent. The number is decorative (`aria-hidden`); the list is an `<ol>` so order is still announced.
-- **Title:** `h3`, `--font-size-display-md`, `text-strong`, light weight (400–500).
-- **Description:** one or two sentences, `xl`, `text`.
-- **Tech:** mono `xs`, muted, ` · `-separated.
-- **Actions:** default Button "View project" (case study on the blog, or live site) + GitHub / External icon links.
-- **Preview:** device frame (laptop or phone) with the screenshot inside, as a single pre-composed AVIF/WebP image. Hover/pointer: subtle CSS `perspective` tilt (≤ 6°). No duotone here; screenshots show in full color.
-- ≤768: stacks to one column (index, title, description, actions, then preview).
-- Reveal sequence in [motion.md](motion.md#featured-project-reveal).
-
-## ProjectCard + ProjectGrid
-- Card: `--color-surface`, `--radius-sm`, padding `2rem 1.75rem`, `--shadow-card`. Top: folder icon (accent, 40px) + icon links. Title `xxl` semibold, description `lg` muted, tech list at the bottom (mono `xs`).
-- Whole card clickable through a stretched pseudo-element on the title link; inner icon links stay clickable above it.
-- Hover: lift 7px, title turns accent.
-- Grid shows 6; "Show More" / "Show Less" button reveals the rest. Without JS, all cards render.
-- Header: "More projects" + inline link "view the archive" → `/archive`.
+Projects have **no home section** until a real one ships; the archive link in the Timeline covers them.
 
 ## ArchiveTable
-Columns: Year (accent mono) · Title (strong) · Made at · Built with (tech joined with ` · `) · Link icons. "Made at" and "Built with" hidden ≤768. Rows highlight on hover with `--color-surface-hover`. Page heading "Archive", subtitle "A big list of things I've worked on" in mono accent.
+`/archive`, under the `h1` "Every project so far" and a lead paragraph ("Products from every team I've been on, newest first. Client work stays private, so most have no public link.").
+- Columns: Year (mono, `accent`) · Project (`th scope="row"`, weight 600, `text-strong`; an optional TextLink below it, e.g. "Read the case study →") · Made at · Built with (mono 14px `text-muted`, joined with ` · `). No separate link column.
+- Caption visually hidden ("Every project, newest first"). Hairline rows; closing hairline under the last row.
+- Row hover and `:focus-within`: `surface` fill. Rows aren't links themselves.
+- ≤ 640: two columns (Year · Project), with "Made at" under the title in 14px `text-muted` and the link below that; "Built with" is hidden.
+- Placeholder rows render title and year in `text-muted`.
+
+## TagChip + TagFilter
+- **TagChip:** mono 14px, `warm-text` on `warm`, pill, 44px tall, `0 16px` padding. Hover `warm-hover`, pressed `warm-active`, focus ring. Links to `blog.marcelramos.com/tags/[tag]/`.
+- **TagFilter:** `nav aria-label="Filter by tag"` with "all" plus the most used tags. Current: `aria-current="page"`, `inverse` fill.
+- In the post header, tags are a `<ul aria-label="Tags">` of TagChips. In list rows and the latest-post card, tags are plain mono text (not links), so rows have one target.
+
+## FeaturedPost
+Blog index, under the SectionLabel "Latest": the newest post as a white card (`--radius-xl`, 1px `border`, `40px 44px` padding). Meta line (mono `sm`: date · reading time · tags), title (Display 700 42px, link), description, and "Read the post →" (`aria-hidden`; the title link is stretched over the card). Hover: border `border-strong`, title `accent` + underline, arrow moves 4px. Focus: ring around the card.
 
 ## PostListItem
-In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (`{ name, href }`), `headingLevel` (3 by default; 2 on pages where the list sits right under the `h1`). Renders an `<article>`; the parent supplies the `<li>`. Row: date (mono `sm`, muted, `<time>`), title (`xl`, strong, link), description (`md`, muted), tags. Hover: title turns accent. Home "Writing" section shows the latest 3 plus a "View all posts" button.
-
-## TechList
-In `apps/site`. A job's or project's technologies: a `<ul>` in mono `xs`, muted. Props: `items`, `variant` (`plain` by default; `dotted` joins items with ` · ` for FeaturedProject).
-
-## ProjectLinks
-In `apps/site`. A project's GitHub and live-site icon links (`<ul>`), each labelled with the project title ("Alpha on GitHub", "Alpha, live site"), with a 40px hit area that sits above a card's stretched link. Renders nothing when the project has neither.
+In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names), `headingLevel` (3 by default). Renders an `<article>`; the parent supplies the list.
+- Row between hairlines, 28px padding: date (mono `sm`, `text-muted`, `<time>`) · title (Display 700 28px, `text-strong`) + description + tags line (mono 13px) · arrow icon.
+- The title link is stretched over the row (`::after`, `inset: 0`); its focus ring is drawn on the pseudo-element around the whole row.
+- Hover: title `accent` + 1px underline (offset 6px), arrow `accent` + 4px right.
+- Under the list: a hairline and "One post a month. No newsletter, just RSS: blog.marcelramos.com/rss.xml" with a secondary Button "Subscribe via RSS".
 
 ## PostLayout
-- Header: title (`display-md`), date, reading time, tags.
-- Body: prose at 68ch, `--font-size-lg`, `--line-height-prose`; headings with hover anchor links; images via `astro:assets`; code blocks with Shiki dual theme, filename label and a copy button; blockquotes with a 2px accent left border.
-- Optional table of contents (sticky on wide screens) for posts with ≥3 `h2`s.
-- Footer: previous/next post, "Back to all posts".
+- **Header:** BackLink "All posts"; `h1` (Display 700, 58px, `text-strong`, no accent); description (22px); a ruled byline row with the 44px avatar, "Marcel Ramos", "[date] · [n] min read" (mono 13px), and the tag list on the right.
+- **Body:** prose column max 720px, `prose` size, `line-height-prose`; prose `h2` Display 700 32px with hover anchor links; images via `astro:assets`; inline code and links per [typography.md](typography.md#patterns).
+- **Code block:** `code-bg`, `--radius-md`, a caption row (file name left, language right; mono 13px `code-muted`, 1px `code-border` below), 18px padding, mono 15px; copy-code button (JS) in the caption row. Shiki theme from the code tokens.
+- **Pull quote:** Display 600 28px, no border.
+- **Author box:** white card (`--radius-lg`, 1px `border`): 72px avatar, "Written by Marcel Ramos", one line about the blog, secondary Button "Résumé (PDF)".
+- **Prev/next:** two rows with a mono uppercase label and arrow icon ("Previous", "Next") and the title; hover underlines the title in `accent`.
+- **TOC:** `nav` labelled by a SectionLabel "On this page", for posts with ≥ 3 `h2`s; links 40px tall with a 2px left rule (`border`; hover `text-subtle`; current `accent` with `aria-current="location"`, updated on scroll by a small script; without JS no item is current). Sits right of the article on wide screens, below it otherwise.
 
-## Tag
-In `packages/ui`. Mono `xs`, accent text, `--color-accent-tint` background, `--radius-sm`, padding `0.25rem 0.5rem`, underline on hover. Links to `blog.marcelramos.com/tags/[tag]/`.
-
-## Contact
-Centered, max 600px. Overline `05. Contact` (the `h2`, SectionHeading `overline` variant), title (`display-lg`, from `tagline` in `contact.md`, e.g. "Let's work together"), short paragraph inviting people to write, big button (`cta`, "Say hello") → `mailto:`.
+## ContactCard
+The end of every page on both sites, above the Footer (replaces the Contact section and the blog's plain footer).
+- `warm` card, `on-warm` text, `--radius-2xl` on home (`--radius-xl` elsewhere, `--radius-lg` on mobile), `44px 52px` padding.
+- Left: "Write to me. I answer." (`display-sm`, Display 700) and EmailCopy. Right: `nav aria-label="Elsewhere"` with `dark` Buttons LinkedIn, GitHub and Résumé (PDF, download icon). The 404 leaves out the résumé button because its own actions offer it.
+- Copy from `content/site/contact.md`.
 
 ## Footer
-- Centered, mono `2xs`, muted, on `--color-bg-deep`; rows 8px apart.
-- Socials row (`SocialLinks`; ≤768 only, since the side rails are hidden, or always with `alwaysShowSocials`).
-- "Designed & built by Marcel Ramos · Inspired by [Hamish Williams](https://hamishw.com) and [Brittany Chiang](https://brittanychiang.com)". The credit links stay muted and get the accent underline of `.inline-link` on hover. No underline at rest, as on the design canvas: a deliberate exception to the "color is never the only signal" rule for these two small-print credits (decided 2026-10-30).
-- Links: RSS, source code (if the repo is public).
+Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)).
 
-## ComingSoon
-Temporary one-page site for the first deploy (see [features.md](../features.md#temporary-in-progress-page--p0-first-deploy)). Lives in `apps/wip` and reuses `BaseHead`, `HeroField` (the L1 HeroBackground), `Logo`, `ThemeToggle`, `Button`, `SocialLinks`, `global.css` and `packages/config`, with no local copies; its hero text is the shared `HeroText` (with `decoder`), and the page adds only its layout: status line with a pulsing accent dot (static with reduced motion), overline, name, `display-md` line, bio, "Say hello" button, social icons, mono footer. No nav, no rails.
+## NotFound
+Same header, ContactCard and Footer.
+- Text column: `h1` "This page doesn't exist.", one sentence ("Maybe it moved, or the link has a typo. Start from the home page, or grab the résumé."), primary "Go home" + secondary "Download résumé" (both `large`), then a mono `text-muted` line "GET /requested/path · 404 Not Found" with the real path.
+- Beside it (above on mobile): the decorative `aria-hidden` "4", logo container outline in `accent`, "4" at the `404` size.
+- The blog's 404 is the same component with Blog as the current nav item.
 
 ## Icon
-Inline SVG components (no icon font), `currentColor`, `aria-hidden="true"` when next to text; parent link carries `aria-label`. Set: GitHub, LinkedIn, X/Twitter, Instagram, Bluesky, CodePen, Dev.to, Mail, External, Folder, Sun, Moon, RSS, Copy, Check, Arrow. Source: Lucide or Simple Icons (both permissive licenses) copied in as Astro components. One `Icon` component with a `name` prop (plus `size`); other attributes such as `class` pass through to the `<svg>`, so parents can style it.
+Inline SVG components (no icon font), `currentColor`, 2px stroke, round caps and joins, `aria-hidden="true"` next to text; icon-only controls carry `aria-label`. Set: Arrow (right, left), Download, Copy, Check, Menu, Close, GitHub, LinkedIn, RSS. Source: Lucide (ISC) for UI icons, Simple Icons for brand marks, copied in as Astro components. One `Icon` component with `name` and `size`; other attributes such as `class` pass through to the `<svg>`.
+
+## ComingSoon
+The temporary "new site in progress" page in `apps/wip` ([features.md](../features.md#temporary-in-progress-page--p0-first-deploy)). It still uses the previous direction (dark/light tokens, decoder, gradient field) and is restyled to Paper with the shared tokens, Logo, Button and EmailCopy when `packages/ui` moves to Paper: logo, name and role, one line, the "Write to me. I answer." card, GitHub and LinkedIn. It stays until the launch switch.
