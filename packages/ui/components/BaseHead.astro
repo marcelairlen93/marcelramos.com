@@ -1,7 +1,12 @@
 ---
-// <head> contents shared by both sites: meta, canonical, Open Graph, icons
-// and the theme script that runs before first paint. Import global.css in
-// the app layout, not here, so each app bundles its own CSS.
+// <head> contents shared by both sites: meta, canonical, Open Graph and
+// icons. Import global.css in the app layout, not here, so each app bundles
+// its own CSS.
+// The Latin files of the body and display fonts are preloaded
+// (typography.md#loading); Vite gives them the same URLs global.css uses.
+import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url";
+import bodyFont from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+
 interface Props {
   title: string;
   description: string;
@@ -22,8 +27,9 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)" />
+<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+<meta name="theme-color" content="#f2f2f2" />
 <meta property="og:type" content={type} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
@@ -35,23 +41,4 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 {rss && <link rel="alternate" type="application/rss+xml" title={rss.title} href={rss.href} />}
-<!--
-  Runs before first paint: marks JS as available and applies a stored theme
-  (cookie shared across marcelramos.com subdomains, localStorage as fallback).
--->
-<script is:inline>
-  (() => {
-    const root = document.documentElement;
-    root.classList.add("js");
-    let theme = null;
-    try {
-      theme =
-        document.cookie.match(/(?:^|; )theme=(light|dark)(?:;|$)/)?.[1] ??
-        localStorage.getItem("theme");
-    } catch {
-      // Storage can be blocked; fall back to the system theme
-    }
-    if (theme === "light" || theme === "dark") root.dataset.theme = theme;
-  })();
-</script>
 <slot />

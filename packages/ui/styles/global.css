@@ -1,31 +1,43 @@
 /* Entry stylesheet for both sites: fonts, tokens, reset and base styles. */
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
 @import "./tokens.css";
 @import "./reset.css";
 
 html {
   scroll-behavior: smooth;
+  accent-color: var(--color-accent);
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: var(--font-size-xl);
-  line-height: 1.6;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-base);
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-strong);
+  text-wrap: balance;
+}
+
 ::selection {
-  background: var(--color-selection-bg);
-  color: var(--color-text-max);
+  background: var(--color-warm);
+  color: var(--color-on-warm);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
 }
 
 .mono {
@@ -44,32 +56,53 @@ body {
   border: 0;
 }
 
-.wrap {
-  padding-inline: var(--page-padding);
-}
-
-/* A home-page band: centered, with the section padding; width from a container token */
-.section {
-  max-width: var(--container-section);
+/* The page container: header, sections and footer share one width */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-page) + 2 * var(--page-gutter));
   margin-inline: auto;
-  padding-block: var(--section-padding);
+  padding-inline: var(--page-gutter);
 }
 
-/* Inline link: accent text, accent underline grows from 0 to full width on hover/focus */
-.inline-link {
+/* Text link (components.md#textlink--backlink) */
+.text-link {
   color: var(--color-accent);
-  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0 1px
-    no-repeat;
-  transition: background-size var(--duration-base) var(--ease-standard);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  border-radius: var(--radius-xs);
+  transition: var(--transition-colors);
 }
 
-.inline-link:hover,
-.inline-link:focus-visible {
-  background-size: 100% 1px;
+.text-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.text-link:active {
+  color: var(--color-accent-active);
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: var(--font-size-md);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .inline-link {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
+}
+
+/* A home section: the gap above it and its heading (typography.md#section-heading) */
+.section {
+  margin-block-start: var(--section-gap);
+}
+
+.section-heading {
+  margin: 0 0 var(--space-10);
+  font-size: var(--font-size-heading);
 }

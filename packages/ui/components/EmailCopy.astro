@@ -1,0 +1,141 @@
+---
+// The email address and a Copy button in one pill. The button stays hidden
+// until the script finds clipboard access; the mailto link always works.
+// See docs/design-system/components.md#emailcopy.
+import { site } from "@marcelramos/config";
+import Icon from "./Icon.astro";
+
+interface Props {
+  size?: "default" | "large";
+  class?: string;
+}
+
+const { size = "default", class: className } = Astro.props;
+---
+
+<span class:list={["email-copy", size, className]} data-email-copy>
+  <a class="address" href={`mailto:${site.email}`}>
+    {site.email}
+  </a>
+  <button class="copy" type="button" aria-label="Copy email address" hidden data-copy={site.email}>
+    <span class="idle">
+      <Icon name="copy" size={16} />
+      Copy
+    </span>
+    <span class="done">
+      <Icon name="check" size={16} />
+      Copied
+    </span>
+  </button>
+  <span class="visually-hidden" role="status"></span>
+</span>
+
+<script>
+  const RESET_MS = 2000;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-email-copy]")) {
+    const button = root.querySelector<HTMLButtonElement>("button[data-copy]");
+    const status = root.querySelector<HTMLElement>("[role=status]");
+    if (!button || !status || !navigator.clipboard) continue;
+
+    let timer: number | undefined;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+      } catch {
+        return; // Permission denied: the mailto link is still there
+      }
+      root.classList.add("copied");
+      button.setAttribute("aria-label", "Email address copied");
+      status.textContent = "Copied";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        root.classList.remove("copied");
+        button.setAttribute("aria-label", "Copy email address");
+        status.textContent = "";
+      }, RESET_MS);
+    });
+  }
+</script>
+
+<style>
+  .email-copy {
+    display: inline-flex;
+    align-items: stretch;
+    min-height: 44px;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+  }
+
+  .large {
+    min-height: 52px;
+  }
+
+  .address {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 18px 0 22px;
+    border-radius: var(--radius-full);
+    color: var(--color-text-strong);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  .address:hover {
+    text-decoration: underline;
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 18px 0 14px;
+    border: 0;
+    border-inline-start: var(--border-width) solid var(--color-border);
+    border-start-end-radius: var(--radius-full);
+    border-end-end-radius: var(--radius-full);
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: var(--transition-colors);
+  }
+
+  .copy[hidden] {
+    display: none;
+  }
+
+  .copy:hover {
+    background: var(--color-bg);
+    color: var(--color-text-strong);
+  }
+
+  .copy:active {
+    background: var(--color-surface-hover);
+  }
+
+  .idle,
+  .done {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .copy :global(svg) {
+    flex-shrink: 0;
+  }
+
+  .done,
+  .copied .idle {
+    display: none;
+  }
+
+  .copied .done {
+    display: inline-flex;
+    color: var(--color-accent);
+  }
+</style>

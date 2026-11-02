@@ -1,0 +1,92 @@
+---
+// The warm card that ends every page on both sites: the contact line,
+// EmailCopy, then LinkedIn, GitHub and the résumé as dark pills.
+// See docs/design-system/components.md#contactcard.
+import { site } from "@marcelramos/config";
+import Button from "./Button.astro";
+import EmailCopy from "./EmailCopy.astro";
+
+interface Props {
+  // From content/site/contact.md
+  title: string;
+  // Absolute résumé URL; leave out where the page offers it already (404)
+  resumeHref?: string;
+  // Bigger radius on the home page
+  variant?: "home" | "page";
+}
+
+const { title, resumeHref, variant = "page" } = Astro.props;
+---
+
+<section class:list={["card", variant]} aria-labelledby="contact-title">
+  <div class="lead">
+    <h2 id="contact-title">{title}</h2>
+    <EmailCopy />
+  </div>
+  <nav aria-label="Elsewhere">
+    <ul class="links">
+      {site.socials.map((social) => (
+        <li>
+          <Button variant="dark" href={social.url} rel="me">
+            {social.name}
+          </Button>
+        </li>
+      ))}
+      {resumeHref && (
+        <li>
+          <Button variant="dark" href={resumeHref} icon="download">
+            Résumé (PDF)
+          </Button>
+        </li>
+      )}
+    </ul>
+  </nav>
+</section>
+
+<style>
+  .card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: 44px 52px;
+    border-radius: var(--radius-xl);
+    background: var(--color-warm);
+    color: var(--color-on-warm);
+  }
+
+  .home {
+    border-radius: var(--radius-2xl);
+  }
+
+  .lead {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-size-display-sm);
+    letter-spacing: -0.02em;
+    color: var(--color-on-warm);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 768px) {
+    .card,
+    .home {
+      padding: var(--space-8) var(--space-6);
+      border-radius: var(--radius-lg);
+    }
+  }
+</style>

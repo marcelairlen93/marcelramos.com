@@ -4,7 +4,7 @@ Status: **v1.0, "Paper"** (chosen 2026-11-02, specced 2026-11-02). Light Graphit
 
 Every page and every interaction state is drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD). **Page "Round 5 · Critique fixes" is the source of truth**: home (desktop and mobile), blog post, archive, blog index, 404, the mobile menu and the interaction-states sheet. Rounds 1–4 are kept for history. Round 5 applies the fixes from the Impeccable critique of 2026-11-02.
 
-> **Code is behind the spec.** `packages/ui`, `apps/site` and `apps/wip` still use the previous direction (dark and light Graphite tokens, Geist, a theme toggle, the hero gradient field and the decoder). They are restyled to Paper during the build ([build plan](../README.md#build-plan)). Until then, this folder describes the target, not the code.
+> **Code status.** Since build step 4b.1, `packages/ui`, `apps/site` and `apps/wip` use the Paper tokens and fonts, and the shared pieces (SkipLink, SiteHeader, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, Icon, Logo), the hero and the WIP page follow these specs. Still to build: ImpactGrid, AboutSection, Timeline, StackTable and WritingTeaser (step 4.2; until then the home shows interim versions of About, Experience and Writing), ArchiveTable (4.3) and MobileMenu (4.4) ([build plan](../README.md#build-plan)).
 
 ## Files
 

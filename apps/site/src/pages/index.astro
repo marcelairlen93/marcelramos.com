@@ -1,22 +1,17 @@
 ---
-// Home page: every section in order. See docs/content-structure.md#home-page-sections.
+// Home page: every section in order. The Paper sections still to build
+// (Impact, Stack) come with step 4.2. See docs/content-structure.md#home-page-sections.
 import { site } from "@marcelramos/config";
 import About from "../components/sections/About.astro";
-import Contact from "../components/sections/Contact.astro";
 import Experience from "../components/sections/Experience.astro";
 import Hero from "../components/sections/Hero.astro";
-import Projects from "../components/sections/Projects.astro";
-import Work from "../components/sections/Work.astro";
 import Writing from "../components/sections/Writing.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title={site.title} description={site.description}>
+<BaseLayout title={site.title} description={site.description} contact="home">
   <Hero />
   <About />
   <Experience />
-  <Work />
-  <Projects />
   <Writing />
-  <Contact />
 </BaseLayout>

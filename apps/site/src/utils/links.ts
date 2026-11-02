@@ -8,11 +8,3 @@ const { blogUrl } = siteUrls(import.meta.env.DEV);
 export function postUrl(slug: string): string {
   return `${blogUrl}/${slug}/`;
 }
-
-// The page a project's "View project" goes to: its case study, else its live site
-export function projectUrl(project: {
-  caseStudy?: { id: string };
-  external?: string;
-}): string | undefined {
-  return project.caseStudy ? postUrl(project.caseStudy.id) : project.external;
-}

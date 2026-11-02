@@ -6,52 +6,85 @@ test("first Tab focuses the skip link, which targets the main content", async ({
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();
-  await expect(skip).toHaveAttribute("href", "#content");
-  await expect(page.locator("main#content")).toHaveCount(1);
+  await expect(skip).toHaveAttribute("href", "#main");
+  await expect(page.locator("main#main")).toHaveCount(1);
 });
 
-test("header links point at the home sections, the blog and the resume", async ({ page }) => {
+test("header links go to the experience, archive, blog and résumé", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByRole("link", { name: "Marcel Ramos, home" })).toHaveAttribute(
+    "href",
+    "https://marcelramos.com/",
+  );
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const [name, href] of [
-    ["About", "/#about"],
-    ["Experience", "/#experience"],
-    ["Work", "/#work"],
-    ["Writing", "https://blog.marcelramos.com"],
-    ["Contact", "/#contact"],
+    ["Experience", "https://marcelramos.com/#experience"],
+    ["Archive", "https://marcelramos.com/archive"],
+    ["Blog", "https://blog.marcelramos.com"],
   ]) {
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
-  const resume = nav.getByRole("link", { name: /Resume/ });
-  await expect(resume).toHaveAttribute("href", "/resume.pdf");
-  await expect(resume).toHaveAttribute("target", "_blank");
+  // No current nav item on the home page
+  await expect(nav.locator("[aria-current]")).toHaveCount(0);
+  const resume = page.getByRole("banner").getByRole("link", { name: /Résumé/ });
+  await expect(resume).toHaveAttribute("href", "https://marcelramos.com/resume.pdf");
+  await expect(resume).not.toHaveAttribute("target");
 });
 
-test("side rails show the socials and the email on wide screens", async ({ page }) => {
+test("contact card offers the email, LinkedIn, GitHub and the résumé", async ({ page }) => {
   await page.goto("/");
-  const socials = page.getByRole("complementary", { name: "Social profiles" });
-  await expect(socials.getByRole("link", { name: "GitHub" })).toBeVisible();
-  await expect(
-    page.getByRole("complementary", { name: "Email" }).getByRole("link"),
-  ).toHaveAttribute("href", "mailto:hello@marcelramos.com");
+  const card = page.getByRole("region", { name: "Write to me. I answer." });
+  await expect(card.getByRole("link", { name: "hello@marcelramos.com" })).toHaveAttribute(
+    "href",
+    "mailto:hello@marcelramos.com",
+  );
+  const elsewhere = card.getByRole("navigation", { name: "Elsewhere" });
+  await expect(elsewhere.getByRole("link")).toHaveText(["LinkedIn", "GitHub", "Résumé (PDF)"]);
 });
 
-test("unknown paths render the 404 page", async ({ page }) => {
+test("copy button copies the email and announces it", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const card = page.getByRole("region", { name: "Write to me. I answer." });
+  await card.getByRole("button", { name: "Copy email address" }).click();
+  await expect(card.getByRole("button", { name: "Email address copied" })).toBeVisible();
+  await expect(card.getByRole("status")).toHaveText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("hello@marcelramos.com");
+});
+
+test("copy button stays hidden without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Copy email address" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "hello@marcelramos.com" }).first()).toBeVisible();
+  await context.close();
+});
+
+test("footer shows the location line and no design credit", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toContainText("© Marcel Ramos · Based in Porto, Portugal");
+  await expect(footer).not.toContainText("Inspired by");
+});
+
+test("unknown paths render the 404 page with the requested path", async ({ page }) => {
   await page.goto("/does-not-exist");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
-  await expect(page.getByRole("link", { name: "Go to the home page" })).toHaveAttribute(
-    "href",
-    "/",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page doesn't exist.");
+  await expect(page.getByRole("link", { name: "Go home" })).toHaveAttribute("href", "/");
+  await expect(page.getByText("GET /does-not-exist · 404 Not Found")).toBeVisible();
+  // The 404's own actions offer the résumé, so the contact card leaves it out
+  await expect(page.getByRole("navigation", { name: "Elsewhere" }).getByRole("link")).toHaveText([
+    "LinkedIn",
+    "GitHub",
+  ]);
 });
 
 for (const path of ["/", "/404"]) {
-  for (const colorScheme of ["dark", "light"] as const) {
-    test(`${path} has no axe violations (${colorScheme})`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-      await page.goto(path);
-      const results = await new AxeBuilder({ page }).analyze();
-      expect(results.violations).toEqual([]);
-    });
-  }
+  test(`${path} has no axe violations`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations).toEqual([]);
+  });
 }

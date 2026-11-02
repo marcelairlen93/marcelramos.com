@@ -1,0 +1,109 @@
+---
+// One header for both sites: logo and name (home link), Experience · Archive
+// · Blog, and the résumé. Static, no scroll script. The mobile menu comes in
+// step 4.4; until then the nav wraps under the logo on small screens, which
+// is also the no-JS layout. See docs/design-system/components.md#siteheader--navlink.
+import { site, siteNav, type NavLink } from "@marcelramos/config";
+import Brand from "./Brand.astro";
+import Button from "./Button.astro";
+
+interface Props {
+  urls: { url: string; blogUrl: string };
+  // The nav item for the current section; none on the home page
+  current?: NavLink["id"];
+}
+
+const { urls, current } = Astro.props;
+---
+
+<header class="header">
+  <div class="container bar">
+    <Brand href={`${urls.url}/`} />
+    <div class="actions">
+      <nav aria-label="Main">
+        <ul class="links">
+          {siteNav(urls).map((link) => (
+            <li>
+              <a
+                class="link"
+                href={link.href}
+                aria-current={link.id === current ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <Button href={`${urls.url}${site.resume}`}>
+        <span>
+          Résumé<span class="pdf">&nbsp;(PDF)</span>
+        </span>
+      </Button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-block: 22px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-full);
+    color: var(--color-text);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    transition: var(--transition-colors);
+  }
+
+  .link:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text-strong);
+  }
+
+  .link:active {
+    background: var(--color-surface-active);
+  }
+
+  .link[aria-current="page"] {
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 var(--border-width) var(--color-border);
+    color: var(--color-text-strong);
+  }
+
+  @media (max-width: 768px) {
+    .pdf {
+      display: none;
+    }
+  }
+</style>

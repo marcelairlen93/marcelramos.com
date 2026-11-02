@@ -1,0 +1,50 @@
+---
+// The name (the page's h1) and "Role at Company · Location" under it, for
+// the home hero and the WIP page. See docs/design-system/typography.md#hero.
+import { site } from "@marcelramos/config";
+
+interface Props {
+  id: string;
+  name?: string;
+  role?: string;
+  class?: string;
+}
+
+const { id, name = site.name, role = site.role, class: className } = Astro.props;
+---
+
+<hgroup class:list={["name-role", className]}>
+  <h1 id={id}>{name}</h1>
+  <p>
+    {role} at {site.company} <span>· {site.location}</span>
+  </p>
+</hgroup>
+
+<style>
+  .name-role {
+    margin: 0;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--font-size-name);
+  }
+
+  p {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-strong);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-medium);
+  }
+
+  span {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-regular);
+  }
+
+  @media (max-width: 768px) {
+    p {
+      font-size: var(--font-size-md);
+    }
+  }
+</style>

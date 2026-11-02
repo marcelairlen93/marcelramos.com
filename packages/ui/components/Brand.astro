@@ -1,0 +1,42 @@
+---
+// Logo and "Marcel Ramos" as one home link, for SiteHeader and the WIP page.
+// See docs/design-system/logo-and-identity.md#construction.
+import { site } from "@marcelramos/config";
+import Logo from "./Logo.astro";
+
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="brand" href={href} aria-label={`${site.name}, home`}>
+  <Logo />
+  <span aria-hidden="true">{site.name}</span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-display);
+  }
+
+  .brand :global(svg) {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 768px) {
+    .brand :global(svg) {
+      width: 34px;
+      height: 34px;
+    }
+  }
+</style>

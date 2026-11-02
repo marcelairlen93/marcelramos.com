@@ -1,54 +1,9 @@
 ---
 import { site } from "@marcelramos/config";
-import Button from "@marcelramos/ui/components/Button.astro";
+import NotFound from "@marcelramos/ui/components/NotFound.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title={`Page not found · ${site.name}`} description="This page doesn't exist.">
-  <section class="not-found" aria-labelledby="not-found-title">
-    <p class="overline mono">404</p>
-    <h1 id="not-found-title">Page not found</h1>
-    <p class="text">
-      This page doesn't exist, and the new site isn't ready yet. The home page has everything for
-      now.
-    </p>
-    <Button class="home" variant="big" href="/">
-      Go to the home page
-    </Button>
-  </section>
+  <NotFound homeHref="/" />
 </Layout>
-
-<style>
-  .not-found {
-    max-width: 860px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .overline {
-    margin: 0 0 20px;
-    color: var(--color-accent);
-    font-size: var(--font-size-md);
-    letter-spacing: 0.1em;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: var(--font-size-display-md);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--color-text-max);
-  }
-
-  .text {
-    margin: 24px 0 0;
-    max-width: 540px;
-    color: var(--color-text);
-  }
-
-  .home {
-    margin-top: 40px;
-  }
-</style>

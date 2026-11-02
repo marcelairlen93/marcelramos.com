@@ -1,139 +1,136 @@
 /*
- * Design tokens ("Graphite & Amber"), from docs/design-system/.
- * Dark is the default; light applies with data-theme="light", or with the
- * system preference when no explicit choice is stored.
+ * Design tokens ("Paper"), from docs/design-system/. Light only: one theme,
+ * no overrides. Media queries can't read custom properties, so breakpoint
+ * values are repeated as literals (768px = md, 480px = xs).
  */
 :root {
-  --color-bg-deep: #0a0a0a;
-  --color-bg: #111111;
-  --color-surface: #1a1a1a;
-  --color-surface-hover: #222222;
-  --color-border: #2a2a2a;
-  --color-text-subtle: #5c5c5c;
-  --color-text-muted: #9e9e9e;
-  --color-text: #c7c7c7;
-  --color-text-strong: #ededed;
-  --color-text-max: #fafafa;
-  --color-accent: #ffb547;
-  --color-accent-tint: rgb(255 181 71 / 10%);
-  --color-selection-bg: #3a2e1a;
-  --color-gradient-deep: #c2410c;
-  --color-nav-bg: rgb(17 17 17 / 80%);
-  --color-shadow: rgb(0 0 0 / 60%);
-  color-scheme: dark;
+  color-scheme: light;
 
-  --font-sans: "Geist Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
+  /* Colors (colors.md) */
+  --color-bg: #f2f2f2;
+  --color-surface: #ffffff;
+  --color-surface-hover: #e6e6e6;
+  --color-surface-active: #dadada;
+  --color-border: #e0e0e0;
+  --color-border-strong: #171717;
+  --color-text-subtle: #a3a3a3;
+  --color-mark-off: #cfcfcf;
+  --color-text-muted: #666666;
+  --color-text: #404040;
+  --color-text-strong: #171717;
+  --color-accent: #9a4507;
+  --color-accent-hover: #7a3605;
+  --color-accent-active: #5e2a04;
+  --color-on-accent: #ffffff;
+  --color-warm: #fde7c2;
+  --color-warm-hover: #fbd49a;
+  --color-warm-active: #f7c57a;
+  --color-warm-text: #6b3005;
+  --color-on-warm: #2b1503;
+  --color-on-warm-muted: #5c3a1a;
+  --color-inverse: #171717;
+  --color-on-inverse: #ffffff;
 
-  --font-size-display-xl: clamp(42px, 9vw, 120px);
-  --font-size-display-lg: clamp(38px, 6.5vw, 80px);
-  --font-size-display-md: clamp(28px, 4vw, 58px);
-  --font-size-heading: clamp(26px, 5vw, 32px);
-  --font-size-2xl: 22px;
-  --font-size-xl: 20px;
-  --font-size-lg: 18px;
-  --font-size-md: 16px;
-  --font-size-sm: 14px;
-  --font-size-xs: 13px;
+  --color-code-bg: #171717;
+  --color-code-border: #2a2a2a;
+  --color-code-text: #ededed;
+  --color-code-muted: #9e9e9e;
+  --color-code-keyword: #ffb547;
+  --color-code-string: #c7e3a6;
+
+  /* Typography (typography.md) */
+  --font-display: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
   --font-size-2xs: 12px;
+  --font-size-xs: 13px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-prose: 19px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 22px;
+  --font-size-name: clamp(24px, 3vw, 30px);
+  --font-size-heading-sm: clamp(24px, 3vw, 28px);
+  --font-size-heading: clamp(32px, 4vw, 48px);
+  --font-size-display-sm: clamp(36px, 4.5vw, 56px);
+  --font-size-display-md: clamp(40px, 5.5vw, 64px);
+  --font-size-display-lg: clamp(40px, 6vw, 72px);
+  --font-size-stat: clamp(38px, 5vw, 64px);
+  --font-size-404: clamp(120px, 18vw, 220px);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
 
   --line-height-tight: 1.1;
+  --line-height-base: 1.6;
+  --line-height-prose: 1.7;
 
+  --letter-spacing-display: -0.025em;
+  --letter-spacing-label: 0.04em;
+
+  /* Spacing (layout-and-spacing.md), 4px base */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
+  --space-7: 28px;
   --space-8: 32px;
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-18: 72px;
   --space-20: 80px;
-  --space-25: 100px;
-  --space-30: 120px;
-  --space-50: 200px;
+  --space-24: 96px;
+  --space-28: 112px;
 
-  --container-page: 1600px;
-  --container-section: 1000px;
-  --container-about: 900px;
-  --container-jobs: 700px;
-  --container-contact: 600px;
+  /* Layout */
+  --container-page: 1200px;
+  --container-prose: 720px;
+  --container-text: 580px;
+  --page-gutter: 40px;
+  --section-gap: 112px;
+  --band-padding: 96px;
+  --page-top: 72px;
+  --footer-gap: 72px;
 
-  --radius-sm: 4px;
-  --shadow-card: 0 10px 30px -15px var(--color-shadow);
-  --shadow-card-hover: 0 20px 30px -15px var(--color-shadow);
+  /* Radii and borders */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --radius-full: 999px;
+  --radius-signature: 32px 32px 32px 112px;
+  --radius-signature-sm: 12px 12px 12px 22px;
+  --radius-mark: 4px 4px 4px 8px;
+  --border-width: 1px;
 
-  --nav-height: 100px;
+  /* Z-index */
+  --z-menu: 10;
+  --z-skip-link: 20;
 
-  --ease-standard: cubic-bezier(0.645, 0.045, 0.355, 1);
-  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  /* Motion (motion.md) */
   --duration-fast: 150ms;
-  --duration-base: 250ms;
-  --duration-slow: 500ms;
-
-  --page-padding: 150px;
-  --section-padding: 100px;
-}
-
-:root[data-theme="light"] {
-  --color-bg-deep: #e9e9e9;
-  --color-bg: #f2f2f2;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f7f7f7;
-  --color-border: #e0e0e0;
-  --color-text-subtle: #a3a3a3;
-  --color-text-muted: #666666;
-  --color-text: #404040;
-  --color-text-strong: #171717;
-  --color-text-max: #0a0a0a;
-  --color-accent: #9a4507;
-  --color-accent-tint: rgb(154 69 7 / 7%);
-  --color-selection-bg: #fde7c2;
-  --color-gradient-deep: #fdba74;
-  --color-nav-bg: rgb(242 242 242 / 80%);
-  --color-shadow: rgb(0 0 0 / 8%);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --color-bg-deep: #e9e9e9;
-    --color-bg: #f2f2f2;
-    --color-surface: #ffffff;
-    --color-surface-hover: #f7f7f7;
-    --color-border: #e0e0e0;
-    --color-text-subtle: #a3a3a3;
-    --color-text-muted: #666666;
-    --color-text: #404040;
-    --color-text-strong: #171717;
-    --color-text-max: #0a0a0a;
-    --color-accent: #9a4507;
-    --color-accent-tint: rgb(154 69 7 / 7%);
-    --color-selection-bg: #fde7c2;
-    --color-gradient-deep: #fdba74;
-    --color-nav-bg: rgb(242 242 242 / 80%);
-    --color-shadow: rgb(0 0 0 / 8%);
-    color-scheme: light;
-  }
-}
-
-@media (max-width: 1080px) {
-  :root {
-    --page-padding: 100px;
-  }
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-colors:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 @media (max-width: 768px) {
   :root {
-    --page-padding: 50px;
-    --section-padding: 80px;
-  }
-}
-
-@media (max-width: 480px) {
-  :root {
-    --page-padding: 25px;
-    --section-padding: 60px;
+    --page-gutter: 20px;
+    --section-gap: 64px;
+    --band-padding: 64px;
+    --page-top: 28px;
   }
 }
