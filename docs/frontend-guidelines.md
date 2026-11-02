@@ -25,7 +25,7 @@ Use the element that says what the content is. Reach for `div` and `span` last.
 Rules:
 
 - **Actions are `<button type="button">`, navigation is `<a href>`.** Never put a click handler on a `div`, `span` or `li`.
-- **`div` only as a layout or styling hook when no element fits; `span` only for an inline text fragment** (a visually-hidden label, a decoder overlay, a styled word). If a wrapper exists only to add spacing or flex, style the parent instead (`gap`, grid, `display: contents`).
+- **`div` only as a layout or styling hook when no element fits; `span` only for an inline text fragment** (a visually-hidden label, a styled word). If a wrapper exists only to add spacing or flex, style the parent instead (`gap`, grid, `display: contents`).
 - **One `h1` per page; heading levels never skip.** Landmarks of the same type are labelled (`<nav aria-label="Primary">`).
 - **Native before ARIA.** No ARIA when an element already has the role or state (`<button>` not `role="button"`, `details` not a scripted disclosure). ARIA is for patterns HTML lacks, such as tabs.
 

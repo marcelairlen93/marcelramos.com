@@ -6,16 +6,16 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 
 | # | Question | Answer |
 | --- | --- | --- |
-| 1 | Accent color | **Amber** (`#FFB547` dark / `#9A4507` light) |
-| 21 | Theme surfaces | **Neutral grays in both themes** ([colors.md](design-system/colors.md)) |
-| 3 | Fonts | **Geist Sans + Geist Mono** |
+| 1 | Accent color | **Amber** (`#FFB547` dark / `#9A4507` light). Paper keeps `#9A4507` only (#50) |
+| 21 | Theme surfaces | **Neutral grays in both themes**. Superseded: light only (#50) |
+| 3 | Fonts | **Geist Sans + Geist Mono**. Superseded by #53 |
 | 2 | Logo | **Show concepts A–D** on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb), then choose → **A** chosen on 2026-10-30 |
-| 24 | Hero background | **Flowing gradient field** (no defined shape); weight L1 vs L2 chosen by Marcel from both prototypes side by side (2026-10-30) |
-| 16 | Name effect | **Decoder** on load |
+| 24 | Hero background | **Flowing gradient field** (no defined shape). Superseded: dropped with Paper (#51) |
+| 16 | Name effect | **Decoder** on load. Superseded: dropped (#51) |
 | 16 | Rotating role word | **None**: the hero says just "Frontend Engineer" |
 | 8, 16 | Hero CTA / terminal card | **"See my work"**, no terminal card |
-| 20, 9 | Avatar vs. photo | **Real photo** in About (duotone); the mouse-following avatar is dropped |
-| 23 | About layout | **No bento.** Animated Stacks marquee replaces the skills list |
+| 20, 9 | Avatar vs. photo | **Real photo**; the mouse-following avatar is dropped. Paper shows it in full color in the hero, no duotone |
+| 23 | About layout | **No bento.** The Stacks marquee was dropped with Paper (#51); a stack × employer table replaces it |
 | 22 | Coding hours | **No WakaTime.** Show **"8+ years of experience"** instead |
 | 5 | Display name | **Marcel Ramos** |
 | 4 | Microcopy | **Our own, short headings** (About, Experience, Selected work, Writing, Contact) |
@@ -26,7 +26,7 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 
 | # | Question | Answer |
 | --- | --- | --- |
-| 26 | Numbered nav links | **No.** Header links are plain labels (About, Experience, Work, Writing ↗, Contact); numbers stay only on section headings and project blocks |
+| 26 | Numbered nav links | **No.** Superseded by #54: no numbers anywhere, one shared header |
 | 27 | First deploy | A one-page **"New site in progress"** placeholder built with the design system (WIP page on the canvas) |
 
 ### Infrastructure (details in [infrastructure.md](infrastructure.md))
@@ -76,9 +76,26 @@ Recorded in [PRODUCT.md](../PRODUCT.md). Facts come from the vault's `10 Career/
 | 10 | Name the employers? | **Yes**: Nitro Software (current) and all past employers |
 | 11b | Location and work type | "Based in **Porto, Portugal**." No job-search, relocation or sponsorship messaging on the sites (revised 2026-11-02). Hybrid or remote preferred |
 | 22b | Years of experience | **6+ years** of professional experience (full-time since Jul 2020), replacing "8+". `site.yearsOfExperience` set to 6 (2026-11-02) |
-| 47 | Visual direction | **Redesign**: after the 2026-10-31 critique of the design canvas, the visual direction (Chiang/Hamish-derived structure, Graphite & Amber, Geist) is reopened. The current `docs/design-system/` stays until the redesign replaces it |
+| 47 | Visual direction | **Redesign**: after the 2026-10-31 critique of the design canvas, the visual direction (Chiang/Hamish-derived structure, Graphite & Amber, Geist) is reopened. `docs/design-system/` was rewritten from Paper on 2026-11-02 (#48, #50–58) |
 | 48 | Which redesign direction? | **"Paper"**, version 2 of round 2 on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD): light Graphite & Amber, A's structure with B's cleanliness. Blue palettes (round 1) and the disruptive concepts (code review, journey, command palette) were not chosen |
 | 49 | Logo in the redesign | **Keep Concept A**; compared with five new marks (Breakout, Shared, Twin arches, Atlantic wave, Caret) |
+
+## Answered on 2026-11-02: Paper design system
+
+Recorded when `docs/design-system/` was rewritten from Paper.
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 24b | Hero background weight (L1 or L2) | **Closed**: the hero background is dropped (#51), so no prototypes |
+| 50 | Themes | **Light only at launch.** No dark theme and no theme toggle; a dark Paper theme is a later idea, designed on the canvas first |
+| 51 | Motion and structure from the previous direction | **Dropped:** intro loader, animated hero background, decoder, side rails, Stacks marquee, numbered sections, numbered project blocks, experience tabs, duotone photo, hide-on-scroll header. Motion is limited to hover and focus, plus one authored moment to design later |
+| 52 | Design credit in the footer | **Dropped.** Paper isn't derived from Hamish Williams or Brittany Chiang; their teardowns stay in `references/` |
+| 53 | Fonts | **Bricolage Grotesque** (display), **Hanken Grotesk** (text), **JetBrains Mono** (data, labels, code), self-hosted with Fontsource |
+| 54 | Header | **One header on both sites:** Experience · Archive · Blog · Résumé (PDF). The logo always goes to the portfolio home; the blog-specific header is gone. Static, not sticky |
+| 55 | Home projects and writing | **Hidden until real.** No Projects section until one ships (the Timeline links to the archive); Writing is one line, "First post in [MONTH]", until the first post |
+| 56 | Email contact | **Every address gets a Copy button** next to the `mailto:` link (recruiters often have no mail client) |
+| 57 | bolttech job title | **Senior Full Stack Developer** (Marcel, 2026-11-02) |
+| 58 | Nitro stack | **React and Angular**, provisional until Marcel confirms |
 
 ## Still open
 
@@ -90,9 +107,6 @@ Not blocking the mockups (placeholders are used):
 | 7b | GitHub and LinkedIn profile URLs | `#` |
 | — | Jobs, projects | Lorem-style realistic placeholders. Job facts exist in the vault; projects and articles don't yet (planned before launch). Hero, About, Contact and the résumé PDF are real since 2026-11-02 |
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
-
-Waiting on a prototype:
-
-| # | Question |
-| --- | --- |
-| 24b | **Hero background weight:** L1 (CSS) or L2 (shader)? Chosen on the hero prototype preview ([build plan](README.md#build-plan)) |
+| 58b | Confirm the Nitro stack (React and Angular for now) | React · Angular |
+| 59 | Where the approved About copy (`content/site/about.md`) goes: Paper's home has no About section | Not shown; the Timeline intro carries a short version |
+| 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |
