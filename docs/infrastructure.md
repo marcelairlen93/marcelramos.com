@@ -108,7 +108,7 @@ Runs `wrangler preview delete --name pr-<number>` for every app. An app without 
 
 ### `pr-title.yml`: on pull request opened/edited
 
-Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `perf:`; optional scope such as `feat(blog):`). Feature PRs are squash merged, so the PR title becomes the commit on `development` or `main` (and, after the launch rebase merge, on `main`).
+Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`, `test:`, `perf:`, and `content:` for vault syncs; optional scope such as `feat(blog):`). Feature PRs are squash merged, so the PR title becomes the commit on `development` or `main` (and, after the launch rebase merge, on `main`).
 
 ### Secrets and environments
 
