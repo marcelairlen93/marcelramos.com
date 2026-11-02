@@ -156,6 +156,22 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 | Editor | `.editorconfig`; `.vscode/extensions.json` recommends Astro, ESLint, Prettier |
 | Line endings | `.gitattributes` with `* text=auto eol=lf` (developing on Windows) |
 
+### Claude Code
+
+Project-level Claude Code config, committed so it applies on any machine (added 2026-10-31). Personal permissions stay in the gitignored `.claude/settings.local.json`; the docs guard hook, `docs-sync` and the design plugins live in the user's `~/.claude/`.
+
+| File | What it does |
+| --- | --- |
+| `.mcp.json` | Astro docs MCP server (`https://mcp.docs.astro.build/mcp`), for Astro 7 APIs that general doc indexes may lag on |
+| `.claude/settings.json` | Hooks: `PreToolUse` asks before an edit to `content/**` (synced from the vault; placeholders are hand-written until phase 2) or `pnpm-lock.yaml`; `PostToolUse` runs Prettier on the edited file with the same file types as Lefthook |
+| `.claude/hooks/*.mjs` | The two hook scripts (`guard-generated.mjs`, `format-on-edit.mjs`) |
+| `.claude/skills/content-pr/` | `/content-pr <slug>`: sync the vault, check, commit and open a `content:` PR into `development` (user-invoked only; never merges) |
+| `.claude/skills/new-component/` | `/new-component <Name>`: build a component per the frontend guidelines and its spec, starting from `template.astro` |
+| `.claude/agents/design-system-reviewer.md` | Read-only reviewer that checks a UI diff against the guidelines and design-system specs |
+| `DESIGN.md` | Index of `docs/design-system/`, so design tools that read a `DESIGN.md` use the real spec |
+| `PRODUCT.md` | Product record for Impeccable and other design tools: audiences, purpose, positioning, public facts, evidence on hand, principles. Written by `/impeccable init` (2026-11-02) |
+| `apps/site/.impeccable/critique/` | Saved `/impeccable critique` reports, which `/impeccable polish` reads for its priorities |
+
 ## Analytics
 
 [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/): one site per hostname (`marcelramos.com`, `blog.marcelramos.com`), the JS beacon snippet added to `BaseLayout` of each app in production builds only. Cookieless, so no consent banner. Counts against the JS budget as a third-party script loaded with `defer`.
@@ -186,7 +202,11 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 ├── tests/<app>/                # Playwright + axe specs per app
 ├── tests/unit/                 # Node unit tests (pnpm test:unit)
 ├── tests/fixtures/             # fixture vaults for the sync tests
+├── .claude/                    # Claude Code: settings.json (hooks), hooks/, skills/, agents/
+├── .mcp.json                   # project MCP servers (Astro docs)
 ├── CLAUDE.md                   # instructions for Claude Code: workflow, guidelines, commands
+├── DESIGN.md                   # index of docs/design-system/ for design tools
+├── PRODUCT.md                  # product record: audiences, purpose, positioning, evidence
 ├── .editorconfig
 ├── .gitattributes
 ├── .nvmrc

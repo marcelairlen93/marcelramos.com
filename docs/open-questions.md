@@ -1,6 +1,6 @@
 # Open questions
 
-Answered questions move to the "Decisions made" table in [README.md](README.md). Last review: 2026-10-30.
+Answered questions move to the "Decisions made" table in [README.md](README.md). Last review: 2026-11-02.
 
 ## Answered on 2026-10-28
 
@@ -66,6 +66,18 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | 25 | Aceternity UI | **Rebuild effects in vanilla CSS/JS**, using Aceternity only as a reference; no React + Tailwind islands |
 | 24b | Hero background weight | **Prototype both L1 (CSS) and L2 (shader)** and show them side by side on a preview; Marcel picks |
 
+## Answered on 2026-11-02
+
+Recorded in [PRODUCT.md](../PRODUCT.md). Facts come from the vault's `10 Career/` notes.
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 9b | Photo | **Yes**: a square 1200×1200 portrait in the vault (`Attachments/marcel-ramos-portrait.jpg`) |
+| 10 | Name the employers? | **Yes**: Nitro Software (current) and all past employers |
+| 11b | Location and work type | "Based in **Porto, Portugal**, and open to relocating to Canada (Vancouver, Toronto, Montreal). I'll need work-permit sponsorship." Hybrid or remote preferred |
+| 22b | Years of experience | **6+ years** of professional experience (full-time since Jul 2020), replacing "8+". Changing `yearsOfExperience` in the code waits for the redesign |
+| 47 | Visual direction | **Redesign**: after the 2026-10-31 critique of the design canvas, the visual direction (Chiang/Hamish-derived structure, Graphite & Amber, Geist) is reopened. The current `docs/design-system/` stays until the redesign replaces it |
+
 ## Still open
 
 Not blocking the mockups (placeholders are used):
@@ -74,10 +86,7 @@ Not blocking the mockups (placeholders are used):
 | --- | --- | --- |
 | 6 | Contact email to publish | **`hello@marcelramos.com`** (2026-10-29); its forwarding works, tested by Marcel, and the sites use it since 2026-10-30 |
 | 7b | GitHub and LinkedIn profile URLs | `#` |
-| 9b | Do you have a photo (square, ≥ 600px)? | Gray placeholder with duotone treatment |
-| 10 | Is your current employer named on the site? | "Company" |
-| 11b | Location to show (city in Canada? current city?) and work type (remote / relocation)? | "Open to roles in Canada" |
-| — | Jobs, projects, bio text, résumé | Lorem-style realistic placeholders |
+| — | Jobs, projects, bio text, résumé | Lorem-style realistic placeholders. The résumé PDF and job facts exist in the vault; projects and articles don't yet (planned before launch) |
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 
 Waiting on a prototype:
