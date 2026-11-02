@@ -89,8 +89,8 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   │   ├── src/
 │   │   │   ├── assets/            # me.webp (placeholder photo until phase 2)
 │   │   │   ├── components/
-│   │   │   │   ├── sections/      # Hero, About, Experience, Writing (Impact and Stack come in step 4.2)
-│   │   │   │   └── ui/            # TechList (ArchiveTable, StackTable later)
+│   │   │   │   ├── sections/      # Hero, Impact, About, Experience, Stack, Writing
+│   │   │   │   └── ui/            # SplitSection (two-column home section; ArchiveTable later)
 │   │   │   ├── content.config.ts
 │   │   │   ├── layouts/BaseLayout.astro
 │   │   │   ├── pages/             # index, archive, 404, og/[...route].ts
@@ -123,7 +123,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 - `tokens.css` defines every token from [design-system/](design-system/README.md) on `:root`. Paper has one (light) theme, so there are no theme overrides.
 - Components use only tokens.
 - Markup, accessibility and reuse rules for components: [frontend-guidelines.md](frontend-guidelines.md).
-- Global styles: reset, body, `::selection`, scrollbar, `color-scheme: light`, `accent-color`, focus-visible ring, skip link, `.visually-hidden`.
+- Global styles: reset, body, `::selection`, scrollbar, `color-scheme: light`, `accent-color`, focus-visible ring, skip link, `.visually-hidden` and `.visually-hidden-sm`, `.text-link` and `.text-link-standalone`.
 - No CSS-in-JS.
 
 ## Client scripts

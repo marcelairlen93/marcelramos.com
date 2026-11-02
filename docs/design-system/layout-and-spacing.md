@@ -82,7 +82,7 @@ The header is static (not sticky) at launch. The résumé stays reachable from t
 
 - **Hero:** flex-wrap; text column `flex: 999 1 520px`, portrait `flex: 1 1 280px`, max 340px.
 - **Impact:** `repeat(auto-fit, minmax(min(100%, 250px), 1fr))`, ruled cells (top/left border on the list, right/bottom on each cell). 2 × 2 on mobile.
-- **Two-column sections** (Experience, Stack): intro `flex: 1 1 300px`, content `flex: 999 1 560px`, gap 64px.
+- **Two-column sections** (About, Experience, Stack; `SplitSection` in `apps/site`): intro `flex: 1 1 300px`, content `flex: 999 1 560px`, gap 40px × 64px. About caps its content at 680px, so the intro column takes the rest. The stack band paints its full-bleed `surface` fill and hairlines with a `border-image` outset, so it never causes horizontal scroll.
 - **Timeline row:** date column 150px + role `flex: 1 1 420px`, wrapping.
 - **Archive table:** Year 96px · Project · Made at 250px · Built with 320px; `min-width: 820px` inside a scroll box on mid widths, folded layout ≤ 640px.
 - **Post:** article `flex: 999 1 640px` (max 720px) + TOC `flex: 1 1 240px` (max 280px); the TOC wraps below on narrow screens.

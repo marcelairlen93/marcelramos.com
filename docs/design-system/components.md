@@ -113,11 +113,11 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 - Props: `size` (`default` 44px | `large` 52px).
 
 ## TextLink / BackLink
-- **TextLink:** `accent`, 1px underline, offset 4px. Hover `accent-hover` + 2px underline; pressed `accent-active`; focus ring with 4px radius. Optional trailing arrow icon ("Every project in the archive →", "Read the case study →"), then 44px tall as a standalone link.
+- **TextLink:** `accent`, 1px underline, offset 4px. Hover `accent-hover` + 2px underline; pressed `accent-active`; focus ring with 4px radius. Optional trailing arrow icon ("Every project in the archive →", "Read the case study →"), then 44px tall and weight 500 as a standalone link (`.text-link .text-link-standalone` in `global.css`).
 - **BackLink:** "All posts" with a leading arrow-left icon, `accent`, weight 500, 44px tall, no underline at rest; hover `accent-hover` + underline.
 
 ## SectionLabel
-The mono uppercase `h2` described in [typography.md](typography.md#section-label). Props: `level` (default 2), `as` for the TOC `h2`.
+The mono uppercase `h2` described in [typography.md](typography.md#section-label), in `packages/ui` (`SectionLabel.astro`). Props: `id` (for `aria-labelledby`), `class`.
 
 ## Hero
 Home only, inside the container, `80px` top / `96px` bottom.
@@ -134,15 +134,15 @@ Home section labelled "Impact" (SectionLabel). A `<ul>` of 4 ruled cells (`auto-
 
 ## AboutSection
 Home section "How I got here" (`id="about"`), between ImpactGrid and Timeline (decided 2026-11-02). Same two-column layout as the other sections.
-- Left: `h2` (`heading` size), then a 1px rule and a `<figure>` with the pull quote "Knowledge that isn't shared has no value." (Display 600, 32px desktop / 26px mobile, `text-strong`, not accent: the tagline keeps the page's one accent phrase) and a `figcaption` in `text-muted` 16px: "Why I mentored juniors to on-call and mid/senior level, and taught backend engineers Angular."
-- Right: the paragraphs of `content/site/about.md` at body size, max 680px. The last paragraph ("Outside work…") renders as a separate line under a 1px rule, 16px `text-muted`, with "Outside work:" in `text-strong` weight 600.
+- Left: `h2` (`heading` size), then a 1px rule and a `<figure>` with the pull quote "Knowledge that isn't shared has no value." (Display 600, `--font-size-quote` 26–32px, `text-strong`, not accent: the tagline keeps the page's one accent phrase) and a `figcaption` in `text-muted` 16px: "Why I mentored juniors to on-call and mid/senior level, and taught backend engineers Angular."
+- Right: the paragraphs of `content/site/about.md` at body size, max 680px. The last paragraph ("Outside work…") renders as a separate line under a 1px rule, 16px `text-muted`; a `**bold**` lead-in in it ("Outside work:") turns `text-strong` weight 600 ([open question 68](../open-questions.md)).
 - Mobile: one column in the same order (heading, quote, paragraphs, outside-work line).
-- Because the story covers Recife → Porto, the Timeline intro starts at "Four stacks along the way…".
+- Because the story covers Recife → Porto, the Timeline intro starts at "Many stacks along the way…".
 
 ## Timeline
 Home section "Where I've been" (`id="experience"`): intro column (heading, one paragraph, TextLink "Every project in the archive →") + an `<ol>` of roles, newest first, between hairlines.
-- Row: date range (mono `sm`; `accent` for the current role) + `h3` "Role · Company" (19px, weight 600, `text-strong`) with an optional short note in `text-muted`, weight 400.
-- One highlighted row (the lead role, currently Critical TechWorks) is taller: 22px title plus a paragraph.
+- Row: year range (`2024–2026`, `2026–now`; mono `sm`, `accent` for the current role) + `h3` "Role · Company" (19px, weight 600, `text-strong`) with the job's optional `note` after " — " in `text-muted`, weight 400.
+- One highlighted row (`highlight: true`; the lead role, currently Critical TechWorks) is taller: 22px title, with the `note` as a paragraph below it.
 - Mobile shows every role, including the oldest; the date sits above the title.
 - Replaces ExperienceTabs: no tabs, no JS.
 
@@ -151,7 +151,7 @@ Home section "Same craft, any stack" (`id="stack"`) on the full-bleed `surface` 
 - Real `<table>` with a visible `<caption>` ("Where I used each technology in production", mono 13px `text-muted`). Columns: Technology, then one per employer in chronological order with name and start year (INSOLE 2019, Radix 2021, bolttech 2022, BMW Group 2024, Nitro 2026). Rows: technologies from `site.stack`.
 - Cell "used": a 14px `accent` square with `--radius-mark` (`aria-hidden`) plus visually hidden "Yes". "Not used": a 6px `mark-off` dot (`aria-hidden`), no text, so screen readers hear an empty cell.
 - Rows separated by hairlines; `tabular-nums`; inside an `overflow-x: auto` box with `min-width: 560px` on desktop.
-- Mobile: inside a white `--radius-lg` box with full employer names in 12px headers (no abbreviations), and a visually hidden "Technology" header.
+- Mobile (≤ 640): no band; the table sits inside a white `--radius-lg` box with full employer names in 12px headers (no abbreviations, no years), and a visually hidden "Technology" header.
 - Nitro's column is provisional (React and Angular, 2026-11-02) until Marcel confirms it.
 
 ## WritingTeaser

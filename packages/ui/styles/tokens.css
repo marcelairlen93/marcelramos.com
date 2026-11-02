@@ -51,6 +51,7 @@
   --font-size-prose: 19px;
   --font-size-xl: 20px;
   --font-size-2xl: 22px;
+  --font-size-3xl: 24px;
   --font-size-name: clamp(24px, 3vw, 30px);
   --font-size-heading-sm: clamp(24px, 3vw, 28px);
   --font-size-heading: clamp(32px, 4vw, 48px);
@@ -58,6 +59,7 @@
   --font-size-display-md: clamp(40px, 5.5vw, 64px);
   --font-size-display-lg: clamp(40px, 6vw, 72px);
   --font-size-stat: clamp(38px, 5vw, 64px);
+  --font-size-quote: clamp(26px, 3vw, 32px);
   --font-size-404: clamp(120px, 18vw, 220px);
 
   --font-weight-regular: 400;

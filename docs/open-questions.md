@@ -117,3 +117,6 @@ Not blocking the mockups (placeholders are used):
 | 64 | Hero tagline accent: should `hero.md` mark the accent half explicitly (a new field) instead of the code coloring the text after ", and "? | The code splits at the last ", and " (step 4b.1) |
 | 65 | `cta` in `content/site/hero.md` ("See my work") and `contact.md` ("Say hello") is unused since Paper; remove it in the vault, or use it for the hero button? | The hero button reads "Download résumé" from the spec |
 | 66 | Metric-adjusted fallback fonts (`size-adjust`, `ascent-override`, [typography.md](design-system/typography.md#loading)): when? | Not yet; the Latin body and display files are preloaded since step 4b.1. Planned with the launch polish |
+| 68 | About: the last paragraph should start with a bold "**Outside work:**" lead-in, as on the mockup ("Outside work: on a volleyball court…"). Change `50 Website/site/about.md` in the vault? | The code styles the last paragraph as the outside-work line; a bold lead-in turns `text-strong` once it exists |
+| 69 | Jobs: `tabLabel` and the Markdown body (achievement bullets) aren't shown anywhere since the Paper Timeline. Drop them from the schema, or keep the body for a future job page? | Both kept, unrendered |
+| 70 | Writing teaser: the month of the first post ("First post in [MONTH]") | `[MONTH]`; only shown when no post is published |

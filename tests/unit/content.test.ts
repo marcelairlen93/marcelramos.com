@@ -67,14 +67,11 @@ describe("required fields", () => {
 });
 
 describe("formatRange", () => {
-  it("shows Present for a current job", () => {
-    assert.equal(formatRange(new Date("2023-01-01")), "Jan 2023 — Present");
-    assert.equal(formatRange(new Date("2023-01-01"), null), "Jan 2023 — Present");
+  it("ends in now for a current job", () => {
+    assert.equal(formatRange(new Date("2023-01-01")), "2023–now");
+    assert.equal(formatRange(new Date("2023-01-01"), null), "2023–now");
   });
-  it("formats both ends in UTC", () => {
-    assert.equal(
-      formatRange(new Date("2019-06-01"), new Date("2022-02-28")),
-      "Jun 2019 — Feb 2022",
-    );
+  it("reads both years in UTC", () => {
+    assert.equal(formatRange(new Date("2019-01-01"), new Date("2021-12-31")), "2019–2021");
   });
 });
