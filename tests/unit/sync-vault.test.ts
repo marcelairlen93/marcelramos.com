@@ -61,6 +61,12 @@ describe("sync-vault: published links", () => {
     assert.doesNotMatch(post(), /^(publish|collection|status):/m);
   });
 
+  it("writes jobs as frontmatter only, without the note body", () => {
+    const job = readFileSync(join(ok, "jobs", "fixture-job.md"), "utf8");
+    assert.match(job, /^company: Fixture Co$/m);
+    assert.doesNotMatch(job, /Did things/);
+  });
+
   it("never writes unpublished notes", () => {
     assert.ok(!existsSync(join(ok, "posts", "private-note.md")));
   });

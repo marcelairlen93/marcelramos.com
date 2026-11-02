@@ -101,6 +101,9 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | 62 | Winner Sports on the site | **Yes:** a timeline row (2020–2021, freelance) and an archive row, as on the résumé |
 | 63 | bolttech and Radix dates and places | **bolttech from Jun 2022** (Adentis from Mar 2022, with an energy-sector client first); **Radix: remote from Recife** |
 | 67 | LCP budget vs. Bricolage's optical sizes | **Keep the optical sizes; budget raised to 2.0 s** (Marcel, 2026-11-02). The 77 KB `opsz` file put the hero tagline at ~1.96 s; inlining the CSS brings it to ~1.8 s. The 41 KB weight-only file (1.65 s) was rejected because it loosens the headlines |
+| 68 | About's outside-work line | **Bold "Outside work:" lead-in**, as on the mockup: "**Outside work:** on a volleyball court…" (Marcel, 2026-11-02; vault `3cae6a7`) |
+| 69 | Jobs' `tabLabel` and Markdown body, unused since the Paper Timeline | **Dropped** (Marcel, 2026-11-02): `tabLabel` is out of the schema, and jobs are frontmatter only; the sync no longer copies a job note's body, so private detail stays in the vault |
+| 70 | Month of the first post | **December 2026** (Marcel, 2026-11-02): "First post in December 2026: …" |
 
 ## Still open
 
@@ -117,6 +120,3 @@ Not blocking the mockups (placeholders are used):
 | 64 | Hero tagline accent: should `hero.md` mark the accent half explicitly (a new field) instead of the code coloring the text after ", and "? | The code splits at the last ", and " (step 4b.1) |
 | 65 | `cta` in `content/site/hero.md` ("See my work") and `contact.md` ("Say hello") is unused since Paper; remove it in the vault, or use it for the hero button? | The hero button reads "Download résumé" from the spec |
 | 66 | Metric-adjusted fallback fonts (`size-adjust`, `ascent-override`, [typography.md](design-system/typography.md#loading)): when? | Not yet; the Latin body and display files are preloaded since step 4b.1. Planned with the launch polish |
-| 68 | About: the last paragraph should start with a bold "**Outside work:**" lead-in, as on the mockup ("Outside work: on a volleyball court…"). Change `50 Website/site/about.md` in the vault? | The code styles the last paragraph as the outside-work line; a bold lead-in turns `text-strong` once it exists |
-| 69 | Jobs: `tabLabel` and the Markdown body (achievement bullets) aren't shown anywhere since the Paper Timeline. Drop them from the schema, or keep the body for a future job page? | Both kept, unrendered |
-| 70 | Writing teaser: the month of the first post ("First post in [MONTH]") | `[MONTH]`; only shown when no post is published |

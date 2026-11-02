@@ -41,7 +41,7 @@ Paper layout (2026-11-02, [components.md](design-system/components.md)). No sect
 | About | `#about` | — | "How I got here" | `content/site/about.md` (pull quote and caption in the component) |
 | Experience | `#experience` | Experience | "Where I've been" | `jobs` collection |
 | Stack | `#stack` | — | "Same craft, any stack" | `site.stack` (technology × employer) |
-| Writing | `#writing` | — | "Writing" (label) | One "First post in [MONTH]" line until a post exists; then `posts`, latest 3, linking to `blog.marcelramos.com/[slug]` |
+| Writing | `#writing` | — | "Writing" (label) | One "First post in December 2026" line until a post exists; then `posts`, latest 3, linking to `blog.marcelramos.com/[slug]` |
 | Projects | — | — | — | **Not shown until a real project ships**; the archive (`projects`) is linked from Experience |
 | Contact card | — | — | "Write to me. I answer." | `content/site/contact.md`; on every page of both sites |
 
@@ -66,7 +66,6 @@ All content is Markdown/MDX files in the repo-level `content/` folder, validated
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `company` | string | ✔ | Full name, shown in the Timeline row |
-| `tabLabel` | string | — | Unused since the Paper Timeline replaced the tabs ([open question 69](open-questions.md)) |
 | `title` | string | ✔ | Role |
 | `url` | url | — | Company website |
 | `location` | string | — | "Remote", city |
@@ -75,21 +74,19 @@ All content is Markdown/MDX files in the repo-level `content/` folder, validated
 | `tech` | string[] | — | Optional tags; not shown on home (the stack table reads `site.stack`) |
 | `note` | string | — | Timeline: short note after the title, or the paragraph under the highlighted role |
 | `highlight` | boolean | — | Timeline: the one taller row (the lead role). Default `false` |
-| body | Markdown | ✔ | Bullet list of achievements; not rendered since the Paper Timeline ([open question 69](open-questions.md)) |
+| body | — | — | None: jobs are frontmatter only. The sync drops the vault note's body, which holds private detail (decided 2026-11-02) |
 
 Displayed range format: years, `2024–2026`, or `2026–now` for the current role.
 
 ```md
 ---
 company: Acme Corp
-tabLabel: Acme
 title: Senior Frontend Engineer
 url: https://acme.example
 start: 2023-01-01
 end: null
+note: a short note after the title
 ---
-- Led the migration of the checkout to …
-- Built a design system used by 4 product teams …
 ```
 
 ### `projects` — `content/projects/*.md`
@@ -159,7 +156,7 @@ The stack table reads `site.stack` from `packages/config` (`employers` with star
 
 ## Content source: Obsidian vault
 
-Content is written in a private Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base), private repo, cloned next to this one). A note is published when its frontmatter has `publish: true` and `collection: jobs | projects | posts | site` (optional `slug`, defaults to the file name); its other fields follow the schemas above.
+Content is written in a private Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base), private repo, cloned next to this one). A note is published when its frontmatter has `publish: true` and `collection: jobs | projects | posts | site` (optional `slug`, defaults to the file name); its other fields follow the schemas above. Job notes are copied as frontmatter only; their body stays in the vault.
 
 `pnpm content:sync` (`scripts/sync-vault.mjs`, vault path from `VAULT_PATH`, default `../knowledge-base`; output folder from `CONTENT_DIR`, default `content/`):
 
