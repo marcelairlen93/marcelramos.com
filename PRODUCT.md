@@ -12,7 +12,7 @@ web
 
 Two audiences, and both matter equally:
 
-- **Recruiters and talent partners** at companies hiring in Canada. They skim for about 30 seconds and want to know the role, the seniority, where Marcel is, whether he needs sponsorship, how to get the résumé, and how to contact him.
+- **Recruiters and talent partners** at companies hiring in Canada. They skim for about 30 seconds and want to know the role, the seniority, where Marcel is, how to get the résumé, and how to contact him. Sponsorship comes up in conversation, not on the site.
 - **Engineering hiring managers and senior engineers.** They spend about 5 minutes judging craft and depth through the experience, projects, writing and the site's own build quality.
 
 Blog readers (frontend engineers who find a post through search or social links) are a secondary audience of the blog.
@@ -55,7 +55,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
   - Email: `hello@marcelramos.com`. This is the only email to publish.
   - GitHub: github.com/marcelairlen93.
   - LinkedIn: linkedin.com/in/marcelsoouza (the slug may change).
-- **Location wording (approved 2026-10-31):** "Based in Porto, Portugal, and open to relocating to Canada (Vancouver, Toronto, Montreal). I'll need work-permit sponsorship." He holds a valid work permit in Portugal.
+- **Location wording (2026-11-02):** "Based in Porto, Portugal." The site does **not** mention Canada, relocation or sponsorship: Marcel is starting at Nitro Software and a public job search would read badly. The Canada goal above stays private, for targeting only. This replaces the 2026-10-31 wording. He holds a valid work permit in Portugal.
 - **Experience claim is "6+ years"** of professional experience, full-time since July 2020. Never "8+" (`site.yearsOfExperience` is 6 since 2026-11-02).
 - **Employers can be named:**
   - Nitro Software (Senior Frontend Engineer, from 10 Nov 2026)
@@ -71,9 +71,9 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 ## Brand Commitments
 
 - **Voice:** technical, light, detail-oriented. First person, plain words, honest numbers, no buzzwords and no overstatement. Avoid "expert" and "principal". Firm but playful.
-- **Logo Concept A** (an M in a rounded square with one cut corner, chosen 2026-10-30) is the current identity asset. The redesign may revisit it.
+- **Logo Concept A** (an M in a rounded square with one cut corner, chosen 2026-10-30) stays. Marcel compared it with five new marks on 2026-11-02 and kept it as the cleanest.
 - **Credits:** reference designers are credited in the footer whenever the design is derived from their work.
-- **Visual direction is reopened.** Marcel decided on 2026-11-01, and again after the 2026-10-31 critique, to redesign and revalidate every visual idea. No palette, type or component decision in `docs/design-system/` is binding on the redesign.
+- **Visual direction: "Paper"** (chosen 2026-11-02 after three rounds on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD)). Light Graphite & Amber surfaces (`#F2F2F2` ground, white surfaces, `#9A4507` accent), clean and professional: hairline rules and mono labels, ruled impact cells, a stack × employer table, pill buttons, and a warm "Write to me. I answer." contact card. Mockup fonts: Bricolage Grotesque, Hanken Grotesk, JetBrains Mono. `docs/design-system/` still describes the old direction until it is rewritten from Paper.
 
 ## Evidence on Hand
 
@@ -88,7 +88,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 
 ## Product Principles
 
-1. **The recruiter's 30 seconds come first.** Role, seniority, location and sponsorship status, the résumé and contact must be reachable from every page without hunting.
+1. **The recruiter's 30 seconds come first.** Role, seniority, current company and location, the résumé and contact must be reachable from every page without hunting.
 2. **Proof over adjectives.** Every claim on the site points to a real outcome from the brag document, or it stays out.
 3. **The site is a work sample.** Its own performance, accessibility and code quality are part of the pitch. It should feel authored by Marcel, never like a recognisable template.
 4. **Honest and current.** Real numbers (6+ years), real status, clearly marked placeholders until real content exists, and one consistent set of contact details.
