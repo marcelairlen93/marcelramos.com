@@ -8,6 +8,6 @@ That was in Recife, Brazil. Since then I've worked across the whole stack: backe
 
 In 2022 I moved to Porto, Portugal. I built insurance platforms at bolttech, then spent two years at Critical TechWorks, where I grew from frontend engineer to Tech Lead and helped replace an 18-year-old BMW Group platform. Now I'm a Senior Frontend Engineer at Nitro Software.
 
-What I enjoy most is cracking a hard problem and watching it pay off for the people around me. My favorite recent one: moving our tests to Vitest and seeing the pipeline drop from 9 minutes to 2. I believe in honest feedback, good code review and tests as a default, and knowledge that isn't shared has no value.
+What I enjoy most is cracking a hard problem and watching it pay off for the people around me. My favorite recent one: moving our tests to Vitest and seeing the pipeline drop from 9 minutes to 2. I believe in honest feedback, good code review and tests as a default.
 
 Outside work you'll find me on a volleyball court, trying padel, reading, or planning the next trip, always with headphones on.
