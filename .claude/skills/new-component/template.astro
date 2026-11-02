@@ -1,0 +1,27 @@
+---
+// <One line: what this component is and where it is used.>
+// See docs/design-system/components.md#<component-name>.
+interface Props {
+  variant?: "default";
+}
+
+const { variant = "default" } = Astro.props;
+---
+
+<section class:list={["component", variant]}>
+  <slot />
+</section>
+
+<style>
+  .component {
+    display: grid;
+    gap: var(--space-4);
+    color: var(--color-text);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .component {
+      transition: color var(--duration-fast) var(--ease-out);
+    }
+  }
+</style>

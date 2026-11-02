@@ -123,12 +123,14 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       │   └── utils/             # reading time
 │       ├── astro.config.mjs
 │       └── wrangler.jsonc
+├── .claude/                       # Claude Code: hooks, skills, agents (see infrastructure.md#claude-code)
 ├── .github/workflows/             # ci.yml, pr-title.yml
 ├── scripts/                       # sync-vault.mjs (pnpm content:sync)
 ├── tests/                         # Playwright per app (<app>/), Node unit tests (unit/), fixture vaults (fixtures/)
 ├── pnpm-workspace.yaml
 ├── package.json
 ├── lefthook.yml, renovate.json, lighthouserc.cjs
+├── CLAUDE.md, DESIGN.md, PRODUCT.md, .mcp.json
 ├── .nvmrc, .editorconfig, .gitattributes
 └── LICENSE                        # MIT (code only; content reserved)
 ```

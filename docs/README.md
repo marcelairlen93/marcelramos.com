@@ -75,6 +75,9 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Merging | **Claude asks Marcel before every merge**; passing CI is not permission (2026-10-30) |
 | Docs | **Mandatory in every change**: each PR updates the docs it makes outdated, enforced by Claude Code's docs guard hook and `docs-sync` skill (2026-10-30) |
 | Tooling | **Node 24 LTS**, plain pnpm (no Turborepo), **Lefthook** pre-commit, **Renovate**, Lighthouse CI on built output (2026-10-29) |
+| Claude Code | **Project config in the repo**: Astro docs MCP, hooks that ask before editing `content/` or the lockfile and run Prettier after edits, `/content-pr` and `/new-component` skills, a `design-system-reviewer` agent; `DESIGN.md` points design tools at `docs/design-system/` ([details](infrastructure.md#claude-code), 2026-10-31); `PRODUCT.md` holds the product record (2026-11-02) |
+| Product record | **[PRODUCT.md](../PRODUCT.md)**: both audiences (recruiters and hiring managers) equally, positioning, "6+ years", location line (Porto, relocating to Canada, needs sponsorship), evidence on hand (2026-11-02) |
+| Redesign | **Visual direction reopened** after the 2026-10-31 critique of the design canvas; the current design system stays until replaced ([open questions](open-questions.md#answered-on-2026-11-02), 2026-11-02) |
 | Analytics | **Cloudflare Web Analytics** (2026-10-29) |
 | License | **MIT for code**, content all rights reserved (2026-10-29) |
 | Styling | **Plain CSS with tokens** and Astro scoped styles; no Tailwind (2026-10-30) |
