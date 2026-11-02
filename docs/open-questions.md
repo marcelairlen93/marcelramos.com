@@ -88,7 +88,7 @@ Not blocking the mockups (placeholders are used):
 | --- | --- | --- |
 | 6 | Contact email to publish | **`hello@marcelramos.com`** (2026-10-29); its forwarding works, tested by Marcel, and the sites use it since 2026-10-30 |
 | 7b | GitHub and LinkedIn profile URLs | `#` |
-| — | Jobs, projects, bio text, résumé | Lorem-style realistic placeholders. The résumé PDF and job facts exist in the vault; projects and articles don't yet (planned before launch) |
+| — | Jobs, projects | Lorem-style realistic placeholders. Job facts exist in the vault; projects and articles don't yet (planned before launch). Hero, About, Contact and the résumé PDF are real since 2026-11-02 |
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 
 Waiting on a prototype:

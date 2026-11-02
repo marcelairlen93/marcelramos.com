@@ -177,7 +177,7 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 | Jobs: company, role, dates, 3–5 bullets each | Needed |
 | 2–4 featured projects with screenshots | Needed |
 | 6+ other projects | Needed |
-| Resume PDF | Needed |
+| Resume PDF | **Done** ✔ (`apps/site/public/resume.pdf`, from the vault, 2026-11-02) |
 | Email | **`hello@marcelramos.com`** ✔ |
 | GitHub + LinkedIn URLs | Needed (profiles chosen) |
 | Years of experience | **6+** ✔ (full-time since Jul 2020) |
