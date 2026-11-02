@@ -2,94 +2,88 @@
 
 ## Breakpoints
 
-Same values as v4 (they work well with this layout), written as tokens for reference. CSS media queries can't read custom properties, so the values are repeated in a shared `breakpoints.css` comment block and in the source as `@media (max-width: …)`.
+Layouts are mostly intrinsic (flex-wrap with minimum widths, `auto-fit` grids), so few media queries are needed. CSS media queries can't read custom properties, so the values are repeated in the source as `@media (max-width: …)`.
 
 | Name | Query | Main changes |
 | --- | --- | --- |
-| `xl` | `> 1080px` | Full layout, side rails 40px from edges |
-| `lg` | `≤ 1080px` | Less horizontal padding, side rails 20px from edges, project grid min 250px |
-| `md` | `≤ 768px` | Hamburger menu, side rails hidden (socials move to footer), single-column about, featured projects stacked |
-| `sm` | `≤ 600px` | Experience tabs become horizontal scroll |
-| `xs` | `≤ 480px` | Body 18px, tighter section padding |
-| short | `max-height: 700px and min-width: 700px` | Hero stops being 100vh |
+| `md` | `≤ 768px` | Header shows the logo, a compact "Résumé" button and the menu button; nav links move to the mobile menu. Side padding 20px |
+| `sm` | `≤ 640px` | Archive table folds "Made at" under the title and hides "Built with"; impact grid is 2 × 2; stacked hero buttons |
+| `xs` | `≤ 480px` | Body 16px, tighter section spacing |
 
-## Containers
+## Container
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--container-page` | 1600px | `<main>` max width |
-| `--container-section` | 1000px | Default section |
-| `--container-about` | 900px | About |
-| `--container-jobs` | 700px | Experience |
-| `--container-contact` | 600px | Contact (centered text) |
-| `--container-prose` | 68ch | Blog post body |
+| `--container-page` | 1200px | Every page: header, sections, footer |
+| `--container-prose` | 720px | Blog post article column (≈ 68ch at 19px) |
+| `--container-text` | 580px | Hero bio and lead paragraphs |
+| `--page-gutter` | 40px (20px ≤ 768) | Side padding inside the container |
 
-### Page padding (`<main>`)
+The stack band on home is full-bleed (`surface` background with hairlines top and bottom), with its content in the page container.
 
-| Viewport | Padding |
-| --- | --- |
-| > 1080 | `0 150px` |
-| ≤ 1080 | `0 100px` |
-| ≤ 768 | `0 50px` |
-| ≤ 480 | `0 25px` |
+## Section rhythm
 
-### Section padding
+| Token | Value | Use |
+| --- | --- | --- |
+| `--section-gap` | 112px (64px ≤ 768) | Between home sections |
+| `--band-padding` | 96px (64px ≤ 768) | Inside the full-bleed stack band |
+| `--page-top` | 72px (48px for posts, 80px for home and 404; 28px ≤ 768) | Space under the header |
+| `--footer-gap` | 72px | Above the contact card |
 
-`100px 0` → `80px 0` (≤768) → `60px 0` (≤480), as the `--section-padding` token. The `.section` utility in `global.css` applies it with `--container-section` as the max width; sections narrow it with their own container token.
+More space above a heading than below it; tight groups inside a block (gap 12–28px).
 
 ## Spacing scale
 
-4px base. Named by multiples of 4.
+4px base, named by multiples of 4.
 
 | Token | px | Token | px |
 | --- | --- | --- | --- |
 | `--space-1` | 4 | `--space-10` | 40 |
 | `--space-2` | 8 | `--space-12` | 48 |
 | `--space-3` | 12 | `--space-16` | 64 |
-| `--space-4` | 16 | `--space-20` | 80 |
-| `--space-5` | 20 | `--space-25` | 100 |
-| `--space-6` | 24 | `--space-30` | 120 |
-| `--space-8` | 32 | `--space-50` | 200 |
+| `--space-4` | 16 | `--space-18` | 72 |
+| `--space-5` | 20 | `--space-20` | 80 |
+| `--space-6` | 24 | `--space-24` | 96 |
+| `--space-7` | 28 | `--space-28` | 112 |
+| `--space-8` | 32 | | |
 
-## Radii, borders, shadows
+## Radii and borders
 
-| Token | Value |
-| --- | --- |
-| `--radius-sm` | 4px (buttons, cards, images; same as v4) |
-| `--radius-full` | 9999px (theme toggle track, tag pills if used) |
-| `--border-width` | 1px |
-| `--shadow-card` | `0 10px 30px -15px var(--color-shadow)` |
-| `--shadow-card-hover` | `0 20px 30px -15px var(--color-shadow)` |
-| `--shadow-nav` | `0 10px 30px -10px var(--color-shadow)` |
-| `--shadow-button-hover` | `4px 4px 0 0 var(--color-accent)` |
+| Token | Value | Use |
+| --- | --- | --- |
+| `--radius-xs` | 4px | Focus outline on text links, TOC |
+| `--radius-sm` | 6px | Inline code |
+| `--radius-md` | 16px | Code blocks |
+| `--radius-lg` | 24px | Author box, mobile stack table box, mobile contact card |
+| `--radius-xl` | 28px | Contact card (inner pages), latest-post card |
+| `--radius-2xl` | 32px | Contact card on home |
+| `--radius-full` | 999px | Buttons, nav pills, chips, email field |
+| `--radius-signature` | `32px 32px 32px 112px` | Hero portrait: the logo's cut corner turned into a radius ([identity](logo-and-identity.md#signature-cut-corner)) |
+| `--radius-signature-sm` | `12px 12px 12px 22px` | Post byline avatar (`16px 16px 16px 32px` in the author box) |
+| `--radius-mark` | `4px 4px 4px 8px` | "Used" mark in the stack table |
+| `--border-width` | 1px | Every rule and border |
 
-## Fixed chrome
+No shadows ([colors.md](colors.md#usage-rules)).
 
-| Token | Value |
-| --- | --- |
-| `--nav-height` | 100px |
-| `--nav-height-scrolled` | 70px |
-| `--side-rail-width` | 40px |
-| `--side-rail-offset` | 40px (20px ≤1080) |
-| `--tab-height` | 42px |
-| `--tab-width` | 120px (mobile) |
-| `--hamburger-width` | 30px |
+## Targets
+
+Every interactive element is at least **44 × 44px** (WCAG 2.2 AA asks for 24px; this project commits to 44). Primary hero buttons are 52px tall. Table-of-contents links are 40px tall with 2px gaps.
 
 ## Z-index
 
 | Token | Value | Layer |
 | --- | --- | --- |
-| `--z-content` | 1 | Featured text over image |
-| `--z-side` | 10 | Side rails |
-| `--z-nav` | 11 | Header |
-| `--z-drawer` | 12 | Mobile drawer |
+| `--z-menu` | 10 | Mobile menu panel |
 | `--z-skip-link` | 20 | Skip link when focused |
-| `--z-loader` | 99 | Intro loader |
+
+The header is static (not sticky) at launch. The résumé stays reachable from the header at the top and the contact card at the bottom of every page.
 
 ## Grids
 
-- **About:** `grid-template-columns: 3fr 2fr; gap: 50px` → block ≤768.
-- **Skills list:** `repeat(2, minmax(140px, 200px))`, gap `0 10px`.
-- **Featured project:** 12 columns, gap 10px; content `1 / 7`, image `6 / -1`; mirrored on alternate items.
-- **Project cards:** `repeat(auto-fill, minmax(300px, 1fr))`, gap 15px (min 250px ≤1080).
-- **Blog list:** single column of rows (date · title · tags), max-width 1000px.
+- **Hero:** flex-wrap; text column `flex: 999 1 520px`, portrait `flex: 1 1 280px`, max 340px.
+- **Impact:** `repeat(auto-fit, minmax(min(100%, 250px), 1fr))`, ruled cells (top/left border on the list, right/bottom on each cell). 2 × 2 on mobile.
+- **Two-column sections** (Experience, Stack): intro `flex: 1 1 300px`, content `flex: 999 1 560px`, gap 64px.
+- **Timeline row:** date column 150px + role `flex: 1 1 420px`, wrapping.
+- **Archive table:** Year 96px · Project · Made at 250px · Built with 320px; `min-width: 820px` inside a scroll box on mid widths, folded layout ≤ 640px.
+- **Post:** article `flex: 999 1 640px` (max 720px) + TOC `flex: 1 1 240px` (max 280px); the TOC wraps below on narrow screens.
+- **Blog list row:** date 160px + body `flex: 1 1 560px` + arrow.

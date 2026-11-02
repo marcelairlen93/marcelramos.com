@@ -2,49 +2,50 @@
 
 References: [../references/visual-identity-inspiration.md](../references/visual-identity-inspiration.md)
 
-## Requirements
+## Logo: Concept A
 
-1. **Monoline SVG**: one stroke weight, ideally **one continuous path**, so the loader can draw it with `stroke-dashoffset`.
-2. **Legible at 16×16** (favicon) and good at 42×42 (nav).
-3. **Works in one color** (`currentColor`), on both themes.
-4. **Not a hexagon** and not a letter in a hexagon (v4's mark).
-5. A hover state made from two separable layers (mark + container), like v4's logo, so the hover "split" effect still works.
+An **M in a rounded square with one cut corner**, chosen 2026-10-30 from concepts A–D on the [first design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb). On 2026-11-02 Marcel compared it with five new marks (Breakout, Shared, Twin arches, Atlantic wave, Caret; "Logo options" on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), Round 1) and kept it as the cleanest. It is drawn in `packages/ui/components/Logo.astro`.
 
-## Concepts
+### Construction
+- Artboard 48×48, stroke 3px, `stroke-linecap: round`, `stroke-linejoin: round`, `fill: none`.
+- Container: `M8 4H34L44 14V40A4 4 0 0 1 40 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z`, a 40×40 square at (4,4), radius 4, top-right corner chamfered by 10px.
+- M: `M16 33V16L24 27L32 16V33`, one polyline.
+- Stroke uses `currentColor`; in the header it is `--color-accent`, next to the name "Marcel Ramos" in Bricolage Grotesque 700, 18px. Size 38×38 in the desktop header and 34×34 on mobile.
+- The logo has no hover animation (the old split effect belonged to the previous direction).
 
-| # | Concept | Sketch | Pros | Cons |
-| --- | --- | --- | --- | --- |
-| A | **M in a rounded square with one cut corner** | `┌──╲` square, top-right corner chamfered; M drawn as one zig-zag stroke inside | Clear, single path for M, the cut corner is the distinctive detail, favicon-friendly | Square containers are common |
-| B | **Bracketed M** `‹M›` | M flanked by two angle brackets, all one stroke weight | Says "frontend" (markup) without being a cliché `</>` | Wide aspect ratio; weak as a favicon |
-| C | **M as a cursor / caret** | M whose last stroke ends in a blinking text caret `▏` | Animatable, playful, ties to "builds interfaces" | Blink must be disabled for reduced motion; less timeless |
-| D | **MR ligature** | M's right leg doubles as R's stem | Uses both initials | Busy below 32px |
+## Signature cut corner
 
-**Status:** all four concepts are drawn on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) (Portfolio Mockup page, 2026-10-28) for Marcel to choose. **A chosen** (2026-10-30); it is drawn in `packages/ui/components/Logo.astro`. Concept C's caret stays as an optional loader-only flourish (the caret blinks once at the end of the draw animation, then the loader exits).
+The logo's cut corner is the identity's one recurring shape. It appears, always subtly, as:
+- the hero portrait's radius (`--radius-signature`: one big bottom-left curve), and the smaller avatar radii on the blog;
+- the stack table's "used" mark (`--radius-mark`);
+- the "0" of the 404 page, drawn as the logo's container outline in `accent`.
 
-### Construction for A (to refine in Figma)
-- Artboard 48×48, stroke 3px, `stroke-linecap: round`, `stroke-linejoin: round`.
-- Container: square 40×40 at (4,4), radius 4, top-right corner cut with a 10px chamfer.
-- M: one polyline from bottom-left → top-left → center-low → top-right → bottom-right, inset 12px from the container.
-- Two `<g>` layers: `#container` and `#mark`, for the hover offset (mark `translate(-3px,-3px)`, container `translate(3px,3px)`).
+Don't add it anywhere else as decoration; three echoes are enough.
 
 ## Favicon set
-- `favicon.svg` (with an internal `prefers-color-scheme` media query to swap stroke color)
-- `favicon.ico` 32×32 fallback
-- `apple-touch-icon.png` 180×180 (accent mark on `--color-bg`, with padding)
-- `site.webmanifest` with 192/512 icons, `theme_color` = dark `--color-bg`
+- `favicon.svg`: the logo in `#9A4507` (light only, no `prefers-color-scheme` swap).
+- `favicon.ico` 32×32 fallback.
+- `apple-touch-icon.png` 180×180: accent mark on `#F2F2F2`, with padding.
+- `site.webmanifest` with 192/512 icons, `theme_color` `#F2F2F2`.
 
 ## Open Graph images
-- 1200×630, generated at build time.
-- Default (home, archive): `--color-bg` background, logo top-left, name in display type, tagline in muted, `marcelramos.com` in mono accent bottom-left.
-- Blog posts: same frame, post title instead of tagline, date + reading time in mono.
-- Dark theme only (OG images are seen out of context; dark is the brand default).
+- 1200×630, generated at build time, in the Paper palette (light).
+- Default (home, archive): `#F2F2F2` background, logo and "Marcel Ramos" top-left, the tagline in Bricolage 700 `text-strong` with its accent half, "Senior Frontend Engineer · marcelramos.com" in mono `text-muted` bottom-left, a 1px `border` rule above it.
+- Blog posts: same frame, the post title instead of the tagline (no accent), date and reading time in mono.
 
 ## Voice and tone
 
+From [PRODUCT.md](../../PRODUCT.md#brand-commitments): technical, light, detail-oriented; first person, plain words, honest numbers.
+
 | Do | Don't |
 | --- | --- |
-| First person, plain English, short sentences | Buzzwords ("passionate", "ninja", "rockstar") |
-| Concrete outcomes ("cut bundle size by 40%") | Long tech-stack lists in prose |
-| Light warmth in the hero and contact sections | Jokes in experience bullets |
+| First person, plain English, short sentences | Buzzwords ("passionate", "ninja", "expert", "principal") |
+| Concrete outcomes with real numbers ("CI from 9 to 2 minutes") | Long tech-stack lists in prose |
+| Warmth where it helps: "Write to me. I answer." | Jokes in experience lines |
+| Honest status: "First post in [MONTH]", "Client work stays private" | Empty sections or invented content |
 
-Section headings are our own short labels (decided 2026-10-28): About, Experience, Selected work, More projects, Writing, Contact. v4's phrases ("Where I've Worked", "Get In Touch"…) are not used.
+Section headings are short and our own: Impact, Where I've been, Same craft, any stack, Writing; on the blog: Writing, Latest, All posts.
+
+## Credits
+
+The footer carries no design credit (decided 2026-11-02): Paper is our own design and isn't derived from Hamish Williams or Brittany Chiang, whose sites shaped the previous direction. Their teardowns stay in [references/](../references/) as history. If a future design element is derived from someone's work, the footer credits them again ([PRODUCT.md](../../PRODUCT.md#brand-commitments)).

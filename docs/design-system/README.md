@@ -1,45 +1,44 @@
 # Design system
 
-Status: **v0.1, proposal.** Values are starting points to validate once the first page is built in the browser.
+Status: **v1.0, "Paper"** (chosen 2026-11-02, specced 2026-11-02). Light Graphite & Amber surfaces, hairline rules, mono labels, pill buttons and a warm contact card. Palette, typefaces and logo are our own. The design is no longer derived from any reference site.
 
-Two main references:
-- **[Hamish Williams](../references/hamish-williams.md): visual style.** Neutral surfaces, one accent, large light display type, generous space, numbered project blocks, sequential reveals.
-- **[Brittany Chiang v4](../references/brittany-chiang-v4.md): structure.** Side contact rails, numbered sections, section order, motion and accessibility patterns.
+Every page and every interaction state is drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD). **Page "Round 5 · Critique fixes" is the source of truth**: home (desktop and mobile), blog post, archive, blog index, 404, the mobile menu and the interaction-states sheet. Rounds 1–4 are kept for history. Round 5 applies the fixes from the Impeccable critique of 2026-11-02.
 
-Palette, typefaces and logo are our own.
-
-All tokens and components are drawn on the *Design System* page of the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
+> **Code is behind the spec.** `packages/ui`, `apps/site` and `apps/wip` still use the previous direction (dark and light Graphite tokens, Geist, a theme toggle, the hero gradient field and the decoder). They are restyled to Paper during the build ([build plan](../README.md#build-plan)). Until then, this folder describes the target, not the code.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| [colors.md](colors.md) | Semantic color tokens, dark + light themes, contrast table |
-| [typography.md](typography.md) | Fonts, scale, heading patterns |
-| [layout-and-spacing.md](layout-and-spacing.md) | Breakpoints, containers, spacing scale, z-index |
-| [motion.md](motion.md) | Easing, durations, named animations, reduced motion |
-| [components.md](components.md) | Component specs |
-| [logo-and-identity.md](logo-and-identity.md) | Logo, favicon, OG image, voice |
+| [colors.md](colors.md) | Semantic color tokens (light only), contrast table, usage rules |
+| [typography.md](typography.md) | Fonts, scale, heading and label patterns |
+| [layout-and-spacing.md](layout-and-spacing.md) | Breakpoints, container, section rhythm, spacing scale, radii, z-index |
+| [motion.md](motion.md) | Durations, easing, hover and focus transitions, reduced motion |
+| [components.md](components.md) | Component specs with every state |
+| [logo-and-identity.md](logo-and-identity.md) | Logo, signature cut corner, favicon, OG images, voice |
 
 ## Principles
 
-1. **One accent, used sparingly.** The accent color marks interactive things, numbers and labels, never large surfaces.
-2. **Sans for reading, mono for signalling.** Mono is reserved for small labels: section numbers, overlines, dates, tags, buttons.
-3. **Hierarchy through tinted neutrals**, not opacity. Each text level is its own token.
-4. **Motion confirms, never blocks.** Content appears within 2 s on first visit and immediately afterwards; everything respects `prefers-reduced-motion`.
-5. **Accessible by default.** WCAG 2.2 AA minimum; body text targets AAA (7:1). Rules in [frontend-guidelines.md](../frontend-guidelines.md#2-accessibility).
-6. **Tokens first.** Components use semantic tokens (`--color-accent`), never raw hex values, so both themes work without per-component overrides.
-7. **Semantic and reusable.** Meaningful elements over `div`/`span`; repeated UI becomes one component with variants. See [frontend-guidelines.md](../frontend-guidelines.md).
+1. **The recruiter's 30 seconds come first.** Name, role, current company, location, the résumé and the email are visible on every page without hunting. Every page shares one header (Experience · Archive · Blog · Résumé) and ends with the contact card.
+2. **Proof over decoration.** Numbers, tables and dated lists carry the page. No ornament that a real fact could replace.
+3. **One accent, used on purpose.** Amber marks actions, numbers and a single emphasized phrase per page (the home tagline). It never fills large areas; the warm cream is the only tinted surface.
+4. **Hairlines, not boxes.** Structure comes from 1px rules and ruled cells. Cards are rare: the contact card, the latest-post card, the author box.
+5. **Mono for data, not costume.** JetBrains Mono is for dates, tech lists, table headers, section labels, code and measurements. Prose and UI are Hanken Grotesk.
+6. **Calm motion.** Only color, background and border change on hover and focus, plus a 4px arrow nudge. No loaders, reveals or animated backgrounds.
+7. **Accessible as drawn.** WCAG 2.2 AA, 44px targets, the same visible focus ring on every control, a skip link on every page, real elements. Rules in [frontend-guidelines.md](../frontend-guidelines.md#2-accessibility).
+8. **Tokens first.** Components use semantic tokens (`--color-accent`), never raw hex values.
+9. **Semantic and reusable.** Repeated UI becomes one component with variants. See [frontend-guidelines.md](../frontend-guidelines.md).
 
 ## Token naming
 
 ```
 --{category}-{role}[-{variant}]
 --color-text-muted
+--color-accent-hover
 --space-8
---font-size-heading
---radius-sm
---duration-base
+--font-size-display-md
+--radius-full
+--duration-fast
 ```
 
-Tokens are plain CSS custom properties on `:root`, overridden per theme with `[data-theme="light"]` / `[data-theme="dark"]`. See [../technology.md](../technology.md#styling).
+Tokens are plain CSS custom properties on `:root` in `packages/ui/styles/tokens.css`. There is one theme (light), so there are no theme overrides. See [../technology.md](../technology.md#styling).

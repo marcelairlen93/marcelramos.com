@@ -2,18 +2,12 @@
 
 Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 
-- **Portfolio:** [marcelramos.com](https://marcelramos.com): about, experience, selected work, project archive, contact
+- **Portfolio:** [marcelramos.com](https://marcelramos.com): impact, experience, stack, project archive, contact
 - **Blog:** [blog.marcelramos.com](https://blog.marcelramos.com): writing, tags, RSS
 
 ## Status
 
-**Building the structure (phase 1).** The "new site in progress" page (`apps/wip`) is live on `marcelramos.com`. The site and blog are being built on the `development` branch with placeholder content, fed by the Obsidian vault pipeline; real content is phase 2. Progress: [build plan](docs/README.md#build-plan). The [docs](docs/README.md) describe what will be built, and the mockups are on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb):
-
-| Canvas page | Contents |
-| --- | --- |
-| Portfolio Mockup | Home (desktop + mobile), archive, blog home, blog post, 404, logo concepts, Open Graph image |
-| Design System | Colors, typography, spacing/layout/motion, components |
-| WIP | "New site in progress" page for the first test deploy |
+**Building the structure (phase 1).** The "new site in progress" page (`apps/wip`) is live on `marcelramos.com`. The site and blog are being built on the `development` branch with placeholder content, fed by the Obsidian vault pipeline; real content is phase 2. Progress: [build plan](docs/README.md#build-plan). The [docs](docs/README.md) describe what will be built. The mockups are on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD): page "Round 5 · Critique fixes" is the current design (home desktop and mobile, blog post, archive, blog index, 404, mobile menu, interaction states). The original [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) still holds the WIP page design and the logo concepts.
 
 ### Roadmap
 
@@ -21,7 +15,7 @@ Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 2. ✅ CI/CD, `development` branch with a stable preview, shared packages.
 3. Phase 1: content schemas, vault sync rules, then the portfolio and the blog structure ([build plan](docs/README.md#build-plan)).
 4. Phase 2: real content written in the vault and synced.
-5. Polish (intro loader, hero background, OG images, Lighthouse and accessibility), then launch.
+5. Polish (OG images, Lighthouse and accessibility), then launch.
 
 ## Development
 
@@ -43,9 +37,10 @@ Every change (features, docs, CI, tooling) branches from `development` and opens
 
 ## Design
 
-- **Style:** neutral gray surfaces, one amber accent, large light type ("Graphite & Amber"), dark and light themes.
-- **Type:** Geist Sans + Geist Mono.
-- **Structure:** top bar nav, side contact rails, numbered sections, numbered featured-project blocks.
+- **Style:** "Paper": light gray ground, white surfaces, one burnt-amber accent, a warm cream contact card, hairline rules and mono labels. Light only.
+- **Type:** Bricolage Grotesque (display), Hanken Grotesk (text), JetBrains Mono (data and code).
+- **Structure:** one shared top bar on both sites, ruled impact cells, an experience timeline, a stack × employer table, the "Write to me. I answer." card on every page.
+- The code still uses the previous direction until `packages/ui` is restyled.
 
 Details: [docs/design-system](docs/design-system/README.md).
 
@@ -73,7 +68,7 @@ Details: [docs/technology.md](docs/technology.md) and [docs/infrastructure.md](d
 | [docs/frontend-guidelines.md](docs/frontend-guidelines.md) | Rules for UI code: semantic HTML, accessibility, reuse, simplicity |
 | [docs/content-structure.md](docs/content-structure.md) | Sitemap, home sections, content schemas |
 | [docs/features.md](docs/features.md) | Features with acceptance criteria |
-| [docs/technology.md](docs/technology.md) | Stack, monorepo, hero background, tooling |
+| [docs/technology.md](docs/technology.md) | Stack, monorepo, tooling |
 | [docs/infrastructure.md](docs/infrastructure.md) | Hosting, CI/CD, previews, repo settings, Renovate, license |
 | [docs/design-system/](docs/design-system/README.md) | Colors, typography, layout, motion, components, logo |
 | [docs/references/](docs/references/portfolio-references.md) | Teardowns of reference sites |
@@ -85,4 +80,4 @@ Code is [MIT](LICENSE). Content (posts, bio, photos, résumé) is © Marcel Ramo
 
 ## Credits
 
-Design inspired by [Hamish Williams](https://hamishw.com) (visual style) and [Brittany Chiang](https://brittanychiang.com) (structure and motion). The site is built from scratch, not forked, and credits both in the footer.
+The current design ("Paper", 2026-11-02) is our own. An earlier direction was inspired by [Hamish Williams](https://hamishw.com) and [Brittany Chiang](https://brittanychiang.com); their teardowns stay in [docs/references](docs/references/). The site is built from scratch, not forked.
