@@ -39,7 +39,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | 1 | Shared packages: `packages/config` (site settings), `packages/ui` (tokens, styles, BaseHead, Header, Footer, Button, Icon…) | ✅ Done (#8) |
 | 2 | Content collections: shared Zod schemas in `packages/content`, placeholder content on `development` | ✅ Done |
 | 3 | Vault sync: resolve `[[wikilinks]]` to site URLs, block links to unpublished notes ([rule](content-structure.md#content-source-obsidian-vault)) | ✅ Done |
-| 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections, following the [frontend guidelines](frontend-guidelines.md). PRs: 4.1 skeleton and layout, 4.2 home sections, 4.3 archive, 4.4 mobile menu | In progress (4.1 #18 ✅, 4.2 Paper home sections ✅ in review, 4.3) |
+| 4 | `apps/site` (marcelramos.com): routes, layout and home sections wired to the collections, following the [frontend guidelines](frontend-guidelines.md). PRs: 4.1 skeleton and layout, 4.2 home sections, 4.3 archive, 4.4 mobile menu | In progress (4.1 #18 ✅, 4.2 #31 ✅, 4.3) |
 | 4b | Restyle `packages/ui`, `apps/site` and `apps/wip` to Paper ([design system](design-system/README.md)). 4b.1: tokens, fonts, SiteHeader, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, hero, WIP page, Paper favicons; theme toggle, hero field, decoder, side rails and the Work/Projects sections removed. The Paper home sections, the archive and the mobile menu follow as steps 4.2–4.4 | ✅ Done (4b.1 #30) |
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images | Planned |
 | 6 | CI, Playwright and Lighthouse for `site` and `blog` (`site` is in CI with previews, smoke tests and Lighthouse budgets since step 4) | Planned |
