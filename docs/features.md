@@ -23,7 +23,7 @@ Priority: **P0** = launch blocker, **P1** = at launch if possible, **P2** = late
 
 ### Temporary "in progress" page — P0 (first deploy)
 - Single static page deployed before the full site to test hosting, DNS and HTTPS for `marcelramos.com`. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
-- Content: "New site in progress" status, "Senior Frontend Engineer" overline, name with decoder, "Something new is taking shape here.", short note about rebuilding the site with an open inbox (no mention of Canada, 2026-11-02), "Say hello" `mailto:` button, GitHub + LinkedIn, footer with © year and email (`hello@marcelramos.com`).
+- Content: "New site in progress" status, "Senior Frontend Engineer" overline, name with decoder, "Something new is taking shape here.", short note about rebuilding the site with an open inbox (no job-search messaging, 2026-11-02), "Say hello" `mailto:` button, GitHub + LinkedIn, footer with © year and email (`hello@marcelramos.com`).
 - Uses the real tokens, fonts, logo and theme toggle; hero gradient field at L1 (CSS) weight.
 - `noindex` is **not** set (it should be findable by name); replaced by the full site on launch.
 - Lives in `apps/wip` as its own Worker on `marcelramos.com` until launch ([infrastructure.md](infrastructure.md#launch-switch)).

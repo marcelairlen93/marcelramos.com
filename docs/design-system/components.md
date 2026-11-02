@@ -181,7 +181,7 @@ In `apps/site`. A project's GitHub and live-site icon links (`<ul>`), each label
 In `packages/ui`. Mono `xs`, accent text, `--color-accent-tint` background, `--radius-sm`, padding `0.25rem 0.5rem`, underline on hover. Links to `blog.marcelramos.com/tags/[tag]/`.
 
 ## Contact
-Centered, max 600px. Overline `05. Contact` (the `h2`, SectionHeading `overline` variant), title (`display-lg`, from `tagline` in `contact.md`, e.g. "Let's work together"), paragraph about looking for roles in Canada, big button (`cta`, "Say hello") → `mailto:`.
+Centered, max 600px. Overline `05. Contact` (the `h2`, SectionHeading `overline` variant), title (`display-lg`, from `tagline` in `contact.md`, e.g. "Let's work together"), short paragraph inviting people to write, big button (`cta`, "Say hello") → `mailto:`.
 
 ## Footer
 - Centered, mono `2xs`, muted, on `--color-bg-deep`; rows 8px apart.

@@ -12,14 +12,14 @@ web
 
 Two audiences, and both matter equally:
 
-- **Recruiters and talent partners** at companies hiring in Canada. They skim for about 30 seconds and want to know the role, the seniority, where Marcel is, how to get the résumé, and how to contact him. Sponsorship comes up in conversation, not on the site.
+- **Recruiters and talent partners** at the companies Marcel talks to. They skim for about 30 seconds and want to know the role, the seniority, where Marcel is, how to get the résumé, and how to contact him.
 - **Engineering hiring managers and senior engineers.** They spend about 5 minutes judging craft and depth through the experience, projects, writing and the site's own build quality.
 
 Blog readers (frontend engineers who find a post through search or social links) are a secondary audience of the blog.
 
 ## Product Purpose
 
-Personal portfolio and blog of Marcel Ramos, Senior Frontend Engineer. It exists to land a **Senior Frontend Engineer** role in Canada (Vancouver first, Toronto or Montreal also fine) with an employer that will sponsor a work permit for relocation. The target is to have relocated by the end of 2027.
+Personal portfolio and blog of Marcel Ramos, Senior Frontend Engineer. It exists to support his next career move: when a recruiter or hiring manager opens it, it should make his case in seconds and show his craft in minutes. Career targets are private and live in the vault (`10 Career/Career intake.md`), never in this repo.
 
 Success means a recruiter or hiring manager opens the résumé or contacts Marcel. The blog's success is a monthly article that shows how he thinks and works.
 
@@ -55,7 +55,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
   - Email: `hello@marcelramos.com`. This is the only email to publish.
   - GitHub: github.com/marcelairlen93.
   - LinkedIn: linkedin.com/in/marcelsoouza (the slug may change).
-- **Location wording (2026-11-02):** "Based in Porto, Portugal." The site does **not** mention Canada, relocation or sponsorship: Marcel is starting at Nitro Software and a public job search would read badly. The Canada goal above stays private, for targeting only. This replaces the 2026-10-31 wording. He holds a valid work permit in Portugal.
+- **Location wording (2026-11-02):** "Based in Porto, Portugal." The sites never read like a job search: no relocation, immigration or sponsorship messaging and no target cities. Marcel is at Nitro Software.
 - **Experience claim is "6+ years"** of professional experience, full-time since July 2020. Never "8+" (`site.yearsOfExperience` is 6 since 2026-11-02).
 - **Employers can be named:**
   - Nitro Software (Senior Frontend Engineer, from 10 Nov 2026)
