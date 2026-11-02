@@ -10,8 +10,8 @@ Priority: **P0** = launch blocker, **P1** = at launch if possible, **P2** = late
 | Sticky header with lean nav (no numbers) + Resume | P0 | Shrinks after 50px, hides on scroll down, shows on scroll up; Resume opens `/resume.pdf` in a new tab |
 | Mobile menu | P0 | ≤768px; focus trap; Esc, outside click, link click and resize close it; background is `inert` |
 | Side rails | P0 | Socials left, vertical email right, hidden ≤768 with socials moving to footer |
-| Hero | P0 | Full-height; "Frontend Engineer" overline, name with decoder effect, tagline, bio, "See my work" button; staggered entrance. Layout in [references/hero-and-header-inspiration.md](references/hero-and-header-inspiration.md#chosen-direction) |
-| About with photo | P0 | Duotone photo with hover reveal; "8+ years of experience" stat; Stacks marquee instead of a skills list (no bento) |
+| Hero | P0 | Full-height; "Senior Frontend Engineer" overline, name with decoder effect, tagline, bio, "See my work" button; staggered entrance. Layout in [references/hero-and-header-inspiration.md](references/hero-and-header-inspiration.md#chosen-direction) |
+| About with photo | P0 | Duotone photo with hover reveal; "6+ years of experience" stat; Stacks marquee instead of a skills list (no bento) |
 | Experience tabs | P0 | Full WAI-ARIA tabs keyboard support; vertical/horizontal layouts; no layout jump; no-JS fallback |
 | Featured projects | P0 | Hamish-style numbered blocks (`01`–`0n`) with drawing divider, alternating sides, device-frame previews; stacked on mobile |
 | Other projects grid | P0 | 6 shown, Show More/Less; whole-card click; hover lift |
@@ -23,7 +23,7 @@ Priority: **P0** = launch blocker, **P1** = at launch if possible, **P2** = late
 
 ### Temporary "in progress" page — P0 (first deploy)
 - Single static page deployed before the full site to test hosting, DNS and HTTPS for `marcelramos.com`. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
-- Content: "New site in progress" status, "Frontend Engineer" overline, name with decoder, "Something new is taking shape here.", short note about rebuilding the site and looking for roles in Canada, "Say hello" `mailto:` button, GitHub + LinkedIn, footer with © year and email (`hello@marcelramos.com`).
+- Content: "New site in progress" status, "Senior Frontend Engineer" overline, name with decoder, "Something new is taking shape here.", short note about rebuilding the site with an open inbox (no mention of Canada, 2026-11-02), "Say hello" `mailto:` button, GitHub + LinkedIn, footer with © year and email (`hello@marcelramos.com`).
 - Uses the real tokens, fonts, logo and theme toggle; hero gradient field at L1 (CSS) weight.
 - `noindex` is **not** set (it should be findable by name); replaced by the full site on launch.
 - Lives in `apps/wip` as its own Worker on `marcelramos.com` until launch ([infrastructure.md](infrastructure.md#launch-switch)).
@@ -51,7 +51,7 @@ Reference: [Nelson Lai](references/nelson-lai.md#stacks-srccomponentshomestacks-
 - Items come from `site.stack`.
 
 ### Experience stat — P0
-- "8+ years of experience" shown as a large number in the About section, from `site.yearsOfExperience`.
+- "6+ years of experience" shown as a large number in the About section, from `site.yearsOfExperience`.
 - Replaces the Coding hours card (no WakaTime, decided 2026-10-28).
 
 ### Light/dark theme — P0

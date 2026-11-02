@@ -16,17 +16,16 @@ export interface Social {
 
 export const site = {
   name: "Marcel Ramos",
-  role: "Frontend Engineer",
-  title: "Marcel Ramos — Frontend Engineer",
+  role: "Senior Frontend Engineer",
+  title: "Marcel Ramos — Senior Frontend Engineer",
   description:
-    "Marcel Ramos, frontend engineer with 8+ years building fast, accessible web products. Open to roles in Canada.",
+    "Marcel Ramos, Senior Frontend Engineer with 6+ years building fast, accessible web products. Based in Porto, Portugal.",
   url: "https://marcelramos.com",
   blogUrl: "https://blog.marcelramos.com",
   email: "hello@marcelramos.com",
   resume: "/resume.pdf",
   locale: "en-US",
-  yearsOfExperience: 8,
-  availability: "Looking for opportunities in Canada",
+  yearsOfExperience: 6,
   // Stacks marquee; filled in with the content (phase 2)
   stack: [] as string[],
   socials: [
