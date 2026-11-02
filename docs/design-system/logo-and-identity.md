@@ -42,7 +42,7 @@ From [PRODUCT.md](../../PRODUCT.md#brand-commitments): technical, light, detail-
 | First person, plain English, short sentences | Buzzwords ("passionate", "ninja", "expert", "principal") |
 | Concrete outcomes with real numbers ("CI from 9 to 2 minutes") | Long tech-stack lists in prose |
 | Warmth where it helps: "Write to me. I answer." | Jokes in experience lines |
-| Honest status: "First post in [MONTH]", "Client work stays private" | Empty sections or invented content |
+| Honest status: "First post in December 2026", "Client work stays private" | Empty sections or invented content |
 
 Section headings are short and our own: Impact, Where I've been, Same craft, any stack, Writing; on the blog: Writing, Latest, All posts.
 

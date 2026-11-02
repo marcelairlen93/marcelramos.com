@@ -13,7 +13,6 @@ const date = z.coerce.date();
 
 export const jobSchema = z.strictObject({
   company: z.string(),
-  tabLabel: z.string().optional(),
   title: z.string(),
   url: z.url().optional(),
   location: z.string().optional(),

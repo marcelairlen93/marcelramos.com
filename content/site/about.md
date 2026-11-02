@@ -10,4 +10,4 @@ In 2022 I moved to Porto, Portugal. I built insurance platforms at bolttech, the
 
 What I enjoy most is cracking a hard problem and watching it pay off for the people around me. My favorite recent one: moving our tests to Vitest and seeing the pipeline drop from 9 minutes to 2. I believe in honest feedback, good code review and tests as a default.
 
-Outside work you'll find me on a volleyball court, trying padel, reading, or planning the next trip, always with headphones on.
+**Outside work:** on a volleyball court, trying padel, reading, or planning the next trip, always with headphones on.

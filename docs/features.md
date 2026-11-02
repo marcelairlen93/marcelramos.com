@@ -15,7 +15,7 @@ Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD
 | Impact | P0 | Four ruled cells with real numbers from the brag document, each with its full one-line source, on mobile too |
 | Experience timeline | P0 | Every role newest first, date ranges with en dashes, current role in accent; link to the archive. No tabs, no JS |
 | Stack table | P0 | Technology × employer `<table>` with caption, chronological columns (Nitro last), screen-reader text "Yes" for used cells |
-| Writing teaser | P0 | One line "First post in [MONTH]: …" until a post exists; then the latest 3 posts |
+| Writing teaser | P0 | One line "First post in December 2026: …" until a post exists; then the latest 3 posts |
 | Projects on home | — | **Not shown until a real project ships** (decided 2026-11-02) |
 | Email with Copy | P0 | Every email address has a Copy button with a "Copied" confirmation announced to screen readers; without JS only the `mailto:` link shows |
 | Contact card | P0 | "Write to me. I answer.", email with Copy, LinkedIn, GitHub, Résumé; at the end of every page on both sites |
