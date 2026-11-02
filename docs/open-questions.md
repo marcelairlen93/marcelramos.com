@@ -100,6 +100,7 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | 61 | FITec on the site | **Yes:** a timeline row (2018–2019, Web Development Intern, remote control of MRI rooms for General Electric) and an archive row (AngularJS · Java EE · Spring Boot · MySQL). Full name FITec (Fundação para Inovações Tecnológicas); the LinkedIn title stays |
 | 62 | Winner Sports on the site | **Yes:** a timeline row (2020–2021, freelance) and an archive row, as on the résumé |
 | 63 | bolttech and Radix dates and places | **bolttech from Jun 2022** (Adentis from Mar 2022, with an energy-sector client first); **Radix: remote from Recife** |
+| 67 | LCP budget vs. Bricolage's optical sizes | **Keep the optical sizes; budget raised to 2.0 s** (Marcel, 2026-11-02). The 77 KB `opsz` file put the hero tagline at ~1.96 s; inlining the CSS brings it to ~1.8 s. The 41 KB weight-only file (1.65 s) was rejected because it loosens the headlines |
 
 ## Still open
 

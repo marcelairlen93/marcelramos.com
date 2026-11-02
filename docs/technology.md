@@ -142,7 +142,7 @@ Paper has no theme script, loader, reveal, tabs, show-more or hero background (d
 | Metric | Target |
 | --- | --- |
 | Lighthouse Performance / Accessibility / Best Practices / SEO | ≥ 95 / 100 / 100 / 100 (mobile) |
-| LCP (4G, mid-range phone) | < 1.8 s |
+| LCP (4G, mid-range phone) | ≤ 2.0 s (raised from 1.8 s on 2026-11-02 to keep Bricolage's optical sizes; the CSS is inlined to start the font downloads early) |
 | CLS | < 0.05 |
 | Total JS on home | < 5 KB gzipped |
 | Total home page weight | < 500 KB first load |
