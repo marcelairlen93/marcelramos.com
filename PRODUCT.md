@@ -56,7 +56,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
   - GitHub: github.com/marcelairlen93.
   - LinkedIn: linkedin.com/in/marcelsoouza (the slug may change).
 - **Location wording (approved 2026-10-31):** "Based in Porto, Portugal, and open to relocating to Canada (Vancouver, Toronto, Montreal). I'll need work-permit sponsorship." He holds a valid work permit in Portugal.
-- **Experience claim is "6+ years"** of professional experience, full-time since July 2020. Never "8+": the repo's `yearsOfExperience: 8` and decision #22 are out of date and wait for the redesign.
+- **Experience claim is "6+ years"** of professional experience, full-time since July 2020. Never "8+" (`site.yearsOfExperience` is 6 since 2026-11-02).
 - **Employers can be named:**
   - Nitro Software (Senior Frontend Engineer, from 10 Nov 2026)
   - Critical TechWorks / BMW Group

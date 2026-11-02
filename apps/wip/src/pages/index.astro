@@ -8,7 +8,7 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout
   title={`${site.name} · ${site.role}`}
-  description={`${site.name}, frontend engineer. A new site is taking shape here; open to frontend roles in Canada.`}
+  description={`${site.name}, ${site.role}. A new site is taking shape here.`}
 >
   <section class="hero" aria-labelledby="name">
     <p class="status mono">New site in progress</p>
@@ -19,10 +19,7 @@ import Layout from "../layouts/Layout.astro";
       tagline="Something new is taking shape here."
       decoder
     >
-      <p>
-        I'm building this site from scratch. While that happens, I'm open to frontend roles in
-        Canada, so my inbox is open.
-      </p>
+      <p>I'm building this site from scratch. While that happens, my inbox is open.</p>
       <Button slot="actions" variant="big" href={`mailto:${site.email}`}>
         Say hello
       </Button>

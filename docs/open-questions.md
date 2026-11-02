@@ -75,7 +75,7 @@ Recorded in [PRODUCT.md](../PRODUCT.md). Facts come from the vault's `10 Career/
 | 9b | Photo | **Yes**: a square 1200×1200 portrait in the vault (`Attachments/marcel-ramos-portrait.jpg`) |
 | 10 | Name the employers? | **Yes**: Nitro Software (current) and all past employers |
 | 11b | Location and work type | "Based in **Porto, Portugal**, and open to relocating to Canada (Vancouver, Toronto, Montreal). I'll need work-permit sponsorship." Hybrid or remote preferred |
-| 22b | Years of experience | **6+ years** of professional experience (full-time since Jul 2020), replacing "8+". Changing `yearsOfExperience` in the code waits for the redesign |
+| 22b | Years of experience | **6+ years** of professional experience (full-time since Jul 2020), replacing "8+". `site.yearsOfExperience` set to 6 (2026-11-02) |
 | 47 | Visual direction | **Redesign**: after the 2026-10-31 critique of the design canvas, the visual direction (Chiang/Hamish-derived structure, Graphite & Amber, Geist) is reopened. The current `docs/design-system/` stays until the redesign replaces it |
 
 ## Still open

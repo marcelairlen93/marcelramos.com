@@ -35,7 +35,7 @@ Pagination of the post list is deferred until there are more than ~20 posts.
 | # | Section | Anchor | Nav label | Heading | Source |
 | --- | --- | --- | --- | --- | --- |
 | — | Hero | `#top` | — | — | `content/site/hero.md` |
-| 01 | About | `#about` | About | About | `content/site/about.md` + photo + "8+ years" stat + Stacks marquee |
+| 01 | About | `#about` | About | About | `content/site/about.md` + photo + "6+ years" stat + Stacks marquee |
 | 02 | Experience | `#experience` | Experience | Experience | `jobs` collection |
 | 03 | Work | `#work` | Work | Selected work | `projects` where `featured: true` (numbered blocks) |
 | — | Other projects | `#projects` | — | More projects | `projects` where `featured: false` and `showOnHome: true` |
@@ -50,7 +50,7 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 
 | Export | What it holds |
 | --- | --- |
-| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `locale`, `yearsOfExperience: 8`, `availability`, `stack` (Stacks marquee, filled in phase 2), `socials` (GitHub, LinkedIn) |
+| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `locale`, `yearsOfExperience: 6`, `stack` (Stacks marquee, filled in phase 2), `socials` (GitHub, LinkedIn) |
 | `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
 | `siteNav(blogUrl)` | Portfolio header links: About, Experience, Work (`/#…`), Writing (→ blog, external), Contact. The blog defines its own links |
 
@@ -180,18 +180,18 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 | Resume PDF | Needed |
 | Email | **`hello@marcelramos.com`** ✔ |
 | GitHub + LinkedIn URLs | Needed (profiles chosen) |
-| Years of experience | **8+** ✔ |
-| Availability | **Looking for opportunities in Canada** ✔ (location/remote details needed) |
+| Years of experience | **6+** ✔ (full-time since Jul 2020) |
+| Location | **"Based in Porto, Portugal."** ✔ No mention of Canada, relocation or sponsorship (2026-11-02) |
 | Tech stack list for the Stacks marquee (10–20 items) | Needed |
 | 1–3 initial blog posts (or launch with the section hidden until the first post) | Needed |
 
 ## Draft copy (placeholder, to rewrite with Marcel)
 
-- **Overline:** Frontend Engineer
+- **Overline:** Senior Frontend Engineer
 - **Name:** Marcel Ramos (decoder effect)
 - **Tagline:** I build interfaces people enjoy using.
-- **Bio:** Frontend engineer with 8+ years building fast, accessible web products. Currently at … and looking for my next role in Canada.
+- **Bio:** Senior Frontend Engineer with 6+ years building web products, from startups to the BMW Group. Based in Porto, Portugal, and currently at Nitro Software.
 - **CTA:** See my work
-- **About stat:** 8+ years of experience
-- **Contact:** I'm looking for frontend roles in Canada. If you're hiring or want to talk about a project, my inbox is open.
+- **About stat:** 6+ years of experience
+- **Contact:** Write to me. I answer.
 - **Contact button:** Say hello
