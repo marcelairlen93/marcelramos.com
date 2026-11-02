@@ -8,7 +8,7 @@ Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD
 
 | Feature | Priority | Acceptance criteria |
 | --- | --- | --- |
-| One-page home | P0 | Hero, Impact, Where I've been (`#experience`), Same craft, any stack (`#stack`), Writing (`#writing`), contact card; all anchors work; content comes from collections |
+| One-page home | P0 | Hero, Impact, How I got here (`#about`), Where I've been (`#experience`), Same craft, any stack (`#stack`), Writing (`#writing`), contact card; all anchors work; content comes from collections |
 | Shared header | P0 | Same on both sites: logo + name → portfolio home; Experience · Archive · Blog; "Résumé (PDF)" button → `/resume.pdf`; current page marked; static (not sticky) |
 | Mobile menu | P0 | ≤768px; big links, résumé and email at the bottom; focus trap; Esc, link click and resize close it; background is `inert`; without JS the links stay in the header |
 | Hero | P0 | Name (`h1`) and "Senior Frontend Engineer at Nitro Software · Porto, Portugal" above the tagline; bio; "Download résumé" + email with Copy; full-color portrait with the signature radius |
