@@ -42,7 +42,9 @@ const projects = (await getCollection("projects"))
     <tbody>
       {projects.map(({ id, title, date, company, tech, caseStudy, placeholder }) => (
         <tr id={id} class:list={{ placeholder }}>
-          <td class="year">{date.getUTCFullYear()}</td>
+          <td class="year">
+            <time datetime={String(date.getUTCFullYear())}>{date.getUTCFullYear()}</time>
+          </td>
           <th scope="row">
             <span class="title">{title}</span>
             {company && <span class="made-at-sm">{company}</span>}
@@ -70,11 +72,11 @@ const projects = (await getCollection("projects"))
     min-width: 820px;
     border-collapse: collapse;
     border-block-end: var(--border-width) solid var(--color-border);
-    text-align: start;
   }
 
   thead th {
-    padding: 0 var(--space-4) var(--space-3) 0;
+    padding-block: 0 var(--space-3);
+    padding-inline: 0 var(--space-4);
     text-align: start;
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
@@ -84,6 +86,7 @@ const projects = (await getCollection("projects"))
 
   tbody tr {
     border-block-start: var(--border-width) solid var(--color-border);
+    transition: background-color var(--duration-fast) var(--ease-out);
   }
 
   tbody tr:hover,
@@ -93,7 +96,8 @@ const projects = (await getCollection("projects"))
 
   tbody th,
   td {
-    padding: var(--space-5) var(--space-4) var(--space-5) 0;
+    padding-block: var(--space-5);
+    padding-inline: 0 var(--space-4);
     text-align: start;
     vertical-align: top;
   }
