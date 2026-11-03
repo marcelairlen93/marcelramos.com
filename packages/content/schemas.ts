@@ -47,6 +47,9 @@ export function projectSchema<Image extends Schema, Post extends Schema>(
       showOnHome: z.boolean().default(true),
       caseStudy: post.optional(),
       draft: z.boolean().default(false),
+      // Not built yet (an app idea): the archive shows it muted. None may be
+      // left at launch (infrastructure.md#launch-switch)
+      placeholder: z.boolean().default(false),
     })
     .superRefine((project, ctx) => {
       if (!project.featured) return;

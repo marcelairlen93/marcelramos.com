@@ -128,3 +128,16 @@ h3 {
   margin: 0 0 var(--space-10);
   font-size: var(--font-size-heading);
 }
+
+/* An inner page's title and lead paragraph: archive, blog index, 404 (typography.md) */
+.page-title {
+  margin: 0;
+  font-size: var(--font-size-display-md);
+  line-height: 1.04;
+}
+
+.page-lead {
+  max-width: var(--container-text);
+  margin: var(--space-6) 0 0;
+  font-size: var(--font-size-xl);
+}

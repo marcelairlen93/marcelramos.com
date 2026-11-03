@@ -33,7 +33,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | Timeline | Home | — |
 | StackTable | Home | — |
 | WritingTeaser | Home | — |
-| ArchiveTable | `/archive` | — |
+| ArchiveTable | `/archive` (`apps/site/src/components/ui/`) | — |
 | TagChip + TagFilter | Blog index, tag pages, post header | — |
 | FeaturedPost | Blog index | — |
 | PostListItem | Blog index, tag pages | — |
@@ -165,7 +165,10 @@ Projects have **no home section** until a real one ships; the archive link in th
 - Caption visually hidden ("Every project, newest first"). Hairline rows; closing hairline under the last row.
 - Row hover and `:focus-within`: `surface` fill. Rows aren't links themselves.
 - ≤ 640: two columns (Year · Project), with "Made at" under the title in 14px `text-muted` and the link below that; "Built with" is hidden.
-- Placeholder rows render title and year in `text-muted`.
+- Placeholder rows (projects with `placeholder: true`, app ideas not built yet) render title and year in `text-muted`.
+- Each row's `id` is the project slug, the target of `/archive/#<slug>` links from the vault.
+- The scroll box is a focusable `role="region"` named by the caption, so it can be scrolled by keyboard on mid widths (the rows have no links).
+- The page title and lead use the shared `.page-title` and `.page-lead` classes from `global.css`, like the 404.
 
 ## TagChip + TagFilter
 - **TagChip:** mono 14px, `warm-text` on `warm`, pill, 44px tall, `0 16px` padding. Hover `warm-hover`, pressed `warm-active`, focus ring. Links to `blog.marcelramos.com/tags/[tag]/`.
