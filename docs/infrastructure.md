@@ -233,5 +233,5 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 - [ ] Enable Web Analytics for both hostnames
 - [x] Create the `development` branch from `main` (done 2026-10-30)
 - [x] Run one `wrangler deploy` of `apps/site` so the `marcelramos-site` Worker exists and gets Preview URLs (no route, so nothing public) (done 2026-10-30)
-- [ ] Run one `wrangler deploy` of `apps/blog` so the `marcelramos-blog` Worker exists and gets Preview URLs (no route, so nothing public); until then its previews deploy without a URL
+- [x] The `marcelramos-blog` Worker exists and gets Preview URLs (no route, so nothing public); confirmed by the first blog preview in PR #37 (2026-11-03)
 - [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, move the Cloudflare secrets into the `production` environment, and add `environment: { name, url }` to the `preview` and `deploy` jobs
