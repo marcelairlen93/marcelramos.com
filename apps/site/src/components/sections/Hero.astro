@@ -8,7 +8,7 @@ import Button from "@marcelramos/ui/components/Button.astro";
 import NameRole from "@marcelramos/ui/components/NameRole.astro";
 import { Picture } from "astro:assets";
 import { getEntry, render } from "astro:content";
-import photo from "../../assets/me.webp";
+import photo from "@marcelramos/ui/assets/me.webp";
 
 const hero = await getEntry("site", "hero");
 if (!hero) throw new Error("content/site/hero.md is missing");

@@ -1,0 +1,147 @@
+---
+// A blog post: back link, title, description, the byline (avatar, name,
+// dates, reading time) and the prose body. Tags, the code block, TOC, author
+// box and prev/next follow in build steps 5.2 and 5.3.
+// See docs/design-system/components.md#postlayout.
+import { site } from "@marcelramos/config";
+import { formatDate, isoDate } from "@marcelramos/content";
+import photo from "@marcelramos/ui/assets/me.webp";
+import Icon from "@marcelramos/ui/components/Icon.astro";
+import "@marcelramos/ui/styles/prose.css";
+import { Image } from "astro:assets";
+import BaseLayout from "./BaseLayout.astro";
+import type { Post } from "../utils/posts";
+
+interface Props {
+  post: Post;
+  minutesRead: number;
+}
+
+const { post, minutesRead } = Astro.props;
+const { title, description, pubDate, updatedDate } = post.data;
+---
+
+<BaseLayout
+  title={`${title} · ${site.name}`}
+  description={description}
+  current="blog"
+  type="article"
+>
+  <article class="post">
+    <header class="header">
+      <a class="text-link-standalone back" href="/">
+        <Icon name="arrow-left" size={16} />
+        All posts
+      </a>
+      <h1 class="title">{title}</h1>
+      <p class="description">{description}</p>
+      <div class="byline">
+        <Image class="avatar" src={photo} width={88} height={88} alt="" />
+        <p>
+          <span class="author">{site.name}</span>
+          <span class="meta">
+            <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+            {updatedDate && (
+              <>
+                {" · updated "}
+                <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
+              </>
+            )}
+            {` · ${minutesRead} min read`}
+          </span>
+        </p>
+      </div>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    max-width: var(--container-prose);
+    padding-block-start: var(--space-12);
+  }
+
+  .header {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+    margin-block-end: var(--space-10);
+  }
+
+  /* BackLink: a standalone TextLink with no underline at rest */
+  .back {
+    border-radius: var(--radius-xs);
+    color: var(--color-accent);
+    font-size: var(--font-size-md);
+    text-underline-offset: 4px;
+    transition: var(--transition-colors);
+  }
+
+  .back:hover {
+    color: var(--color-accent-hover);
+    text-decoration-line: underline;
+  }
+
+  .back:active {
+    color: var(--color-accent-active);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--font-size-display-post);
+    line-height: 1.04;
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    line-height: 1.5;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-self: stretch;
+    padding-block: 14px;
+    border-block: var(--border-width) solid var(--color-border);
+  }
+
+  .byline :global(.avatar) {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-signature-sm);
+    object-fit: cover;
+  }
+
+  .byline p {
+    display: grid;
+    margin: 0;
+    font-size: var(--font-size-md);
+    line-height: 1.4;
+  }
+
+  .author {
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+  }
+
+  @media (max-width: 768px) {
+    .post {
+      padding-block-start: var(--page-top);
+    }
+
+    .description {
+      font-size: var(--font-size-xl);
+    }
+  }
+</style>

@@ -24,14 +24,14 @@ Needs Node 24 (`nvm use 24`) and pnpm via Corepack (`corepack enable pnpm`).
 | Command | What it does |
 | --- | --- |
 | `pnpm install` | Install dependencies and the Lefthook pre-commit hook |
-| `pnpm dev` | Run every app's dev server (`wip` on port 4320, `site` on 4321) |
+| `pnpm dev` | Run every app's dev server (`wip` on port 4320, `site` on 4321, `blog` on 4322) |
 | `pnpm build` | Build every app to its `dist/` |
 | `pnpm check` / `pnpm lint` / `pnpm format:check` | Type check, lint, check formatting |
 | `pnpm test` | Playwright + axe against every built app |
 | `pnpm test:unit` | Node unit tests: content files against the schemas, helpers, vault sync against fixture vaults |
 | `LHCI_APP=site pnpm exec lhci autorun` | Lighthouse CI on one built app |
 | `pnpm content:sync` | Copy published notes from the Obsidian vault (`../knowledge-base`) into `content/` |
-| `pnpm --filter wip icons` | Regenerate the favicon.ico and PNG icons from the logo (copy them to `apps/site/public/` too) |
+| `pnpm --filter wip icons` | Regenerate the favicon.ico and PNG icons from the logo (copy them to `apps/site/public/` and `apps/blog/public/` too) |
 
 Every change (features, docs, CI, tooling) branches from `development` and opens a PR into it, with its docs updated in the same PR; every PR gets CI and a preview, every push to `development` updates the stable `development` preview, and `development` reaches `main` (production) only when Marcel decides. History stays linear (rebase, then squash). See [docs/infrastructure.md](docs/infrastructure.md#git-workflow).
 

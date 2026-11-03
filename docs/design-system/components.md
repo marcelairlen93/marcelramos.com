@@ -16,6 +16,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 
 | Component | Where | JS |
 | --- | --- | --- |
+| PageShell | Every page of both sites (`packages/ui`): head with the RSS link, SkipLink, SiteHeader, `main`, ContactCard, Footer. Each app's `BaseLayout` wraps it with the contact copy | — |
 | SkipLink | All pages | — |
 | SiteHeader + NavLink | All pages, both sites | — |
 | Logo | Header, favicon, OG images | — |
@@ -35,7 +36,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | WritingTeaser | Home | — |
 | ArchiveTable | `/archive` (`apps/site/src/components/ui/`) | — |
 | TagChip + TagFilter | Blog index, tag pages, post header | — |
-| FeaturedPost | Blog index | — |
+| FeaturedPost | Blog index (`apps/blog/src/components/`) | — |
 | PostListItem | Blog index, tag pages | — |
 | PostLayout (header, prose, code block, pull quote, author box, prev/next, TOC) | Blog `/[slug]` | Copy-code button |
 | ContactCard | End of every page | (EmailCopy) |
@@ -178,7 +179,7 @@ Projects have **no home section** until a real one ships; the archive link in th
 - In the post header, tags are a `<ul aria-label="Tags">` of TagChips. In list rows and the latest-post card, tags are plain mono text (not links), so rows have one target.
 
 ## FeaturedPost
-Blog index, under the SectionLabel "Latest": the newest post as a white card (`--radius-xl`, 1px `border`, `40px 44px` padding). Meta line (mono `sm`: date · reading time · tags), title (Display 700 42px, link), description, and "Read the post →" (`aria-hidden`; the title link is stretched over the card). Hover: border `border-strong`, title `accent` + underline, arrow moves 4px. Focus: ring around the card.
+Blog index, under the SectionLabel "Latest": the newest post as a white card (`--radius-xl`, 1px `border`, `40px 44px` padding; `--radius-lg` and `28px 24px` at ≤ 768px). Meta line (mono `sm`: date · reading time · tags), title (Display 700, `--font-size-heading-card`, 42px on desktop, link), description, and "Read the post →" (`aria-hidden`; the title link is stretched over the card). Hover: border `border-strong`, title `accent` + underline, arrow moves 4px. Focus: ring around the card.
 
 ## PostListItem
 In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names), `headingLevel` (3 by default). Renders an `<article>`; the parent supplies the list.
@@ -188,7 +189,7 @@ In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names),
 - Under the list: a hairline and "One post a month. No newsletter, just RSS: blog.marcelramos.com/rss.xml" with a secondary Button "Subscribe via RSS".
 
 ## PostLayout
-- **Header:** BackLink "All posts"; `h1` (Display 700, 58px, `text-strong`, no accent); description (22px); a ruled byline row with the 44px avatar, "Marcel Ramos", "[date] · [n] min read" (mono 13px), and the tag list on the right.
+- **Header:** BackLink "All posts"; `h1` (Display 700, `--font-size-display-post`, 58px on desktop, `text-strong`, no accent); description (22px); a ruled byline row with the 44px avatar, "Marcel Ramos", "[date] · [n] min read" (mono 13px; "[date] · updated [date] · [n] min read" when the post has `updatedDate`), and the tag list on the right.
 - **Body:** prose column max 720px, `prose` size, `line-height-prose`; prose `h2` Display 700 32px with hover anchor links; images via `astro:assets`; inline code and links per [typography.md](typography.md#patterns).
 - **Code block:** `code-bg`, `--radius-md`, a caption row (file name left, language right; mono 13px `code-muted`, 1px `code-border` below), 18px padding, mono 15px; copy-code button (JS) in the caption row. Shiki theme from the code tokens.
 - **Pull quote:** Display 600 28px, no border.

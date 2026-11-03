@@ -73,6 +73,10 @@ jobs:
               - *shared
               - "apps/site/**"
               - "tests/site/**"
+            blog:
+              - *shared
+              - "apps/blog/**"
+              - "tests/blog/**"
 
       - name: List affected apps
         id: apps
