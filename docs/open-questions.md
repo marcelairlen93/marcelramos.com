@@ -112,6 +112,8 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | 64 | How the hero tagline's accent is marked | **A `taglineAccent` field** in `hero.md` ("lifting the people around me."). The schema checks that it ends the tagline word for word, so rewording one without the other fails the build instead of silently dropping the accent. Replaces the split at the last ", and " |
 | 65 | The unused `cta` fields in `hero.md` ("See my work") and `contact.md` ("Say hello") | **Removed** from both vault notes and from the schema. The hero button stays "Download résumé" from the spec; the contact card has the copy-email button. Supersedes #8's "See my work" |
 | 66 | When to add metric-adjusted fallback fonts (`size-adjust`, `ascent-override`, [typography.md](design-system/typography.md#loading)) | **With the launch polish**, as planned. The Latin files are preloaded, so the swap is brief; revisit earlier if Lighthouse flags layout shift |
+| 7b | GitHub and LinkedIn profile URLs | **https://github.com/marcelairlen93** and **https://www.linkedin.com/in/marcelsoouza/**, already in `site.socials` (`packages/config/site.ts`) since the WIP page |
+| 71 | What fills the archive before real side projects exist | **Work projects** from the vault's job notes, one row each, plus **seven app ideas** from `30 Ideas/Apps/` as muted placeholder rows (`placeholder: true`). Job Application Assistant is left out because its note is about a job search. The ideas either ship or leave before launch |
 
 ## Still open
 
@@ -120,8 +122,7 @@ Not blocking the mockups (placeholders are used):
 | # | Question | Placeholder used |
 | --- | --- | --- |
 | 6 | Contact email to publish | **`hello@marcelramos.com`** (2026-10-29); its forwarding works, tested by Marcel, and the sites use it since 2026-10-30 |
-| 7b | GitHub and LinkedIn profile URLs | `#` |
 | — | Jobs, projects | Lorem-style realistic placeholders. Job facts exist in the vault; projects and articles don't yet (planned before launch). Hero, About, Contact and the résumé PDF are real since 2026-11-02 |
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
-| 58b | Confirm the Nitro stack (React and Angular for now) | React · Angular |
+| 58b | Confirm the Nitro stack (React and Angular for now). **Ask Marcel after 2026-11-17**, a week after he starts on 2026-11-10 | React · Angular |
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |

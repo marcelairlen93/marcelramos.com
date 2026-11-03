@@ -4,7 +4,7 @@ Status: **v1.0, "Paper"** (chosen 2026-11-02, specced 2026-11-02). Light Graphit
 
 Every page and every interaction state is drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD). **Page "Round 5 · Critique fixes" is the source of truth**: home (desktop and mobile), blog post, archive, blog index, 404, the mobile menu and the interaction-states sheet. Rounds 1–4 are kept for history. Round 5 applies the fixes from the Impeccable critique of 2026-11-02.
 
-> **Code status.** Since build step 4b.1, `packages/ui`, `apps/site` and `apps/wip` use the Paper tokens and fonts, and the shared pieces (SkipLink, SiteHeader, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, Icon, Logo), the hero and the WIP page follow these specs. Since step 4.2 so do the home sections (SectionLabel, ImpactGrid, AboutSection, Timeline, StackTable, WritingTeaser). Still to build: ArchiveTable (4.3) and MobileMenu (4.4) ([build plan](../README.md#build-plan)).
+> **Code status.** Since build step 4b.1, `packages/ui`, `apps/site` and `apps/wip` use the Paper tokens and fonts, and the shared pieces (SkipLink, SiteHeader, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, Icon, Logo), the hero and the WIP page follow these specs. Since step 4.2 so do the home sections (SectionLabel, ImpactGrid, AboutSection, Timeline, StackTable, WritingTeaser). Since step 4.3 so does the archive (ArchiveTable). Still to build: MobileMenu (4.4) ([build plan](../README.md#build-plan)).
 
 ## Files
 

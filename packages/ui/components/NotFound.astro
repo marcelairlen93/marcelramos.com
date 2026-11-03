@@ -16,8 +16,10 @@ const { homeHref, resumeHref } = Astro.props;
 
 <section class="not-found" aria-labelledby="not-found-title">
   <div class="text">
-    <h1 id="not-found-title">This page doesn't exist.</h1>
-    <p class="lead">
+    <h1 id="not-found-title" class="page-title">
+      This page doesn't exist.
+    </h1>
+    <p class="page-lead">
       Maybe it moved, or the link has a typo. Start from the home page
       {resumeHref ? ", or grab the résumé" : ""}.
     </p>
@@ -61,18 +63,6 @@ const { homeHref, resumeHref } = Astro.props;
 
   .text {
     flex: 999 1 480px;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: var(--font-size-display-md);
-    line-height: 1.04;
-  }
-
-  .lead {
-    max-width: var(--container-text);
-    margin: var(--space-6) 0 0;
-    font-size: var(--font-size-xl);
   }
 
   .actions {
