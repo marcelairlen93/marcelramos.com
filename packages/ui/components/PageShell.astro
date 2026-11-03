@@ -1,0 +1,70 @@
+---
+// Page shell shared by both sites: head (with the blog RSS feed), skip link,
+// shared header, main content, contact card and footer. Each app's
+// BaseLayout reads the contact copy from its content collection and passes
+// it in, since astro:content only exists inside an app.
+// See docs/design-system/components.md.
+import { site, siteUrls, type NavLink } from "@marcelramos/config";
+import BaseHead from "./BaseHead.astro";
+import ContactCard from "./ContactCard.astro";
+import Footer from "./Footer.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SkipLink from "./SkipLink.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  // Title of the contact card, from content/site/contact.md
+  contactTitle: string;
+  current?: NavLink["id"];
+  type?: "website" | "article";
+  // Bigger contact card radius on the portfolio home
+  contact?: "home" | "page";
+  // The 404 offers the résumé in its own actions
+  contactResume?: boolean;
+}
+
+const {
+  title,
+  description,
+  contactTitle,
+  current,
+  type,
+  contact = "page",
+  contactResume = true,
+} = Astro.props;
+const urls = siteUrls(import.meta.env.DEV);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      type={type}
+      rss={{ title: `${site.name} · Blog`, href: `${urls.blogUrl}/rss.xml` }}
+    />
+  </head>
+  <body>
+    <SkipLink />
+    <SiteHeader urls={urls} current={current} />
+    <main id="main" class="container">
+      <slot />
+    </main>
+    <div class="container end">
+      <ContactCard
+        title={contactTitle}
+        variant={contact}
+        resumeHref={contactResume ? `${urls.url}${site.resume}` : undefined}
+      />
+    </div>
+    <Footer urls={urls} />
+  </body>
+</html>
+
+<style>
+  .end {
+    margin-block-start: var(--footer-gap);
+  }
+</style>

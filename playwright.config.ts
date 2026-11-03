@@ -6,6 +6,7 @@ import { defineConfig, devices } from "@playwright/test";
 const apps = [
   { name: "wip", port: 4320 },
   { name: "site", port: 4321 },
+  { name: "blog", port: 4322 },
 ].filter(({ name }) => existsSync(`apps/${name}/dist`));
 
 export default defineConfig({

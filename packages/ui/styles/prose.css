@@ -1,7 +1,7 @@
 /*
  * Long-form text: blog posts. Apply with class="prose".
  * See docs/design-system/components.md#postlayout. The Shiki theme built
- * from the code tokens comes with the blog (step 5).
+ * from the code tokens comes with the code block (build step 5.3).
  */
 .prose {
   max-width: var(--container-prose);
@@ -76,6 +76,11 @@
   font-family: var(--font-mono);
   font-size: 15px;
   line-height: var(--line-height-base);
+}
+
+/* The UA stylesheet gives <code> its own monospace; use the pre's */
+.prose pre code {
+  font: inherit;
 }
 
 .prose img {

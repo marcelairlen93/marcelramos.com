@@ -37,3 +37,14 @@ const fullDate = new Intl.DateTimeFormat(site.locale, {
 export function formatDate(date: Date): string {
   return fullDate.format(date);
 }
+
+interface ContactEntry {
+  data: { tagline?: string };
+  body?: string;
+}
+
+// The contact card title from content/site/contact.md: its tagline, else the body
+export function contactTitle(entry: ContactEntry | undefined): string {
+  if (!entry) throw new Error("content/site/contact.md is missing");
+  return entry.data.tagline ?? entry.body?.trim() ?? "";
+}

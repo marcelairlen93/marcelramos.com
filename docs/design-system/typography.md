@@ -34,8 +34,10 @@ Why these: Bricolage's optical sizes give the big headlines and numerals charact
 | `--font-size-name` | `clamp(24px, 3vw, 30px)` | Display 700 | Hero name (`h1`) |
 | `--font-size-heading-sm` | `clamp(24px, 3vw, 28px)` | Display 700 | Post list titles, prose `h2` (32px in posts) |
 | `--font-size-heading` | `clamp(32px, 4vw, 48px)` | Display 700 | Section headings ("Where I've been") |
+| `--font-size-heading-card` | `clamp(30px, 3.5vw, 42px)` | Display 700 | Latest-post card title (FeaturedPost) |
 | `--font-size-display-sm` | `clamp(36px, 4.5vw, 56px)` | Display 700 | "Write to me. I answer." (44px on inner pages, 56px on home) |
-| `--font-size-display-md` | `clamp(40px, 5.5vw, 64px)` | Display 700 | Page titles: archive, blog, 404, post (58px); `.page-title` in `global.css`, with `.page-lead` for the paragraph under it |
+| `--font-size-display-md` | `clamp(40px, 5.5vw, 64px)` | Display 700 | Page titles: archive, blog, 404; `.page-title` in `global.css`, with `.page-lead` for the paragraph under it |
+| `--font-size-display-post` | `clamp(36px, 5vw, 58px)` | Display 700 | Post title (`h1`) |
 | `--font-size-display-lg` | `clamp(40px, 6vw, 72px)` | Display 700 | Home tagline |
 | `--font-size-stat` | `clamp(38px, 5vw, 64px)` | Display 800 | Impact numerals |
 | `--font-size-quote` | `clamp(26px, 3vw, 32px)` | Display 600 | Home pull quote (About) |

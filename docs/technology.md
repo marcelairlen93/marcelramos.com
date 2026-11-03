@@ -8,11 +8,12 @@
 | Language | TypeScript (`strict`) | |
 | Content | Astro Content Collections (Content Layer, `glob` loader) + Zod | See [content-structure.md](content-structure.md) |
 | Long-form | `@astrojs/mdx` | Blog posts. The portfolio loads it too, so `.mdx` posts appear in its posts collection (the glob loader skips them otherwise) |
+| Markdown processor | Sätteri (Astro 7's default), configured in the blog through `@astrojs/markdown-satteri` | Plugins are Sätteri mdast/hast plugins, not remark/rehype: the blog's reading time is one (`apps/blog/src/utils/reading-time.ts`) |
 | Styling | Plain CSS: global tokens + Astro scoped `<style>` | See [Styling](#styling) |
 | Client JS | Vanilla TypeScript in Astro `<script>` tags | No UI framework, no islands needed |
 | Images | `astro:assets` (`<Image>`, `<Picture>`) | AVIF/WebP, responsive, build-time |
 | Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis). Since step 4.2 through `packages/ui/styles/fonts.css`: the packages' Latin and Latin Extended `@font-face` rules only, which keeps the inlined CSS (and the home HTML) inside the first network round trip |
-| Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page |
+| Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page. Off in the blog until build step 5.3; `prose.css` styles the plain `<pre>` meanwhile |
 | SEO | `@astrojs/sitemap`, custom `<SEO>` head component, JSON-LD `Person` | |
 | RSS | `@astrojs/rss` | |
 | OG images | Build-time generation with Satori + resvg (e.g. `astro-og-canvas` or a custom endpoint) | Pick at setup |
@@ -80,30 +81,32 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/
 │   └── ui/
-│       ├── components/            # BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem (TagChip later)
+│       ├── assets/                # me.webp: the portrait (hero, post byline; placeholder until phase 2)
+│       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem (TagChip later)
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
 │   ├── site/                      # marcelramos.com
 │   │   ├── public/                # favicon.svg, resume.pdf, _redirects, _headers
 │   │   ├── src/
-│   │   │   ├── assets/            # me.webp (placeholder photo until phase 2)
 │   │   │   ├── components/
 │   │   │   │   ├── sections/      # Hero, Impact, About, Experience, Stack, Writing
 │   │   │   │   └── ui/            # SplitSection (two-column home section; ArchiveTable later)
 │   │   │   ├── content.config.ts
-│   │   │   ├── layouts/BaseLayout.astro
+│   │   │   ├── layouts/BaseLayout.astro  # PageShell + the contact copy
 │   │   │   ├── pages/             # index, archive, 404, og/[...route].ts
 │   │   │   ├── scripts/           # planned; EmailCopy's script lives in its component
 │   │   │   ├── utils/             # links.ts: blog post URLs
 │   │   ├── astro.config.mjs
 │   │   └── wrangler.jsonc         # Worker name, assets dir, custom domain
-│   └── blog/                      # blog.marcelramos.com
+│   └── blog/                      # blog.marcelramos.com (since step 5.1)
+│       ├── public/                # favicons, robots.txt, _headers
 │       ├── src/
-│       │   ├── content.config.ts
-│       │   ├── layouts/PostLayout.astro
-│       │   ├── pages/             # index, [...slug], tags/[tag], rss.xml.ts, 404, og/[...route].ts
-│       │   └── utils/             # reading time
+│       │   ├── components/        # FeaturedPost
+│       │   ├── content.config.ts  # posts, site (contact card copy)
+│       │   ├── layouts/           # BaseLayout (PageShell), PostLayout
+│       │   ├── pages/             # index, [slug], 404, rss.xml.ts; tags/[tag] (5.2) and og/[...route].ts (5.4) planned
+│       │   └── utils/             # posts.ts (published posts, reading time), reading-time.ts (Sätteri plugin)
 │       ├── astro.config.mjs
 │       └── wrangler.jsonc
 ├── .claude/                       # Claude Code: hooks, skills, agents (see infrastructure.md#claude-code)

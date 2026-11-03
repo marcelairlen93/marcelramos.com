@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./assets/*": "./assets/*",
     "./components/*": "./components/*",
     "./styles/*": "./styles/*"
   },

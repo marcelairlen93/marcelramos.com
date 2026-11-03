@@ -1,0 +1,18 @@
+---
+// The shared NotFound page with Blog as the current nav item; "Go home" goes
+// to the blog home, the logo to the portfolio.
+import { site, siteUrls } from "@marcelramos/config";
+import NotFound from "@marcelramos/ui/components/NotFound.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const { url } = siteUrls(import.meta.env.DEV);
+---
+
+<BaseLayout
+  title={`Page not found · ${site.name}`}
+  description="This page doesn't exist."
+  current="blog"
+  contactResume={false}
+>
+  <NotFound homeHref="/" resumeHref={`${url}${site.resume}`} />
+</BaseLayout>
