@@ -74,12 +74,17 @@ export function postSchema<Image extends Schema>(image: () => Image) {
 
 // Singletons: hero.md, about.md, contact.md. The body holds the copy; these
 // fields hold the short strings around it.
-export const siteSchema = z.strictObject({
-  // Hero: override site.role and site.name from packages/config
-  overline: z.string().optional(),
-  name: z.string().optional(),
-  // Hero: line under the name. Contact: the big title
-  tagline: z.string().optional(),
-  // Hero and contact: button label
-  cta: z.string().optional(),
-});
+export const siteSchema = z
+  .strictObject({
+    // Hero: override site.role and site.name from packages/config
+    overline: z.string().optional(),
+    name: z.string().optional(),
+    // Hero: line under the name. Contact: the big title
+    tagline: z.string().optional(),
+    // Hero: the end of the tagline shown in the accent color (colors.md#usage-rules)
+    taglineAccent: z.string().min(1).optional(),
+  })
+  .refine((d) => !d.taglineAccent || (d.tagline ?? "").endsWith(d.taglineAccent), {
+    message: "taglineAccent must be the end of tagline, word for word",
+    path: ["taglineAccent"],
+  });

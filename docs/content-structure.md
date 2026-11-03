@@ -132,14 +132,14 @@ Reading time is computed at build time (remark plugin), not stored.
 
 ### `site` — singleton Markdown files
 
-`hero.md`, `about.md`, `contact.md`. Keeps all copy out of components: the body holds the text, and two optional fields hold the short strings around it.
+`hero.md`, `about.md`, `contact.md`. Keeps all copy out of components: the body holds the text, and optional fields hold the short strings around it.
 
 | Field | Type | Used by | Notes |
 | --- | --- | --- | --- |
 | `overline` | string | `hero.md` | Above the name; defaults to `site.role` |
 | `name` | string | `hero.md` | Defaults to `site.name` |
 | `tagline` | string | `hero.md`, `contact.md` | Hero: the display line under the name and role. Contact: the card title ("Write to me. I answer.") |
-| `cta` | string | `hero.md`, `contact.md` | Button label. Paper's hero button is "Download résumé"; the contact card has no single button |
+| `taglineAccent` | string | `hero.md` | The end of `tagline` shown in the accent color ("lifting the people around me."). Must match the tagline's ending word for word, or the build fails ([open question 64](open-questions.md)) |
 | body | Markdown | all | Hero bio, About paragraphs, Contact text |
 
 The stack table reads `site.stack` from `packages/config` (`employers` with start years, and `technologies` with the employers that used each), not a content file. `about.md` feeds the home "How I got here" section ([open question 59](open-questions.md)).

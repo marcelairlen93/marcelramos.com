@@ -121,7 +121,7 @@ The mono uppercase `h2` described in [typography.md](typography.md#section-label
 
 ## Hero
 Home only, inside the container, `80px` top / `96px` bottom.
-- Text column: `h1` name → role line → tagline (display, accent half) → bio → actions. See [typography.md](typography.md#hero).
+- Text column: `h1` name → role line → tagline (display, accent end from `taglineAccent`) → bio → actions. See [typography.md](typography.md#hero).
 - Actions: primary Button `large` "Download résumé" (download icon) + EmailCopy (52px). Stacked full width on mobile.
 - Portrait: `<figure>` with the real photo (`astro:assets`, AVIF/WebP, responsive sizes), `aspect-ratio: 1`, `--radius-signature`, max 340px; alt "Marcel Ramos smiling at the camera". On mobile it shrinks to a 96px avatar beside the name and role (`20px 20px 20px 46px` radius).
 - Copy comes from `content/site/hero.md`.
