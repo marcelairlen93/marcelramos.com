@@ -43,7 +43,7 @@ The blog lives at `blog.marcelramos.com` (decided 2026-10-28). Both sites are se
 
 | Concern | Approach |
 | --- | --- |
-| Shared UI | `packages/ui`: tokens, reset, global and prose CSS, SiteHeader, Brand, NameRole, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, Icon, Logo, SkipLink and the SEO head (BaseHead). MobileMenu and TagChip come with steps 4.4 and 5 ([components.md](design-system/components.md#inventory)). Imported as Astro components by both apps and the WIP page |
+| Shared UI | `packages/ui`: tokens, reset, global and prose CSS, SiteHeader, Brand, NameRole, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, MobileMenu, Icon, Logo, SkipLink and the SEO head (BaseHead). TagChip comes with step 5 ([components.md](design-system/components.md#inventory)). Imported as Astro components by both apps and the WIP page |
 | Shared content | Repo-level `content/`, filled from the Obsidian vault by `pnpm content:sync`. Schemas live once in `packages/content`; each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/posts`, …) |
 | Cross-site links | Built from `site.url` / `site.blogUrl` in `packages/config`, never hard-coded |
 | Theme | Light only since 2026-11-02, so there is no preference to share. The current theme cookie and toggle are removed when `packages/ui` moves to Paper |
@@ -80,7 +80,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/
 │   └── ui/
-│       ├── components/            # BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, Icon, Logo, PostListItem (MobileMenu, TagChip later)
+│       ├── components/            # BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem (TagChip later)
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
@@ -135,7 +135,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 | `toc` (blog) | < 0.5 KB | Mark the current section in the post TOC |
 | `copy-code` (blog) | < 0.5 KB | Copy a code block |
 
-Paper has no theme script, loader, reveal, tabs, show-more or hero background (dropped 2026-11-02). Since step 4b.1 the only client scripts are EmailCopy and the NotFound path line.
+Paper has no theme script, loader, reveal, tabs, show-more or hero background (dropped 2026-11-02). The client scripts today are EmailCopy, the NotFound path line and, since step 4.4, the mobile menu (~0.6 KB gzipped).
 
 ## Quality targets
 
