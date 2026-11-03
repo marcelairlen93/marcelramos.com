@@ -129,7 +129,7 @@ Archive shows every non-draft project, newest first.
 | `ogImage` | string | — | Override generated OG image |
 | body | MDX | ✔ | |
 
-Reading time is computed at build time (remark plugin), not stored.
+Reading time is computed at build time by a Sätteri mdast plugin (`apps/blog/src/utils/reading-time.ts`, 230 words a minute, at least 1), not stored.
 
 ### `site` — singleton Markdown files
 
@@ -150,7 +150,7 @@ The stack table reads `site.stack` from `packages/config` (`employers` with star
 | File | What it holds |
 | --- | --- |
 | `schemas.ts` | `jobSchema`, `projectSchema(image, post)`, `postSchema(image)`, `siteSchema`. Each app passes in Astro's `image()` and `reference("posts")`, which only exist inside an Astro build |
-| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`2024–2026`, `2026–now`), `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`) |
+| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`2024–2026`, `2026–now`), `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`), `contactTitle(entry)` (the contact card title from `contact.md`, for both apps' layouts) |
 | `required.ts` | `requiredFields()`: each collection's required fields, read from the schemas. `scripts/sync-vault.mjs` uses it, so the sync and the sites can't disagree |
 
 `pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, and the helpers. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.

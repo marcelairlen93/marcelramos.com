@@ -1,0 +1,130 @@
+---
+// Blog home: title and lead, the newest post as a card, every other post as
+// a row, then the RSS line. The tag filter comes with the tag pages (5.2).
+// See docs/features.md#blog--p1 and docs/design-system/components.md.
+import { site } from "@marcelramos/config";
+import Button from "@marcelramos/ui/components/Button.astro";
+import PostListItem from "@marcelramos/ui/components/PostListItem.astro";
+import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
+import FeaturedPost from "../components/FeaturedPost.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPosts, minutesRead } from "../utils/posts";
+
+const [latest, ...rest] = await getPosts();
+const latestMinutes = latest ? await minutesRead(latest) : 0;
+const feed = new URL("rss.xml", Astro.site);
+---
+
+<BaseLayout
+  title={`Writing · ${site.name}`}
+  description="Posts by Marcel Ramos about frontend, testing and how teams work."
+  current="blog"
+>
+  <div class="index">
+    <header>
+      <h1 class="page-title">Writing</h1>
+      <p class="page-lead">
+        Once a month, about frontend, testing and how teams work. Real numbers from real projects.
+      </p>
+    </header>
+
+    {latest && (
+      <section aria-labelledby="latest-title">
+        <SectionLabel id="latest-title" class="label">
+          Latest
+        </SectionLabel>
+        <FeaturedPost
+          href={`/${latest.id}/`}
+          title={latest.data.title}
+          description={latest.data.description}
+          date={latest.data.pubDate}
+          minutesRead={latestMinutes}
+          tags={latest.data.tags}
+        />
+      </section>
+    )}
+
+    {rest.length > 0 && (
+      <section class="all" aria-labelledby="all-title">
+        <SectionLabel id="all-title" class="label">
+          All posts
+        </SectionLabel>
+        <ul class="posts">
+          {rest.map((post) => (
+            <li>
+              <PostListItem
+                href={`/${post.id}/`}
+                title={post.data.title}
+                description={post.data.description}
+                date={post.data.pubDate}
+                tags={post.data.tags}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <div class="rss">
+      <p>
+        One post a month. No newsletter, just RSS:{" "}
+        <span class="feed">
+          {feed.host}
+          {feed.pathname}
+        </span>
+      </p>
+      <Button variant="secondary" href="/rss.xml">
+        Subscribe via RSS
+      </Button>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .index {
+    padding-block-start: var(--page-top);
+  }
+
+  .index > * + * {
+    margin-block-start: var(--space-10);
+  }
+
+  /* The RSS line closes the post list, ruled like its rows */
+  .index > .all + .rss {
+    margin-block-start: 0;
+  }
+
+  .index :global(.label) {
+    margin-block-end: 14px;
+  }
+
+  .posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .posts li {
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .rss {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding-block-start: var(--space-6);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .rss p {
+    margin: 0;
+  }
+
+  .feed {
+    color: var(--color-text-strong);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+</style>

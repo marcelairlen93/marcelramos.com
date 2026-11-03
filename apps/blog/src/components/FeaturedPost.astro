@@ -1,0 +1,143 @@
+---
+// The newest post as a white card on the blog index: meta line, title
+// (stretched link), description and a decorative "Read the post".
+// See docs/design-system/components.md#featuredpost.
+import { formatDate, isoDate } from "@marcelramos/content";
+import Icon from "@marcelramos/ui/components/Icon.astro";
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  date: Date;
+  minutesRead: number;
+  tags: string[];
+}
+
+const { href, title, description, date, minutesRead, tags } = Astro.props;
+---
+
+<article class="card">
+  <div class="body">
+    <p class="meta">
+      <time datetime={isoDate(date)}>{formatDate(date)}</time> · {minutesRead} min read
+      {tags.length > 0 && ` · ${tags.join(", ")}`}
+    </p>
+    <h3 class="title">
+      <a href={href}>{title}</a>
+    </h3>
+    <p class="description">{description}</p>
+  </div>
+  <span class="more" aria-hidden="true">
+    Read the post <Icon class="arrow" name="arrow" size={18} />
+  </span>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-6) var(--space-10);
+    padding: var(--space-10) 44px;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    transition: var(--transition-colors);
+  }
+
+  .body {
+    flex: 1 1 560px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .meta,
+  .description {
+    margin: 0;
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--font-size-heading-card);
+    line-height: 1.08;
+  }
+
+  .title a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: var(--transition-colors);
+  }
+
+  /* The title link covers the card; its focus ring goes around the card */
+  .title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-xl);
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .title a:focus-visible::after {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .description {
+    max-width: 640px;
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block-end: 6px;
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .more :global(.arrow) {
+    transition: translate var(--duration-fast) var(--ease-out);
+  }
+
+  .card:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .card:hover .title a {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+  }
+
+  .card:hover .more :global(.arrow) {
+    translate: 4px 0;
+  }
+
+  @media (max-width: 768px) {
+    .card {
+      padding: var(--space-7) var(--space-6);
+      border-radius: var(--radius-lg);
+    }
+
+    .title a::after {
+      border-radius: var(--radius-lg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover .more :global(.arrow) {
+      translate: none;
+    }
+  }
+</style>
