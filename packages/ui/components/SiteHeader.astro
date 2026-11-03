@@ -1,11 +1,12 @@
 ---
 // One header for both sites: logo and name (home link), Experience · Archive
-// · Blog, and the résumé. Static, no scroll script. The mobile menu comes in
-// step 4.4; until then the nav wraps under the logo on small screens, which
-// is also the no-JS layout. See docs/design-system/components.md#siteheader--navlink.
+// · Blog, and the résumé. Static, no scroll script. At ≤ 768px the nav moves
+// into the MobileMenu; without scripting it wraps under the logo instead.
+// See docs/design-system/components.md#siteheader--navlink.
 import { site, siteNav, type NavLink } from "@marcelramos/config";
 import Brand from "./Brand.astro";
 import Button from "./Button.astro";
+import MobileMenu from "./MobileMenu.astro";
 
 interface Props {
   urls: { url: string; blogUrl: string };
@@ -20,7 +21,7 @@ const { urls, current } = Astro.props;
   <div class="container bar">
     <Brand href={`${urls.url}/`} />
     <div class="actions">
-      <nav aria-label="Main">
+      <nav class="nav" aria-label="Main">
         <ul class="links">
           {siteNav(urls).map((link) => (
             <li>
@@ -35,11 +36,12 @@ const { urls, current } = Astro.props;
           ))}
         </ul>
       </nav>
-      <Button href={`${urls.url}${site.resume}`}>
+      <Button class="resume" href={`${urls.url}${site.resume}`} compactOnMobile>
         <span>
           Résumé<span class="pdf">&nbsp;(PDF)</span>
         </span>
       </Button>
+      <MobileMenu urls={urls} current={current} />
     </div>
   </div>
 </header>
@@ -102,8 +104,26 @@ const { urls, current } = Astro.props;
   }
 
   @media (max-width: 768px) {
+    .bar {
+      padding-block: var(--space-3);
+    }
+
+    .actions {
+      gap: var(--space-2);
+    }
+
     .pdf {
       display: none;
     }
+  }
+
+  @media (max-width: 768px) and (scripting: enabled) {
+    .nav {
+      display: none;
+    }
+  }
+
+  .header[data-menu-open] .resume {
+    display: none;
   }
 </style>

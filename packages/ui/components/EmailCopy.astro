@@ -7,13 +7,15 @@ import Icon from "./Icon.astro";
 
 interface Props {
   size?: "default" | "large";
+  // "full" stretches the pill and centers the address (mobile menu)
+  width?: "auto" | "full";
   class?: string;
 }
 
-const { size = "default", class: className } = Astro.props;
+const { size = "default", width = "auto", class: className } = Astro.props;
 ---
 
-<span class:list={["email-copy", size, className]} data-email-copy>
+<span class:list={["email-copy", size, width, className]} data-email-copy>
   <a class="address" href={`mailto:${site.email}`}>
     {site.email}
   </a>
@@ -71,6 +73,15 @@ const { size = "default", class: className } = Astro.props;
 
   .large {
     min-height: 52px;
+  }
+
+  .full {
+    display: flex;
+  }
+
+  .full .address {
+    flex: 1;
+    justify-content: center;
   }
 
   .address {
