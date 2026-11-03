@@ -53,6 +53,35 @@ test("an updated post shows both dates", async ({ page }) => {
   );
 });
 
+test("tag filter shows all plus the most used tags, all current on the index", async ({ page }) => {
+  await page.goto("/");
+  const filter = page.getByRole("navigation", { name: "Filter by tag" });
+  // Most used first, then alphabetical; drafts' tags are left out
+  await expect(filter.getByRole("link")).toHaveText(["all", "placeholder", "css", "typescript"]);
+  await expect(filter.getByRole("link", { name: "all" })).toHaveAttribute("aria-current", "page");
+  await filter.getByRole("link", { name: "css" }).click();
+  await expect(page).toHaveURL("/tags/css/");
+});
+
+test("a tag page lists only its posts, with its chip current", async ({ page }) => {
+  await page.goto("/tags/css/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Posts tagged css");
+  await expect(page.getByText("1 post, newest first.")).toBeVisible();
+  const filter = page.getByRole("navigation", { name: "Filter by tag" });
+  await expect(filter.getByRole("link", { name: "css" })).toHaveAttribute("aria-current", "page");
+  await expect(filter.getByRole("link", { name: "all" })).not.toHaveAttribute("aria-current");
+  const posts = page.getByRole("region", { name: "Posts tagged css" });
+  await expect(posts.getByRole("heading", { level: 3 })).toHaveText(["Placeholder First Post"]);
+  await expect(page.getByRole("link", { name: "All posts" })).toHaveAttribute("href", "/");
+});
+
+test("a post lists its tags as links to the tag pages", async ({ page }) => {
+  await page.goto("/placeholder-first-post/");
+  const tags = page.getByRole("list", { name: "Tags" });
+  await expect(tags.getByRole("link")).toHaveText(["placeholder", "css"]);
+  await expect(tags.getByRole("link", { name: "css" })).toHaveAttribute("href", "/tags/css/");
+});
+
 test("drafts are not built", async ({ page }) => {
   const response = await page.goto("/placeholder-draft-post/");
   expect(response?.status()).toBe(404);
@@ -88,7 +117,13 @@ test("unknown paths render the 404 page", async ({ page }) => {
   );
 });
 
-for (const path of ["/", "/placeholder-first-post/", "/placeholder-second-post/", "/404"]) {
+for (const path of [
+  "/",
+  "/placeholder-first-post/",
+  "/placeholder-second-post/",
+  "/tags/placeholder/",
+  "/404",
+]) {
   test(`${path} has no axe violations`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);

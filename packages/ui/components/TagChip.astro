@@ -1,0 +1,44 @@
+---
+// A tag as a warm pill link to its tag page; `current` marks the active
+// filter with the inverse fill. The parent supplies the list.
+// See docs/design-system/components.md#tagchip--tagfilter.
+interface Props {
+  href: string;
+  current?: boolean;
+}
+
+const { href, current = false } = Astro.props;
+---
+
+<a class="chip" href={href} aria-current={current ? "page" : undefined}>
+  <slot />
+</a>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-full);
+    background: var(--color-warm);
+    color: var(--color-warm-text);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    line-height: 1.2;
+    transition: var(--transition-colors);
+  }
+
+  .chip:hover {
+    background: var(--color-warm-hover);
+  }
+
+  .chip:active {
+    background: var(--color-warm-active);
+  }
+
+  .chip[aria-current="page"] {
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+  }
+</style>

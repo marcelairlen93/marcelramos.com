@@ -1,16 +1,17 @@
 ---
 // A blog post: back link, title, description, the byline (avatar, name,
-// dates, reading time) and the prose body. Tags, the code block, TOC, author
-// box and prev/next follow in build steps 5.2 and 5.3.
+// dates, reading time, tags) and the prose body. The code block, TOC,
+// author box and prev/next follow in build step 5.3.
 // See docs/design-system/components.md#postlayout.
 import { site } from "@marcelramos/config";
 import { formatDate, isoDate } from "@marcelramos/content";
 import photo from "@marcelramos/ui/assets/me.webp";
 import Icon from "@marcelramos/ui/components/Icon.astro";
+import TagChip from "@marcelramos/ui/components/TagChip.astro";
 import "@marcelramos/ui/styles/prose.css";
 import { Image } from "astro:assets";
 import BaseLayout from "./BaseLayout.astro";
-import type { Post } from "../utils/posts";
+import { tagPath, type Post } from "../utils/posts";
 
 interface Props {
   post: Post;
@@ -18,7 +19,7 @@ interface Props {
 }
 
 const { post, minutesRead } = Astro.props;
-const { title, description, pubDate, updatedDate } = post.data;
+const { title, description, pubDate, updatedDate, tags } = post.data;
 ---
 
 <BaseLayout
@@ -29,27 +30,38 @@ const { title, description, pubDate, updatedDate } = post.data;
 >
   <article class="post">
     <header class="header">
-      <a class="text-link-standalone back" href="/">
+      <a class="text-link-standalone back-link" href="/">
         <Icon name="arrow-left" size={16} />
         All posts
       </a>
       <h1 class="title">{title}</h1>
       <p class="description">{description}</p>
       <div class="byline">
-        <Image class="avatar" src={photo} width={88} height={88} alt="" />
-        <p>
-          <span class="author">{site.name}</span>
-          <span class="meta">
-            <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
-            {updatedDate && (
-              <>
-                {" · updated "}
-                <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
-              </>
-            )}
-            {` · ${minutesRead} min read`}
-          </span>
-        </p>
+        <div class="who">
+          <Image class="avatar" src={photo} width={88} height={88} alt="" />
+          <p>
+            <span class="author">{site.name}</span>
+            <span class="meta">
+              <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+              {updatedDate && (
+                <>
+                  {" · updated "}
+                  <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
+                </>
+              )}
+              {` · ${minutesRead} min read`}
+            </span>
+          </p>
+        </div>
+        {tags.length > 0 && (
+          <ul class="tags" aria-label="Tags">
+            {tags.map((tag) => (
+              <li>
+                <TagChip href={tagPath(tag)}>{tag}</TagChip>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </header>
     <div class="prose">
@@ -71,24 +83,6 @@ const { title, description, pubDate, updatedDate } = post.data;
     margin-block-end: var(--space-10);
   }
 
-  /* BackLink: a standalone TextLink with no underline at rest */
-  .back {
-    border-radius: var(--radius-xs);
-    color: var(--color-accent);
-    font-size: var(--font-size-md);
-    text-underline-offset: 4px;
-    transition: var(--transition-colors);
-  }
-
-  .back:hover {
-    color: var(--color-accent-hover);
-    text-decoration-line: underline;
-  }
-
-  .back:active {
-    color: var(--color-accent-active);
-  }
-
   .title {
     margin: 0;
     font-size: var(--font-size-display-post);
@@ -103,11 +97,28 @@ const { title, description, pubDate, updatedDate } = post.data;
 
   .byline {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 14px;
     justify-self: stretch;
     padding-block: 14px;
     border-block: var(--border-width) solid var(--color-border);
+  }
+
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .byline :global(.avatar) {
