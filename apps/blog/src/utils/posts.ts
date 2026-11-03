@@ -1,6 +1,6 @@
 // Published posts, newest first (drafts too in dev), their reading time and
 // their tags.
-import { byDateDesc, isVisible } from "@marcelramos/content";
+import { byDateDesc, isVisible, postListItem } from "@marcelramos/content";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 export type Post = CollectionEntry<"posts">;
@@ -43,6 +43,5 @@ export function topTags(posts: Post[]): string[] {
 
 // Props for a PostList row
 export function listItem(post: Post) {
-  const { title, description, pubDate, tags } = post.data;
-  return { href: `/${post.id}/`, title, description, date: pubDate, tags };
+  return postListItem(post, `/${post.id}/`);
 }

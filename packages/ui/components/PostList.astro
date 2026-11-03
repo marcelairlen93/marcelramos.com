@@ -2,10 +2,11 @@
 // A list of PostListItem rows between hairlines (home Writing section, blog
 // index, tag pages). `class` lets the parent add rules or spacing.
 // See docs/design-system/components.md#postlistitem.
+import type { ComponentProps } from "astro/types";
 import PostListItem from "./PostListItem.astro";
 
 interface Props {
-  posts: { href: string; title: string; description: string; date: Date; tags: string[] }[];
+  posts: Omit<ComponentProps<typeof PostListItem>, "headingLevel">[];
   class?: string;
 }
 

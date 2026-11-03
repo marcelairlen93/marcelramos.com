@@ -48,3 +48,13 @@ export function contactTitle(entry: ContactEntry | undefined): string {
   if (!entry) throw new Error("content/site/contact.md is missing");
   return entry.data.tagline ?? entry.body?.trim() ?? "";
 }
+
+interface PostEntry {
+  data: { title: string; description: string; pubDate: Date; tags: string[] };
+}
+
+// Props for a PostListItem row; each app passes its own post URL
+export function postListItem(post: PostEntry, href: string) {
+  const { title, description, pubDate, tags } = post.data;
+  return { href, title, description, date: pubDate, tags };
+}
