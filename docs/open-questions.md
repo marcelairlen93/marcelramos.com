@@ -13,7 +13,7 @@ Answered questions move to the "Decisions made" table in [README.md](README.md).
 | 24 | Hero background | **Flowing gradient field** (no defined shape). Superseded: dropped with Paper (#51) |
 | 16 | Name effect | **Decoder** on load. Superseded: dropped (#51) |
 | 16 | Rotating role word | **None**: the hero says just "Frontend Engineer" |
-| 8, 16 | Hero CTA / terminal card | **"See my work"**, no terminal card |
+| 8, 16 | Hero CTA / terminal card | **"See my work"**, no terminal card (Paper replaced the CTA with "Download résumé"; the field went in #65) |
 | 20, 9 | Avatar vs. photo | **Real photo**; the mouse-following avatar is dropped. Paper shows it in full color in the hero, no duotone |
 | 23 | About layout | **No bento.** The Stacks marquee was dropped with Paper (#51); a stack × employer table replaces it |
 | 22 | Coding hours | **No WakaTime.** Show **"8+ years of experience"** instead |
@@ -105,6 +105,14 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | 69 | Jobs' `tabLabel` and Markdown body, unused since the Paper Timeline | **Dropped** (Marcel, 2026-11-02): `tabLabel` is out of the schema, and jobs are frontmatter only; the sync no longer copies a job note's body, so private detail stays in the vault |
 | 70 | Month of the first post | **December 2026** (Marcel, 2026-11-02): "First post in December 2026: …" |
 
+## Answered on 2026-11-03
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 64 | How the hero tagline's accent is marked | **A `taglineAccent` field** in `hero.md` ("lifting the people around me."). The schema checks that it ends the tagline word for word, so rewording one without the other fails the build instead of silently dropping the accent. Replaces the split at the last ", and " |
+| 65 | The unused `cta` fields in `hero.md` ("See my work") and `contact.md` ("Say hello") | **Removed** from both vault notes and from the schema. The hero button stays "Download résumé" from the spec; the contact card has the copy-email button. Supersedes #8's "See my work" |
+| 66 | When to add metric-adjusted fallback fonts (`size-adjust`, `ascent-override`, [typography.md](design-system/typography.md#loading)) | **With the launch polish**, as planned. The Latin files are preloaded, so the swap is brief; revisit earlier if Lighthouse flags layout shift |
+
 ## Still open
 
 Not blocking the mockups (placeholders are used):
@@ -117,6 +125,3 @@ Not blocking the mockups (placeholders are used):
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 | 58b | Confirm the Nitro stack (React and Angular for now) | React · Angular |
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |
-| 64 | Hero tagline accent: should `hero.md` mark the accent half explicitly (a new field) instead of the code coloring the text after ", and "? | The code splits at the last ", and " (step 4b.1) |
-| 65 | `cta` in `content/site/hero.md` ("See my work") and `contact.md` ("Say hello") is unused since Paper; remove it in the vault, or use it for the hero button? | The hero button reads "Download résumé" from the spec |
-| 66 | Metric-adjusted fallback fonts (`size-adjust`, `ascent-override`, [typography.md](design-system/typography.md#loading)): when? | Not yet; the Latin body and display files are preloaded since step 4b.1. Planned with the launch polish |

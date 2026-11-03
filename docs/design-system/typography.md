@@ -67,7 +67,7 @@ Headings use `text-wrap: balance`. Tables and dates use `font-variant-numeric: t
 | --- | --- | --- |
 | `Marcel Ramos` | `h1` | `name` size, Display 700, `text-strong` |
 | `Senior Frontend Engineer at Nitro Software · Porto, Portugal` | `p` | `xl`, weight 500, `text-strong`; the location part in `text-muted`, weight 400 |
-| `Building products with impact, and lifting the people around me.` | `p` | `display-lg`, Display 700, `text-strong`; the second half in `accent` (the page's one accent phrase) |
+| `Building products with impact, and lifting the people around me.` | `p` | `display-lg`, Display 700, `text-strong`; the end set in `hero.md`'s `taglineAccent` in `accent` (the page's one accent phrase) |
 | Bio | `p` | `xl`, `text`, max 580px |
 
 The name and role sit above the tagline so a recruiter reading the strongest text learns who and what first (critique fix, 2026-11-02). No eyebrow label or status pill above the heading.

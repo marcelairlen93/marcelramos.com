@@ -253,7 +253,9 @@ if (errors.length) {
 for (const [target, { data, body, images, source }] of outputs) {
   const dir = join(target, "..");
   mkdirSync(dir, { recursive: true });
-  writeFileSync(target, `---\n${YAML.stringify(data)}---\n\n${body.trimEnd()}\n`);
+  // No fields left (contact.md): write an empty block, not YAML's "{}"
+  const yaml = Object.keys(data).length ? YAML.stringify(data) : "";
+  writeFileSync(target, `---\n${yaml}---\n\n${body.trimEnd()}\n`);
   for (const [from, name] of images) {
     mkdirSync(join(dir, "images"), { recursive: true });
     copyFileSync(from, join(dir, "images", name));

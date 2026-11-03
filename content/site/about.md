@@ -1,5 +1,4 @@
 ---
-{}
 ---
 
 It started with my godfather. He used to install programs and fix my computer, and one day he started teaching me how. Soon I was making mods for PES 6, editing player faces and kits. When it was time to choose a degree I picked Computer Engineering, dreaming of building the world's most powerful graphics card. At university I wrote my first lines of code, and I never went back to hardware.

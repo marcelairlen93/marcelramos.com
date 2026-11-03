@@ -1,5 +1,5 @@
 ---
-// Home hero: name and role, the tagline with its accent half, the bio from
+// Home hero: name and role, the tagline with its accent end, the bio from
 // content/site/hero.md, the résumé and email, and the portrait.
 // See docs/design-system/components.md#hero.
 import { site } from "@marcelramos/config";
@@ -13,12 +13,12 @@ import photo from "../../assets/me.webp";
 const hero = await getEntry("site", "hero");
 if (!hero) throw new Error("content/site/hero.md is missing");
 const { Content } = await render(hero);
-const { overline = site.role, name = site.name, tagline = "" } = hero.data;
+const { overline = site.role, name = site.name, tagline = "", taglineAccent = "" } = hero.data;
 
-// The part after ", and " is the page's one accent phrase (colors.md#usage-rules)
-const split = tagline.lastIndexOf(", and ");
-const [lead, accent] =
-  split === -1 ? [tagline, ""] : [tagline.slice(0, split + 6), tagline.slice(split + 6)];
+// taglineAccent is the page's one accent phrase (colors.md#usage-rules); the
+// schema checks that it ends the tagline
+const lead = tagline.slice(0, tagline.length - taglineAccent.length);
+const accent = taglineAccent;
 ---
 
 <section class="hero" aria-labelledby="hero-title">

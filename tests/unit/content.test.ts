@@ -55,6 +55,18 @@ describe("content/", () => {
   });
 });
 
+describe("site: taglineAccent", () => {
+  const tagline = "Building products with impact, and lifting the people around me.";
+  it("accepts the end of the tagline", () => {
+    const data = { tagline, taglineAccent: "lifting the people around me." };
+    assert.ok(plainSchemas.site.safeParse(data).success);
+  });
+  it("rejects text that does not end the tagline", () => {
+    const data = { tagline, taglineAccent: "lifting the people around us." };
+    assert.equal(plainSchemas.site.safeParse(data).success, false);
+  });
+});
+
 describe("required fields", () => {
   it("match docs/content-structure.md", () => {
     assert.deepEqual(requiredFields(), {
