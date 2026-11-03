@@ -138,6 +138,7 @@ h3 {
 
 .page-lead {
   max-width: var(--container-text);
-  margin: var(--space-6) 0 0;
+  margin: 0;
+  margin-block-start: var(--space-6);
   font-size: var(--font-size-xl);
 }
