@@ -1,0 +1,178 @@
+---
+// Every project, newest first: Year · Project (with an optional case-study
+// link) · Made at · Built with. Placeholder rows (app ideas not built yet)
+// show the year and title muted. Each row's id is the project slug, the
+// target of the vault's [[project]] links (/archive/#slug). On mid widths the
+// table scrolls inside a focusable box; at ≤ 640px "Made at" folds under the
+// title and "Built with" is hidden.
+// See docs/design-system/components.md#archivetable.
+import { siteUrls } from "@marcelramos/config";
+import { byDateDesc, isVisible } from "@marcelramos/content";
+import Icon from "@marcelramos/ui/components/Icon.astro";
+import { getCollection } from "astro:content";
+
+const { blogUrl } = siteUrls(import.meta.env.DEV);
+const projects = (await getCollection("projects"))
+  .filter((project) => isVisible(project, import.meta.env.DEV))
+  .map((project) => ({ ...project.data, id: project.id }))
+  .sort(byDateDesc((project) => project.date));
+---
+
+{/* The box scrolls on mid widths and its rows have no links, so it takes focus itself to be keyboard-scrollable (Safari doesn't do this on its own) */}
+{/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
+<div class="scroll" tabindex="0" role="region" aria-labelledby="archive-caption">
+  <table>
+    <caption id="archive-caption" class="visually-hidden">
+      Every project, newest first
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" class="year">
+          Year
+        </th>
+        <th scope="col">Project</th>
+        <th scope="col" class="made-at">
+          Made at
+        </th>
+        <th scope="col" class="tech">
+          Built with
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {projects.map(({ id, title, date, company, tech, caseStudy, placeholder }) => (
+        <tr id={id} class:list={{ placeholder }}>
+          <td class="year">{date.getUTCFullYear()}</td>
+          <th scope="row">
+            <span class="title">{title}</span>
+            {company && <span class="made-at-sm">{company}</span>}
+            {caseStudy && (
+              <a class="text-link text-link-standalone" href={`${blogUrl}/${caseStudy.id}/`}>
+                Read the case study <Icon name="arrow" size={16} />
+              </a>
+            )}
+          </th>
+          <td class="made-at">{company}</td>
+          <td class="tech">{tech.join(" · ")}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    border-block-end: var(--border-width) solid var(--color-border);
+    text-align: start;
+  }
+
+  thead th {
+    padding: 0 var(--space-4) var(--space-3) 0;
+    text-align: start;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+  }
+
+  tbody tr {
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  tbody tr:hover,
+  tbody tr:focus-within {
+    background: var(--color-surface);
+  }
+
+  tbody th,
+  td {
+    padding: var(--space-5) var(--space-4) var(--space-5) 0;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  /* Inset so the year doesn't touch the edge of the hover fill */
+  thead th.year,
+  td.year {
+    width: 96px;
+    padding-inline-start: var(--space-2);
+  }
+
+  td.year {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody th {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-strong);
+  }
+
+  .title {
+    display: block;
+  }
+
+  th.made-at,
+  td.made-at {
+    width: 250px;
+  }
+
+  th.tech,
+  td.tech {
+    width: 320px;
+  }
+
+  td.tech {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  .made-at-sm {
+    display: none;
+  }
+
+  .placeholder td.year,
+  .placeholder .title {
+    color: var(--color-text-muted);
+  }
+
+  /* Mobile: Year · Project, with "Made at" under the title */
+  @media (max-width: 640px) {
+    table {
+      min-width: 0;
+    }
+
+    .made-at,
+    .tech {
+      display: none;
+    }
+
+    .made-at-sm {
+      display: block;
+      margin-block-start: var(--space-1);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-regular);
+      color: var(--color-text-muted);
+    }
+
+    thead th.year,
+    td.year {
+      width: 64px;
+    }
+
+    tbody th,
+    td {
+      padding-block: var(--space-4);
+    }
+  }
+</style>

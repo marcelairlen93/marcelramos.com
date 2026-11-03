@@ -109,6 +109,7 @@ One collection serves featured projects, the cards grid and the archive.
 | `showOnHome` | boolean | — | Default `true` for non-featured |
 | `caseStudy` | reference(`posts`) | — | Links to a blog post (absolute URL on the blog subdomain) |
 | `draft` | boolean | — | Excluded from production; default `false` |
+| `placeholder` | boolean | — | Not built yet (an app idea from the vault's `30 Ideas/Apps/`): the archive shows it muted. Default `false`. None may be left at launch |
 | body | Markdown | — | Longer description for featured |
 
 Archive shows every non-draft project, newest first.

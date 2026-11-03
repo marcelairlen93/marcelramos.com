@@ -1,0 +1,34 @@
+---
+// /archive: the page title, one lead paragraph and the ArchiveTable.
+// See docs/design-system/components.md#archivetable.
+import { site } from "@marcelramos/config";
+import ArchiveTable from "../components/ui/ArchiveTable.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title={`Archive · ${site.name}`}
+  description="Every project Marcel Ramos has worked on, newest first."
+  current="archive"
+>
+  <section class="archive" aria-labelledby="archive-title">
+    <h1 id="archive-title" class="page-title">
+      Every project so far
+    </h1>
+    <p class="page-lead lead">
+      Products from every team I've been on, newest first. Client work stays private, so most have
+      no public link.
+    </p>
+    <ArchiveTable />
+  </section>
+</BaseLayout>
+
+<style>
+  .archive {
+    padding-block-start: var(--page-top);
+  }
+
+  .lead {
+    margin-block-end: var(--space-12);
+  }
+</style>

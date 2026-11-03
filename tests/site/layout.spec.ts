@@ -80,7 +80,7 @@ test("unknown paths render the 404 page with the requested path", async ({ page 
   ]);
 });
 
-for (const path of ["/", "/404"]) {
+for (const path of ["/", "/archive", "/404"]) {
   test(`${path} has no axe violations`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
