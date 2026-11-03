@@ -23,7 +23,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | NameRole | Hero, WIP page | — |
 | MobileMenu | Header ≤ 768 | ✔ |
 | Button (primary / secondary / dark pill) | Everywhere | — |
-| IconButton | Mobile menu toggle | — (toggle via MobileMenu) |
+| IconButton | Mobile menu toggle (styled inside `MobileMenu.astro` until a second use) | — (toggle via MobileMenu) |
 | EmailCopy | Hero, contact card, mobile menu | ✔ (progressive) |
 | TextLink / BackLink | Everywhere | — |
 | SectionLabel | Home, blog, post TOC | — |
@@ -56,7 +56,7 @@ One header for **both sites** (decided 2026-11-02; replaces the blog-specific he
 - Layout: inside the page container, 22px vertical padding, 1px `border` rule below. Logo + "Marcel Ramos" left (one link, `aria-label="Marcel Ramos, home"`, always to the portfolio home). Right: `nav aria-label="Main"` with NavLinks **Experience · Archive · Blog**, then a primary Button **Résumé (PDF)**.
 - Links: Experience → `https://marcelramos.com/#experience`, Archive → `/archive`, Blog → `https://blog.marcelramos.com` (same tab, no ↗ icon), Résumé → `/resume.pdf` (opens in the same tab; the PDF viewer has its own back).
 - Static, not sticky. No scroll script.
-- ≤ 768: logo + name, a compact primary "Résumé" button and the IconButton that opens the MobileMenu.
+- ≤ 768: 12px vertical padding; logo + name, a compact primary "Résumé" button (Button `compactOnMobile`, 8px gap) and the IconButton that opens the MobileMenu. The Résumé button hides while the menu is open, since the panel offers "Download résumé".
 
 | NavLink state | Style |
 | --- | --- |
@@ -76,11 +76,13 @@ The hero's `hgroup`: the `h1` name and the role line "{role} at {company} · {lo
 SVG component, decorative inside the brand link (`aria-hidden`); the link carries the accessible name. Stroke `currentColor` (accent). See [logo-and-identity.md](logo-and-identity.md).
 
 ## MobileMenu
-- Toggle: IconButton in the header, `aria-expanded`, `aria-controls="mobile-menu"`, label "Open menu" / "Close menu". Closed: bars icon, `surface` with `border`. Open: close icon on `inverse`.
-- Panel: full width under the header, `bg` background, filling the viewport height. Links stacked as 68px rows with hairlines: **Experience, Archive, Blog**, each in Display 700 32px with an arrow icon in `text-muted`; the current page in `accent`.
+- In `packages/ui` (`MobileMenu.astro`), rendered by SiteHeader after the Résumé button: the toggle and the panel, so both sites get it.
+- Toggle: IconButton in the header, `aria-expanded`, `aria-controls="mobile-menu"`, label "Open menu" / "Close menu". Closed: bars icon (two lines), `surface` with `border`. Open: close icon on `inverse`.
+- Panel: full width under the header (fixed; its top is the header's bottom edge, measured on open), `bg` background, filling the viewport height, `--z-menu`. Links stacked as 68px rows with hairlines: **Experience, Archive, Blog**, each in Display 700 32px with an arrow icon in `text-muted`. The current page (`aria-current="page"`) gets the NavLink's current style, `surface` fill with an inset 1px `border` ring as a pill, plus `accent` text and arrow, so color is never the only cue (WCAG 1.4.1; accent on `text-strong` is only ~2.8:1). The pill extends 16px past the text on each side, so the words stay aligned with the other rows.
 - Bottom (thumb zone): primary "Download résumé" (52px), EmailCopy, then LinkedIn and GitHub as plain text links.
-- Behavior: focus moves into the panel; Tab is trapped; `Esc` closes and returns focus to the toggle; a link click closes; resizing above 768 closes; the rest of the page is `inert`; body scroll locked.
-- Without JS: the nav links stay visible in the header row (they wrap), and the toggle is hidden.
+- Behavior: focus moves to the first link; Tab cycles through the header (home link, toggle, panel) and wraps; `Esc` closes and returns focus to the toggle; a link click closes; resizing above 768 closes; the rest of the page is `inert`; body scroll locked.
+- Without JS: the nav links stay visible in the header row (they wrap), and the toggle is hidden. CSS decides this with `@media (scripting: enabled)`, so there is no layout shift; browsers without that media feature (Safari 16) get the no-JS layout.
+- Script: about 0.6 KB gzipped, inlined by Astro.
 
 ## Button
 Rendered as `<a>` or `<button>` depending on `href`. Text 16px, 44px tall (`large`: 52px), `0 22px` padding, pill, optional leading icon (download, arrow) at 16–18px. A `class` from the parent (for margins) is merged in.
@@ -91,7 +93,7 @@ Rendered as `<a>` or `<button>` depending on `href`. Text 16px, 44px tall (`larg
 | `secondary` | `surface` fill, 1px `border`, `text-strong`, weight 500 | Border `border-strong` | `surface-hover` fill | Download résumé on the 404, Subscribe via RSS, author box |
 | `dark` | `on-warm` fill, `warm` text, weight 500 | `accent` fill, white text | `warm-text` fill | Only on the ContactCard: LinkedIn, GitHub, Résumé (PDF) |
 
-Props: `variant`, `size` (`default` | `large`), `icon`, `href`. External links (LinkedIn, GitHub) open in the same tab.
+Props: `variant`, `size` (`default` | `large`), `compactOnMobile` (15px text and `0 18px` padding at ≤ 768, used by the header's Résumé), `icon`, `href`. External links (LinkedIn, GitHub) open in the same tab.
 
 ## IconButton
 44 × 44 circle, `surface`, 1px `border`, `text-strong` icon at 20px. Hover: border `border-strong`. Pressed: `surface-hover`. Expanded (menu open): `inverse` fill with the close icon. Always has `aria-label`.
@@ -110,7 +112,7 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 | Copied | — | Check icon + "Copied" in `accent` for 2s, label "Email address copied"; the status element announces "Copied" |
 
 - JS: `navigator.clipboard.writeText`. Without JS or without clipboard access the copy button is hidden and the mailto link remains.
-- Props: `size` (`default` 44px | `large` 52px).
+- Props: `size` (`default` 44px | `large` 52px), `width` (`auto` | `full`: stretches the pill and centers the address, used in the mobile menu).
 
 ## TextLink / BackLink
 - **TextLink:** `accent`, 1px underline, offset 4px. Hover `accent-hover` + 2px underline; pressed `accent-active`; focus ring with 4px radius. Optional trailing arrow icon ("Every project in the archive →", "Read the case study →"), then 44px tall and weight 500 as a standalone link (`.text-link .text-link-standalone` in `global.css`).

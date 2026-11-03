@@ -6,7 +6,7 @@ Layouts are mostly intrinsic (flex-wrap with minimum widths, `auto-fit` grids), 
 
 | Name | Query | Main changes |
 | --- | --- | --- |
-| `md` | `≤ 768px` | Header shows the logo, a compact "Résumé" button and the menu button; nav links move to the mobile menu. Side padding 20px |
+| `md` | `≤ 768px` | Header shows the logo, a compact "Résumé" button and the menu button; nav links move to the mobile menu (with scripting on). Header padding 12px vertical, side padding 20px |
 | `sm` | `≤ 640px` | Archive table folds "Made at" under the title and hides "Built with"; impact grid is 2 × 2; stacked hero buttons |
 | `xs` | `≤ 480px` | Body 16px, tighter section spacing |
 
