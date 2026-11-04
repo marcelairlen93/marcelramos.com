@@ -134,3 +134,5 @@ Not blocking the mockups (placeholders are used):
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 | 58b | Confirm the Nitro stack (React and Angular for now). **Ask Marcel after 2026-11-17**, a week after he starts on 2026-11-10 | React · Angular |
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |
+| 61 | Where do the Impact numbers live? They are hardcoded in `apps/site/src/components/sections/Impact.astro`, while every other home section comes from the vault (`content/site/`). Move them to the vault, or keep them in code ([launch breakdown](README.md#launch-breakdown) L.4) | In code |
+| 62 | When does the blog launch: with the site, or with the first post (planned for December 2026)? ([launch breakdown](README.md#launch-breakdown) L.8) | Not attached yet |
