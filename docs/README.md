@@ -2,7 +2,7 @@
 
 All project documentation lives in this `docs/` folder. These documents define what is being built; [Build plan](#build-plan) tracks what exists.
 
-**Phase: building the structure** (phase 1). The WIP page is live, and the site and blog are being built on the `development` branch with placeholder content. Real content comes in phase 2, written in the Obsidian vault.
+**Phase: real content** (phase 2). The WIP page is live. Both sites are built on the `development` branch; the remaining placeholder content is being replaced with real content from the Obsidian vault.
 
 | Document | What it covers |
 | --- | --- |
@@ -43,7 +43,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | 4b | Restyle `packages/ui`, `apps/site` and `apps/wip` to Paper ([design system](design-system/README.md)). 4b.1: tokens, fonts, SiteHeader, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, hero, WIP page, Paper favicons; theme toggle, hero field, decoder, side rails and the Work/Projects sections removed. The Paper home sections, the archive and the mobile menu follow as steps 4.2–4.4 | ✅ Done (4b.1 #30) |
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images. PRs: 5.1 skeleton, layout, index, post page, RSS and 404; 5.2 tags (TagChip, TagFilter, `/tags/[tag]`); 5.3 the rest of PostLayout (Shiki code block with copy, heading anchors, TOC, author box, prev/next); 5.4 OG images and JSON-LD for both sites | ✅ Done (5.1 #37, 5.2 #38, 5.3 #39, 5.4 #41) |
 | 6 | Close the test and budget gaps. Already in place: CI with previews, Playwright + axe and Lighthouse budgets (performance, accessibility, best practices, SEO, LCP, CLS) for `site` since step 4 and `blog` since step 5.1. Then: 6.1 enforce the remaining [quality targets](technology.md#quality-targets), total JS on home < 5 KB gzipped (Playwright, `tests/budgets.ts`) and page weight < 500 KB (`lighthouserc.cjs`); 6.2 blog keyboard and mobile flows that only `site` tested: the skip link, the mobile menu (`tests/blog/menu.spec.ts`) and no sideways scrolling at 320px | ✅ Done (6.1 #53, 6.2 #54) |
-| Phase 2 | Real content in the vault, synced; placeholders removed | Later |
+| Phase 2 | Real content in the vault, synced; placeholders removed. PRs: 2.1 the seven real jobs on the Timeline (vault notes published with short notes, Critical TechWorks highlighted, placeholder jobs removed); 2.2 placeholder posts move to a test fixture folder, the blog index gets an empty state, `content/` ships with no posts; 2.3 the seven app-idea rows leave the archive | 🔄 In progress (2.1 open) |
 | Launch | Visual features and polish ([features.md](features.md)), then the [launch switch](infrastructure.md#launch-switch) | Later |
 
 ### Codebase review follow-ups
