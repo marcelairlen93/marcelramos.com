@@ -78,7 +78,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 ## Evidence on Hand
 
 - **Résumé:** `knowledge-base/Attachments/Marcel_Ramos_Resume.pdf` (source `10 Career/Resume/resume.html`), copied to `apps/site/public/resume.pdf` on 2026-11-02. One neutral version, used for the site and for applications. Re-copy it whenever the vault PDF changes.
-- **Portrait:** `knowledge-base/Attachments/marcel-ramos-portrait.jpg`, 1200×1200, direct eye contact.
+- **Portrait:** `knowledge-base/Attachments/marcel-ramos-portrait.jpg`, 1200×1200, direct eye contact. Converted to an 800×800 WebP at `packages/ui/assets/me.webp` (2026-11-04, sharp, quality 85); redo it whenever the vault photo changes.
 - **Career facts:** `10 Career/Brag document.md`, `Timeline.md`, `Jobs/*.md`, `Interview stories.md`. Use only these numbers. The Core Web Vitals improvement claims were not confirmed and must not be used.
 - **Website copy:** `50 Website/site/hero.md`, `about.md`, `contact.md`, approved and published 2026-11-02 (synced to `content/site/`). Since 2026-11-04 also the home section headings and intros (`about.md` fields, `experience.md`, `stack.md`, `writing.md`), moved word for word from the components.
 - **Stack list:** 23 items in `10 Career/Career intake.md#stack`.
@@ -91,7 +91,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 1. **The recruiter's 30 seconds come first.** Role, seniority, current company and location, the résumé and contact must be reachable from every page without hunting.
 2. **Proof over adjectives.** Every claim on the site points to a real outcome from the brag document, or it stays out.
 3. **The site is a work sample.** Its own performance, accessibility and code quality are part of the pitch. It should feel authored by Marcel, never like a recognisable template.
-4. **Honest and current.** Real numbers (6+ years), real status, clearly marked placeholders until real content exists, and one consistent set of contact details.
+4. **Honest and current.** Real numbers (6+ years), real status, no placeholder or invented content (an empty section says so honestly, like the Writing teaser), and one consistent set of contact details.
 5. **Show the person, not only the engineer.** The team-lifting stance and cross-cultural path are part of the positioning, but private details (the reason for moving, visa specifics, application history) never go on the site.
 
 ## Accessibility & Inclusion
