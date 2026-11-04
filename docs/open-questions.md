@@ -115,6 +115,15 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | 7b | GitHub and LinkedIn profile URLs | **https://github.com/marcelairlen93** and **https://www.linkedin.com/in/marcelsoouza/**, already in `site.socials` (`packages/config/site.ts`) since the WIP page |
 | 71 | What fills the archive before real side projects exist | **Work projects** from the vault's job notes, one row each, plus **seven app ideas** from `30 Ideas/Apps/` as muted placeholder rows (`placeholder: true`). Job Application Assistant is left out because its note is about a job search. The ideas either ship or leave before launch |
 
+## Answered on 2026-11-04: phase 2
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 72 | Which jobs the Timeline shows | **All seven** vault job notes, FITec's internship and the Winner Sports freelance work included. Radix and FITec use their short names |
+| 73 | Who writes the Timeline notes | **Claude drafts from the brag document, Marcel approves** (approved 2026-11-04). Critical TechWorks is the highlighted row; Nitro has no note |
+| 74 | How the placeholder posts leave while the blog tests need posts | **A test fixture folder** that only the blog tests build against; `content/` ships with no posts and the blog index gets an empty state (step 2.2) |
+| 75 | The seven app-idea rows in the archive | **Removed now** (`publish: false` in the vault, step 2.3) instead of waiting for launch. Supersedes #71's ideas part |
+
 ## Still open
 
 Not blocking the mockups (placeholders are used):
@@ -122,7 +131,7 @@ Not blocking the mockups (placeholders are used):
 | # | Question | Placeholder used |
 | --- | --- | --- |
 | 6 | Contact email to publish | **`hello@marcelramos.com`** (2026-10-29); its forwarding works, tested by Marcel, and the sites use it since 2026-10-30 |
-| — | Jobs, projects | Lorem-style realistic placeholders. Job facts exist in the vault; projects and articles don't yet (planned before launch). Hero, About, Contact and the résumé PDF are real since 2026-11-02 |
+| — | Projects, posts | Placeholder posts and the app-idea rows until phase 2 steps 2.2 and 2.3. Hero, About, Contact and the résumé PDF are real since 2026-11-02, the jobs since 2026-11-04 |
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 | 58b | Confirm the Nitro stack (React and Angular for now). **Ask Marcel after 2026-11-17**, a week after he starts on 2026-11-10 | React · Angular |
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |

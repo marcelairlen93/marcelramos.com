@@ -7,14 +7,14 @@ Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 
 ## Status
 
-**Building the structure (phase 1).** The "new site in progress" page (`apps/wip`) is live on `marcelramos.com`. The site and blog are being built on the `development` branch with placeholder content, fed by the Obsidian vault pipeline; real content is phase 2. Progress: [build plan](docs/README.md#build-plan). The [docs](docs/README.md) describe what will be built. The mockups are on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD): page "Round 5 · Critique fixes" is the current design (home desktop and mobile, blog post, archive, blog index, 404, mobile menu, interaction states). The original [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) still holds the WIP page design and the logo concepts.
+**Real content (phase 2).** The "new site in progress" page (`apps/wip`) is live on `marcelramos.com`. The site and blog are built on the `development` branch, fed by the Obsidian vault pipeline; the last placeholder content is being replaced with real content. Progress: [build plan](docs/README.md#build-plan). The [docs](docs/README.md) describe what will be built. The mockups are on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD): page "Round 5 · Critique fixes" is the current design (home desktop and mobile, blog post, archive, blog index, 404, mobile menu, interaction states). The original [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) still holds the WIP page design and the logo concepts.
 
 ### Roadmap
 
 1. ✅ Deploy the WIP page to test hosting, DNS and HTTPS.
 2. ✅ CI/CD, `development` branch with a stable preview, shared packages.
-3. Phase 1: content schemas, vault sync rules, then the portfolio and the blog structure ([build plan](docs/README.md#build-plan)).
-4. Phase 2: real content written in the vault and synced.
+3. ✅ Phase 1: content schemas, vault sync rules, then the portfolio and the blog structure ([build plan](docs/README.md#build-plan)).
+4. 🔄 Phase 2: real content written in the vault and synced.
 5. Polish (OG images, Lighthouse and accessibility), then launch.
 
 ## Development

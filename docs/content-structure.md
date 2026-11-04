@@ -166,7 +166,7 @@ Content is written in a private Obsidian vault ([`knowledge-base`](https://githu
 - Writes nothing if any published note is missing a required field, uses an unknown collection, reuses a slug or links to an unpublished note.
 - Never deletes; it lists files in `content/` that no published note produced.
 
-Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Until phase 2, `content/` on `development` holds clearly fake placeholder entries (every name starts with "Placeholder": 3 jobs, placeholder projects, 3 posts + 1 draft, one of them MDX, and the three `site` files); the sync's list of files with no vault source shows which ones are left.
+Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Phase 2 replaces the last placeholder entries on `development`: the jobs are real since 2.1; the fake posts (every name starts with "Placeholder": 3 posts + 1 draft, one of them MDX) and the app-idea projects (`placeholder: true`) are still there until 2.2 and 2.3. The sync's list of files with no vault source shows which ones are left.
 
 ## Content inventory (to be provided by Marcel)
 
@@ -175,7 +175,7 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 | Hero tagline + bio (2–3 sentences) | Needed (draft below) |
 | About text (2–4 paragraphs) | Needed |
 | Professional photo (square, ≥ 600px) | Needed |
-| Jobs: company, role, dates, 3–5 bullets each | Needed |
+| Jobs: company, role, dates, Timeline note | **Done** ✔ (seven vault notes in `50 Website/jobs/`, synced 2026-11-04; Critical TechWorks highlighted) |
 | 2–4 featured projects with screenshots | Not needed: the home has no Projects section, and project and post covers and the `featured`, `order` and `showOnHome` fields were dropped (2026-11-04) |
 | 6+ other projects | Needed |
 | Resume PDF | **Done** ✔ (`apps/site/public/resume.pdf`, from the vault, 2026-11-02) |
