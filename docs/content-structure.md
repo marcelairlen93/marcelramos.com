@@ -22,7 +22,7 @@ Two sites, one design system. The blog lives on its own subdomain (decided 2026-
 | --- | --- | --- |
 | `/` | Page | All posts, newest first |
 | `/[slug]` | Generated | Single post |
-| `/tags/[tag]` | Generated | Posts filtered by tag |
+| `/tags/[tag]` | Generated | Posts filtered by tag. `noindex` below 3 posts; not in the sitemap |
 | `/rss.xml` | Endpoint | RSS feed of posts |
 | `/og/<slug>.png` | Endpoint | Build-time Open Graph image of each post. Other blog pages use the portfolio's `/og/default.png` |
 | `/404` | Page | Not found, links to blog home and main site |
@@ -126,7 +126,7 @@ Archive shows every non-draft project, newest first.
 | `cover` | image | — | Optional header image |
 | `coverAlt` | string | — | Alt text for `cover` |
 | `draft` | boolean | — | Visible in dev only; default `false` |
-| `ogImage` | string | — | Replaces the generated `/og/<slug>.png`: a path on the blog or an absolute URL |
+| `ogImage` | string | — | Replaces the generated `/og/<slug>.png`: a path on the blog or an absolute URL, 1200×630 like the generated ones (the head states that size). Its alt text is the post title, so the image should show the title too |
 | body | MDX | ✔ | |
 
 Reading time is computed at build time by a Sätteri mdast plugin (`apps/blog/src/utils/reading-time.ts`, 230 words a minute, at least 1), not stored.

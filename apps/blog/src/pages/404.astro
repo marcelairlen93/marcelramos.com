@@ -13,6 +13,7 @@ const { url } = siteUrls(import.meta.env.DEV);
   description="This page doesn't exist."
   current="blog"
   contactResume={false}
+  noindex
 >
   <NotFound homeHref="/" resumeHref={`${url}${site.resume}`} />
 </BaseLayout>

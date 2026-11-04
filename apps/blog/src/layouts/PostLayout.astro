@@ -39,8 +39,8 @@ const sections = headings.filter(({ depth }) => depth === 2);
   title={`${title} · ${site.name}`}
   description={description}
   current="blog"
-  type="article"
-  image={image}
+  image={{ src: image, alt: title }}
+  article={{ published: pubDate, modified: updatedDate, tags }}
   jsonLd={blogPostingLd({ title, description, pubDate, updatedDate, tags, url, image })}
 >
   <div class="layout">

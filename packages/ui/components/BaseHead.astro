@@ -6,44 +6,74 @@
 // (typography.md#loading); Vite gives them the same URLs global.css uses.
 import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url";
 import bodyFont from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+import { site } from "@marcelramos/config";
+import { OG_SIZE } from "../og/size.ts";
 
 interface Props {
   title: string;
   description: string;
-  // Path or absolute URL of the Open Graph image
-  image?: string;
-  type?: "website" | "article";
+  // Open Graph image: path or absolute URL, and its alt text
+  image?: { src: string; alt: string };
+  // A blog post: og:type article with its dates and tags
+  article?: { published: Date; modified?: Date; tags: string[] };
+  // Keep the page out of search results (404s, thin tag pages); it then has
+  // no canonical URL
+  noindex?: boolean;
   // Extra feeds, e.g. the blog RSS on both sites
   rss?: { title: string; href: string };
-  // schema.org data, from packages/content/json-ld.ts
-  jsonLd?: Record<string, unknown>;
+  // schema.org nodes from packages/content/json-ld.ts, sent as one @graph
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, image, type = "website", rss, jsonLd } = Astro.props;
+const { title, description, image, article, noindex = false, rss, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = image ? new URL(image, Astro.site) : undefined;
+const imageUrl = image ? new URL(image.src, Astro.site) : undefined;
+// Open Graph writes locales with an underscore: en_US
+const ogLocale = site.locale.replace("-", "_");
+const graph = jsonLd && { "@context": "https://schema.org", "@graph": jsonLd };
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
 <meta name="theme-color" content="#f2f2f2" />
-<meta property="og:type" content={type} />
+<meta property="og:type" content={article ? "article" : "website"} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={ogLocale} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-{imageUrl && <meta property="og:image" content={imageUrl} />}
-<meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+{image && (
+  <>
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(OG_SIZE.width)} />
+    <meta property="og:image:height" content={String(OG_SIZE.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:image:alt" content={image.alt} />
+  </>
+)}
+{article && (
+  <>
+    <meta property="article:published_time" content={article.published.toISOString()} />
+    {article.modified && (
+      <meta property="article:modified_time" content={article.modified.toISOString()} />
+    )}
+    {article.tags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
+  </>
+)}
+<meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 {rss && <link rel="alternate" type="application/rss+xml" title={rss.title} href={rss.href} />}
-{jsonLd && (
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
+{graph && (
+  <script type="application/ld+json" set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")} />
 )}
 <slot />

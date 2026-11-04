@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("archive marks its nav item current and lists every project newest first", async ({
   page,
 }) => {
-  await page.goto("/archive");
+  await page.goto("/archive/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Every project so far");
   await expect(
     page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Archive" }),
@@ -22,14 +22,14 @@ test("archive marks its nav item current and lists every project newest first", 
 });
 
 test("each row is the target of its project link", async ({ page }) => {
-  await page.goto("/archive#ge-mri-remote-control");
+  await page.goto("/archive/#ge-mri-remote-control");
   const row = page.locator("tr#ge-mri-remote-control");
   await expect(row.getByRole("rowheader")).toContainText("Remote control for MRI rooms");
   await expect(row).toContainText("FITec");
 });
 
 test("placeholder rows are muted", async ({ page }) => {
-  await page.goto("/archive");
+  await page.goto("/archive/");
   const color = (selector: string) =>
     page.locator(selector).evaluate((el) => getComputedStyle(el).color);
   // An idea's title takes the muted "Built with" color; a real project's doesn't
@@ -41,7 +41,7 @@ test("placeholder rows are muted", async ({ page }) => {
 
 test("on mobile, Made at folds under the title and Built with is hidden", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/archive");
+  await page.goto("/archive/");
   const row = page.locator("tr#ge-mri-remote-control");
   await expect(row.locator(".made-at-sm")).toBeVisible();
   await expect(row.locator("td.made-at")).toBeHidden();

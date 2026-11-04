@@ -4,6 +4,6 @@ import NotFound from "@marcelramos/ui/components/NotFound.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title={`Page not found · ${site.name}`} description="This page doesn't exist.">
+<Layout title={`Page not found · ${site.name}`} description="This page doesn't exist." noindex>
   <NotFound homeHref="/" />
 </Layout>
