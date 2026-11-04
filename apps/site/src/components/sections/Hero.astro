@@ -34,7 +34,7 @@ const { lead, accent } = taglineParts(hero);
     </Button>
     <EmailCopy size="large" />
   </div>
-  <figure class="portrait">
+  <div class="portrait">
     <Picture
       src={photo}
       alt={`${site.name} smiling at the camera`}
@@ -44,7 +44,7 @@ const { lead, accent } = taglineParts(hero);
       loading="eager"
       fetchpriority="high"
     />
-  </figure>
+  </div>
 </section>
 
 <style>
@@ -103,7 +103,6 @@ const { lead, accent } = taglineParts(hero);
   .portrait {
     grid-area: portrait;
     align-self: center;
-    margin: 0;
   }
 
   .portrait :global(img) {

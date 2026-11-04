@@ -49,6 +49,8 @@ test("experience lists every job, newest first, with one highlighted role", asyn
   await expect(roles).toHaveCount(3);
   await expect(roles.first().locator("h3")).toContainText("Placeholder Company One");
   await expect(roles.first().locator(".range")).toHaveText("2022–now");
+  await expect(roles.first().locator(".range time")).toHaveAttribute("datetime", "2022");
+  await expect(page.locator("#experience article")).toHaveCount(0);
   await expect(page.locator("#experience .highlight")).toHaveCount(1);
   await expect(
     page.locator("#experience").getByRole("link", { name: "Every project in the archive" }),
@@ -60,7 +62,7 @@ test("the stack table marks where each technology was used", async ({ page }) =>
   const table = page.getByRole("table", { name: "Where I used each technology in production" });
   await expect(table.getByRole("columnheader")).toHaveCount(6);
   const angular = table.getByRole("row", { name: /^Angular/ });
-  await expect(angular.getByRole("cell")).toHaveText(["", "", "", "Yes", "Yes"]);
+  await expect(angular.getByRole("cell")).toHaveText(["No", "No", "No", "Yes", "Yes"]);
 });
 
 test("writing lists the latest three posts on the blog", async ({ page }) => {

@@ -1,9 +1,10 @@
 ---
 // "Where I've been": the intro column (content/site/experience.md), then
-// every role newest first between hairlines. Each row is the year range and "Role · Company" with an optional
-// muted note; the highlighted role is taller, with the note as a paragraph.
+// every role newest first between hairlines. Each row is the year range (in
+// <time> elements) and "Role · Company" with an optional muted note; the
+// highlighted role is taller, with the note as a paragraph.
 // See docs/design-system/components.md#timeline.
-import { byDateDesc, formatRange } from "@marcelramos/content";
+import { byDateDesc } from "@marcelramos/content";
 import Icon from "@marcelramos/ui/components/Icon.astro";
 import { getCollection } from "astro:content";
 import SplitSection from "../ui/SplitSection.astro";
@@ -11,8 +12,15 @@ import { sectionCopy } from "../../utils/section-copy";
 
 const { title, Content } = await sectionCopy("experience");
 
+// Years only: "2024–2026", or "2026–now" for a current role
+// (typography.md#dates-and-ranges). Frontmatter dates are calendar days, so
+// the year is read in UTC.
 const jobs = (await getCollection("jobs"))
-  .map((job) => ({ ...job.data, id: job.id }))
+  .map(({ data }) => ({
+    ...data,
+    startYear: data.start.getUTCFullYear(),
+    endYear: data.end?.getUTCFullYear(),
+  }))
   .sort(byDateDesc((job) => job.start));
 ---
 
@@ -24,16 +32,19 @@ const jobs = (await getCollection("jobs"))
     </a>
   </Fragment>
   <ol class="roles">
-    {jobs.map(({ id, title, company, start, end, note, highlight }) => (
+    {jobs.map(({ title, company, startYear, endYear, note, highlight }) => (
       <li class:list={["role", { highlight }]}>
-        <p class:list={["range", { current: !end }]}>{formatRange(start, end)}</p>
-        <article class="body" aria-labelledby={`job-${id}`}>
-          <h3 id={`job-${id}`}>
+        <p class:list={["range", { current: !endYear }]}>
+          <time datetime={String(startYear)}>{startYear}</time>–
+          {endYear ? <time datetime={String(endYear)}>{endYear}</time> : "now"}
+        </p>
+        <div class="body">
+          <h3>
             {title} · {company}
             {note && !highlight && <span class="note"> — {note}</span>}
           </h3>
           {note && highlight && <p class="paragraph">{note}</p>}
-        </article>
+        </div>
       </li>
     ))}
   </ol>

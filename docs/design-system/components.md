@@ -126,7 +126,7 @@ The mono uppercase `h2` described in [typography.md](typography.md#section-label
 Home only, inside the container, `80px` top / `96px` bottom.
 - Text column: `h1` name → role line → tagline (display, accent end from `taglineAccent`) → bio → actions. See [typography.md](typography.md#hero).
 - Actions: primary Button `large` "Download résumé" (download icon) + EmailCopy (52px). Stacked full width on mobile.
-- Portrait: `<figure>` with the real photo (`astro:assets`, AVIF/WebP, responsive sizes), `aspect-ratio: 1`, `--radius-signature`, max 340px; alt "Marcel Ramos smiling at the camera". On mobile it shrinks to a 96px avatar beside the name and role (`20px 20px 20px 46px` radius).
+- Portrait: a plain wrapper (no `<figure>`: there is no caption) with the real photo (`astro:assets`, AVIF/WebP, responsive sizes), `aspect-ratio: 1`, `--radius-signature`, max 340px; alt "Marcel Ramos smiling at the camera". On mobile it shrinks to a 96px avatar beside the name and role (`20px 20px 20px 46px` radius).
 - Copy comes from `content/site/hero.md`.
 
 ## ImpactGrid
@@ -144,7 +144,7 @@ Home section "How I got here" (`id="about"`), between ImpactGrid and Timeline (d
 
 ## Timeline
 Home section "Where I've been" (`id="experience"`): intro column (heading and paragraph from `content/site/experience.md`, TextLink "Every project in the archive →") + an `<ol>` of roles, newest first, between hairlines.
-- Row: year range (`2024–2026`, `2026–now`; mono `sm`, `accent` for the current role) + `h3` "Role · Company" (19px, weight 600, `text-strong`) with the job's optional `note` after " — " in `text-muted`, weight 400.
+- Row (the `<li>` itself, no `<article>`): year range (`2024–2026`, `2026–now`, each year in a `<time>`; mono `sm`, `accent` for the current role) + `h3` "Role · Company" (19px, weight 600, `text-strong`) with the job's optional `note` after " — " in `text-muted`, weight 400.
 - One highlighted row (`highlight: true`; the lead role, currently Critical TechWorks) is taller: 22px title, with the `note` as a paragraph below it.
 - Mobile shows every role, including the oldest; the date sits above the title.
 - Replaces ExperienceTabs: no tabs, no JS.
@@ -152,7 +152,7 @@ Home section "Where I've been" (`id="experience"`): intro column (heading and pa
 ## StackTable
 Home section "Same craft, any stack" (`id="stack"`) on the full-bleed `surface` band.
 - Real `<table>` with a visible `<caption>` ("Where I used each technology in production", mono 13px `text-muted`). Columns: Technology, then one per employer in chronological order with name and start year (INSOLE 2019, Radix 2021, bolttech 2022, BMW Group 2024, Nitro 2026). Rows: technologies from `site.stack`.
-- Cell "used": a 14px `accent` square with `--radius-mark` (`aria-hidden`) plus visually hidden "Yes". "Not used": a 6px `mark-off` dot (`aria-hidden`), no text, so screen readers hear an empty cell.
+- Cell "used": a 14px `accent` square with `--radius-mark` (`aria-hidden`) plus visually hidden "Yes". "Not used": a 6px `mark-off` dot (`aria-hidden`) plus visually hidden "No", so screen readers never announce a blank cell.
 - Rows separated by hairlines; `tabular-nums`; inside an `overflow-x: auto` box with `min-width: 560px` on desktop.
 - Mobile (≤ 640): no band; the table sits inside a white `--radius-lg` box with full employer names in 12px headers (no abbreviations, no years), and a visually hidden "Technology" header.
 - Nitro's column is provisional (React and Angular, 2026-11-02) until Marcel confirms it.
@@ -168,7 +168,7 @@ Projects have **no home section** until a real one ships; the archive link in th
 - Caption visually hidden ("Every project, newest first"). Hairline rows; closing hairline under the last row.
 - Row hover and `:focus-within`: `surface` fill. Rows aren't links themselves.
 - ≤ 640: two columns (Year · Project), with "Made at" under the title in 14px `text-muted` and the link below that; "Built with" is hidden.
-- Placeholder rows (projects with `placeholder: true`, app ideas not built yet) render title and year in `text-muted`.
+- Placeholder rows (projects with `placeholder: true`, app ideas not built yet) render title and year in `text-muted`, plus a visually hidden " (not built yet)" after the title, so color is not the only cue (WCAG 1.4.1).
 - Each row's `id` is the project slug, the target of `/archive/#<slug>` links from the vault.
 - The scroll box is a focusable `role="region"` named by the caption, so it can be scrolled by keyboard on mid widths (the rows have no links).
 - The page title and lead use the shared `.page-title` and `.page-lead` classes from `global.css`, like the 404.
@@ -176,7 +176,7 @@ Projects have **no home section** until a real one ships; the archive link in th
 ## TagChip + TagFilter
 - **TagChip** (`packages/ui`): mono 14px, `warm-text` on `warm`, pill, 44px tall, `0 16px` padding. Hover `warm-hover`, pressed `warm-active`, focus ring. Links to `blog.marcelramos.com/tags/[tag]/`. Props: `href`, `current`.
 - **TagFilter** (`apps/blog/src/components/`): `nav aria-label="Filter by tag"` with "all" plus the 8 most used tags (most posts first, then alphabetical; a tag page always shows its own tag). Current: `aria-current="page"`, `inverse` fill: "all" on the blog home, the tag on its tag page.
-- **Tag page** (`/tags/[tag]/`, composed from existing parts, 2026-11-03): BackLink "All posts", `.page-title` "Posts tagged [tag]", `.page-lead` "[n] posts, newest first.", the TagFilter, a PostList (with a visually hidden `h2`), then the RSS line.
+- **Tag page** (`/tags/[tag]/`, composed from existing parts, 2026-11-03): BackLink "All posts", `.page-title` "Posts tagged [tag]", `.page-lead` "[n] posts, newest first.", the TagFilter, a PostList (in a section labelled by a visually hidden `h2` "Posts", so it doesn't repeat the `h1`), then the RSS line.
 - In the post header, tags are a `<ul aria-label="Tags">` of TagChips. In list rows and the latest-post card, tags are plain mono text (not links), so rows have one target.
 
 ## FeaturedPost
@@ -198,7 +198,7 @@ In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names),
 - **Pull quote:** Display 600 28px, no border.
 - **Author box:** `aside aria-label="About the author"` at the end of the article, a white card (`--radius-lg`, 1px `border`, 28px padding): 72px avatar, "Written by Marcel Ramos" (Display 700 22px), one line about the blog ("{role} at {company}. I write once a month about frontend, testing and how teams work."), secondary Button "Résumé (PDF)".
 - **Prev/next:** `nav aria-label="More posts"` under the author box: two links side by side (stacked when narrow), each with a hairline on top, a mono uppercase label with an arrow icon ("Previous" = the older post, left; "Next" = the newer post, right-aligned) and the title; hover underlines the title in `accent` and the arrow turns `accent` and moves 4px outward (left for Previous, right for Next; no movement with reduced motion). A missing side is left out.
-- **TOC:** `nav` labelled by a SectionLabel "On this page", for posts with ≥ 3 `h2`s; links 40px tall with a 2px left rule (`border`; hover `text-subtle`; current `accent` with `aria-current="location"`, updated on scroll by a small script; without JS no item is current). Sits right of the article on wide screens, sticky 24px from the top so the current item stays in view; below the article otherwise (flex wrap, no breakpoint). An item is current once its heading passes the top third of the viewport.
+- **TOC:** `nav` labelled by a SectionLabel "On this page", for posts with ≥ 3 `h2`s; links 40px tall with a 2px left rule (`border`; hover `text-subtle`; current `accent` with `aria-current="location"`, updated by a small script with an `IntersectionObserver` whose root ends at the line, so nothing is measured on scroll; without JS no item is current). Sits right of the article on wide screens, sticky 24px from the top so the current item stays in view; below the article otherwise (flex wrap, no breakpoint). An item is current once its heading passes the top third of the viewport.
 
 ## ContactCard
 The end of every page on both sites, above the Footer (replaces the Contact section and the blog's plain footer).
