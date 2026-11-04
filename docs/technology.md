@@ -82,7 +82,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/
 │   └── ui/
 │       ├── assets/                # me.webp: the portrait (hero, post byline; placeholder until phase 2)
-│       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem (TagChip later)
+│       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
@@ -102,11 +102,11 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   └── blog/                      # blog.marcelramos.com (since step 5.1)
 │       ├── public/                # favicons, robots.txt, _headers
 │       ├── src/
-│       │   ├── components/        # FeaturedPost
+│       │   ├── components/        # FeaturedPost, TagFilter, RssLine
 │       │   ├── content.config.ts  # posts, site (contact card copy)
 │       │   ├── layouts/           # BaseLayout (PageShell), PostLayout
-│       │   ├── pages/             # index, [slug], 404, rss.xml.ts; tags/[tag] (5.2) and og/[...route].ts (5.4) planned
-│       │   └── utils/             # posts.ts (published posts, reading time), reading-time.ts (Sätteri plugin)
+│       │   ├── pages/             # index, [slug], tags/[tag], 404, rss.xml.ts; og/[...route].ts (5.4) planned
+│       │   └── utils/             # posts.ts (published posts, reading time, tags), reading-time.ts (Sätteri plugin)
 │       ├── astro.config.mjs
 │       └── wrangler.jsonc
 ├── .claude/                       # Claude Code: hooks, skills, agents (see infrastructure.md#claude-code)
@@ -126,7 +126,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 - `tokens.css` defines every token from [design-system/](design-system/README.md) on `:root`. Paper has one (light) theme, so there are no theme overrides.
 - Components use only tokens.
 - Markup, accessibility and reuse rules for components: [frontend-guidelines.md](frontend-guidelines.md).
-- Global styles: reset, body, `::selection`, scrollbar, `color-scheme: light`, `accent-color`, focus-visible ring, skip link, `.visually-hidden` and `.visually-hidden-sm`, `.text-link` and `.text-link-standalone`.
+- Global styles: reset, body, `::selection`, scrollbar, `color-scheme: light`, `accent-color`, focus-visible ring, skip link, `.visually-hidden` and `.visually-hidden-sm`, `.text-link`, `.text-link-standalone` and `.back-link`.
 - No CSS-in-JS.
 
 ## Client scripts
