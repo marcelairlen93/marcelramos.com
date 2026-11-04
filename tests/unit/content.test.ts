@@ -1,8 +1,8 @@
 // Checks every file in content/ against the shared schemas, plus the helpers.
 // Run with `pnpm test:unit` (Node's test runner, TypeScript stripped by Node).
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 import YAML from "yaml";
 import { formatRange, taglineParts } from "../../packages/content/helpers.ts";
@@ -20,7 +20,6 @@ function entries(collection: Collection) {
       assert.ok(match, `${collection}/${name}: missing frontmatter`);
       return {
         id: name.replace(/\.mdx?$/, ""),
-        file: join(dir, name),
         data: YAML.parse(match[1]) ?? {},
         body: text.slice(match[0].length),
       };
@@ -37,12 +36,10 @@ describe("content/", () => {
     });
   }
 
-  it("projects: a description or a body, existing covers and case studies", () => {
+  it("projects: a description or a body, and existing case studies", () => {
     const posts = new Set(entries("posts").map((post) => post.id));
-    for (const { id, file, data, body } of entries("projects")) {
+    for (const { id, data, body } of entries("projects")) {
       assert.ok(data.description || body.trim(), `projects/${id}: needs a description or a body`);
-      if (data.cover)
-        assert.ok(existsSync(join(dirname(file), data.cover)), `projects/${id}: cover not found`);
       if (data.caseStudy)
         assert.ok(posts.has(data.caseStudy), `projects/${id}: unknown post ${data.caseStudy}`);
     }

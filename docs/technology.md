@@ -24,7 +24,7 @@
 | Tests | Playwright (smoke + keyboard flows) with `@axe-core/playwright` | |
 | Performance budget | Lighthouse CI | See targets below |
 | Repo layout | **pnpm workspace monorepo**: two Astro apps + shared packages | See [Two sites, one repo](#two-sites-one-repo) |
-| Project previews | Static screenshots (AVIF/WebP via `astro:assets`) once real projects exist; no 3D | |
+| Project previews | None for now: the home has no Projects section, and the `cover` fields were dropped (2026-11-04). If a highlight comes back, static screenshots (AVIF/WebP via `astro:assets`), no 3D | |
 | Hosting | **Cloudflare Workers** (static assets), one Worker per app, deployed with Wrangler | See [infrastructure.md](infrastructure.md) |
 | CI/CD | GitHub Actions: format → lint → check → build → test → Lighthouse, then PR previews / production deploy | See [infrastructure.md](infrastructure.md#cicd-github-actions) |
 | Analytics | Cloudflare Web Analytics | Cookieless |
@@ -74,7 +74,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 ├── docs/                          # this documentation
 ├── content/                       # shared Markdown content (placeholders until phase 2)
 │   ├── jobs/
-│   ├── projects/                  # + images/ (covers)
+│   ├── projects/                  # + images/ (embedded images)
 │   ├── posts/
 │   └── site/                      # hero.md, about.md, contact.md
 ├── packages/

@@ -8,7 +8,7 @@ import { defineCollection } from "astro:content";
 export const collections = {
   posts: defineCollection({
     loader: glob({ base: "../../content/posts", pattern: "*.{md,mdx}" }),
-    schema: ({ image }) => postSchema(image),
+    schema: postSchema,
   }),
   // The contact card copy (contact.md)
   site: defineCollection({

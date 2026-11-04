@@ -4,8 +4,8 @@
 // See docs/content-structure.md#content-collections.
 import { z } from "astro/zod";
 
-// Astro's `image()` helper and `reference("posts")` only exist inside an Astro
-// build, so each app passes them in. Generic, so entry types keep Astro's own.
+// Astro's `reference("posts")` only exists inside an Astro build, so the site
+// passes it in. Generic, so entry types keep Astro's own.
 type Schema = z.ZodType;
 
 // `2023-01-01` in frontmatter, as a Date or a string
@@ -26,54 +26,36 @@ export const jobSchema = z.strictObject({
   highlight: z.boolean().default(false),
 });
 
-export function projectSchema<Image extends Schema, Post extends Schema>(
-  image: () => Image,
-  post: Post,
-) {
-  return z
-    .strictObject({
-      title: z.string(),
-      date,
-      // Required when the note has no body; the sync checks that
-      description: z.string().optional(),
-      tech: z.array(z.string()).min(1),
-      github: z.url().optional(),
-      external: z.url().optional(),
-      company: z.string().optional(),
-      featured: z.boolean().default(false),
-      order: z.number().optional(),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
-      showOnHome: z.boolean().default(true),
-      caseStudy: post.optional(),
-      draft: z.boolean().default(false),
-      // Not built yet (an app idea): the archive shows it muted. None may be
-      // left at launch (infrastructure.md#launch-switch)
-      placeholder: z.boolean().default(false),
-    })
-    .superRefine((project, ctx) => {
-      if (!project.featured) return;
-      for (const key of ["cover", "coverAlt"] as const) {
-        if (project[key] == null) {
-          ctx.addIssue({ code: "custom", path: [key], message: "Required for featured projects" });
-        }
-      }
-    });
-}
-
-export function postSchema<Image extends Schema>(image: () => Image) {
+export function projectSchema<Post extends Schema>(post: Post) {
   return z.strictObject({
     title: z.string(),
-    description: z.string(),
-    pubDate: date,
-    updatedDate: date.optional(),
-    tags: z.array(z.string().regex(/^[a-z0-9-]+$/, "Tags are lowercase slugs")).default([]),
-    cover: image().optional(),
-    coverAlt: z.string().optional(),
+    date,
+    // Required when the note has no body; the sync checks that
+    description: z.string().optional(),
+    tech: z.array(z.string()).min(1),
+    github: z.url().optional(),
+    external: z.url().optional(),
+    company: z.string().optional(),
+    featured: z.boolean().default(false),
+    order: z.number().optional(),
+    showOnHome: z.boolean().default(true),
+    caseStudy: post.optional(),
     draft: z.boolean().default(false),
-    ogImage: z.string().optional(),
+    // Not built yet (an app idea): the archive shows it muted. None may be
+    // left at launch (infrastructure.md#launch-switch)
+    placeholder: z.boolean().default(false),
   });
 }
+
+export const postSchema = z.strictObject({
+  title: z.string(),
+  description: z.string(),
+  pubDate: date,
+  updatedDate: date.optional(),
+  tags: z.array(z.string().regex(/^[a-z0-9-]+$/, "Tags are lowercase slugs")).default([]),
+  draft: z.boolean().default(false),
+  ogImage: z.string().optional(),
+});
 
 // Singletons: hero.md, about.md, contact.md. The body holds the copy; these
 // fields hold the short strings around it.
