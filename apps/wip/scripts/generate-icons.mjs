@@ -3,12 +3,11 @@
 // (192×192, 512×512): the amber mark on the Paper background, with padding.
 // Run with `pnpm --filter wip icons` after changing the logo.
 import { writeFile } from "node:fs/promises";
+import { logoSvgPaths } from "@marcelramos/ui/logo.ts";
 import sharp from "sharp";
 
 const BG = "#F2F2F2";
 const ACCENT = "#9A4507";
-const LOGO_PATHS =
-  '<path d="M8 4H34L44 14V40A4 4 0 0 1 40 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z"/><path d="M16 33V16L24 27L32 16V33"/>';
 
 // `padding` is the share of the icon left empty around the logo
 function iconSvg(size, padding, strokeWidth) {
@@ -17,7 +16,7 @@ function iconSvg(size, padding, strokeWidth) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
     <rect width="${size}" height="${size}" fill="${BG}"/>
     <svg x="${offset}" y="${offset}" width="${logo}" height="${logo}" viewBox="0 0 48 48" fill="none"
-      stroke="${ACCENT}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${LOGO_PATHS}</svg>
+      stroke="${ACCENT}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">${logoSvgPaths}</svg>
   </svg>`;
 }
 
