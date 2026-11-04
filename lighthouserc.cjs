@@ -1,6 +1,10 @@
-// Runs against an app's built dist/. Pick the app with LHCI_APP (default: wip).
-// Budgets follow the quality targets in docs/technology.md.
+// Runs against an app's built dist/. Pick the app with LHCI_APP (default: wip),
+// and LHCI_DIST=dist-fixtures for the blog built from the fake test posts
+// (pnpm build:fixtures), the only build with post and tag pages until the
+// first real post. Budgets follow the quality targets in docs/technology.md.
 const app = process.env.LHCI_APP ?? "wip";
+const dist = process.env.LHCI_DIST ?? "dist";
+const name = dist === "dist" ? app : `${app}-posts`;
 
 const budgets = {
   "categories:performance": ["error", { minScore: 0.95 }],
@@ -18,7 +22,7 @@ const budgets = {
 module.exports = {
   ci: {
     collect: {
-      staticDistDir: `apps/${app}/dist`,
+      staticDistDir: `apps/${app}/${dist}`,
       numberOfRuns: 3,
     },
     assert: {
@@ -34,7 +38,7 @@ module.exports = {
     },
     upload: {
       target: "filesystem",
-      outputDir: `.lighthouseci/${app}`,
+      outputDir: `.lighthouseci/${name}`,
     },
   },
 };

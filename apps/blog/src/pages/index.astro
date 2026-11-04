@@ -1,11 +1,15 @@
 ---
 // Blog home: title and lead, the tag filter, the newest post as a card,
-// every other post as a row, then the RSS line.
+// every other post as a row, then the RSS line. With no post published yet,
+// the filter and lists give way to the Writing teaser sentence
+// (content/site/writing.md, also on the portfolio home).
 // See docs/features.md#blog--p1 and docs/design-system/components.md.
 import { site } from "@marcelramos/config";
 import { blogLd } from "@marcelramos/content";
 import PostList from "@marcelramos/ui/components/PostList.astro";
 import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
+import WritingNote from "@marcelramos/ui/components/WritingNote.astro";
+import { getEntry, render } from "astro:content";
 import FeaturedPost from "../components/FeaturedPost.astro";
 import RssLine from "../components/RssLine.astro";
 import TagFilter from "../components/TagFilter.astro";
@@ -14,6 +18,9 @@ import { getPosts, listItem, minutesRead } from "../utils/posts";
 
 const [latest, ...rest] = await getPosts();
 const latestMinutes = latest ? await minutesRead(latest) : 0;
+const writing = await getEntry("site", "writing");
+if (!writing) throw new Error("content/site/writing.md is missing");
+const { Content: Teaser } = await render(writing);
 const description = `Posts by ${site.name} about ${site.blogTopics}.`;
 ---
 
@@ -31,15 +38,20 @@ const description = `Posts by ${site.name} about ${site.blogTopics}.`;
       </p>
     </header>
 
-    <TagFilter />
-
-    {latest && (
-      <section aria-labelledby="latest-title">
-        <SectionLabel id="latest-title" class="label">
-          Latest
-        </SectionLabel>
-        <FeaturedPost {...listItem(latest)} minutesRead={latestMinutes} />
-      </section>
+    {latest ? (
+      <>
+        <TagFilter />
+        <section aria-labelledby="latest-title">
+          <SectionLabel id="latest-title" class="label">
+            Latest
+          </SectionLabel>
+          <FeaturedPost {...listItem(latest)} minutesRead={latestMinutes} />
+        </section>
+      </>
+    ) : (
+      <WritingNote>
+        <Teaser />
+      </WritingNote>
     )}
 
     {rest.length > 0 && (

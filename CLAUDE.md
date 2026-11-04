@@ -26,6 +26,7 @@ Shared in the repo ([details](docs/infrastructure.md#claude-code)): `.mcp.json` 
 | `pnpm lint` | ESLint, including `jsx-a11y` |
 | `pnpm format:check` | Prettier |
 | `pnpm build` | Build every app |
+| `pnpm build:fixtures` | Build `site` and `blog` from the fake test posts, for `pnpm test` |
 | `pnpm test` | Playwright + axe against the built apps |
 | `pnpm test:unit` | Node unit tests |
 

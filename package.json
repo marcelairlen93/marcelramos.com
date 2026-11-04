@@ -10,6 +10,7 @@
     "prepare": "lefthook install",
     "dev": "pnpm -r --parallel dev",
     "build": "pnpm -r build",
+    "build:fixtures": "node scripts/build-fixtures.mjs",
     "check": "pnpm -r check",
     "lint": "eslint .",
     "format": "prettier --write .",

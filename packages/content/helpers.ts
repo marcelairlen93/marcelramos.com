@@ -1,6 +1,10 @@
 // Small helpers shared by both apps for listing and displaying content.
 import { site } from "@marcelramos/config";
 
+// Where both apps read posts, relative to the app's folder: content/posts, or
+// the fake test posts when POSTS_DIR is set (scripts/build-fixtures.mjs).
+export const postsDir = process.env.POSTS_DIR ?? "../../content/posts";
+
 interface Draftable {
   data: { draft?: boolean };
 }

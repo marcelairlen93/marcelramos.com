@@ -45,7 +45,7 @@ The blog lives at `blog.marcelramos.com` (decided 2026-10-28). Both sites are se
 | Concern | Approach |
 | --- | --- |
 | Shared UI | `packages/ui`: tokens, reset, global and prose CSS, SiteHeader, Brand, NameRole, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, MobileMenu, Icon, Logo, SkipLink and the SEO head (BaseHead). TagChip comes with step 5 ([components.md](design-system/components.md#inventory)). Imported as Astro components by both apps and the WIP page |
-| Shared content | Repo-level `content/`, filled from the Obsidian vault by `pnpm content:sync`. Schemas live once in `packages/content`; each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/posts`, …) |
+| Shared content | Repo-level `content/`, filled from the Obsidian vault by `pnpm content:sync`. Schemas live once in `packages/content`; each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/jobs`, …; posts through `postsDir`, which the tests point at `tests/fixtures/posts/`) |
 | Cross-site links | Built from `site.url` / `site.blogUrl` in `packages/config`, never hard-coded |
 | Theme | Light only since 2026-11-02, so there is no preference to share. The current theme cookie and toggle are removed when `packages/ui` moves to Paper |
 | Deploys | Two Cloudflare Workers (`marcelramos-site`, `marcelramos-blog`) deployed from the same repo by GitHub Actions; a path filter picks the affected apps. A change in `content/`, `packages/` or root config rebuilds both. See [infrastructure.md](infrastructure.md#hosting) |
@@ -113,8 +113,8 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       └── wrangler.jsonc
 ├── .claude/                       # Claude Code: hooks, skills, agents (see infrastructure.md#claude-code)
 ├── .github/workflows/             # ci.yml, pr-title.yml
-├── scripts/                       # sync-vault.mjs (pnpm content:sync)
-├── tests/                         # Playwright per app (<app>/), budgets.ts (JS budget), Node unit tests (unit/), fixture vaults (fixtures/)
+├── scripts/                       # sync-vault.mjs (pnpm content:sync), build-fixtures.mjs (pnpm build:fixtures)
+├── tests/                         # Playwright per app (<app>/), budgets.ts (JS budget), <app>-posts/ against the fake posts, Node unit tests (unit/), fixture vaults and posts (fixtures/)
 ├── pnpm-workspace.yaml
 ├── package.json
 ├── lefthook.yml, renovate.json, lighthouserc.cjs

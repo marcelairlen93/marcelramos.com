@@ -6,7 +6,14 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["**/dist/", "**/.astro/", "**/.wrangler/", "**/node_modules/", ".lighthouseci/"],
+    ignores: [
+      "**/dist/",
+      "**/dist-fixtures/",
+      "**/.astro/",
+      "**/.wrangler/",
+      "**/node_modules/",
+      ".lighthouseci/",
+    ],
   },
   js.configs.recommended,
   tseslint.configs.recommended,
