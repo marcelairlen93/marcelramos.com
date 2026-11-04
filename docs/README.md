@@ -58,7 +58,7 @@ A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML,
 | Decision 3 | `noindex` on tag pages with fewer than 3 posts | ✅ Done (#42) |
 | PR B | Accessibility and semantic HTML, see below | ✅ Done (#47) |
 | PR C | Componentization: the TextLink / BackLink component, see below | ✅ Done (#48) |
-| Decision 4 | Drop the projects' unused `featured`, `order` and `showOnHome` fields too | In review |
+| Decision 4 | Drop the projects' unused `featured`, `order` and `showOnHome` fields too | ✅ Done (#49) |
 
 **PR B: accessibility and semantic HTML** (`fix(a11y): …`)
 
