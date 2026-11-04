@@ -38,10 +38,10 @@ Paper layout (2026-11-02, [components.md](design-system/components.md)). No sect
 | --- | --- | --- | --- | --- |
 | Hero | `#main` | — | Name (`h1`) | `content/site/hero.md` + photo |
 | Impact | — | — | "Impact" (label) | Four numbers from the brag document (in the component until a content file is needed) |
-| About | `#about` | — | "How I got here" | `content/site/about.md` (pull quote and caption in the component) |
-| Experience | `#experience` | Experience | "Where I've been" | `jobs` collection |
-| Stack | `#stack` | — | "Same craft, any stack" | `site.stack` (technology × employer) |
-| Writing | `#writing` | — | "Writing" (label) | One "First post in December 2026" line until a post exists; then `posts`, latest 3, linking to `blog.marcelramos.com/[slug]` |
+| About | `#about` | — | "How I got here" | `content/site/about.md`: heading, pull quote, caption and paragraphs |
+| Experience | `#experience` | Experience | "Where I've been" | `content/site/experience.md` (heading, intro) and the `jobs` collection |
+| Stack | `#stack` | — | "Same craft, any stack" | `content/site/stack.md` (heading, intro) and `site.stack` (technology × employer) |
+| Writing | `#writing` | — | "Writing" (label) | `content/site/writing.md`: the label, and the "First post in December 2026" line shown until a post exists; then `posts`, latest 3, linking to `blog.marcelramos.com/[slug]` |
 | Projects | — | — | — | **Not shown until a real project ships**; the archive (`projects`) is linked from Experience |
 | Contact card | — | — | "Write to me. I answer." | `content/site/contact.md`; on every page of both sites |
 
@@ -135,7 +135,7 @@ In the body, sections are `##` headings (they get ids and self-links, and a post
 
 ### `site` — singleton Markdown files
 
-`hero.md`, `about.md`, `contact.md`. Keeps all copy out of components: the body holds the text, and optional fields hold the short strings around it.
+`hero.md`, `contact.md` and one per home section: `about.md`, `experience.md`, `stack.md`, `writing.md` (since 2026-11-04). Keeps all copy out of components: the body holds the text, and optional fields hold the short strings around it. The site reads a section note with `sectionCopy(id)` (`apps/site/src/utils/section-copy.ts`), which fails the build if the note or its `title` is missing. Impact's four numbers are the one exception, still in the component.
 
 | Field | Type | Used by | Notes |
 | --- | --- | --- | --- |
@@ -143,9 +143,12 @@ In the body, sections are `##` headings (they get ids and self-links, and a post
 | `name` | string | `hero.md` | Defaults to `site.name` |
 | `tagline` | string | `hero.md`, `contact.md` | Hero: the display line under the name and role. Contact: the card title ("Write to me. I answer.") |
 | `taglineAccent` | string | `hero.md` | The end of `tagline` shown in the accent color ("lifting the people around me."). Must match the tagline's ending word for word, or the build fails ([open question 64](open-questions.md)) |
-| body | Markdown | all | Hero bio, About paragraphs, Contact text |
+| `title` | string | section notes | The section heading ("How I got here", "Where I've been", "Same craft, any stack", "Writing"). Required by the site for these notes |
+| `quote` | string | `about.md` | The pull quote |
+| `quoteCaption` | string | `about.md` | The line under the pull quote |
+| body | Markdown | all | Hero bio, About paragraphs, Contact text, the Experience and Stack intros, the Writing teaser line |
 
-The stack table reads `site.stack` from `packages/config` (`employers` with start years, and `technologies` with the employers that used each), not a content file. `about.md` feeds the home "How I got here" section ([open question 59](open-questions.md)).
+The stack table reads `site.stack` from `packages/config` (`employers` with start years, and `technologies` with the employers that used each), not a content file; its intro sentence is in `stack.md`. `about.md` feeds the home "How I got here" section ([open question 59](open-questions.md)).
 
 ### Shared code (`packages/content`)
 
