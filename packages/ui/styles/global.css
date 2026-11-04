@@ -77,52 +77,6 @@ h3 {
   padding-inline: var(--page-gutter);
 }
 
-/* Text link (components.md#textlink--backlink) */
-.text-link {
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  border-radius: var(--radius-xs);
-  transition: var(--transition-colors);
-}
-
-.text-link:hover {
-  color: var(--color-accent-hover);
-  text-decoration-thickness: 2px;
-}
-
-.text-link:active {
-  color: var(--color-accent-active);
-}
-
-/* A TextLink on its own line, with a trailing arrow: 44px tall */
-.text-link-standalone {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  font-weight: var(--font-weight-medium);
-}
-
-/* BackLink ("All posts"): a standalone link with a leading arrow, no underline at rest */
-.back-link {
-  border-radius: var(--radius-xs);
-  color: var(--color-accent);
-  font-size: var(--font-size-md);
-  text-underline-offset: 4px;
-  transition: var(--transition-colors);
-}
-
-.back-link:hover {
-  color: var(--color-accent-hover);
-  text-decoration-line: underline;
-}
-
-.back-link:active {
-  color: var(--color-accent-active);
-}
-
 @media (max-width: 480px) {
   body {
     font-size: var(--font-size-md);

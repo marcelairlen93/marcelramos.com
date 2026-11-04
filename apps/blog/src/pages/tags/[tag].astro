@@ -3,7 +3,7 @@
 // many posts, the tag filter with this tag current, the posts as rows, then
 // the RSS line. See docs/content-structure.md#blogmarcelramoscom-writing.
 import { site } from "@marcelramos/config";
-import Icon from "@marcelramos/ui/components/Icon.astro";
+import TextLink from "@marcelramos/ui/components/TextLink.astro";
 import PostList from "@marcelramos/ui/components/PostList.astro";
 import RssLine from "../../components/RssLine.astro";
 import TagFilter from "../../components/TagFilter.astro";
@@ -34,10 +34,9 @@ const INDEX_MIN_POSTS = 3;
 >
   <div class="tag-page">
     <header>
-      <a class="text-link-standalone back-link" href="/">
-        <Icon name="arrow-left" size={16} />
+      <TextLink href="/" variant="back">
         All posts
-      </a>
+      </TextLink>
       <h1 class="page-title">Posts tagged {tag}</h1>
       <p class="page-lead">{count}, newest first.</p>
     </header>

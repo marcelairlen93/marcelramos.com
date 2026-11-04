@@ -56,8 +56,8 @@ A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML,
 | Decision 1 | Drop the unused `cover` / `coverAlt` fields | ✅ Done (#44) |
 | Decision 2 | Home section headings and intros live in the vault (`content/site/`) | ✅ Done (#45) |
 | Decision 3 | `noindex` on tag pages with fewer than 3 posts | ✅ Done (#42) |
-| PR B | Accessibility and semantic HTML, see below | In review |
-| PR C | Componentization: the TextLink / BackLink component, see below | Planned |
+| PR B | Accessibility and semantic HTML, see below | ✅ Done (#47) |
+| PR C | Componentization: the TextLink / BackLink component, see below | In review |
 | Open | Remove the projects' `featured`, `order` and `showOnHome` too? No page reads them; they're kept for a possible future home highlight ([content-structure.md](content-structure.md#projects--contentprojectsmd)) | Ask Marcel |
 
 **PR B: accessibility and semantic HTML** (`fix(a11y): …`)

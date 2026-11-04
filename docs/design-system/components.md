@@ -26,7 +26,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | Button (primary / secondary / dark pill) | Everywhere | — |
 | IconButton | Mobile menu toggle (styled inside `MobileMenu.astro` until a second use) | — (toggle via MobileMenu) |
 | EmailCopy | Hero, contact card, mobile menu | ✔ (progressive) |
-| TextLink / BackLink | Everywhere | — |
+| TextLink / BackLink (`TextLink.astro`, `variant="back"`) | Experience, Writing, archive, post and tag pages | — |
 | SectionLabel | Home, blog, post TOC | — |
 | Hero | Home | — |
 | ImpactGrid | Home | — |
@@ -116,8 +116,9 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 - Props: `size` (`default` 44px | `large` 52px), `width` (`auto` | `full`: stretches the pill and centers the address, used in the mobile menu).
 
 ## TextLink / BackLink
-- **TextLink:** `accent`, 1px underline, offset 4px. Hover `accent-hover` + 2px underline; pressed `accent-active`; focus ring with 4px radius. Optional trailing arrow icon ("Every project in the archive →", "Read the case study →"), then 44px tall and weight 500 as a standalone link (`.text-link .text-link-standalone` in `global.css`).
-- **BackLink:** "All posts" with a leading arrow-left icon, `accent`, weight 500, 44px tall, no underline at rest; hover `accent-hover` + underline (`.text-link-standalone .back-link` in `global.css`; post and tag pages).
+One component in `packages/ui` (`TextLink.astro`), a link on its own line. Props: `href`, `variant` (`forward` by default | `back`), `class`; the label is the slot. Both are 44px tall, weight 500, `accent`, underline offset 4px; hover `accent-hover`, pressed `accent-active`, focus ring with 4px radius.
+- **TextLink** (`forward`): 1px underline, 2px on hover, and a trailing arrow icon ("Every project in the archive →", "Read the case study →").
+- **BackLink** (`back`): "All posts" with a leading arrow-left icon, 16px text, no underline at rest, underlined on hover (post and tag pages).
 
 ## SectionLabel
 The mono uppercase `h2` described in [typography.md](typography.md#section-label), in `packages/ui` (`SectionLabel.astro`). Props: `id` (for `aria-labelledby`), `size` (`default`: 14px, 13px at ≤ 768 | `small`: 12px everywhere, the post TOC), `class`.

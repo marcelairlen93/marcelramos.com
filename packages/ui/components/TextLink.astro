@@ -1,0 +1,60 @@
+---
+// A link on its own line, 44px tall: the TextLink ("Every project in the
+// archive →", underlined, trailing arrow) or, with variant="back", the
+// BackLink ("← All posts", underline only on hover).
+// See docs/design-system/components.md#textlink--backlink.
+import Icon from "./Icon.astro";
+
+interface Props {
+  href: string;
+  variant?: "forward" | "back";
+  class?: string;
+}
+
+const { href, variant = "forward", class: className } = Astro.props;
+---
+
+<a class:list={["text-link", variant, className]} href={href}>
+  {variant === "back" && <Icon name="arrow-left" size={16} />}
+  <slot />
+  {variant === "forward" && <Icon name="arrow" size={16} />}
+</a>
+
+<style>
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    border-radius: var(--radius-xs);
+    color: var(--color-accent);
+    font-weight: var(--font-weight-medium);
+    text-underline-offset: 4px;
+    transition: var(--transition-colors);
+  }
+
+  .text-link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .text-link:active {
+    color: var(--color-accent-active);
+  }
+
+  .forward {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .forward:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .back {
+    font-size: var(--font-size-md);
+  }
+
+  .back:hover {
+    text-decoration-line: underline;
+  }
+</style>
