@@ -46,6 +46,33 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | Phase 2 | Real content in the vault, synced; placeholders removed | Later |
 | Launch | Visual features and polish ([features.md](features.md)), then the [launch switch](infrastructure.md#launch-switch) | Later |
 
+### Codebase review follow-ups
+
+A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML, componentization) planned three PRs (A–C) and three decisions. Each PR starts with the [preparation assessment](frontend-guidelines.md#before-coding-preparation-assessment).
+
+| Item | What | Status |
+| --- | --- | --- |
+| PR A | SEO: canonical internal links (trailing slash), `noindex` on 404s and thin tag pages, richer Open Graph, JSON-LD `@graph` with one `Person` `@id`, blog sitemap `lastmod` | ✅ Done (#42) |
+| Decision 1 | Drop the unused `cover` / `coverAlt` fields | ✅ Done (#44) |
+| Decision 2 | Home section headings and intros live in the vault (`content/site/`) | ✅ Done (#45) |
+| Decision 3 | `noindex` on tag pages with fewer than 3 posts | ✅ Done (#42) |
+| PR B | Accessibility and semantic HTML, see below | Planned |
+| PR C | Componentization: the TextLink / BackLink component, see below | Planned |
+| Open | Remove the projects' `featured`, `order` and `showOnHome` too? No page reads them; they're kept for a possible future home highlight ([content-structure.md](content-structure.md#projects--contentprojectsmd)) | Ask Marcel |
+
+**PR B: accessibility and semantic HTML** (`fix(a11y): …`)
+
+1. ArchiveTable (`apps/site/src/components/ui/ArchiveTable.astro`): placeholder rows are muted only by color (WCAG 1.4.1, 1.3.1). Add a visually hidden "(not built yet)" to the title cell. Low priority: no placeholder may be left at launch.
+2. StackTable (`apps/site/src/components/sections/Stack.astro`): unused cells are empty, so screen readers announce "blank". Add a visually hidden "No" next to the dot, like the "Yes" in used cells, and update the component's comment and its spec in `components.md#stacktable`.
+3. Timeline (`apps/site/src/components/sections/Experience.astro`): put the year range in `<time>` elements (`formatRange` returns "2024–2026" or "2026–now"), and drop the `<article>` around each one-line role, since the `<li>` is enough. Keep the `h3`.
+4. Tag pages (`apps/blog/src/pages/tags/[tag].astro`): the visually hidden `h2` repeats the `h1` word for word. Rename it ("Posts") or drop the wrapping section.
+5. Hero (`apps/site/src/components/sections/Hero.astro`): the portrait's `<figure>` has no caption. Use a plain wrapper, or the `Picture` alone, keeping the layout.
+6. PostToc (`apps/blog/src/components/PostToc.astro`): the script measures every heading on each scroll event. Switch to `IntersectionObserver` with the same rule: a section is current once its heading passes the top third of the viewport.
+
+**PR C: componentization** (`refactor(ui): …`)
+
+- Build the specced [TextLink / BackLink](design-system/components.md#textlink--backlink) as a component in `packages/ui` (one component with a variant, or two, per the spec) with `/new-component`. It replaces the copied `text-link text-link-standalone` + arrow `Icon` markup in Experience, Writing and ArchiveTable, and the "All posts" back link in PostLayout and the tag page.
+
 ## Decisions made so far
 
 | Topic | Decision |
