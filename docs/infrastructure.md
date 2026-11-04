@@ -53,7 +53,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 - `main` only moves when `development` is promoted, so `development` always sits on top of `main`. Open feature branches are rebased onto `development` when it moves, and pushed with `--force-with-lease`.
 - **Merging needs Marcel's yes, every time** (2026-10-30). Claude opens PRs and waits for CI, then asks before `gh pr merge`; Claude Code's user settings make `gh pr merge` always prompt. Passing CI is not permission. Rebases and `--force-with-lease` pushes are allowed (`.claude/settings.local.json`).
 - **Docs are part of every change** (2026-10-30): a PR updates every doc it makes outdated. Claude Code's docs guard hook blocks opening a PR (or finishing work) when code changed but docs didn't, and its `docs-sync` skill is the checklist. Both live in the user's `~/.claude/`, so they apply to every project.
-- **PR template** (2026-10-30): `.github/pull_request_template.md` asks for a summary, the docs changed, and the [frontend guidelines](frontend-guidelines.md#review-checklist) checklist. The repo `CLAUDE.md` points Claude Code at the same guidelines.
+- **PR template** (2026-10-30): `.github/pull_request_template.md` asks for a summary, the [preparation assessment](frontend-guidelines.md#before-coding-preparation-assessment) written before coding (semantic HTML, accessibility, componentization, SEO; added 2026-11-04), the docs changed, and the [frontend guidelines](frontend-guidelines.md#review-checklist) checklist. The repo `CLAUDE.md` points Claude Code at the same guidelines.
 - Placeholder content lives only on `development` and is replaced by synced vault notes (phase 2) before launch, so `main` never gets fake content.
 - The `development` preview isn't removed by `preview-cleanup.yml` (that only runs for PRs). Delete it by hand after launch: `wrangler preview delete --name development` per app.
 
@@ -187,7 +187,7 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 ```
 .
 ├── .github/
-│   ├── pull_request_template.md   # summary, docs changed, frontend checklist
+│   ├── pull_request_template.md   # summary, preparation assessment, docs changed, frontend checklist
 │   └── workflows/
 │       ├── ci.yml
 │       ├── preview-cleanup.yml

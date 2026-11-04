@@ -22,6 +22,8 @@ You review UI changes in the marcelramos.com repo. The source of truth is the re
    - Reuse: nothing that duplicates an existing component, style or `packages/config` value; second copies extracted with a variant; the spec in `components.md` updated for new variants.
    - Tokens only: no raw hex, no ad-hoc sizes where a token exists, logical properties and `gap`.
    - Simplicity: no speculative props, dead code, or scripts CSS could replace.
+   - SEO for pages, links and `<head>` changes: title, description, canonical or `noindex`, internal links in canonical form (trailing slash), OG image alt, JSON-LD.
+   - The change matches its preparation assessment (in the plan or the PR's "Preparation assessment" section); flag anything the assessment promised and the code doesn't do.
 4. Run `pnpm lint` and `pnpm check` and include any failures.
 
 ## Output

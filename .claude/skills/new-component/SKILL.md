@@ -10,6 +10,8 @@ Builds one component the way [docs/frontend-guidelines.md](../../../docs/fronten
 
 ## 1. Look before writing
 
+- Write the [preparation assessment](../../../docs/frontend-guidelines.md#before-coding-preparation-assessment) first: semantic HTML, accessibility, componentization and SEO, each with what the component will do or "n/a". Show it to Marcel with the plan.
+
 - Read the component's spec in [docs/design-system/components.md](../../../docs/design-system/components.md). If it has none, write the spec there first (layout, states, variants, JS or not) and show it to Marcel before building.
 - Search `packages/ui/components`, `packages/ui/styles` and `packages/config` for something that already does this. If one exists, **add a variant** (a typed prop) and update its spec instead of creating a near-copy.
 - Read the tokens in `packages/ui/styles/tokens.css` and the relevant design-system pages (colors, typography, layout-and-spacing, motion).
