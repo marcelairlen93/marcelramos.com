@@ -15,6 +15,15 @@ test("header is the shared one, with Blog as the current item", async ({ page })
   );
 });
 
+test("first Tab focuses the skip link, which targets the main content", async ({ page }) => {
+  await page.goto("/placeholder-first-post/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toHaveAttribute("href", "#main");
+  await expect(page.locator("main#main")).toHaveCount(1);
+});
+
 test("index shows the newest post as a card, then the others, then RSS", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Writing");
