@@ -6,6 +6,7 @@ import { site } from "@marcelramos/config";
 import EmailCopy from "@marcelramos/ui/components/EmailCopy.astro";
 import Button from "@marcelramos/ui/components/Button.astro";
 import NameRole from "@marcelramos/ui/components/NameRole.astro";
+import { taglineParts } from "@marcelramos/content";
 import { Picture } from "astro:assets";
 import { getEntry, render } from "astro:content";
 import photo from "@marcelramos/ui/assets/me.webp";
@@ -13,12 +14,9 @@ import photo from "@marcelramos/ui/assets/me.webp";
 const hero = await getEntry("site", "hero");
 if (!hero) throw new Error("content/site/hero.md is missing");
 const { Content } = await render(hero);
-const { overline = site.role, name = site.name, tagline = "", taglineAccent = "" } = hero.data;
-
-// taglineAccent is the page's one accent phrase (colors.md#usage-rules); the
-// schema checks that it ends the tagline
-const lead = tagline.slice(0, tagline.length - taglineAccent.length);
-const accent = taglineAccent;
+const { overline = site.role, name = site.name } = hero.data;
+// The accent end is the page's one accent phrase (colors.md#usage-rules)
+const { lead, accent } = taglineParts(hero);
 ---
 
 <section class="hero" aria-labelledby="hero-title">

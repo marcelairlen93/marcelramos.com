@@ -88,3 +88,24 @@ for (const path of ["/", "/archive", "/404"]) {
     expect(results.violations).toEqual([]);
   });
 }
+
+test("home has the default OG image and Person JSON-LD", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://marcelramos.com/og/default.png",
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image",
+  );
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(ld).toMatchObject({
+    "@type": "Person",
+    name: "Marcel Ramos",
+    url: "https://marcelramos.com",
+  });
+
+  const image = await request.get("/og/default.png");
+  expect(image.headers()["content-type"]).toBe("image/png");
+});

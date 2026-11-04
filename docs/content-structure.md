@@ -10,7 +10,7 @@ Two sites, one design system. The blog lives on its own subdomain (decided 2026-
 | --- | --- | --- |
 | `/` | Page | One-page home with all main sections |
 | `/archive` | Page | Table of every project |
-| `/og/[...].png` | Endpoint | Build-time Open Graph images |
+| `/og/default.png` | Endpoint | Build-time Open Graph image of every page without its own, on both sites |
 | `/resume.pdf` | Static file | Downloadable CV |
 | `/404` | Page | Not found, with link home |
 | `/sitemap-index.xml`, `/robots.txt` | Generated | SEO |
@@ -24,7 +24,7 @@ Two sites, one design system. The blog lives on its own subdomain (decided 2026-
 | `/[slug]` | Generated | Single post |
 | `/tags/[tag]` | Generated | Posts filtered by tag |
 | `/rss.xml` | Endpoint | RSS feed of posts |
-| `/og/[...].png` | Endpoint | Build-time Open Graph images |
+| `/og/<slug>.png` | Endpoint | Build-time Open Graph image of each post. Other blog pages use the portfolio's `/og/default.png` |
 | `/404` | Page | Not found, links to blog home and main site |
 | `/sitemap-index.xml`, `/robots.txt` | Generated | SEO |
 
@@ -126,7 +126,7 @@ Archive shows every non-draft project, newest first.
 | `cover` | image | — | Optional header image |
 | `coverAlt` | string | — | Alt text for `cover` |
 | `draft` | boolean | — | Visible in dev only; default `false` |
-| `ogImage` | string | — | Override generated OG image |
+| `ogImage` | string | — | Replaces the generated `/og/<slug>.png`: a path on the blog or an absolute URL |
 | body | MDX | ✔ | |
 
 Reading time is computed at build time by a Sätteri mdast plugin (`apps/blog/src/utils/reading-time.ts`, 230 words a minute, at least 1), not stored.

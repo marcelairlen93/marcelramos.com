@@ -157,6 +157,33 @@ test("a post ends with the author box and links to the older and newer posts", a
   );
 });
 
+test("blog home has Blog JSON-LD and the portfolio's OG image", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://marcelramos.com/og/default.png",
+  );
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(ld).toMatchObject({ "@type": "Blog", author: { url: "https://marcelramos.com" } });
+});
+
+test("a post has its own OG image and BlogPosting JSON-LD", async ({ page, request }) => {
+  await page.goto("/placeholder-first-post/");
+  const image = "https://blog.marcelramos.com/og/placeholder-first-post.png";
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", image);
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(ld).toMatchObject({
+    "@type": "BlogPosting",
+    headline: "Placeholder First Post",
+    datePublished: "2026-09-01",
+    image,
+    author: { "@type": "Person", url: "https://marcelramos.com" },
+  });
+
+  const png = await request.get("/og/placeholder-first-post.png");
+  expect(png.headers()["content-type"]).toBe("image/png");
+});
+
 test("drafts are not built", async ({ page }) => {
   const response = await page.goto("/placeholder-draft-post/");
   expect(response?.status()).toBe(404);
