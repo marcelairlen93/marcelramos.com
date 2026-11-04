@@ -32,6 +32,8 @@ export const site = {
   email: "hello@marcelramos.com",
   resume: "/resume.pdf",
   locale: "en-US",
+  // What the blog is about: blog lead and meta, RSS description, author box
+  blogTopics: "frontend, testing and how teams work",
   yearsOfExperience: 6,
   // Stack table (components.md#stacktable): employers in chronological order,
   // and where each technology was used in production. From the vault's job

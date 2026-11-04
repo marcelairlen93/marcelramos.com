@@ -82,6 +82,81 @@ test("a post lists its tags as links to the tag pages", async ({ page }) => {
   await expect(tags.getByRole("link", { name: "css" })).toHaveAttribute("href", "/tags/css/");
 });
 
+test("code blocks have a caption with file name and language, and a copy button", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/placeholder-first-post/");
+  const block = page.locator(".code-block");
+  await expect(block.locator("figcaption")).toContainText("placeholder.css");
+  await expect(block.locator("figcaption")).toContainText("CSS");
+  const copy = block.getByRole("button", { name: "Copy code" });
+  await copy.click();
+  await expect(block.getByRole("button", { name: "Code copied" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Copied" })).toHaveCount(1);
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain(".placeholder {");
+});
+
+test("without JS, code blocks have no copy button", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/placeholder-first-post/");
+  await expect(page.locator(".code-block figcaption")).toContainText("placeholder.css");
+  await expect(page.getByRole("button", { name: "Copy code" })).toHaveCount(0);
+  await context.close();
+});
+
+test("post h2s link to themselves", async ({ page }) => {
+  await page.goto("/placeholder-first-post/");
+  const heading = page.getByRole("heading", { level: 2, name: "A placeholder heading" });
+  await expect(heading).toHaveAttribute("id", "a-placeholder-heading");
+  await expect(heading.getByRole("link")).toHaveAttribute("href", "#a-placeholder-heading");
+});
+
+test("a post with 3+ sections has a TOC that marks the current one", async ({ page }) => {
+  await page.goto("/placeholder-first-post/");
+  const toc = page.getByRole("navigation", { name: "On this page" });
+  await expect(toc.getByRole("link")).toHaveText([
+    "A placeholder heading",
+    "Another placeholder heading",
+    "A third placeholder heading",
+  ]);
+  await toc.getByRole("link", { name: "A third placeholder heading" }).click();
+  await expect(toc.getByRole("link", { name: "A third placeholder heading" })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
+  // Posts with fewer sections have none
+  await page.goto("/placeholder-second-post/");
+  await expect(page.getByRole("navigation", { name: "On this page" })).toHaveCount(0);
+});
+
+test("a post ends with the author box and links to the older and newer posts", async ({ page }) => {
+  await page.goto("/placeholder-first-post/");
+  const author = page.getByRole("complementary", { name: "About the author" });
+  await expect(author).toContainText("Written by Marcel Ramos");
+  await expect(author.getByRole("link", { name: "Résumé (PDF)" })).toHaveAttribute(
+    "href",
+    "https://marcelramos.com/resume.pdf",
+  );
+  const more = page.getByRole("navigation", { name: "More posts" });
+  await expect(more.getByRole("link", { name: /Previous/ })).toHaveAttribute(
+    "href",
+    "/placeholder-third-post/",
+  );
+  await expect(more.getByRole("link", { name: /Next/ })).toHaveAttribute(
+    "href",
+    "/placeholder-second-post/",
+  );
+  // The newest post has no next one
+  await page.goto("/placeholder-second-post/");
+  await expect(page.getByRole("navigation", { name: "More posts" }).getByRole("link")).toHaveCount(
+    1,
+  );
+});
+
 test("drafts are not built", async ({ page }) => {
   const response = await page.goto("/placeholder-draft-post/");
   expect(response?.status()).toBe(404);

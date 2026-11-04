@@ -17,14 +17,14 @@ const latestMinutes = latest ? await minutesRead(latest) : 0;
 
 <BaseLayout
   title={`Writing · ${site.name}`}
-  description="Posts by Marcel Ramos about frontend, testing and how teams work."
+  description={`Posts by ${site.name} about ${site.blogTopics}.`}
   current="blog"
 >
   <div class="index">
     <header>
       <h1 class="page-title">Writing</h1>
       <p class="page-lead">
-        Once a month, about frontend, testing and how teams work. Real numbers from real projects.
+        Once a month, about {site.blogTopics}. Real numbers from real projects.
       </p>
     </header>
 

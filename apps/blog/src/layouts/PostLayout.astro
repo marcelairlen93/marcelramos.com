@@ -1,25 +1,36 @@
 ---
 // A blog post: back link, title, description, the byline (avatar, name,
-// dates, reading time, tags) and the prose body. The code block, TOC,
-// author box and prev/next follow in build step 5.3.
+// dates, reading time, tags), the prose body (code blocks and heading
+// anchors come from the markdown plugins), the author box and prev/next,
+// with the TOC beside or below the article.
 // See docs/design-system/components.md#postlayout.
 import { site } from "@marcelramos/config";
 import { formatDate, isoDate } from "@marcelramos/content";
-import photo from "@marcelramos/ui/assets/me.webp";
 import Icon from "@marcelramos/ui/components/Icon.astro";
 import TagChip from "@marcelramos/ui/components/TagChip.astro";
 import "@marcelramos/ui/styles/prose.css";
-import { Image } from "astro:assets";
 import BaseLayout from "./BaseLayout.astro";
+import AuthorBox from "../components/AuthorBox.astro";
+import Avatar from "../components/Avatar.astro";
+import CodeCopy from "../components/CodeCopy.astro";
+import PostNav from "../components/PostNav.astro";
+import PostToc from "../components/PostToc.astro";
 import { tagPath, type Post } from "../utils/posts";
+import type { ComponentProps } from "astro/types";
+import type { MarkdownHeading } from "astro";
 
-interface Props {
+type Props = ComponentProps<typeof PostNav> & {
   post: Post;
   minutesRead: number;
-}
+  headings: MarkdownHeading[];
+};
 
-const { post, minutesRead } = Astro.props;
+// The TOC only helps on posts with a few sections
+const TOC_MIN_SECTIONS = 3;
+
+const { post, minutesRead, headings, previous, next } = Astro.props;
 const { title, description, pubDate, updatedDate, tags } = post.data;
+const sections = headings.filter(({ depth }) => depth === 2);
 ---
 
 <BaseLayout
@@ -28,52 +39,81 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
   current="blog"
   type="article"
 >
-  <article class="post">
-    <header class="header">
-      <a class="text-link-standalone back-link" href="/">
-        <Icon name="arrow-left" size={16} />
-        All posts
-      </a>
-      <h1 class="title">{title}</h1>
-      <p class="description">{description}</p>
-      <div class="byline">
-        <div class="who">
-          <Image class="avatar" src={photo} width={88} height={88} alt="" />
-          <p>
-            <span class="author">{site.name}</span>
-            <span class="meta">
-              <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
-              {updatedDate && (
-                <>
-                  {" · updated "}
-                  <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
-                </>
-              )}
-              {` · ${minutesRead} min read`}
-            </span>
-          </p>
+  <div class="layout">
+    <article class="post">
+      <header class="header">
+        <a class="text-link-standalone back-link" href="/">
+          <Icon name="arrow-left" size={16} />
+          All posts
+        </a>
+        <h1 class="title">{title}</h1>
+        <p class="description">{description}</p>
+        <div class="byline">
+          <div class="who">
+            <Avatar size={44} />
+            <p>
+              <span class="author">{site.name}</span>
+              <span class="meta">
+                <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+                {updatedDate && (
+                  <>
+                    {" · updated "}
+                    <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
+                  </>
+                )}
+                {` · ${minutesRead} min read`}
+              </span>
+            </p>
+          </div>
+          {tags.length > 0 && (
+            <ul class="tags" aria-label="Tags">
+              {tags.map((tag) => (
+                <li>
+                  <TagChip href={tagPath(tag)}>{tag}</TagChip>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        {tags.length > 0 && (
-          <ul class="tags" aria-label="Tags">
-            {tags.map((tag) => (
-              <li>
-                <TagChip href={tagPath(tag)}>{tag}</TagChip>
-              </li>
-            ))}
-          </ul>
-        )}
+      </header>
+      <div class="prose">
+        <slot />
       </div>
-    </header>
-    <div class="prose">
-      <slot />
-    </div>
-  </article>
+      <CodeCopy />
+      <footer class="end">
+        <AuthorBox />
+        <PostNav previous={previous} next={next} />
+      </footer>
+    </article>
+    {sections.length >= TOC_MIN_SECTIONS && <PostToc headings={sections} />}
+  </div>
 </BaseLayout>
 
 <style>
-  .post {
-    max-width: var(--container-prose);
+  /* The TOC wraps under the article when there is no room beside it */
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-16);
     padding-block-start: var(--space-12);
+  }
+
+  .post {
+    flex: 999 1 640px;
+    min-width: 0;
+    max-width: var(--container-prose);
+  }
+
+  .layout > :global(.toc) {
+    flex: 1 1 240px;
+    max-width: 280px;
+  }
+
+  .end {
+    display: grid;
+    gap: var(--space-6);
+    margin-block-start: var(--space-16);
   }
 
   .header {
@@ -121,13 +161,6 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
     list-style: none;
   }
 
-  .byline :global(.avatar) {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-signature-sm);
-    object-fit: cover;
-  }
-
   .byline p {
     display: grid;
     margin: 0;
@@ -147,7 +180,7 @@ const { title, description, pubDate, updatedDate, tags } = post.data;
   }
 
   @media (max-width: 768px) {
-    .post {
+    .layout {
       padding-block-start: var(--page-top);
     }
 

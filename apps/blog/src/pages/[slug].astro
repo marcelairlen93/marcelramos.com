@@ -1,17 +1,35 @@
 ---
-// One page per post at /<slug>/ (drafts only in dev).
+// One page per post at /<slug>/ (drafts only in dev), with links to the
+// previous (older) and next (newer) post.
 import { render } from "astro:content";
 import PostLayout from "../layouts/PostLayout.astro";
 import { getPosts, type Post } from "../utils/posts";
 
 export async function getStaticPaths() {
-  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getPosts(); // newest first
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, previous: posts[i + 1], next: posts[i - 1] },
+  }));
 }
 
-const { post } = Astro.props as { post: Post };
-const { Content, remarkPluginFrontmatter } = await render(post);
+interface Props {
+  post: Post;
+  previous?: Post;
+  next?: Post;
+}
+
+const { post, previous, next } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const link = (post?: Post) => post && { href: `/${post.id}/`, title: post.data.title };
 ---
 
-<PostLayout post={post} minutesRead={remarkPluginFrontmatter.minutesRead}>
+<PostLayout
+  post={post}
+  minutesRead={remarkPluginFrontmatter.minutesRead}
+  headings={headings}
+  previous={link(previous)}
+  next={link(next)}
+>
   <Content />
 </PostLayout>

@@ -33,30 +33,20 @@ const { size = "default", width = "auto", class: className } = Astro.props;
 </span>
 
 <script>
-  const RESET_MS = 2000;
+  import { copyOnClick } from "../scripts/copy";
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-email-copy]")) {
     const button = root.querySelector<HTMLButtonElement>("button[data-copy]");
     const status = root.querySelector<HTMLElement>("[role=status]");
     if (!button || !status || !navigator.clipboard) continue;
 
-    let timer: number | undefined;
     button.hidden = false;
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy ?? "");
-      } catch {
-        return; // Permission denied: the mailto link is still there
-      }
-      root.classList.add("copied");
-      button.setAttribute("aria-label", "Email address copied");
-      status.textContent = "Copied";
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        root.classList.remove("copied");
-        button.setAttribute("aria-label", "Copy email address");
-        status.textContent = "";
-      }, RESET_MS);
+    copyOnClick(button, {
+      text: () => button.dataset.copy ?? "",
+      label: "Copy email address",
+      copiedLabel: "Email address copied",
+      status,
+      state: root,
     });
   }
 </script>

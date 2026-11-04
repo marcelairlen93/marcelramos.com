@@ -1,0 +1,92 @@
+---
+// The copy button of the post's code blocks. Rendered once as a <template>;
+// the script clones it into the caption row of every code block when the
+// clipboard is available, so without JS there is no dead button.
+// See docs/design-system/components.md#postlayout.
+import Icon from "@marcelramos/ui/components/Icon.astro";
+---
+
+<template id="code-copy">
+  <button class="code-copy" type="button" aria-label="Copy code">
+    <span class="idle">
+      <Icon name="copy" size={16} />
+      Copy
+    </span>
+    <span class="done">
+      <Icon name="check" size={16} />
+      Copied
+    </span>
+  </button>
+</template>
+<span class="visually-hidden" role="status" id="code-copy-status"></span>
+
+<script>
+  import { copyOnClick } from "@marcelramos/ui/scripts/copy.ts";
+
+  const template = document.querySelector<HTMLTemplateElement>("#code-copy");
+  const status = document.querySelector<HTMLElement>("#code-copy-status");
+
+  if (template && status && navigator.clipboard) {
+    for (const block of document.querySelectorAll<HTMLElement>(".code-block")) {
+      const button = template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+      copyOnClick(button, {
+        text: () => block.querySelector("code")?.textContent ?? "",
+        label: "Copy code",
+        copiedLabel: "Code copied",
+        status,
+      });
+      // Plain-text blocks have no caption until the button needs one
+      let caption = block.querySelector("figcaption");
+      if (!caption) {
+        caption = document.createElement("figcaption");
+        block.prepend(caption);
+      }
+      caption.append(button);
+    }
+  }
+</script>
+
+<style>
+  /* Global: the buttons are cloned into the prose, outside this component */
+  :global(.code-copy) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-inline-end: calc(-1 * var(--space-2));
+    padding: 0 var(--space-2);
+    border: 0;
+    background: transparent;
+    color: var(--color-code-muted);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: var(--transition-colors);
+  }
+
+  /* With no language label, the button keeps the right edge */
+  :global(.code-copy:first-child) {
+    margin-inline-start: auto;
+  }
+
+  :global(.code-copy:is(:hover, :active)) {
+    color: var(--color-code-text);
+  }
+
+  :global(.code-copy) :global(.idle),
+  :global(.code-copy) :global(.done) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  :global(.code-copy) :global(.done),
+  :global(.code-copy.copied) :global(.idle) {
+    display: none;
+  }
+
+  :global(.code-copy.copied) :global(.done) {
+    display: inline-flex;
+    color: var(--color-code-text);
+  }
+</style>
