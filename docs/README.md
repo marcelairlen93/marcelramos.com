@@ -48,7 +48,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 
 ### Codebase review follow-ups
 
-A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML, componentization) planned three PRs (A–C) and three decisions. Each PR starts with the [preparation assessment](frontend-guidelines.md#before-coding-preparation-assessment).
+A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML, componentization) planned three PRs (A–C) and three decisions; a fourth followed. Each PR starts with the [preparation assessment](frontend-guidelines.md#before-coding-preparation-assessment).
 
 | Item | What | Status |
 | --- | --- | --- |
@@ -57,8 +57,8 @@ A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML,
 | Decision 2 | Home section headings and intros live in the vault (`content/site/`) | ✅ Done (#45) |
 | Decision 3 | `noindex` on tag pages with fewer than 3 posts | ✅ Done (#42) |
 | PR B | Accessibility and semantic HTML, see below | ✅ Done (#47) |
-| PR C | Componentization: the TextLink / BackLink component, see below | In review |
-| Open | Remove the projects' `featured`, `order` and `showOnHome` too? No page reads them; they're kept for a possible future home highlight ([content-structure.md](content-structure.md#projects--contentprojectsmd)) | Ask Marcel |
+| PR C | Componentization: the TextLink / BackLink component, see below | ✅ Done (#48) |
+| Decision 4 | Drop the projects' unused `featured`, `order` and `showOnHome` fields too | In review |
 
 **PR B: accessibility and semantic HTML** (`fix(a11y): …`)
 

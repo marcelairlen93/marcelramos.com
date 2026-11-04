@@ -91,24 +91,21 @@ note: a short note after the title
 
 ### `projects` — `content/projects/*.md`
 
-One collection serves featured projects, the cards grid and the archive.
+One collection serves the archive.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `title` | string | ✔ | |
 | `date` | date | ✔ | Sorting; year shown in archive |
-| `description` | string | ✔ (if no body) | Short text for cards |
+| `description` | string | ✔ (if no body) | Short summary |
 | `tech` | string[] | ✔ | |
 | `github` | url | — | |
 | `external` | url | — | Live site |
 | `company` | string | — | Archive "Made at" |
-| `featured` | boolean | — | Marks a project for a future home highlight; unused while the home has no Projects section; default `false` |
-| `order` | number | — | Order among featured |
-| `showOnHome` | boolean | — | Default `true` for non-featured |
 | `caseStudy` | reference(`posts`) | — | Links to a blog post (absolute URL on the blog subdomain) |
 | `draft` | boolean | — | Excluded from production; default `false` |
 | `placeholder` | boolean | — | Not built yet (an app idea from the vault's `30 Ideas/Apps/`): the archive shows it muted. Default `false`. None may be left at launch |
-| body | Markdown | — | Longer description for featured |
+| body | Markdown | — | Longer description |
 
 Archive shows every non-draft project, newest first.
 
@@ -169,7 +166,7 @@ Content is written in a private Obsidian vault ([`knowledge-base`](https://githu
 - Writes nothing if any published note is missing a required field, uses an unknown collection, reuses a slug or links to an unpublished note.
 - Never deletes; it lists files in `content/` that no published note produced.
 
-Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Until phase 2, `content/` on `development` holds clearly fake placeholder entries (every name starts with "Placeholder": 3 jobs, 3 featured + 7 other projects + 1 draft, 3 posts + 1 draft, one of them MDX, and the three `site` files); the sync's list of files with no vault source shows which ones are left.
+Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Until phase 2, `content/` on `development` holds clearly fake placeholder entries (every name starts with "Placeholder": 3 jobs, placeholder projects, 3 posts + 1 draft, one of them MDX, and the three `site` files); the sync's list of files with no vault source shows which ones are left.
 
 ## Content inventory (to be provided by Marcel)
 
@@ -179,7 +176,7 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 | About text (2–4 paragraphs) | Needed |
 | Professional photo (square, ≥ 600px) | Needed |
 | Jobs: company, role, dates, 3–5 bullets each | Needed |
-| 2–4 featured projects with screenshots | Not needed: the home has no Projects section, and project and post covers were dropped (2026-11-04) |
+| 2–4 featured projects with screenshots | Not needed: the home has no Projects section, and project and post covers and the `featured`, `order` and `showOnHome` fields were dropped (2026-11-04) |
 | 6+ other projects | Needed |
 | Resume PDF | **Done** ✔ (`apps/site/public/resume.pdf`, from the vault, 2026-11-02) |
 | Email | **`hello@marcelramos.com`** ✔ |
