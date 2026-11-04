@@ -72,7 +72,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 ```
 .
 ├── docs/                          # this documentation
-├── content/                       # shared Markdown content (placeholders until phase 2)
+├── content/                       # shared Markdown content, synced from the vault
 │   ├── jobs/
 │   ├── projects/                  # + images/ (embedded images)
 │   ├── posts/
