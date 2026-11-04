@@ -58,3 +58,15 @@ export function postListItem(post: PostEntry, href: string) {
   const { title, description, pubDate, tags } = post.data;
   return { href, title, description, date: pubDate, tags };
 }
+
+interface HeroEntry {
+  data: { tagline?: string; taglineAccent?: string };
+}
+
+// The hero tagline split into its plain start and its accent end (the schema
+// checks that taglineAccent ends the tagline), for the hero and the OG image
+export function taglineParts(entry: HeroEntry | undefined): { lead: string; accent: string } {
+  if (!entry) throw new Error("content/site/hero.md is missing");
+  const { tagline = "", taglineAccent: accent = "" } = entry.data;
+  return { lead: tagline.slice(0, tagline.length - accent.length), accent };
+}

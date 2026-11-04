@@ -14,9 +14,9 @@
 | Images | `astro:assets` (`<Image>`, `<Picture>`) | AVIF/WebP, responsive, build-time |
 | Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis). Since step 4.2 through `packages/ui/styles/fonts.css`: the packages' Latin and Latin Extended `@font-face` rules only, which keeps the inlined CSS (and the home HTML) inside the first network round trip |
 | Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page. The theme (`apps/blog/src/utils/code-block.ts`) colors tokens with the `--color-code-*` custom properties, so no hex values are copied; a transformer wraps each block in a `<figure>` with the caption row |
-| SEO | `@astrojs/sitemap`, custom `<SEO>` head component, JSON-LD `Person` | |
+| SEO | `@astrojs/sitemap`, the shared `BaseHead` (meta, canonical, Open Graph, Twitter card), JSON-LD from `packages/content/json-ld.ts` | Since step 5.4: `Person` on the portfolio home, `Blog` on the blog home, `BlogPosting` on posts; every `author` is the same `Person` with `url` `https://marcelramos.com` |
 | RSS | `@astrojs/rss` | |
-| OG images | Build-time generation with Satori + resvg (e.g. `astro-og-canvas` or a custom endpoint) | Pick at setup |
+| OG images | Satori (layout to SVG, text as paths) + sharp (SVG to PNG) in build-time endpoints, through `packages/ui/og/og-image.ts` | Since step 5.4. sharp instead of resvg: resvg's native binary doesn't bundle through Vite, and sharp is already in every app. Satori reads WOFF, not WOFF2 or variable fonts, so the image uses the static `@fontsource/bricolage-grotesque` (700) and `@fontsource/jetbrains-mono` (400) files; colors are read from `tokens.css` |
 | Package manager | pnpm, pinned via `packageManager` | No task runner: plain `pnpm -r` / `--filter` |
 | Node | **24 (Active LTS)**, pinned in `.nvmrc`, `engines` and CI | |
 | Lint/format | ESLint (`eslint-plugin-astro`, `jsx-a11y`), Prettier (`prettier-plugin-astro`) | |
@@ -79,10 +79,12 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   └── site/                      # hero.md, about.md, contact.md
 ├── packages/
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
-│   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/
+│   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/; json-ld.ts (schema.org data)
 │   └── ui/
 │       ├── assets/                # me.webp: the portrait (hero, post byline; placeholder until phase 2)
 │       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip
+│       ├── logo.ts                # the logo's path data, shared by Logo, NotFound, the OG image and the icon script
+│       ├── og/                    # og-image.ts: the Open Graph image renderer (Satori + sharp)
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
@@ -94,7 +96,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   │   │   │   └── ui/            # SplitSection (two-column home section; ArchiveTable later)
 │   │   │   ├── content.config.ts
 │   │   │   ├── layouts/BaseLayout.astro  # PageShell + the contact copy
-│   │   │   ├── pages/             # index, archive, 404, og/[...route].ts
+│   │   │   ├── pages/             # index, archive, 404, og/default.png.ts
 │   │   │   ├── scripts/           # planned; EmailCopy's script lives in its component
 │   │   │   ├── utils/             # links.ts: blog post URLs
 │   │   ├── astro.config.mjs
@@ -105,7 +107,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       │   ├── components/        # FeaturedPost, TagFilter, RssLine, Avatar, AuthorBox, PostNav, PostToc, CodeCopy
 │       │   ├── content.config.ts  # posts, site (contact card copy)
 │       │   ├── layouts/           # BaseLayout (PageShell), PostLayout
-│       │   ├── pages/             # index, [slug], tags/[tag], 404, rss.xml.ts; og/[...route].ts (5.4) planned
+│       │   ├── pages/             # index, [slug], tags/[tag], 404, rss.xml.ts, og/[slug].png.ts
 │       │   └── utils/             # posts.ts (published posts, reading time, tags), reading-time.ts and heading-anchors.ts (Sätteri plugins), code-block.ts (Shiki theme and transformer)
 │       ├── astro.config.mjs
 │       └── wrangler.jsonc

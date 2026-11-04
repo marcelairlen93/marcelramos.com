@@ -1,7 +1,7 @@
 ---
-// <head> contents shared by both sites: meta, canonical, Open Graph and
-// icons. Import global.css in the app layout, not here, so each app bundles
-// its own CSS.
+// <head> contents shared by both sites: meta, canonical, Open Graph,
+// JSON-LD and icons. Import global.css in the app layout, not here, so each
+// app bundles its own CSS.
 // The Latin files of the body and display fonts are preloaded
 // (typography.md#loading); Vite gives them the same URLs global.css uses.
 import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url";
@@ -15,9 +15,11 @@ interface Props {
   type?: "website" | "article";
   // Extra feeds, e.g. the blog RSS on both sites
   rss?: { title: string; href: string };
+  // schema.org data, from packages/content/json-ld.ts
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, image, type = "website", rss } = Astro.props;
+const { title, description, image, type = "website", rss, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = image ? new URL(image, Astro.site) : undefined;
 ---
@@ -41,4 +43,7 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 {rss && <link rel="alternate" type="application/rss+xml" title={rss.title} href={rss.href} />}
+{jsonLd && (
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
+)}
 <slot />

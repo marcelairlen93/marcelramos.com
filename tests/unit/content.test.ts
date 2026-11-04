@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import YAML from "yaml";
-import { formatRange } from "../../packages/content/helpers.ts";
+import { formatRange, taglineParts } from "../../packages/content/helpers.ts";
 import { plainSchemas, requiredFields, type Collection } from "../../packages/content/required.ts";
 
 const contentDir = new URL("../../content/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
@@ -85,5 +85,18 @@ describe("formatRange", () => {
   });
   it("reads both years in UTC", () => {
     assert.equal(formatRange(new Date("2019-01-01"), new Date("2021-12-31")), "2019–2021");
+  });
+});
+
+describe("taglineParts", () => {
+  it("splits off the accent end", () => {
+    const data = { tagline: "Fast sites, and kind teams.", taglineAccent: "kind teams." };
+    assert.deepEqual(taglineParts({ data }), { lead: "Fast sites, and ", accent: "kind teams." });
+  });
+  it("keeps the whole tagline without an accent", () => {
+    assert.deepEqual(taglineParts({ data: { tagline: "Fast sites." } }), {
+      lead: "Fast sites.",
+      accent: "",
+    });
   });
 });

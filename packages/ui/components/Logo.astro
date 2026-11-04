@@ -2,6 +2,7 @@
 // Logo concept A: an M drawn as one stroke inside a rounded square with one
 // cut corner. Decorative; the brand link around it carries the name.
 // See docs/design-system/logo-and-identity.md.
+import { logoPaths } from "../logo.ts";
 ---
 
 <svg
@@ -15,6 +16,6 @@
   stroke-linejoin="round"
   aria-hidden="true"
 >
-  <path d="M8 4H34L44 14V40A4 4 0 0 1 40 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z"></path>
-  <path d="M16 33V16L24 27L32 16V33"></path>
+  <path d={logoPaths.container}></path>
+  <path d={logoPaths.m}></path>
 </svg>

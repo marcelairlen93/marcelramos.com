@@ -1,6 +1,7 @@
 ---
 // Home page: every section in order. See docs/content-structure.md#home-page-sections.
 import { site } from "@marcelramos/config";
+import { personLd } from "@marcelramos/content";
 import About from "../components/sections/About.astro";
 import Experience from "../components/sections/Experience.astro";
 import Hero from "../components/sections/Hero.astro";
@@ -10,7 +11,7 @@ import Writing from "../components/sections/Writing.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title={site.title} description={site.description} contact="home">
+<BaseLayout title={site.title} description={site.description} contact="home" jsonLd={personLd()}>
   <Hero />
   <Impact />
   <About />

@@ -3,6 +3,7 @@
 // the requested path, and the decorative "4[logo]4". The path is filled in
 // by a script; without JS the line shows only the status.
 // See docs/design-system/components.md#notfound.
+import { logoPaths } from "../logo.ts";
 import Button from "./Button.astro";
 
 interface Props {
@@ -40,7 +41,7 @@ const { homeHref, resumeHref } = Astro.props;
   <p class="mark" aria-hidden="true">
     4
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5">
-      <path d="M8 4H34L44 14V40A4 4 0 0 1 40 44H8A4 4 0 0 1 4 40V8A4 4 0 0 1 8 4Z"></path>
+      <path d={logoPaths.container}></path>
     </svg>
     4
   </p>
