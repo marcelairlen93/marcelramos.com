@@ -4,6 +4,17 @@ Rules for every page, component, style and script in `apps/` and `packages/`. Th
 
 Related: [design system](design-system/README.md) (tokens, component specs), [technology](technology.md) (stack, JS budget, quality targets).
 
+## Before coding: preparation assessment
+
+Every new page, component or feature starts with a short written assessment, before any code. It goes in the plan shown to Marcel and in the PR's "Preparation assessment" section. For each point, say what the change will do, or "n/a" and why:
+
+- **Semantic HTML:** the elements and landmarks it uses, and where its headings sit in the page outline (one `h1`, no skipped levels).
+- **Accessibility:** the keyboard path and focus order, accessible names, states that must be announced, the reduced-motion fallback, what works without JS, and the contrast of any new color pair (WCAG 2.2 AA).
+- **Componentization:** what in `packages/ui`, `packages/config` and `content/` it reuses or extends with a variant, what would become a second copy (and so gets extracted), where new pieces live, and that copy and data come from content or config, not the component.
+- **SEO** (pages, links and anything in `<head>`): title and description, canonical or `noindex`, internal links in their canonical form (trailing slash), the Open Graph image and its alt text, the JSON-LD node, and whether it belongs in the sitemap. See [features.md](features.md#seo-and-sharing--p0).
+
+When the assessment finds a gap the specs don't cover, ask Marcel before coding. The [review checklist](#review-checklist) then checks the result.
+
 ## 1. Semantic HTML first
 
 Use the element that says what the content is. Reach for `div` and `span` last.
@@ -96,5 +107,6 @@ The same list is in `.github/pull_request_template.md`.
 - [ ] Keyboard reachable, visible focus, accessible names, 24px+ targets
 - [ ] Reduced-motion fallback; content works without JS
 - [ ] Nothing duplicated: existing components and config reused, or repetition extracted with variants
+- [ ] SEO: title, description, canonical or `noindex`, canonical internal links, OG image alt, JSON-LD where the page needs it
 - [ ] Tokens only; no dead code
 - [ ] `pnpm lint`, `pnpm check` and `pnpm test` pass (axe: 0 violations)
