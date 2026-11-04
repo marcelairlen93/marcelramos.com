@@ -4,7 +4,7 @@ References: [../references/visual-identity-inspiration.md](../references/visual-
 
 ## Logo: Concept A
 
-An **M in a rounded square with one cut corner**, chosen 2026-10-30 from concepts A–D on the [first design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb). On 2026-11-02 Marcel compared it with five new marks (Breakout, Shared, Twin arches, Atlantic wave, Caret; "Logo options" on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), Round 1) and kept it as the cleanest. It is drawn in `packages/ui/components/Logo.astro`.
+An **M in a rounded square with one cut corner**, chosen 2026-10-30 from concepts A–D on the [first design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb). On 2026-11-02 Marcel compared it with five new marks (Breakout, Shared, Twin arches, Atlantic wave, Caret; "Logo options" on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), Round 1) and kept it as the cleanest. It is drawn in `packages/ui/components/Logo.astro` from the geometry in `packages/ui/assets/logo.ts`, which the OG images share.
 
 ### Construction
 - Artboard 48×48, stroke 3px, `stroke-linecap: round`, `stroke-linejoin: round`, `fill: none`.
@@ -29,9 +29,9 @@ Don't add it anywhere else as decoration; three echoes are enough.
 - `site.webmanifest` with 192/512 icons, `theme_color` `#F2F2F2`.
 
 ## Open Graph images
-- 1200×630, generated at build time, in the Paper palette (light).
-- Default (home, archive): `#F2F2F2` background, logo and "Marcel Ramos" top-left, the tagline in Bricolage 700 `text-strong` with its accent half, "Senior Frontend Engineer · marcelramos.com" in mono `text-muted` bottom-left, a 1px `border` rule above it.
-- Blog posts: same frame, the post title instead of the tagline (no accent), date and reading time in mono.
+- 1200×630, generated at build time, in the Paper palette (light). Renderer: `packages/ui/og/og-image.ts`; colors are read from `tokens.css`.
+- Default (every page except blog posts, on both sites; served at `/og/default.png`): `#F2F2F2` background, logo and "Marcel Ramos" top-left, the tagline in Bricolage 700 `text-strong` with its accent half, "Senior Frontend Engineer · marcelramos.com" in mono `text-muted` bottom-left, a 1px `border` rule above it.
+- Blog posts: same frame, the post title instead of the tagline (no accent), date and reading time in mono under it. Titles over 40 and 80 characters get smaller (76 → 64 → 52px), clamped to four lines.
 
 ## Voice and tone
 

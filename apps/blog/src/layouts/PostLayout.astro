@@ -2,10 +2,11 @@
 // A blog post: back link, title, description, the byline (avatar, name,
 // dates, reading time, tags), the prose body (code blocks and heading
 // anchors come from the markdown plugins), the author box and prev/next,
-// with the TOC beside or below the article.
+// with the TOC beside or below the article. Its Open Graph image is
+// ogImage or the generated /og/<slug>.png, and its JSON-LD a BlogPosting.
 // See docs/design-system/components.md#postlayout.
 import { site } from "@marcelramos/config";
-import { formatDate, isoDate } from "@marcelramos/content";
+import { blogPostingJsonLd, formatDate, isoDate } from "@marcelramos/content";
 import Icon from "@marcelramos/ui/components/Icon.astro";
 import TagChip from "@marcelramos/ui/components/TagChip.astro";
 import "@marcelramos/ui/styles/prose.css";
@@ -31,6 +32,12 @@ const TOC_MIN_SECTIONS = 3;
 const { post, minutesRead, headings, previous, next } = Astro.props;
 const { title, description, pubDate, updatedDate, tags } = post.data;
 const sections = headings.filter(({ depth }) => depth === 2);
+const image = post.data.ogImage ?? `/og/${post.id}.png`;
+const jsonLd = blogPostingJsonLd({
+  ...post.data,
+  url: new URL(`/${post.id}/`, Astro.site).href,
+  image: new URL(image, Astro.site).href,
+});
 ---
 
 <BaseLayout
@@ -38,6 +45,8 @@ const sections = headings.filter(({ depth }) => depth === 2);
   description={description}
   current="blog"
   type="article"
+  image={image}
+  jsonLd={jsonLd}
 >
   <div class="layout">
     <article class="post">

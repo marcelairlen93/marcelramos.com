@@ -10,7 +10,7 @@ Two sites, one design system. The blog lives on its own subdomain (decided 2026-
 | --- | --- | --- |
 | `/` | Page | One-page home with all main sections |
 | `/archive` | Page | Table of every project |
-| `/og/[...].png` | Endpoint | Build-time Open Graph images |
+| `/og/default.png` | Endpoint | Build-time Open Graph image of every page ([design](design-system/logo-and-identity.md#open-graph-images)) |
 | `/resume.pdf` | Static file | Downloadable CV |
 | `/404` | Page | Not found, with link home |
 | `/sitemap-index.xml`, `/robots.txt` | Generated | SEO |
@@ -24,7 +24,8 @@ Two sites, one design system. The blog lives on its own subdomain (decided 2026-
 | `/[slug]` | Generated | Single post |
 | `/tags/[tag]` | Generated | Posts filtered by tag |
 | `/rss.xml` | Endpoint | RSS feed of posts |
-| `/og/[...].png` | Endpoint | Build-time Open Graph images |
+| `/og/default.png` | Endpoint | Build-time Open Graph image of the index, tag pages and 404 |
+| `/og/[slug].png` | Generated | A post's Open Graph image (title, date, reading time); skipped when the post sets `ogImage` |
 | `/404` | Page | Not found, links to blog home and main site |
 | `/sitemap-index.xml`, `/robots.txt` | Generated | SEO |
 
@@ -126,7 +127,7 @@ Archive shows every non-draft project, newest first.
 | `cover` | image | — | Optional header image |
 | `coverAlt` | string | — | Alt text for `cover` |
 | `draft` | boolean | — | Visible in dev only; default `false` |
-| `ogImage` | string | — | Override generated OG image |
+| `ogImage` | string | — | Path or URL of a 1200×630 image used instead of the generated `/og/[slug].png` |
 | body | MDX | ✔ | |
 
 Reading time is computed at build time by a Sätteri mdast plugin (`apps/blog/src/utils/reading-time.ts`, 230 words a minute, at least 1), not stored.
@@ -155,7 +156,7 @@ The stack table reads `site.stack` from `packages/config` (`employers` with star
 | `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`2024–2026`, `2026–now`), `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`), `contactTitle(entry)` (the contact card title from `contact.md`, for both apps' layouts), `postListItem(post, href)` (a post's PostListItem props; each app passes its own URL) |
 | `required.ts` | `requiredFields()`: each collection's required fields, read from the schemas. `scripts/sync-vault.mjs` uses it, so the sync and the sites can't disagree |
 
-`pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, and the helpers. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.
+`pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, the helpers and the JSON-LD builders. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.
 
 ## Content source: Obsidian vault
 

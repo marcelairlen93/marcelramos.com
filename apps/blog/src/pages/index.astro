@@ -3,6 +3,7 @@
 // every other post as a row, then the RSS line.
 // See docs/features.md#blog--p1 and docs/design-system/components.md.
 import { site } from "@marcelramos/config";
+import { blogJsonLd } from "@marcelramos/content";
 import PostList from "@marcelramos/ui/components/PostList.astro";
 import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
 import FeaturedPost from "../components/FeaturedPost.astro";
@@ -13,12 +14,14 @@ import { getPosts, listItem, minutesRead } from "../utils/posts";
 
 const [latest, ...rest] = await getPosts();
 const latestMinutes = latest ? await minutesRead(latest) : 0;
+const description = `Posts by ${site.name} about ${site.blogTopics}.`;
 ---
 
 <BaseLayout
   title={`Writing · ${site.name}`}
-  description={`Posts by ${site.name} about ${site.blogTopics}.`}
+  description={description}
   current="blog"
+  jsonLd={blogJsonLd(description)}
 >
   <div class="index">
     <header>

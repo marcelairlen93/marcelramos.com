@@ -16,7 +16,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 
 | Component | Where | JS |
 | --- | --- | --- |
-| PageShell | Every page of both sites (`packages/ui`): head with the RSS link, SkipLink, SiteHeader, `main`, ContactCard, Footer. Each app's `BaseLayout` wraps it with the contact copy | — |
+| PageShell | Every page of both sites (`packages/ui`): head with the RSS link, the Open Graph image (`/og/default.png` unless a page passes its own) and optional JSON-LD, SkipLink, SiteHeader, `main`, ContactCard, Footer. Each app's `BaseLayout` wraps it with the contact copy | — |
 | SkipLink | All pages | — |
 | SiteHeader + NavLink | All pages, both sites | — |
 | Logo | Header, favicon, OG images | — |
