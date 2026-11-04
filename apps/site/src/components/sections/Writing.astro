@@ -1,6 +1,6 @@
 ---
-// Writing: one ruled teaser line while no post is published, then the latest
-// three posts linking to the blog subdomain.
+// Writing: one ruled teaser line (content/site/writing.md) while no post is
+// published, then the latest three posts linking to the blog subdomain.
 // See docs/design-system/components.md#writingteaser.
 import { siteUrls } from "@marcelramos/config";
 import { byDateDesc, isVisible, postListItem } from "@marcelramos/content";
@@ -9,28 +9,27 @@ import PostList from "@marcelramos/ui/components/PostList.astro";
 import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
 import { getCollection } from "astro:content";
 import { postUrl } from "../../utils/links";
+import { sectionCopy } from "../../utils/section-copy";
 
 const { blogUrl } = siteUrls(import.meta.env.DEV);
 const posts = (await getCollection("posts", (post) => isVisible(post, import.meta.env.DEV)))
   .sort(byDateDesc((post) => post.data.pubDate))
   .slice(0, 3);
+const { title, Content } = await sectionCopy("writing");
 ---
 
 <section class="section" id="writing" aria-labelledby="writing-title">
   {posts.length === 0 ? (
     <div class="teaser">
       <SectionLabel id="writing-title" class="label">
-        Writing
+        {title}
       </SectionLabel>
-      <p>
-        <strong>First post in December 2026:</strong> Reference user stories, how we made estimates
-        predictable. One a month after that, on the blog.
-      </p>
+      <Content />
     </div>
   ) : (
     <>
       <SectionLabel id="writing-title" class="list-label">
-        Writing
+        {title}
       </SectionLabel>
       <PostList
         class="writing-list"
@@ -57,13 +56,13 @@ const posts = (await getCollection("posts", (post) => isVisible(post, import.met
     flex: 0 0 150px;
   }
 
-  .teaser p {
+  .teaser :global(p) {
     flex: 1 1 560px;
     margin: 0;
     color: var(--color-text-strong);
   }
 
-  strong {
+  .teaser :global(strong) {
     font-weight: var(--font-weight-semibold);
   }
 

@@ -76,7 +76,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── jobs/
 │   ├── projects/                  # + images/ (embedded images)
 │   ├── posts/
-│   └── site/                      # hero.md, about.md, contact.md
+│   └── site/                      # hero.md, contact.md, and about.md, experience.md, stack.md, writing.md (home sections)
 ├── packages/
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/; json-ld.ts (schema.org data)
@@ -98,7 +98,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   │   │   ├── layouts/BaseLayout.astro  # PageShell + the contact copy
 │   │   │   ├── pages/             # index, archive, 404, og/default.png.ts
 │   │   │   ├── scripts/           # planned; EmailCopy's script lives in its component
-│   │   │   ├── utils/             # links.ts: blog post URLs
+│   │   │   ├── utils/             # links.ts: blog post URLs; section-copy.ts: a home section's copy from content/site/
 │   │   ├── astro.config.mjs
 │   │   └── wrangler.jsonc         # Worker name, assets dir, custom domain
 │   └── blog/                      # blog.marcelramos.com (since step 5.1)

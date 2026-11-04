@@ -1,22 +1,19 @@
 ---
 // "How I got here": the pull quote and its caption on the left, the
-// paragraphs of content/site/about.md on the right. The last paragraph
+// paragraphs on the right, all from content/site/about.md. The last paragraph
 // ("Outside work…") sits under a rule as a smaller muted line.
 // See docs/design-system/components.md#aboutsection.
-import { getEntry, render } from "astro:content";
 import SplitSection from "../ui/SplitSection.astro";
+import { sectionCopy } from "../../utils/section-copy";
 
-const about = await getEntry("site", "about");
-if (!about) throw new Error("content/site/about.md is missing");
-const { Content } = await render(about);
+const { title, quote, quoteCaption, Content } = await sectionCopy("about");
+if (!quote || !quoteCaption) throw new Error("content/site/about.md needs quote and quoteCaption");
 ---
 
-<SplitSection id="about" title="How I got here" narrow>
+<SplitSection id="about" title={title} narrow>
   <figure class="quote" slot="intro">
-    <blockquote>Knowledge that isn't shared has no value.</blockquote>
-    <figcaption>
-      Why I mentored juniors to on-call and mid/senior level, and taught backend engineers Angular.
-    </figcaption>
+    <blockquote>{quote}</blockquote>
+    <figcaption>{quoteCaption}</figcaption>
   </figure>
   <div class="text">
     <Content />

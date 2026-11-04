@@ -1,24 +1,24 @@
 ---
-// "Where I've been": the intro column, then every role newest first between
-// hairlines. Each row is the year range and "Role · Company" with an optional
+// "Where I've been": the intro column (content/site/experience.md), then
+// every role newest first between hairlines. Each row is the year range and "Role · Company" with an optional
 // muted note; the highlighted role is taller, with the note as a paragraph.
 // See docs/design-system/components.md#timeline.
 import { byDateDesc, formatRange } from "@marcelramos/content";
 import Icon from "@marcelramos/ui/components/Icon.astro";
 import { getCollection } from "astro:content";
 import SplitSection from "../ui/SplitSection.astro";
+import { sectionCopy } from "../../utils/section-copy";
+
+const { title, Content } = await sectionCopy("experience");
 
 const jobs = (await getCollection("jobs"))
   .map((job) => ({ ...job.data, id: job.id }))
   .sort(byDateDesc((job) => job.start));
 ---
 
-<SplitSection id="experience" title="Where I've been">
+<SplitSection id="experience" title={title}>
   <Fragment slot="intro">
-    <p>
-      Many stacks along the way, and the same habits: tests by default, honest reviews, knowledge
-      shared.
-    </p>
+    <Content />
     <a class="text-link text-link-standalone" href="/archive/">
       Every project in the archive <Icon name="arrow" size={16} />
     </a>
