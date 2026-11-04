@@ -82,7 +82,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/; json-ld.ts (schema.org data)
 │   └── ui/
 │       ├── assets/                # me.webp: the portrait (hero, post byline; placeholder until phase 2)
-│       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip
+│       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip, TextLink
 │       ├── logo.ts                # the logo's path data, shared by Logo, NotFound, the OG image and the icon script
 │       ├── og/                    # og-image.ts: the Open Graph image renderer (Satori + sharp); size.ts: its 1200×630 size
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
@@ -128,7 +128,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 - `tokens.css` defines every token from [design-system/](design-system/README.md) on `:root`. Paper has one (light) theme, so there are no theme overrides.
 - Components use only tokens.
 - Markup, accessibility and reuse rules for components: [frontend-guidelines.md](frontend-guidelines.md).
-- Global styles: reset, body, `::selection`, scrollbar, `color-scheme: light`, `accent-color`, focus-visible ring, skip link, `.visually-hidden` and `.visually-hidden-sm`, `.text-link`, `.text-link-standalone` and `.back-link`.
+- Global styles: reset, body, `::selection`, scrollbar, `color-scheme: light`, `accent-color`, focus-visible ring, skip link, `.visually-hidden` and `.visually-hidden-sm`.
 - No CSS-in-JS.
 
 ## Client scripts

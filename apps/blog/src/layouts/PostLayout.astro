@@ -6,7 +6,7 @@
 // See docs/design-system/components.md#postlayout.
 import { site } from "@marcelramos/config";
 import { blogPostingLd, formatDate, isoDate } from "@marcelramos/content";
-import Icon from "@marcelramos/ui/components/Icon.astro";
+import TextLink from "@marcelramos/ui/components/TextLink.astro";
 import TagChip from "@marcelramos/ui/components/TagChip.astro";
 import "@marcelramos/ui/styles/prose.css";
 import BaseLayout from "./BaseLayout.astro";
@@ -46,10 +46,9 @@ const sections = headings.filter(({ depth }) => depth === 2);
   <div class="layout">
     <article class="post">
       <header class="header">
-        <a class="text-link-standalone back-link" href="/">
-          <Icon name="arrow-left" size={16} />
+        <TextLink href="/" variant="back">
           All posts
-        </a>
+        </TextLink>
         <h1 class="title">{title}</h1>
         <p class="description">{description}</p>
         <div class="byline">

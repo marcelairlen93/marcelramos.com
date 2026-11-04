@@ -4,9 +4,9 @@
 // See docs/design-system/components.md#writingteaser.
 import { siteUrls } from "@marcelramos/config";
 import { byDateDesc, isVisible, postListItem } from "@marcelramos/content";
-import Icon from "@marcelramos/ui/components/Icon.astro";
 import PostList from "@marcelramos/ui/components/PostList.astro";
 import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
+import TextLink from "@marcelramos/ui/components/TextLink.astro";
 import { getCollection } from "astro:content";
 import { postUrl } from "../../utils/links";
 import { sectionCopy } from "../../utils/section-copy";
@@ -35,9 +35,9 @@ const { title, Content } = await sectionCopy("writing");
         class="writing-list"
         posts={posts.map((post) => postListItem(post, postUrl(post.id)))}
       />
-      <a class="text-link text-link-standalone all-posts" href={`${blogUrl}/`}>
-        Every post on the blog <Icon name="arrow" size={16} />
-      </a>
+      <TextLink class="all-posts" href={`${blogUrl}/`}>
+        Every post on the blog
+      </TextLink>
     </>
   )}
 </section>
@@ -74,7 +74,7 @@ const { title, Content } = await sectionCopy("writing");
     border-block-end: var(--border-width) solid var(--color-border);
   }
 
-  .all-posts {
+  .section :global(.all-posts) {
     margin-block-start: var(--space-6);
   }
 </style>
