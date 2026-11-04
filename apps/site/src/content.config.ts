@@ -12,12 +12,12 @@ export const collections = {
   jobs: defineCollection({ loader: content("jobs"), schema: jobSchema }),
   projects: defineCollection({
     loader: content("projects"),
-    schema: ({ image }) => projectSchema(image, reference("posts")),
+    schema: projectSchema(reference("posts")),
   }),
   // The portfolio lists the latest posts; the blog renders them
   posts: defineCollection({
     loader: content("posts", "*.{md,mdx}"),
-    schema: ({ image }) => postSchema(image),
+    schema: postSchema,
   }),
   site: defineCollection({ loader: content("site"), schema: siteSchema }),
 };

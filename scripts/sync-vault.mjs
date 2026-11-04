@@ -209,9 +209,6 @@ for (const { file, note, published, collection, slug } of new Set(notes.values()
     if (value === "" || (Array.isArray(value) && value.length === 0)) continue;
     frontmatter[key] = value;
   }
-  if (typeof frontmatter.cover === "string") {
-    frontmatter.cover = imageRef(frontmatter.cover.replace(/^!?\[\[|\]\]$/g, ""), source);
-  }
   // `caseStudy: "[[Post note]]"` -> the post's slug
   const caseStudy = String(frontmatter.caseStudy ?? "").match(/^\[\[([^\]|#]+)/);
   if (caseStudy) {
