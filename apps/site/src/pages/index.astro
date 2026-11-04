@@ -9,9 +9,20 @@ import Impact from "../components/sections/Impact.astro";
 import Stack from "../components/sections/Stack.astro";
 import Writing from "../components/sections/Writing.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import photo from "@marcelramos/ui/assets/me.webp";
+import { getImage } from "astro:assets";
+
+// The portrait for the Person JSON-LD
+const { src } = await getImage({ src: photo, format: "webp" });
+const portrait = new URL(src, Astro.site).href;
 ---
 
-<BaseLayout title={site.title} description={site.description} contact="home" jsonLd={personLd()}>
+<BaseLayout
+  title={site.title}
+  description={site.description}
+  contact="home"
+  jsonLd={personLd(portrait)}
+>
   <Hero />
   <Impact />
   <About />

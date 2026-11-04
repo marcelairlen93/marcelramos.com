@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test.use({ viewport: { width: 390, height: 844 } });
 
 test("menu button opens the panel and moves focus into it", async ({ page }) => {
-  await page.goto("/archive");
+  await page.goto("/archive/");
   const toggle = page.getByRole("button", { name: "Open menu" });
   // The header nav moves into the menu
   await expect(page.getByRole("navigation", { name: "Main" })).toHaveCount(0);

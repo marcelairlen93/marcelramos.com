@@ -10,33 +10,27 @@ import ContactCard from "./ContactCard.astro";
 import Footer from "./Footer.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SkipLink from "./SkipLink.astro";
+import type { ComponentProps } from "astro/types";
 
-interface Props {
-  title: string;
-  description: string;
+// The head props the pages set; PageShell adds the RSS link
+type Props = Omit<ComponentProps<typeof BaseHead>, "rss"> & {
   // Title of the contact card, from content/site/contact.md
   contactTitle: string;
   current?: NavLink["id"];
-  type?: "website" | "article";
   // Bigger contact card radius on the portfolio home
   contact?: "home" | "page";
   // The 404 offers the résumé in its own actions
   contactResume?: boolean;
-  // Open Graph image; by default the portfolio's, also on the blog
-  image?: string;
-  jsonLd?: Record<string, unknown>;
-}
+};
 
 const {
-  title,
-  description,
   contactTitle,
   current,
-  type,
   contact = "page",
   contactResume = true,
-  image = `${site.url}/og/default.png`,
-  jsonLd,
+  // Open Graph image: by default the portfolio's, also on the blog
+  image = { src: `${site.url}/og/default.png`, alt: `${site.name}, ${site.role}` },
+  ...head
 } = Astro.props;
 const urls = siteUrls(import.meta.env.DEV);
 ---
@@ -45,11 +39,8 @@ const urls = siteUrls(import.meta.env.DEV);
 <html lang="en">
   <head>
     <BaseHead
-      title={title}
-      description={description}
-      type={type}
+      {...head}
       image={image}
-      jsonLd={jsonLd}
       rss={{ title: `${site.name} · Blog`, href: `${urls.blogUrl}/rss.xml` }}
     />
   </head>

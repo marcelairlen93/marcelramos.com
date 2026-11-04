@@ -12,8 +12,7 @@ import { logoSvgPaths } from "../logo.ts";
 import displayFont from "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff?inline";
 import monoFont from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff?inline";
 import tokens from "../styles/tokens.css?raw";
-
-const OG_SIZE = { width: 1200, height: 630 } as const;
+import { OG_SIZE } from "./size.ts";
 
 interface Props {
   title: string;

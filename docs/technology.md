@@ -14,7 +14,7 @@
 | Images | `astro:assets` (`<Image>`, `<Picture>`) | AVIF/WebP, responsive, build-time |
 | Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis). Since step 4.2 through `packages/ui/styles/fonts.css`: the packages' Latin and Latin Extended `@font-face` rules only, which keeps the inlined CSS (and the home HTML) inside the first network round trip |
 | Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page. The theme (`apps/blog/src/utils/code-block.ts`) colors tokens with the `--color-code-*` custom properties, so no hex values are copied; a transformer wraps each block in a `<figure>` with the caption row |
-| SEO | `@astrojs/sitemap`, the shared `BaseHead` (meta, canonical, Open Graph, Twitter card), JSON-LD from `packages/content/json-ld.ts` | Since step 5.4: `Person` on the portfolio home, `Blog` on the blog home, `BlogPosting` on posts; every `author` is the same `Person` with `url` `https://marcelramos.com` |
+| SEO | `@astrojs/sitemap`, the shared `BaseHead` (meta, canonical or `noindex`, Open Graph, Twitter card), JSON-LD from `packages/content/json-ld.ts` | What each page sends (canonical or `noindex`, Open Graph, the JSON-LD `@graph` with one shared `Person` `@id`) is in [features.md](features.md#seo-and-sharing--p0) |
 | RSS | `@astrojs/rss` | |
 | OG images | Satori (layout to SVG, text as paths) + sharp (SVG to PNG) in build-time endpoints, through `packages/ui/og/og-image.ts` | Since step 5.4. sharp instead of resvg: resvg's native binary doesn't bundle through Vite, and sharp is already in every app. Satori reads WOFF, not WOFF2 or variable fonts, so the image uses the static `@fontsource/bricolage-grotesque` (700) and `@fontsource/jetbrains-mono` (400) files; colors are read from `tokens.css` |
 | Package manager | pnpm, pinned via `packageManager` | No task runner: plain `pnpm -r` / `--filter` |
@@ -84,7 +84,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       ├── assets/                # me.webp: the portrait (hero, post byline; placeholder until phase 2)
 │       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip
 │       ├── logo.ts                # the logo's path data, shared by Logo, NotFound, the OG image and the icon script
-│       ├── og/                    # og-image.ts: the Open Graph image renderer (Satori + sharp)
+│       ├── og/                    # og-image.ts: the Open Graph image renderer (Satori + sharp); size.ts: its 1200×630 size
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
@@ -146,7 +146,7 @@ Paper has no theme script, loader, reveal, tabs, show-more or hero background (d
 
 | Metric | Target |
 | --- | --- |
-| Lighthouse Performance / Accessibility / Best Practices / SEO | ≥ 95 / 100 / 100 / 100 (mobile) |
+| Lighthouse Performance / Accessibility / Best Practices / SEO | ≥ 95 / 100 / 100 / 100 (mobile). The 404s skip the SEO budget: they are `noindex` on purpose, which Lighthouse scores as a failure (`lighthouserc.cjs`) |
 | LCP (4G, mid-range phone) | ≤ 2.0 s (raised from 1.8 s on 2026-11-02 to keep Bricolage's optical sizes; the CSS is inlined to start the font downloads early) |
 | CLS | < 0.05 |
 | Total JS on home | < 5 KB gzipped |
