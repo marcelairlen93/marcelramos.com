@@ -23,7 +23,7 @@ Use the element that says what the content is. Reach for `div` and `span` last.
 | --- | --- |
 | Page regions | `header`, `nav`, `main`, `aside`, `footer` |
 | A themed block with a heading | `section` labelled by its heading (`aria-labelledby`) |
-| Self-contained item (post, project, job) | `article` |
+| Self-contained item (post, project) | `article` |
 | Any list, including nav links, socials, tags, cards | `ul` / `ol` + `li` (`ol` when order matters, e.g. featured projects) |
 | Term and value pairs (post meta, stats) | `dl`, `dt`, `dd` |
 | Dates | `time datetime="…"` |

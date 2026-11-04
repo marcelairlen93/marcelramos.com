@@ -151,7 +151,7 @@ The stack table reads `site.stack` from `packages/config` (`employers` with star
 | File | What it holds |
 | --- | --- |
 | `schemas.ts` | `jobSchema`, `projectSchema(post)`, `postSchema`, `siteSchema`. The site passes in Astro's `reference("posts")`, which only exists inside an Astro build |
-| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`2024–2026`, `2026–now`), `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`), `contactTitle(entry)` (the contact card title from `contact.md`, for both apps' layouts), `postListItem(post, href)` (a post's PostListItem props; each app passes its own URL) |
+| `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`), `contactTitle(entry)` (the contact card title from `contact.md`, for both apps' layouts), `postListItem(post, href)` (a post's PostListItem props; each app passes its own URL) |
 | `required.ts` | `requiredFields()`: each collection's required fields, read from the schemas. `scripts/sync-vault.mjs` uses it, so the sync and the sites can't disagree |
 
 `pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that `caseStudy` posts exist, and the helpers. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.

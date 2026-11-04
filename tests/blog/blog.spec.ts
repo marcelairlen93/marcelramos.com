@@ -70,7 +70,7 @@ test("a tag page lists only its posts, with its chip current", async ({ page }) 
   const filter = page.getByRole("navigation", { name: "Filter by tag" });
   await expect(filter.getByRole("link", { name: "css" })).toHaveAttribute("aria-current", "page");
   await expect(filter.getByRole("link", { name: "all" })).not.toHaveAttribute("aria-current");
-  const posts = page.getByRole("region", { name: "Posts tagged css" });
+  const posts = page.getByRole("region", { name: "Posts", exact: true });
   await expect(posts.getByRole("heading", { level: 3 })).toHaveText(["Placeholder First Post"]);
   await expect(page.getByRole("link", { name: "All posts" })).toHaveAttribute("href", "/");
 });
@@ -128,6 +128,9 @@ test("a post with 3+ sections has a TOC that marks the current one", async ({ pa
     "aria-current",
     "location",
   );
+  // A jump back to the top, past every heading at once, clears it
+  await page.keyboard.press("Home");
+  await expect(toc.locator("[aria-current]")).toHaveCount(0);
   // Posts with fewer sections have none
   await page.goto("/placeholder-second-post/");
   await expect(page.getByRole("navigation", { name: "On this page" })).toHaveCount(0);
