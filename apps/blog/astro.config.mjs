@@ -11,7 +11,8 @@ import { readingTime } from "./src/utils/reading-time";
 
 // Each post's last change (updatedDate, else pubDate) by slug, for the
 // sitemap's lastmod. The config can't use astro:content, so it reads the
-// frontmatter itself.
+// frontmatter itself. File names are the post ids: the vault sync writes
+// them as slugs and strips any `slug` field.
 const postsDir = new URL("../../content/posts/", import.meta.url);
 const lastmod = new Map(
   readdirSync(postsDir)

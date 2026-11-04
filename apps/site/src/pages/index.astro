@@ -12,8 +12,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import photo from "@marcelramos/ui/assets/me.webp";
 import { getImage } from "astro:assets";
 
-// The portrait for the Person JSON-LD, at the hero's largest size
-const { src } = await getImage({ src: photo, width: 680, format: "webp" });
+// The portrait for the Person JSON-LD
+const { src } = await getImage({ src: photo, format: "webp" });
 const portrait = new URL(src, Astro.site).href;
 ---
 
