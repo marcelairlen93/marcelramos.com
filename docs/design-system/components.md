@@ -33,7 +33,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | AboutSection | Home | — |
 | Timeline | Home | — |
 | StackTable | Home | — |
-| WritingTeaser | Home | — |
+| WritingTeaser + WritingNote | Home; WritingNote also on the blog index with no posts | — |
 | ArchiveTable | `/archive` (`apps/site/src/components/ui/`) | — |
 | TagChip + TagFilter | Blog index, tag pages, post header | — |
 | FeaturedPost | Blog index (`apps/blog/src/components/`) | — |
@@ -159,7 +159,7 @@ Home section "Same craft, any stack" (`id="stack"`) on the full-bleed `surface` 
 - Nitro's column is provisional (React and Angular, 2026-11-02) until Marcel confirms it.
 
 ## WritingTeaser
-Home, `id="writing"`. Shown while no post is published (decided 2026-11-02): one ruled row with the SectionLabel "Writing" and one sentence from `content/site/writing.md`, "**First post in December 2026:** Reference user stories, how we made estimates predictable. One a month after that, on the blog." Not a link. Once posts exist it becomes a list of the latest 3 PostListItems plus a TextLink to the blog.
+Home, `id="writing"`. Shown while no post is published (decided 2026-11-02): one ruled row with the SectionLabel "Writing" and one sentence from `content/site/writing.md`, "**First post in December 2026:** Reference user stories, how we made estimates predictable. One a month after that, on the blog." Not a link. The sentence is **WritingNote** (`packages/ui`): the rendered `writing.md` passed in as the slot, `text-strong`, its bold lead-in semibold; props: `class`. Once posts exist it becomes a list of the latest 3 PostListItems plus a TextLink to the blog.
 
 Projects have **no home section** until a real one ships; the archive link in the Timeline covers them.
 
@@ -179,6 +179,8 @@ Projects have **no home section** until a real one ships; the archive link in th
 - **TagFilter** (`apps/blog/src/components/`): `nav aria-label="Filter by tag"` with "all" plus the 8 most used tags (most posts first, then alphabetical; a tag page always shows its own tag). Current: `aria-current="page"`, `inverse` fill: "all" on the blog home, the tag on its tag page.
 - **Tag page** (`/tags/[tag]/`, composed from existing parts, 2026-11-03): BackLink "All posts", `.page-title` "Posts tagged [tag]", `.page-lead` "[n] posts, newest first.", the TagFilter, a PostList (in a section labelled by a visually hidden `h2` "Posts", so it doesn't repeat the `h1`), then the RSS line.
 - In the post header, tags are a `<ul aria-label="Tags">` of TagChips. In list rows and the latest-post card, tags are plain mono text (not links), so rows have one target.
+
+**Blog index with no posts** (composed from existing parts, 2026-11-04): the `h1`, the lead, then WritingNote (the sentence from `content/site/writing.md`, no label or hairlines) and the RSS line. No TagFilter, no Latest or All posts sections.
 
 ## FeaturedPost
 Blog index, under the SectionLabel "Latest": the newest post as a white card (`--radius-xl`, 1px `border`, `40px 44px` padding; `--radius-lg` and `28px 24px` at ≤ 768px). Meta line (mono `sm`: date · reading time · tags), title (Display 700, `--font-size-heading-card`, 42px on desktop, link), description, and "Read the post →" (`aria-hidden`; the title link is stretched over the card). Hover: border `border-strong`, title `accent` + underline, arrow moves 4px. Focus: ring around the card.

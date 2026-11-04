@@ -1,4 +1,8 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    // helpers.ts reads POSTS_DIR from process.env
+    "types": ["node"]
+  },
   "include": ["*.ts"]
 }

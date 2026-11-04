@@ -44,7 +44,8 @@ if [[ -f reports/playwright.json ]] && jq -e '.stats.unexpected > 0' reports/pla
 fi
 
 # Lighthouse scores of the representative run per page, and failed assertions
-for app in $(jq -r '.[]' <<<"$APPS"); do
+# (blog-posts: the blog built from the fake test posts)
+for app in $(jq -r '.[]' <<<"$APPS") blog-posts; do
   manifest=".lighthouseci/$app/manifest.json"
   [[ -f "$manifest" ]] || continue
   summary "### Lighthouse: \`$app\`"

@@ -166,7 +166,9 @@ Content is written in a private Obsidian vault ([`knowledge-base`](https://githu
 - Writes nothing if any published note is missing a required field, uses an unknown collection, reuses a slug or links to an unpublished note.
 - Never deletes; it lists files in `content/` that no published note produced.
 
-Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Phase 2 replaces the last placeholder entries on `development`: the jobs are real since 2.1; the fake posts (every name starts with "Placeholder": 3 posts + 1 draft, one of them MDX) and the app-idea projects (`placeholder: true`) are still there until 2.2 and 2.3. The sync's list of files with no vault source shows which ones are left.
+Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Phase 2 replaces the last placeholder entries on `development`: the jobs are real since 2.1, and since 2.2 `content/posts/` holds only real posts (none yet; a `.gitkeep` keeps the folder). The app-idea projects (`placeholder: true`) are still there until 2.3. The sync's list of files with no vault source shows which ones are left.
+
+The fake posts (every name starts with "Placeholder": 3 posts + 1 draft, one of them MDX) live in `tests/fixtures/posts/`. Both apps read posts from `postsDir` (`packages/content/helpers.ts`): `content/posts`, or the folder in `POSTS_DIR`. `pnpm build:fixtures` (`scripts/build-fixtures.mjs`) builds `site` and `blog` from the fixtures into `dist-fixtures/`, which the `site-posts` and `blog-posts` Playwright projects and the blog's post-page Lighthouse run test. It is never deployed.
 
 ## Content inventory (to be provided by Marcel)
 

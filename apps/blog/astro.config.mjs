@@ -2,6 +2,7 @@
 import { satteri } from "@astrojs/markdown-satteri";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import { postsDir } from "@marcelramos/content";
 import { readFileSync, readdirSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import YAML from "yaml";
@@ -13,12 +14,12 @@ import { readingTime } from "./src/utils/reading-time";
 // sitemap's lastmod. The config can't use astro:content, so it reads the
 // frontmatter itself. File names are the post ids: the vault sync writes
 // them as slugs and strips any `slug` field.
-const postsDir = new URL("../../content/posts/", import.meta.url);
+const postsUrl = new URL(`${postsDir}/`, import.meta.url);
 const lastmod = new Map(
-  readdirSync(postsDir)
+  readdirSync(postsUrl)
     .filter((name) => /\.mdx?$/.test(name))
     .map((name) => {
-      const text = readFileSync(new URL(name, postsDir), "utf8");
+      const text = readFileSync(new URL(name, postsUrl), "utf8");
       const data = YAML.parse(text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "") ?? {};
       return [name.replace(/\.mdx?$/, ""), new Date(data.updatedDate ?? data.pubDate)];
     }),

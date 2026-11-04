@@ -7,6 +7,7 @@ import { byDateDesc, isVisible, postListItem } from "@marcelramos/content";
 import PostList from "@marcelramos/ui/components/PostList.astro";
 import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
 import TextLink from "@marcelramos/ui/components/TextLink.astro";
+import WritingNote from "@marcelramos/ui/components/WritingNote.astro";
 import { getCollection } from "astro:content";
 import { postUrl } from "../../utils/links";
 import { sectionCopy } from "../../utils/section-copy";
@@ -24,7 +25,9 @@ const { title, Content } = await sectionCopy("writing");
       <SectionLabel id="writing-title" class="label">
         {title}
       </SectionLabel>
-      <Content />
+      <WritingNote class="note">
+        <Content />
+      </WritingNote>
     </div>
   ) : (
     <>
@@ -56,14 +59,8 @@ const { title, Content } = await sectionCopy("writing");
     flex: 0 0 150px;
   }
 
-  .teaser :global(p) {
+  .teaser :global(.note) {
     flex: 1 1 560px;
-    margin: 0;
-    color: var(--color-text-strong);
-  }
-
-  .teaser :global(strong) {
-    font-weight: var(--font-weight-semibold);
   }
 
   .section :global(.list-label) {

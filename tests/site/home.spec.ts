@@ -66,11 +66,10 @@ test("the stack table marks where each technology was used", async ({ page }) =>
   await expect(angular.getByRole("cell")).toHaveText(["No", "No", "No", "Yes", "Yes"]);
 });
 
-test("writing lists the latest three posts on the blog", async ({ page }) => {
+test("with no posts, writing is one teaser line, not a link", async ({ page }) => {
   await page.goto("/");
-  const titles = page.locator("#writing ul h3 a");
-  await expect(titles).toHaveCount(3);
-  await expect(page.locator("#writing")).not.toContainText("Placeholder Draft");
-  for (const href of await titles.evaluateAll((links) => links.map((a) => a.getAttribute("href"))))
-    expect(href).toMatch(/^https:\/\/blog\.marcelramos\.com\/[a-z0-9-]+\/$/);
+  const writing = page.locator("#writing");
+  await expect(writing.getByRole("heading", { name: "Writing" })).toBeVisible();
+  await expect(writing).toContainText("First post in");
+  await expect(writing.getByRole("link")).toHaveCount(0);
 });

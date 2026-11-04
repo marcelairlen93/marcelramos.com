@@ -69,21 +69,29 @@ jobs:
               - *shared
               - "apps/wip/**"
               - "tests/wip/**"
+            # The fake posts the site-posts and blog-posts tests build from
+            posts: &posts
+              - "tests/fixtures/posts/**"
+              - "scripts/build-fixtures.mjs"
             site:
               - *shared
+              - *posts
               - "apps/site/**"
               - "tests/site/**"
+              - "tests/site-posts/**"
             blog:
               - *shared
+              - *posts
               - "apps/blog/**"
               - "tests/blog/**"
+              - "tests/blog-posts/**"
 
       - name: List affected apps
         id: apps
         env:
           CHANGES: ${{ steps.filter.outputs.changes }}
         run: |
-          apps="$(jq -c 'map(select(. != "shared"))' <<<"$CHANGES")"
+          apps="$(jq -c 'map(select(. != "shared" and . != "posts"))' <<<"$CHANGES")"
           echo "apps=$apps" >> "$GITHUB_OUTPUT"
           {
             echo "## Affected apps"
@@ -147,16 +155,27 @@ jobs:
         continue-on-error: true
         run: pnpm test:unit 2>&1 | tee "$LOG_DIR/unit.log"
 
-      - name: Build affected apps
+      - name: Build affected apps (and the post fixtures)
         id: build
         if: env.APPS != '[]'
         continue-on-error: true
         run: |
-          for app in $(jq -r '.[]' <<<"$APPS"); do
-            echo "::group::Build $app"
-            pnpm --filter "$app" build
-            echo "::endgroup::"
-          done 2>&1 | tee "$LOG_DIR/build.log"
+          {
+            for app in $(jq -r '.[]' <<<"$APPS"); do
+              echo "::group::Build $app"
+              pnpm --filter "$app" build
+              echo "::endgroup::"
+            done
+            # site and blog again, from the fake test posts, into
+            # dist-fixtures/: only for the site-posts and blog-posts tests
+            # and the blog post-page Lighthouse run, never deployed
+            fixtures="$(jq -r 'map(select(. == "site" or . == "blog")) | join(" ")' <<<"$APPS")"
+            if [[ -n "$fixtures" ]]; then
+              echo "::group::Build post fixtures ($fixtures)"
+              node scripts/build-fixtures.mjs $fixtures
+              echo "::endgroup::"
+            fi
+          } 2>&1 | tee "$LOG_DIR/build.log"
 
       - name: Install Playwright browser (Chromium)
         if: steps.build.outcome == 'success'
@@ -174,12 +193,18 @@ jobs:
         continue-on-error: true
         run: |
           status=0
-          for app in $(jq -r '.[]' <<<"$APPS"); do
-            echo "::group::Lighthouse CI for $app"
-            LHCI_APP="$app" pnpm exec lhci autorun 2>&1 | tee -a "$LOG_DIR/lighthouse.log" || status=1
-            # Keep each app's assertion results; the next run overwrites the shared file
-            cp .lighthouseci/assertion-results.json ".lighthouseci/$app/" 2>/dev/null || true
+          # lighthouse <app> <name> [dist]: results go to .lighthouseci/<name>/
+          lighthouse() {
+            echo "::group::Lighthouse CI for $2"
+            LHCI_APP="$1" LHCI_DIST="${3:-dist}" pnpm exec lhci autorun 2>&1 | tee -a "$LOG_DIR/lighthouse.log" || status=1
+            # Keep each run's assertion results; the next run overwrites the shared file
+            cp .lighthouseci/assertion-results.json ".lighthouseci/$2/" 2>/dev/null || true
             echo "::endgroup::"
+          }
+          for app in $(jq -r '.[]' <<<"$APPS"); do
+            lighthouse "$app" "$app"
+            # Post and tag pages exist only in the build from the fake posts
+            if [[ "$app" == blog ]]; then lighthouse blog blog-posts dist-fixtures; fi
           done
           exit $status
 

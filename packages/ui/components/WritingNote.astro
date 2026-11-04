@@ -1,0 +1,26 @@
+---
+// The Writing note while no post is published: the rendered sentence from
+// content/site/writing.md, passed in as the slot (astro:content only exists
+// inside an app). Used by the home Writing teaser and the empty blog index.
+// See docs/design-system/components.md#writingteaser.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["writing-note", className]}>
+  <slot />
+</div>
+
+<style>
+  .writing-note :global(p) {
+    margin: 0;
+    color: var(--color-text-strong);
+  }
+
+  .writing-note :global(strong) {
+    font-weight: var(--font-weight-semibold);
+  }
+</style>
