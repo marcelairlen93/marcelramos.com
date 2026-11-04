@@ -26,26 +26,32 @@ const { headings } = Astro.props;
 </nav>
 
 <script>
-  // A section is current once its heading passes the top third of the viewport
+  // A section is current once its heading passes the top third of the
+  // viewport. The observer's root runs from far above the page down to that
+  // line, so a heading intersects it exactly when it is above the line, and
+  // any jump across the line (Home, End, find in page) calls back. Nothing
+  // is measured on scroll.
   const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
   const headings = links.map((link) =>
     document.getElementById(decodeURIComponent(link.hash.slice(1))),
   );
+  const passed = new Set<Element>();
 
-  function update() {
-    const line = window.innerHeight / 3;
-    let current: HTMLAnchorElement | undefined;
-    headings.forEach((heading, i) => {
-      if (heading && heading.getBoundingClientRect().top < line) current = links[i];
-    });
-    for (const link of links) {
-      if (link === current) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-  }
-
-  window.addEventListener("scroll", update, { passive: true });
-  update();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) passed.add(target);
+        else passed.delete(target);
+      }
+      const current = links.findLast((_, i) => passed.has(headings[i]!));
+      for (const link of links) {
+        if (link === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    },
+    { rootMargin: "100000px 0px -66.67% 0px" },
+  );
+  for (const heading of headings) if (heading) observer.observe(heading);
 </script>
 
 <style>

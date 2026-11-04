@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import YAML from "yaml";
-import { formatRange, taglineParts } from "../../packages/content/helpers.ts";
+import { taglineParts } from "../../packages/content/helpers.ts";
 import { plainSchemas, requiredFields, type Collection } from "../../packages/content/required.ts";
 
 const contentDir = new URL("../../content/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
@@ -72,16 +72,6 @@ describe("required fields", () => {
       posts: ["title", "description", "pubDate"],
       site: [],
     });
-  });
-});
-
-describe("formatRange", () => {
-  it("ends in now for a current job", () => {
-    assert.equal(formatRange(new Date("2023-01-01")), "2023–now");
-    assert.equal(formatRange(new Date("2023-01-01"), null), "2023–now");
-  });
-  it("reads both years in UTC", () => {
-    assert.equal(formatRange(new Date("2019-01-01"), new Date("2021-12-31")), "2019–2021");
   });
 });
 

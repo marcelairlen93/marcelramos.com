@@ -3,7 +3,7 @@
 // table of technology × employer from site.stack, on the full-bleed surface
 // band (a white box on mobile).
 // A used cell is an accent mark plus a hidden "Yes"; an unused one is a dot
-// and no text, so screen readers hear an empty cell.
+// plus a hidden "No", so screen readers never hear a blank cell.
 // See docs/design-system/components.md#stacktable.
 import { site } from "@marcelramos/config";
 import SplitSection from "../ui/SplitSection.astro";
@@ -43,7 +43,10 @@ const { title, Content } = await sectionCopy("stack");
                     <span class="visually-hidden">Yes</span>
                   </>
                 ) : (
-                  <span class="mark off" aria-hidden="true" />
+                  <>
+                    <span class="mark off" aria-hidden="true" />
+                    <span class="visually-hidden">No</span>
+                  </>
                 )}
               </td>
             ))}

@@ -15,12 +15,6 @@ export function byDateDesc<T>(getDate: (entry: T) => Date) {
   return (a: T, b: T) => getDate(b).getTime() - getDate(a).getTime();
 }
 
-// "2024–2026", or "2026–now" for a current role (typography.md#dates-and-ranges).
-// Frontmatter dates are calendar days, so read the year in UTC.
-export function formatRange(start: Date, end?: Date | null): string {
-  return `${start.getUTCFullYear()}–${end ? end.getUTCFullYear() : "now"}`;
-}
-
 // "2023-01-01", for <time datetime>
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);

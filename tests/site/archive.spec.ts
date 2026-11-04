@@ -37,6 +37,13 @@ test("placeholder rows are muted", async ({ page }) => {
   expect(await color("tr#ge-mri-remote-control .title")).not.toBe(
     await color("tr#ge-mri-remote-control td.tech"),
   );
+  // Color isn't the only cue: screen readers hear it too
+  await expect(page.locator("tr#procrastinator").getByRole("rowheader")).toHaveAccessibleName(
+    /\(not built yet\)$/,
+  );
+  await expect(page.locator("tr#ge-mri-remote-control").getByRole("rowheader")).not.toContainText(
+    "not built yet",
+  );
 });
 
 test("on mobile, Made at folds under the title and Built with is hidden", async ({ page }) => {

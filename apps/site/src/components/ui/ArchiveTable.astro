@@ -1,10 +1,11 @@
 ---
 // Every project, newest first: Year · Project (with an optional case-study
 // link) · Made at · Built with. Placeholder rows (app ideas not built yet)
-// show the year and title muted. Each row's id is the project slug, the
-// target of the vault's [[project]] links (/archive/#slug). On mid widths the
-// table scrolls inside a focusable box; at ≤ 640px "Made at" folds under the
-// title and "Built with" is hidden.
+// show the year and title muted, and say "(not built yet)" to screen
+// readers. Each row's id is the project slug, the target of the vault's
+// [[project]] links (/archive/#slug). On mid widths the table scrolls inside
+// a focusable box; at ≤ 640px "Made at" folds under the title and "Built
+// with" is hidden.
 // See docs/design-system/components.md#archivetable.
 import { siteUrls } from "@marcelramos/config";
 import { byDateDesc, isVisible } from "@marcelramos/content";
@@ -46,7 +47,10 @@ const projects = (await getCollection("projects"))
             <time datetime={String(date.getUTCFullYear())}>{date.getUTCFullYear()}</time>
           </td>
           <th scope="row">
-            <span class="title">{title}</span>
+            <span class="title">
+              {title}
+              {placeholder && <span class="visually-hidden">{" (not built yet)"}</span>}
+            </span>
             {company && <span class="made-at-sm">{company}</span>}
             {caseStudy && (
               <a class="text-link text-link-standalone" href={`${blogUrl}/${caseStudy.id}/`}>
