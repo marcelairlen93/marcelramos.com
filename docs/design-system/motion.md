@@ -27,7 +27,7 @@ List exact properties; never `transition: all`.
 | Archive row | Row turns `surface` | — | `:focus-within` lights the row |
 | Latest-post card | Border `border-strong` | — | Ring around the card |
 | Contact card pill | `accent` fill, white text | `warm-text` fill | Ring (accent on cream, 5.4:1) |
-| Copy button | `bg` fill | `surface-hover` | Ring; then "Copied" state for 2s |
+| Copy button | `bg` fill (code block: `code-text`, no fill) | `surface-hover` (code block: `code-text`) | Ring (code block: `code-text` ring); then "Copied" state for 2s |
 
 Full matrix with values: the interaction-states sheet on the [canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD) (page "Round 5"), and [components.md](components.md).
 

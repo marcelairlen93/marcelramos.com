@@ -1,0 +1,92 @@
+---
+// "On this page": links to the post's h2s, for posts with 3 or more. The
+// script marks the section being read (aria-current="location"); without
+// JS no item is current. Right of the article on wide screens (sticky),
+// below it otherwise. See docs/design-system/components.md#postlayout.
+import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
+
+interface Props {
+  headings: { slug: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav class="toc" aria-labelledby="toc-title">
+  <SectionLabel id="toc-title" size="small" class="label">
+    On this page
+  </SectionLabel>
+  <ul>
+    {headings.map(({ slug, text }) => (
+      <li>
+        <a href={`#${slug}`}>{text}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  // A section is current once its heading passes the top third of the viewport
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  const headings = links.map((link) =>
+    document.getElementById(decodeURIComponent(link.hash.slice(1))),
+  );
+
+  function update() {
+    const line = window.innerHeight / 3;
+    let current: HTMLAnchorElement | undefined;
+    headings.forEach((heading, i) => {
+      if (heading && heading.getBoundingClientRect().top < line) current = links[i];
+    });
+    for (const link of links) {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+</script>
+
+<style>
+  .toc {
+    position: sticky;
+    top: var(--space-6);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .toc :global(.label) {
+    margin-block-end: var(--space-2);
+  }
+
+  ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--color-border);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: var(--transition-colors);
+  }
+
+  a:hover {
+    border-inline-start-color: var(--color-text-subtle);
+    color: var(--color-text-strong);
+  }
+
+  a[aria-current="location"] {
+    border-inline-start-color: var(--color-accent);
+    color: var(--color-text-strong);
+    font-weight: var(--font-weight-medium);
+  }
+</style>

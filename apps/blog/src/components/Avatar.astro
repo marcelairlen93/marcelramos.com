@@ -1,0 +1,40 @@
+---
+// Marcel's photo in the signature shape, decorative (the name is next to
+// it): 44px in the post byline, 72px in the author box.
+// See docs/design-system/components.md#postlayout.
+import photo from "@marcelramos/ui/assets/me.webp";
+import { Image } from "astro:assets";
+
+interface Props {
+  size: 44 | 72;
+}
+
+const { size } = Astro.props;
+---
+
+<Image
+  class:list={["avatar", `size-${size}`]}
+  src={photo}
+  width={size * 2}
+  height={size * 2}
+  alt=""
+/>
+
+<style>
+  .avatar {
+    object-fit: cover;
+  }
+
+  .size-44 {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-signature-sm);
+  }
+
+  /* The same shape at 72px (layout-and-spacing.md#radii) */
+  .size-72 {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px 16px 16px 32px;
+  }
+</style>

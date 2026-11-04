@@ -4,13 +4,15 @@
 // See docs/design-system/components.md#sectionlabel.
 interface Props {
   id: string;
+  // "small": 12px at every width (the post TOC)
+  size?: "default" | "small";
   class?: string;
 }
 
-const { id, class: className } = Astro.props;
+const { id, size = "default", class: className } = Astro.props;
 ---
 
-<h2 class:list={["section-label", className]} id={id}>
+<h2 class:list={["section-label", size, className]} id={id}>
   <slot />
 </h2>
 
@@ -30,5 +32,9 @@ const { id, class: className } = Astro.props;
     .section-label {
       font-size: var(--font-size-xs);
     }
+  }
+
+  .section-label.small {
+    font-size: var(--font-size-2xs);
   }
 </style>

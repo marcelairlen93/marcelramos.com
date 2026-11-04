@@ -13,7 +13,7 @@
 | Client JS | Vanilla TypeScript in Astro `<script>` tags | No UI framework, no islands needed |
 | Images | `astro:assets` (`<Image>`, `<Picture>`) | AVIF/WebP, responsive, build-time |
 | Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis). Since step 4.2 through `packages/ui/styles/fonts.css`: the packages' Latin and Latin Extended `@font-face` rules only, which keeps the inlined CSS (and the home HTML) inside the first network round trip |
-| Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page. Off in the blog until build step 5.3; `prose.css` styles the plain `<pre>` meanwhile |
+| Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page. The theme (`apps/blog/src/utils/code-block.ts`) colors tokens with the `--color-code-*` custom properties, so no hex values are copied; a transformer wraps each block in a `<figure>` with the caption row |
 | SEO | `@astrojs/sitemap`, custom `<SEO>` head component, JSON-LD `Person` | |
 | RSS | `@astrojs/rss` | |
 | OG images | Build-time generation with Satori + resvg (e.g. `astro-og-canvas` or a custom endpoint) | Pick at setup |
@@ -102,11 +102,11 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   └── blog/                      # blog.marcelramos.com (since step 5.1)
 │       ├── public/                # favicons, robots.txt, _headers
 │       ├── src/
-│       │   ├── components/        # FeaturedPost, TagFilter, RssLine
+│       │   ├── components/        # FeaturedPost, TagFilter, RssLine, Avatar, AuthorBox, PostNav, PostToc, CodeCopy
 │       │   ├── content.config.ts  # posts, site (contact card copy)
 │       │   ├── layouts/           # BaseLayout (PageShell), PostLayout
 │       │   ├── pages/             # index, [slug], tags/[tag], 404, rss.xml.ts; og/[...route].ts (5.4) planned
-│       │   └── utils/             # posts.ts (published posts, reading time, tags), reading-time.ts (Sätteri plugin)
+│       │   └── utils/             # posts.ts (published posts, reading time, tags), reading-time.ts and heading-anchors.ts (Sätteri plugins), code-block.ts (Shiki theme and transformer)
 │       ├── astro.config.mjs
 │       └── wrangler.jsonc
 ├── .claude/                       # Claude Code: hooks, skills, agents (see infrastructure.md#claude-code)
@@ -138,7 +138,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 | `toc` (blog) | < 0.5 KB | Mark the current section in the post TOC |
 | `copy-code` (blog) | < 0.5 KB | Copy a code block |
 
-Paper has no theme script, loader, reveal, tabs, show-more or hero background (dropped 2026-11-02). The client scripts today are EmailCopy, the NotFound path line and, since step 4.4, the mobile menu (~0.6 KB gzipped).
+Paper has no theme script, loader, reveal, tabs, show-more or hero background (dropped 2026-11-02). The client scripts today are EmailCopy, the NotFound path line, since step 4.4 the mobile menu (~0.6 KB gzipped) and, since step 5.3, the blog's `toc` and `copy-code` (in `PostToc.astro` and `CodeCopy.astro`).
 
 ## Quality targets
 

@@ -11,12 +11,16 @@ Placeholder introduction paragraph. It sets up what the post is about.
 
 Placeholder paragraph with `inline code` and a [link](https://example.com).
 
-```css
+```css title="placeholder.css"
 .placeholder {
   color: var(--color-accent);
 }
 ```
 
 ## Another placeholder heading
+
+Placeholder paragraph.
+
+## A third placeholder heading
 
 Placeholder closing paragraph.

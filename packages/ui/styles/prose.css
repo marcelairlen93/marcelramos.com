@@ -1,7 +1,6 @@
 /*
  * Long-form text: blog posts. Apply with class="prose".
- * See docs/design-system/components.md#postlayout. The Shiki theme built
- * from the code tokens comes with the code block (build step 5.3).
+ * See docs/design-system/components.md#postlayout.
  */
 .prose {
   max-width: var(--container-prose);
@@ -67,20 +66,73 @@
   font-size: var(--font-size-md);
 }
 
+/*
+ * Code block: the blog's Shiki transformer wraps each <pre> in a
+ * <figure class="code-block"> with a caption row (file name, language); the
+ * CodeCopy script adds the copy button to it. Shiki colors the tokens with
+ * the code tokens. The accent ring is too dark on code-bg, so focus inside
+ * the block uses code-text.
+ */
+.prose .code-block {
+  margin-inline: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-code-bg);
+}
+
+.prose .code-block figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding-inline: 18px;
+  border-block-end: var(--border-width) solid var(--color-code-border);
+  color: var(--color-code-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+/* File name left; language and copy button right */
+.prose .code-block .file {
+  margin-inline-end: auto;
+}
+
+.prose .code-block .lang {
+  margin-inline-start: auto;
+}
+
 .prose pre {
+  margin: 0;
   overflow-x: auto;
   padding: 18px;
-  border-radius: var(--radius-md);
   background: var(--color-code-bg);
   color: var(--color-code-text);
   font-family: var(--font-mono);
   font-size: 15px;
-  line-height: var(--line-height-base);
+  line-height: var(--line-height-prose);
+}
+
+.prose .code-block :focus-visible {
+  outline-color: var(--color-code-text);
+  outline-offset: -2px;
 }
 
 /* The UA stylesheet gives <code> its own monospace; use the pre's */
 .prose pre code {
   font: inherit;
+}
+
+/* h2s link to themselves (heading-anchors plugin); hover shows the link */
+.prose .anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prose .anchor:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .prose img {
