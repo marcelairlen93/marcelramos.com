@@ -92,7 +92,7 @@ changes ──► checks ──► preview   (PR from a same-repo branch → pr-
 | Job | What it does |
 | --- | --- |
 | `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["wip"]` |
-| `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` / `tsc` → `pnpm test:unit` → build affected apps → Playwright + axe → Lighthouse CI on each app's `dist/`. Format, lint, type checks and unit tests always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
+| `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` / `tsc` → `pnpm test:unit` → build affected apps → Playwright + axe (and the JS budget) → Lighthouse CI on each app's `dist/` (scores, LCP, CLS, page weight). Format, lint, type checks and unit tests always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
 | `preview` | `wrangler preview --name pr-<number>` (PRs) or `--name development` (pushes to `development`) per affected app. PRs also get one sticky comment with the URLs. Skipped for fork PRs, which get no secrets |
 | `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (pre-launch: only `wip`). Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
 
@@ -201,6 +201,7 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 │   └── blog/                   # blog.marcelramos.com (previews only until the blog launches)
 │       └── wrangler.jsonc
 ├── tests/<app>/                # Playwright + axe specs per app
+├── tests/budgets.ts            # shared JS budget check, used by tests/<app>/budgets.spec.ts
 ├── tests/unit/                 # Node unit tests (pnpm test:unit)
 ├── tests/fixtures/             # fixture vaults for the sync tests
 ├── .claude/                    # Claude Code: settings.json (hooks), hooks/, skills/, agents/
