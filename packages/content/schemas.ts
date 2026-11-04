@@ -36,9 +36,6 @@ export function projectSchema<Post extends Schema>(post: Post) {
     github: z.url().optional(),
     external: z.url().optional(),
     company: z.string().optional(),
-    featured: z.boolean().default(false),
-    order: z.number().optional(),
-    showOnHome: z.boolean().default(true),
     caseStudy: post.optional(),
     draft: z.boolean().default(false),
     // Not built yet (an app idea): the archive shows it muted. None may be
