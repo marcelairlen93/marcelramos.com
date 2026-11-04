@@ -38,7 +38,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | TagChip + TagFilter | Blog index, tag pages, post header | — |
 | FeaturedPost | Blog index (`apps/blog/src/components/`) | — |
 | PostListItem + PostList | Home Writing, blog index, tag pages | — |
-| PostLayout (header, prose, code block, pull quote, author box, prev/next, TOC) | Blog `/[slug]` | Copy-code button |
+| PostLayout (header, prose, code block, pull quote, author box, prev/next, TOC) | Blog `/[slug]`; AuthorBox, PostNav, PostToc and CodeCopy in `apps/blog/src/components/` | Copy-code button, TOC current item |
 | ContactCard | End of every page | (EmailCopy) |
 | Footer (legal row) | All pages | — |
 | NotFound | 404 on both sites | — |
@@ -112,7 +112,7 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 | Focus-visible | Ring on that half | Ring on that half |
 | Copied | — | Check icon + "Copied" in `accent` for 2s, label "Email address copied"; the status element announces "Copied" |
 
-- JS: `navigator.clipboard.writeText`. Without JS or without clipboard access the copy button is hidden and the mailto link remains.
+- JS: `navigator.clipboard.writeText`. Without JS or without clipboard access the copy button is hidden and the mailto link remains. The code block's copy button repeats this script on purpose: a module shared by both becomes a separate chunk that Astro no longer inlines, which pushed the post LCP over the 2.0 s budget (2026-11-04).
 - Props: `size` (`default` 44px | `large` 52px), `width` (`auto` | `full`: stretches the pill and centers the address, used in the mobile menu).
 
 ## TextLink / BackLink
@@ -120,7 +120,7 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 - **BackLink:** "All posts" with a leading arrow-left icon, `accent`, weight 500, 44px tall, no underline at rest; hover `accent-hover` + underline (`.text-link-standalone .back-link` in `global.css`; post and tag pages).
 
 ## SectionLabel
-The mono uppercase `h2` described in [typography.md](typography.md#section-label), in `packages/ui` (`SectionLabel.astro`). Props: `id` (for `aria-labelledby`), `class`.
+The mono uppercase `h2` described in [typography.md](typography.md#section-label), in `packages/ui` (`SectionLabel.astro`). Props: `id` (for `aria-labelledby`), `size` (`default`: 14px, 13px at ≤ 768 | `small`: 12px everywhere, the post TOC), `class`.
 
 ## Hero
 Home only, inside the container, `80px` top / `96px` bottom.
@@ -191,13 +191,14 @@ In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names),
 - Under the list: a hairline and "One post a month. No newsletter, just RSS: blog.marcelramos.com/rss.xml" with a secondary Button "Subscribe via RSS" (`RssLine` in `apps/blog/src/components/`; blog index and tag pages).
 
 ## PostLayout
+- **Avatar** (`apps/blog/src/components/Avatar.astro`): the photo in the signature shape, decorative; `size` 44 (byline, `--radius-signature-sm`) or 72 (author box, `16px 16px 16px 32px`).
 - **Header:** BackLink "All posts"; `h1` (Display 700, `--font-size-display-post`, 58px on desktop, `text-strong`, no accent); description (22px); a ruled byline row with the 44px avatar, "Marcel Ramos", "[date] · [n] min read" (mono 13px; "[date] · updated [date] · [n] min read" when the post has `updatedDate`), and the tag list on the right.
-- **Body:** prose column max 720px, `prose` size, `line-height-prose`; prose `h2` Display 700 32px with hover anchor links; images via `astro:assets`; inline code and links per [typography.md](typography.md#patterns).
-- **Code block:** `code-bg`, `--radius-md`, a caption row (file name left, language right; mono 13px `code-muted`, 1px `code-border` below), 18px padding, mono 15px; copy-code button (JS) in the caption row. Shiki theme from the code tokens.
+- **Body:** prose column max 720px, `prose` size, `line-height-prose`; prose `h2` Display 700 32px whose text links to its own id (the `heading-anchors` plugin; hover: `accent` + 2px underline, so the link isn't shown by color alone; decided 2026-11-04, no separate anchor glyph); images via `astro:assets`; inline code and links per [typography.md](typography.md#patterns).
+- **Code block:** a `<figure>` with `code-bg`, `--radius-md`, a `figcaption` caption row (44px; file name from the fence's `title="…"` left, language name right; mono 13px `code-muted`, 1px `code-border` below), then the `<pre>` with 18px padding, mono 15px. Shiki theme from the code tokens. A plain-text block (no file name, no language) has no caption row without JS. Copy button (JS) at the right end of the caption (the script adds the row when missing): icon + "Copy" (14px, weight 500, `code-muted`; hover and pressed `code-text`, no fill, since EmailCopy's light fills don't work on `code-bg`), label "Copy code"; on success check icon + "Copied" in `code-text` for 2s, label "Code copied", and a status element announces "Copied". Without JS or clipboard access there is no button. Inside the block the focus ring is `code-text`, since `accent` is too dark on `code-bg`.
 - **Pull quote:** Display 600 28px, no border.
-- **Author box:** white card (`--radius-lg`, 1px `border`): 72px avatar, "Written by Marcel Ramos", one line about the blog, secondary Button "Résumé (PDF)".
-- **Prev/next:** two rows with a mono uppercase label and arrow icon ("Previous", "Next") and the title; hover underlines the title in `accent`.
-- **TOC:** `nav` labelled by a SectionLabel "On this page", for posts with ≥ 3 `h2`s; links 40px tall with a 2px left rule (`border`; hover `text-subtle`; current `accent` with `aria-current="location"`, updated on scroll by a small script; without JS no item is current). Sits right of the article on wide screens, below it otherwise.
+- **Author box:** `aside aria-label="About the author"` at the end of the article, a white card (`--radius-lg`, 1px `border`, 28px padding): 72px avatar, "Written by Marcel Ramos" (Display 700 22px), one line about the blog ("{role} at {company}. I write once a month about frontend, testing and how teams work."), secondary Button "Résumé (PDF)".
+- **Prev/next:** `nav aria-label="More posts"` under the author box: two links side by side (stacked when narrow), each with a hairline on top, a mono uppercase label with an arrow icon ("Previous" = the older post, left; "Next" = the newer post, right-aligned) and the title; hover underlines the title in `accent` and the arrow turns `accent` and moves 4px outward (left for Previous, right for Next; no movement with reduced motion). A missing side is left out.
+- **TOC:** `nav` labelled by a SectionLabel "On this page", for posts with ≥ 3 `h2`s; links 40px tall with a 2px left rule (`border`; hover `text-subtle`; current `accent` with `aria-current="location"`, updated on scroll by a small script; without JS no item is current). Sits right of the article on wide screens, sticky 24px from the top so the current item stays in view; below the article otherwise (flex wrap, no breakpoint). An item is current once its heading passes the top third of the viewport.
 
 ## ContactCard
 The end of every page on both sites, above the Footer (replaces the Contact section and the blog's plain footer).

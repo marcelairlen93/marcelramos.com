@@ -1,0 +1,54 @@
+---
+// End of every post: who wrote it, one line about the blog and the résumé.
+// See docs/design-system/components.md#postlayout.
+import { site, siteUrls } from "@marcelramos/config";
+import Button from "@marcelramos/ui/components/Button.astro";
+import Avatar from "./Avatar.astro";
+
+const { url } = siteUrls(import.meta.env.DEV);
+---
+
+<aside class="author-box" aria-label="About the author">
+  <Avatar size={72} />
+  <div class="text">
+    <p class="name">Written by {site.name}</p>
+    <p>
+      {site.role} at {site.company}. I write once a month about {site.blogTopics}.
+    </p>
+  </div>
+  <Button variant="secondary" icon="download" href={`${url}${site.resume}`}>
+    Résumé (PDF)
+  </Button>
+</aside>
+
+<style>
+  .author-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-7);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .text {
+    display: grid;
+    flex: 1 1 320px;
+    gap: var(--space-1);
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-base);
+  }
+
+  .name {
+    color: var(--color-text-strong);
+    font-family: var(--font-display);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+  }
+</style>

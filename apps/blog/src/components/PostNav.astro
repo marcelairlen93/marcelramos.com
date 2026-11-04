@@ -1,0 +1,111 @@
+---
+// Previous (older) and next (newer) post under the author box. Either one
+// can be missing; with neither, nothing renders.
+// See docs/design-system/components.md#postlayout.
+import Icon from "@marcelramos/ui/components/Icon.astro";
+
+interface PostLink {
+  href: string;
+  title: string;
+}
+
+interface Props {
+  previous?: PostLink;
+  next?: PostLink;
+}
+
+const { previous, next } = Astro.props;
+---
+
+{(previous || next) && (
+  <nav class="post-nav" aria-label="More posts">
+    {previous && (
+      <a class="item" href={previous.href}>
+        <span class="label">
+          <Icon class="arrow" name="arrow-left" size={14} />
+          Previous
+        </span>
+        <span class="title">{previous.title}</span>
+      </a>
+    )}
+    {next && (
+      <a class="item next" href={next.href}>
+        <span class="label">
+          Next
+          <Icon class="arrow" name="arrow" size={14} />
+        </span>
+        <span class="title">{next.title}</span>
+      </a>
+    )}
+  </nav>
+)}
+
+<style>
+  .post-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .item {
+    display: flex;
+    flex: 1 1 260px;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block-start: var(--space-3);
+    border-block-start: var(--border-width) solid var(--color-border);
+    color: var(--color-text-strong);
+    font-size: var(--font-size-lg);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .next {
+    align-items: flex-end;
+    text-align: end;
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-2xs);
+    letter-spacing: var(--letter-spacing-label);
+    text-transform: uppercase;
+  }
+
+  .title {
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    transition: var(--transition-colors);
+  }
+
+  .item:hover .title {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+  }
+
+  /* Like a list row (motion.md): the arrow turns accent and moves 4px outward */
+  .arrow {
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out);
+  }
+
+  .item:hover .arrow {
+    color: var(--color-accent);
+    translate: -4px 0;
+  }
+
+  .next:hover .arrow {
+    translate: 4px 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .item:hover .arrow {
+      translate: none;
+    }
+  }
+</style>
