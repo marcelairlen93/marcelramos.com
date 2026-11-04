@@ -200,7 +200,7 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 │   │   └── wrangler.jsonc
 │   └── blog/                   # blog.marcelramos.com (previews only until the blog launches)
 │       └── wrangler.jsonc
-├── tests/<app>/                # Playwright + axe specs per app
+├── tests/<app>/                # Playwright + axe specs per app (budgets.ts holds the shared JS budget check)
 ├── tests/unit/                 # Node unit tests (pnpm test:unit)
 ├── tests/fixtures/             # fixture vaults for the sync tests
 ├── .claude/                    # Claude Code: settings.json (hooks), hooks/, skills/, agents/

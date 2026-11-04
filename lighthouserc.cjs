@@ -9,6 +9,10 @@ const budgets = {
   "categories:seo": ["error", { minScore: 1 }],
   "cumulative-layout-shift": ["error", { maxNumericValue: 0.05 }],
   "largest-contentful-paint": ["error", { maxNumericValue: 2000 }],
+  // Everything transferred on first load: HTML, fonts, images, scripts.
+  // Total JS is checked by tests/budgets.ts, since Lighthouse doesn't count
+  // the inline scripts Astro writes into the HTML.
+  "total-byte-weight": ["error", { maxNumericValue: 500_000 }],
 };
 
 module.exports = {
