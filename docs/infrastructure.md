@@ -91,14 +91,14 @@ changes ──► checks ──► preview   (PR from a same-repo branch → pr-
 
 | Job | What it does |
 | --- | --- |
-| `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["wip"]` |
-| `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` / `tsc` → `pnpm test:unit` → build affected apps → Playwright + axe (and the JS budget) → Lighthouse CI on each app's `dist/` (scores, LCP, CLS, page weight). Format, lint, type checks and unit tests always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
+| `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app, `tests/site-posts/` and `tests/blog-posts/` for `site` and `blog`, and the fake posts (`tests/fixtures/posts/`, `scripts/build-fixtures.mjs`) for both. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["wip"]` |
+| `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` / `tsc` → `pnpm test:unit` → build affected apps, then `site` and `blog` again from the fake posts into `dist-fixtures/` (`pnpm build:fixtures`; a failure fails the build step) → Playwright + axe (and the JS budget) on both builds → Lighthouse CI on each app's `dist/`, plus the blog's `dist-fixtures/` as `blog-posts`, the only build with post and tag pages until the first real post (scores, LCP, CLS, page weight). Format, lint, type checks and unit tests always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
 | `preview` | `wrangler preview --name pr-<number>` (PRs) or `--name development` (pushes to `development`) per affected app. PRs also get one sticky comment with the URLs. Skipped for fork PRs, which get no secrets |
 | `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (pre-launch: only `wip`). Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
 
 Every preview and production URL is shown as a link in the job summary and as a **notice annotation**, which GitHub lists at the top of the run page. Once the repo is public, the jobs also get an `environment` with its `url`, so the link appears in the run graph and the PR's "Deployments" box too.
 
-Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships. Playwright reports (on failure) and Lighthouse reports are uploaded as artifacts too.
+Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships. Only `dist/` is uploaded, never `dist-fixtures/`. Playwright reports (on failure) and Lighthouse reports are uploaded as artifacts too.
 
 New apps: add a filter to `changes`, a project entry to `playwright.config.ts` and tests in `tests/<name>/`.
 
@@ -163,7 +163,7 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 | File | What it does |
 | --- | --- |
 | `.mcp.json` | Astro docs MCP server (`https://mcp.docs.astro.build/mcp`), for Astro 7 APIs that general doc indexes may lag on |
-| `.claude/settings.json` | Hooks: `PreToolUse` asks before an edit to `content/**` (synced from the vault; placeholders are hand-written until phase 2) or `pnpm-lock.yaml`; `PostToolUse` runs Prettier on the edited file with the same file types as Lefthook |
+| `.claude/settings.json` | Hooks: `PreToolUse` asks before an edit to `content/**` (synced from the vault) or `pnpm-lock.yaml`; `PostToolUse` runs Prettier on the edited file with the same file types as Lefthook |
 | `.claude/hooks/*.mjs` | The two hook scripts (`guard-generated.mjs`, `format-on-edit.mjs`) |
 | `.claude/skills/content-pr/` | `/content-pr <slug>`: sync the vault, check, commit and open a `content:` PR into `development` (user-invoked only; never merges) |
 | `.claude/skills/new-component/` | `/new-component <Name>`: build a component per the frontend guidelines and its spec, starting from `template.astro` |
@@ -201,9 +201,11 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 │   └── blog/                   # blog.marcelramos.com (previews only until the blog launches)
 │       └── wrangler.jsonc
 ├── tests/<app>/                # Playwright + axe specs per app
+├── tests/site-posts/, tests/blog-posts/  # specs against dist-fixtures/ (the fake posts)
 ├── tests/budgets.ts            # shared JS budget check, used by tests/<app>/budgets.spec.ts
 ├── tests/unit/                 # Node unit tests (pnpm test:unit)
-├── tests/fixtures/             # fixture vaults for the sync tests
+├── tests/fixtures/             # fixture vaults for the sync tests; posts/: the fake posts
+├── scripts/build-fixtures.mjs  # pnpm build:fixtures
 ├── .claude/                    # Claude Code: settings.json (hooks), hooks/, skills/, agents/
 ├── .mcp.json                   # project MCP servers (Astro docs)
 ├── CLAUDE.md                   # instructions for Claude Code: workflow, guidelines, commands
@@ -215,7 +217,7 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 ├── .prettierrc.json, .prettierignore
 ├── eslint.config.js
 ├── lefthook.yml
-├── lighthouserc.cjs            # LHCI_APP=<app> picks the app
+├── lighthouserc.cjs            # LHCI_APP=<app> picks the app, LHCI_DIST the build
 ├── playwright.config.ts
 ├── package.json, pnpm-workspace.yaml, tsconfig.json
 ├── renovate.json

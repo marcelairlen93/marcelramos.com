@@ -50,7 +50,7 @@ Dropped with the Paper redesign (2026-11-02): intro loader, animated hero backgr
 - Reading time, published/updated dates.
 - Drafts visible only in dev.
 - RSS feed at `blog.marcelramos.com/rss.xml`, linked in `<head>` and footer of **both** sites.
-- Home "Writing" section on the main site shows the latest 3 posts (read from the shared `content/posts` at build time), linking to the subdomain; hidden automatically if there are none.
+- Home "Writing" section on the main site shows the latest 3 posts (read from the shared `content/posts` at build time), linking to the subdomain; with none, the Writing teaser line instead.
 - Publishing a post rebuilds both sites.
 - Projects can link to a post as a case study.
 

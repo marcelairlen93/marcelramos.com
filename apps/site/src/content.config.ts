@@ -1,7 +1,7 @@
 // Content collections for the portfolio, read from the repo-level content/
 // folder with the schemas shared with the blog and the vault sync.
 // See docs/content-structure.md#content-collections.
-import { jobSchema, postSchema, projectSchema, siteSchema } from "@marcelramos/content";
+import { jobSchema, postSchema, postsDir, projectSchema, siteSchema } from "@marcelramos/content";
 import { glob } from "astro/loaders";
 import { defineCollection, reference } from "astro:content";
 
@@ -16,7 +16,7 @@ export const collections = {
   }),
   // The portfolio lists the latest posts; the blog renders them
   posts: defineCollection({
-    loader: content("posts", "*.{md,mdx}"),
+    loader: glob({ base: postsDir, pattern: "*.{md,mdx}" }),
     schema: postSchema,
   }),
   site: defineCollection({ loader: content("site"), schema: siteSchema }),
