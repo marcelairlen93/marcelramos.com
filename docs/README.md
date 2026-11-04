@@ -2,7 +2,7 @@
 
 All project documentation lives in this `docs/` folder. These documents define what is being built; [Build plan](#build-plan) tracks what exists.
 
-**Phase: launch polish** (phase 2 done). The WIP page is live. Both sites are built on the `development` branch with real content from the Obsidian vault and no placeholders left; the blog has no posts yet. Next: the visual features and polish in [features.md](features.md), then the launch switch.
+**Phase: launch polish** (phase 2 done). The WIP page is live. Both sites are built on the `development` branch with real content from the Obsidian vault and no placeholders left; the blog has no posts yet. Next: the [launch breakdown](#launch-breakdown), ending with the launch switch.
 
 | Document | What it covers |
 | --- | --- |
@@ -44,7 +44,22 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images. PRs: 5.1 skeleton, layout, index, post page, RSS and 404; 5.2 tags (TagChip, TagFilter, `/tags/[tag]`); 5.3 the rest of PostLayout (Shiki code block with copy, heading anchors, TOC, author box, prev/next); 5.4 OG images and JSON-LD for both sites | ✅ Done (5.1 #37, 5.2 #38, 5.3 #39, 5.4 #41) |
 | 6 | Close the test and budget gaps. Already in place: CI with previews, Playwright + axe and Lighthouse budgets (performance, accessibility, best practices, SEO, LCP, CLS) for `site` since step 4 and `blog` since step 5.1. Then: 6.1 enforce the remaining [quality targets](technology.md#quality-targets), total JS on home < 5 KB gzipped (Playwright, `tests/budgets.ts`) and page weight < 500 KB (`lighthouserc.cjs`); 6.2 blog keyboard and mobile flows that only `site` tested: the skip link, the mobile menu (`tests/blog/menu.spec.ts`) and no sideways scrolling at 320px | ✅ Done (6.1 #53, 6.2 #54) |
 | Phase 2 | Real content in the vault, synced; placeholders removed. PRs: 2.1 the seven real jobs on the Timeline (vault notes published with short notes, Critical TechWorks highlighted, placeholder jobs removed); 2.2 placeholder posts move to a test fixture folder, the blog index gets an empty state, `content/` ships with no posts; 2.3 the seven app-idea rows leave the archive and the `placeholder` field goes; 2.4 the real portrait replaces the silhouette in `packages/ui/assets/me.webp` | ✅ Done (2.1 #55, 2.2 #56, 2.3 #57, 2.4 #58) |
-| Launch | Visual features and polish ([features.md](features.md)), then the [launch switch](infrastructure.md#launch-switch) | Later |
+| Launch | Analytics, the authored motion moment, a polish pass, open content questions, then the [launch switch](infrastructure.md#launch-switch). PRs and manual steps in the [launch breakdown](#launch-breakdown) | Planned (2026-11-04) |
+
+### Launch breakdown
+
+Planned 2026-11-04. Paper dropped most of the old P1 visual features, so launch is mostly finishing and checking work. Items run in order unless they say otherwise; each PR goes to `development` like any other change.
+
+| Item | What | Depends on | Status |
+| --- | --- | --- | --- |
+| L.1 | `feat: add Cloudflare Web Analytics`: the beacon snippet in each app's `BaseLayout`, production builds only, loaded with `defer` ([infrastructure.md](infrastructure.md#analytics)). Both homes must stay under the 5 KB JS budget (`tests/<app>/budgets.spec.ts`) | Marcel enables Web Analytics for both hostnames and shares the site tokens | Planned |
+| L.2 | The one authored motion moment ([motion.md](design-system/motion.md)): designed on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), approved by Marcel, then built with a reduced-motion fallback and starting from a visible state | [Open question #60](open-questions.md#still-open) | Waiting on a decision |
+| L.3 | Polish pass on the `development` previews of both sites: `/impeccable critique` and `audit`, the `design-system-reviewer` agent, a check against every [quality target](technology.md#quality-targets) on the preview (not only in CI), and a read-through on a real phone. Fixes go in small `fix:` PRs | L.1, L.2 | Planned |
+| L.4 | Content checks before launch: confirm the Nitro stack in the Stack table ([#58b](open-questions.md#still-open), after 2026-11-17); decide where the Impact numbers live ([#61](open-questions.md#still-open)); check that `resume.pdf` is current | Marcel | Planned |
+| L.5 | Manual setup before the switch ([setup checklist](infrastructure.md#setup-checklist-manual-outside-the-repo)): remove the existing apex DNS record, add the `www` → apex Redirect Rule with a proxied `www` record | Marcel | Planned |
+| L.6 | [Launch switch](infrastructure.md#launch-switch) steps 1–3 for `site`: rebase merge `development` → `main`, move the custom domain from `apps/wip` to `apps/site` and set `PRODUCTION_APPS`, make the repo public with the `main` ruleset, auto-merge, the `production` environment secrets and `environment` on the `preview` and `deploy` jobs | L.1–L.5, Marcel's yes | Planned |
+| L.7 | After launch: add both sites to Google Search Console as separate properties and submit their sitemaps ([features.md](features.md#seo-and-sharing--p0)); delete the `marcelramos-wip` Worker and `apps/wip` (launch switch step 4) | L.6 | Planned |
+| L.8 | Blog launch: attach `blog.marcelramos.com` to `marcelramos-blog` | [Open question #62](open-questions.md#still-open) | Waiting on a decision |
 
 ### Codebase review follow-ups
 
