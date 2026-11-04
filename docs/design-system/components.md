@@ -137,13 +137,13 @@ Home section labelled "Impact" (SectionLabel). A `<ul>` of 4 ruled cells (`auto-
 
 ## AboutSection
 Home section "How I got here" (`id="about"`), between ImpactGrid and Timeline (decided 2026-11-02). Same two-column layout as the other sections.
-- Left: `h2` (`heading` size), then a 1px rule and a `<figure>` with the pull quote "Knowledge that isn't shared has no value." (Display 600, `--font-size-quote` 26–32px, `text-strong`, not accent: the tagline keeps the page's one accent phrase) and a `figcaption` in `text-muted` 16px: "Why I mentored juniors to on-call and mid/senior level, and taught backend engineers Angular."
+- Left: `h2` (`heading` size), then a 1px rule and a `<figure>` with the pull quote from `about.md`'s `quote` ("Knowledge that isn't shared has no value.") (Display 600, `--font-size-quote` 26–32px, `text-strong`, not accent: the tagline keeps the page's one accent phrase) and a `figcaption` in `text-muted` 16px from `quoteCaption`: "Why I mentored juniors to on-call and mid/senior level, and taught backend engineers Angular."
 - Right: the paragraphs of `content/site/about.md` at body size, max 680px. The last paragraph ("Outside work…") renders as a separate line under a 1px rule, 16px `text-muted`; its bold lead-in "**Outside work:**" (in the vault's `about.md`) is `text-strong` weight 600.
 - Mobile: one column in the same order (heading, quote, paragraphs, outside-work line).
 - Because the story covers Recife → Porto, the Timeline intro starts at "Many stacks along the way…".
 
 ## Timeline
-Home section "Where I've been" (`id="experience"`): intro column (heading, one paragraph, TextLink "Every project in the archive →") + an `<ol>` of roles, newest first, between hairlines.
+Home section "Where I've been" (`id="experience"`): intro column (heading and paragraph from `content/site/experience.md`, TextLink "Every project in the archive →") + an `<ol>` of roles, newest first, between hairlines.
 - Row: year range (`2024–2026`, `2026–now`; mono `sm`, `accent` for the current role) + `h3` "Role · Company" (19px, weight 600, `text-strong`) with the job's optional `note` after " — " in `text-muted`, weight 400.
 - One highlighted row (`highlight: true`; the lead role, currently Critical TechWorks) is taller: 22px title, with the `note` as a paragraph below it.
 - Mobile shows every role, including the oldest; the date sits above the title.
@@ -158,7 +158,7 @@ Home section "Same craft, any stack" (`id="stack"`) on the full-bleed `surface` 
 - Nitro's column is provisional (React and Angular, 2026-11-02) until Marcel confirms it.
 
 ## WritingTeaser
-Home, `id="writing"`. Shown while no post is published (decided 2026-11-02): one ruled row with the SectionLabel "Writing" and one sentence, "**First post in December 2026:** Reference user stories, how we made estimates predictable. One a month after that, on the blog." Not a link. Once posts exist it becomes a list of the latest 3 PostListItems plus a TextLink to the blog.
+Home, `id="writing"`. Shown while no post is published (decided 2026-11-02): one ruled row with the SectionLabel "Writing" and one sentence from `content/site/writing.md`, "**First post in December 2026:** Reference user stories, how we made estimates predictable. One a month after that, on the blog." Not a link. Once posts exist it becomes a list of the latest 3 PostListItems plus a TextLink to the blog.
 
 Projects have **no home section** until a real one ships; the archive link in the Timeline covers them.
 
