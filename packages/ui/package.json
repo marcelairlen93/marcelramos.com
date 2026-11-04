@@ -5,7 +5,6 @@
   "exports": {
     "./assets/*": "./assets/*",
     "./components/*": "./components/*",
-    "./scripts/*": "./scripts/*",
     "./styles/*": "./styles/*"
   },
   "scripts": {

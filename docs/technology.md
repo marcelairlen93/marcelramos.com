@@ -83,7 +83,6 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   └── ui/
 │       ├── assets/                # me.webp: the portrait (hero, post byline; placeholder until phase 2)
 │       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip
-│       ├── scripts/               # copy.ts: clipboard copy with the "Copied" state (EmailCopy, blog code blocks)
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)

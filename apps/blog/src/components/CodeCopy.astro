@@ -21,19 +21,32 @@ import Icon from "@marcelramos/ui/components/Icon.astro";
 <span class="visually-hidden" role="status" id="code-copy-status"></span>
 
 <script>
-  import { copyOnClick } from "@marcelramos/ui/scripts/copy.ts";
-
+  // Same copy feedback as EmailCopy, kept inline on purpose: a module shared
+  // by both scripts becomes a separate chunk, Astro then stops inlining them,
+  // and the extra requests pushed the post's LCP over budget (2026-11-04)
+  const RESET_MS = 2000;
   const template = document.querySelector<HTMLTemplateElement>("#code-copy");
   const status = document.querySelector<HTMLElement>("#code-copy-status");
 
   if (template && status && navigator.clipboard) {
     for (const block of document.querySelectorAll<HTMLElement>(".code-block")) {
       const button = template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
-      copyOnClick(button, {
-        text: () => block.querySelector("code")?.textContent ?? "",
-        label: "Copy code",
-        copiedLabel: "Code copied",
-        status,
+      let timer: number | undefined;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(block.querySelector("code")?.textContent ?? "");
+        } catch {
+          return; // Permission denied: the code can still be selected
+        }
+        button.classList.add("copied");
+        button.setAttribute("aria-label", "Code copied");
+        status.textContent = "Copied";
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          button.classList.remove("copied");
+          button.setAttribute("aria-label", "Copy code");
+          status.textContent = "";
+        }, RESET_MS);
       });
       // Plain-text blocks have no caption until the button needs one
       let caption = block.querySelector("figcaption");

@@ -112,7 +112,7 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 | Focus-visible | Ring on that half | Ring on that half |
 | Copied | — | Check icon + "Copied" in `accent` for 2s, label "Email address copied"; the status element announces "Copied" |
 
-- JS: `navigator.clipboard.writeText`, through the copy helper shared with the code block (`packages/ui/scripts/copy.ts`). Without JS or without clipboard access the copy button is hidden and the mailto link remains.
+- JS: `navigator.clipboard.writeText`. Without JS or without clipboard access the copy button is hidden and the mailto link remains. The code block's copy button repeats this script on purpose: a module shared by both becomes a separate chunk that Astro no longer inlines, which pushed the post LCP over the 2.0 s budget (2026-11-04).
 - Props: `size` (`default` 44px | `large` 52px), `width` (`auto` | `full`: stretches the pill and centers the address, used in the mobile menu).
 
 ## TextLink / BackLink
