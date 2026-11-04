@@ -78,7 +78,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 ## Evidence on Hand
 
 - **Résumé:** `knowledge-base/Attachments/Marcel_Ramos_Resume.pdf` (source `10 Career/Resume/resume.html`), copied to `apps/site/public/resume.pdf` on 2026-11-02. One neutral version, used for the site and for applications. Re-copy it whenever the vault PDF changes.
-- **Portrait:** `knowledge-base/Attachments/marcel-ramos-portrait.jpg`, 1200×1200, direct eye contact.
+- **Portrait:** `knowledge-base/Attachments/marcel-ramos-portrait.jpg`, 1200×1200, direct eye contact. Converted to an 800×800 WebP at `packages/ui/assets/me.webp` (2026-11-04, sharp, quality 85); redo it whenever the vault photo changes.
 - **Career facts:** `10 Career/Brag document.md`, `Timeline.md`, `Jobs/*.md`, `Interview stories.md`. Use only these numbers. The Core Web Vitals improvement claims were not confirmed and must not be used.
 - **Website copy:** `50 Website/site/hero.md`, `about.md`, `contact.md`, approved and published 2026-11-02 (synced to `content/site/`). Since 2026-11-04 also the home section headings and intros (`about.md` fields, `experience.md`, `stack.md`, `writing.md`), moved word for word from the components.
 - **Stack list:** 23 items in `10 Career/Career intake.md#stack`.
