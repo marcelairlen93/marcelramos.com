@@ -1,0 +1,69 @@
+---
+// /tags/<tag>/: the blog index filtered to one tag. Back link, title, how
+// many posts, the tag filter with this tag current, the posts as rows, then
+// the RSS line. See docs/content-structure.md#blogmarcelramoscom-writing.
+import { site } from "@marcelramos/config";
+import Icon from "@marcelramos/ui/components/Icon.astro";
+import PostList from "@marcelramos/ui/components/PostList.astro";
+import RssLine from "../../components/RssLine.astro";
+import TagFilter from "../../components/TagFilter.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { allTags, getPosts, listItem } from "../../utils/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return allTags(posts).map((tag) => ({
+    params: { tag },
+    props: { posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+const count = `${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
+---
+
+<BaseLayout
+  title={`Posts tagged ${tag} · ${site.name}`}
+  description={`Posts by ${site.name} tagged ${tag}, newest first.`}
+  current="blog"
+>
+  <div class="tag-page">
+    <header>
+      <a class="text-link-standalone back-link" href="/">
+        <Icon name="arrow-left" size={16} />
+        All posts
+      </a>
+      <h1 class="page-title">Posts tagged {tag}</h1>
+      <p class="page-lead">{count}, newest first.</p>
+    </header>
+
+    <TagFilter current={tag} />
+
+    <section class="all" aria-labelledby="tag-title">
+      <h2 id="tag-title" class="visually-hidden">
+        Posts tagged {tag}
+      </h2>
+      <PostList posts={posts.map(listItem)} />
+    </section>
+    <RssLine />
+  </div>
+</BaseLayout>
+
+<style>
+  .tag-page {
+    padding-block-start: var(--page-top);
+  }
+
+  .tag-page > :global(* + *) {
+    margin-block-start: var(--space-10);
+  }
+
+  .tag-page > :global(.all + .rss) {
+    margin-block-start: 0;
+  }
+
+  header .page-title {
+    margin-block-start: var(--space-6);
+  }
+</style>

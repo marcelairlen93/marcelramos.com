@@ -37,7 +37,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | ArchiveTable | `/archive` (`apps/site/src/components/ui/`) | — |
 | TagChip + TagFilter | Blog index, tag pages, post header | — |
 | FeaturedPost | Blog index (`apps/blog/src/components/`) | — |
-| PostListItem | Blog index, tag pages | — |
+| PostListItem + PostList | Home Writing, blog index, tag pages | — |
 | PostLayout (header, prose, code block, pull quote, author box, prev/next, TOC) | Blog `/[slug]` | Copy-code button |
 | ContactCard | End of every page | (EmailCopy) |
 | Footer (legal row) | All pages | — |
@@ -117,7 +117,7 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 
 ## TextLink / BackLink
 - **TextLink:** `accent`, 1px underline, offset 4px. Hover `accent-hover` + 2px underline; pressed `accent-active`; focus ring with 4px radius. Optional trailing arrow icon ("Every project in the archive →", "Read the case study →"), then 44px tall and weight 500 as a standalone link (`.text-link .text-link-standalone` in `global.css`).
-- **BackLink:** "All posts" with a leading arrow-left icon, `accent`, weight 500, 44px tall, no underline at rest; hover `accent-hover` + underline.
+- **BackLink:** "All posts" with a leading arrow-left icon, `accent`, weight 500, 44px tall, no underline at rest; hover `accent-hover` + underline (`.text-link-standalone .back-link` in `global.css`; post and tag pages).
 
 ## SectionLabel
 The mono uppercase `h2` described in [typography.md](typography.md#section-label), in `packages/ui` (`SectionLabel.astro`). Props: `id` (for `aria-labelledby`), `class`.
@@ -174,8 +174,9 @@ Projects have **no home section** until a real one ships; the archive link in th
 - The page title and lead use the shared `.page-title` and `.page-lead` classes from `global.css`, like the 404.
 
 ## TagChip + TagFilter
-- **TagChip:** mono 14px, `warm-text` on `warm`, pill, 44px tall, `0 16px` padding. Hover `warm-hover`, pressed `warm-active`, focus ring. Links to `blog.marcelramos.com/tags/[tag]/`.
-- **TagFilter:** `nav aria-label="Filter by tag"` with "all" plus the most used tags. Current: `aria-current="page"`, `inverse` fill.
+- **TagChip** (`packages/ui`): mono 14px, `warm-text` on `warm`, pill, 44px tall, `0 16px` padding. Hover `warm-hover`, pressed `warm-active`, focus ring. Links to `blog.marcelramos.com/tags/[tag]/`. Props: `href`, `current`.
+- **TagFilter** (`apps/blog/src/components/`): `nav aria-label="Filter by tag"` with "all" plus the 8 most used tags (most posts first, then alphabetical; a tag page always shows its own tag). Current: `aria-current="page"`, `inverse` fill: "all" on the blog home, the tag on its tag page.
+- **Tag page** (`/tags/[tag]/`, composed from existing parts, 2026-11-03): BackLink "All posts", `.page-title` "Posts tagged [tag]", `.page-lead` "[n] posts, newest first.", the TagFilter, a PostList (with a visually hidden `h2`), then the RSS line.
 - In the post header, tags are a `<ul aria-label="Tags">` of TagChips. In list rows and the latest-post card, tags are plain mono text (not links), so rows have one target.
 
 ## FeaturedPost
@@ -186,7 +187,8 @@ In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names),
 - Row between hairlines, 28px padding: date (mono `sm`, `text-muted`, `<time>`) · title (Display 700 28px, `text-strong`) + description + tags line (mono 13px) · arrow icon.
 - The title link is stretched over the row (`::after`, `inset: 0`); its focus ring is drawn on the pseudo-element around the whole row.
 - Hover: title `accent` + 1px underline (offset 6px), arrow `accent` + 4px right.
-- Under the list: a hairline and "One post a month. No newsletter, just RSS: blog.marcelramos.com/rss.xml" with a secondary Button "Subscribe via RSS".
+- **PostList** (`packages/ui`): the `<ul>` of PostListItem rows, each with a hairline on top. Props: `posts`, `class` (the home Writing section adds the bottom hairline). Used by the home Writing section, the blog index and the tag pages.
+- Under the list: a hairline and "One post a month. No newsletter, just RSS: blog.marcelramos.com/rss.xml" with a secondary Button "Subscribe via RSS" (`RssLine` in `apps/blog/src/components/`; blog index and tag pages).
 
 ## PostLayout
 - **Header:** BackLink "All posts"; `h1` (Display 700, `--font-size-display-post`, 58px on desktop, `text-strong`, no accent); description (22px); a ruled byline row with the 44px avatar, "Marcel Ramos", "[date] · [n] min read" (mono 13px; "[date] · updated [date] · [n] min read" when the post has `updatedDate`), and the tag list on the right.

@@ -1,0 +1,43 @@
+---
+// The line under the post list: one post a month, the feed URL and a
+// "Subscribe via RSS" button. See docs/design-system/components.md#postlistitem.
+import Button from "@marcelramos/ui/components/Button.astro";
+
+const feed = new URL("rss.xml", Astro.site);
+---
+
+<div class="rss">
+  <p>
+    One post a month. No newsletter, just RSS:{" "}
+    <span class="feed">
+      {feed.host}
+      {feed.pathname}
+    </span>
+  </p>
+  <Button variant="secondary" href="/rss.xml">
+    Subscribe via RSS
+  </Button>
+</div>
+
+<style>
+  .rss {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding-block-start: var(--space-6);
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .feed {
+    color: var(--color-text-strong);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+</style>

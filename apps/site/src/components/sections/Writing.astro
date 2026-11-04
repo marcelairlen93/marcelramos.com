@@ -3,9 +3,9 @@
 // three posts linking to the blog subdomain.
 // See docs/design-system/components.md#writingteaser.
 import { siteUrls } from "@marcelramos/config";
-import { byDateDesc, isVisible } from "@marcelramos/content";
+import { byDateDesc, isVisible, postListItem } from "@marcelramos/content";
 import Icon from "@marcelramos/ui/components/Icon.astro";
-import PostListItem from "@marcelramos/ui/components/PostListItem.astro";
+import PostList from "@marcelramos/ui/components/PostList.astro";
 import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
 import { getCollection } from "astro:content";
 import { postUrl } from "../../utils/links";
@@ -32,19 +32,10 @@ const posts = (await getCollection("posts", (post) => isVisible(post, import.met
       <SectionLabel id="writing-title" class="list-label">
         Writing
       </SectionLabel>
-      <ul class="posts">
-        {posts.map((post) => (
-          <li>
-            <PostListItem
-              href={postUrl(post.id)}
-              title={post.data.title}
-              description={post.data.description}
-              date={post.data.pubDate}
-              tags={post.data.tags}
-            />
-          </li>
-        ))}
-      </ul>
+      <PostList
+        class="writing-list"
+        posts={posts.map((post) => postListItem(post, postUrl(post.id)))}
+      />
       <a class="text-link text-link-standalone all-posts" href={`${blogUrl}/`}>
         Every post on the blog <Icon name="arrow" size={16} />
       </a>
@@ -80,15 +71,8 @@ const posts = (await getCollection("posts", (post) => isVisible(post, import.met
     margin-block-end: var(--space-5);
   }
 
-  .posts {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .section :global(.writing-list) {
     border-block-end: var(--border-width) solid var(--color-border);
-  }
-
-  .posts li {
-    border-block-start: var(--border-width) solid var(--color-border);
   }
 
   .all-posts {

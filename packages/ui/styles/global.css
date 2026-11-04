@@ -105,6 +105,24 @@ h3 {
   font-weight: var(--font-weight-medium);
 }
 
+/* BackLink ("All posts"): a standalone link with a leading arrow, no underline at rest */
+.back-link {
+  border-radius: var(--radius-xs);
+  color: var(--color-accent);
+  font-size: var(--font-size-md);
+  text-underline-offset: 4px;
+  transition: var(--transition-colors);
+}
+
+.back-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration-line: underline;
+}
+
+.back-link:active {
+  color: var(--color-accent-active);
+}
+
 @media (max-width: 480px) {
   body {
     font-size: var(--font-size-md);
