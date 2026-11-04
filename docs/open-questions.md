@@ -131,7 +131,7 @@ Not blocking the mockups (placeholders are used):
 | # | Question | Placeholder used |
 | --- | --- | --- |
 | 6 | Contact email to publish | **`hello@marcelramos.com`** (2026-10-29); its forwarding works, tested by Marcel, and the sites use it since 2026-10-30 |
-| — | Projects, posts | Placeholder posts and the app-idea rows until phase 2 steps 2.2 and 2.3. Hero, About, Contact and the résumé PDF are real since 2026-11-02, the jobs since 2026-11-04 |
+| — | Portrait | The silhouette in `packages/ui/assets/me.webp` until phase 2.4. Hero, About, Contact and the résumé PDF are real since 2026-11-02; the jobs, the empty posts and the archive (work projects only) since 2026-11-04 |
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 | 58b | Confirm the Nitro stack (React and Angular for now). **Ask Marcel after 2026-11-17**, a week after he starts on 2026-11-10 | React · Angular |
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |

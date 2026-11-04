@@ -59,7 +59,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 
 ### Launch switch
 
-1. Real site is ready on the `development` preview and passes the quality targets, and no project has `placeholder: true` (app ideas either shipped or removed from the archive). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
+1. Real site is ready on the `development` preview and passes the quality targets, with no placeholder content left (phase 2). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
 2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc` and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
