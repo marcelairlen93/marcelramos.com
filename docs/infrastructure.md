@@ -46,7 +46,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 | Branch | Receives | Deploys |
 | --- | --- | --- |
 | `main` | Only `development`, when Marcel decides to promote it | Production (pre-launch: only the WIP page) |
-| `development` | **Every PR**: features, docs, CI, tooling, Renovate updates and placeholder content. Branches start from `development` and merge back into it | The stable `development` preview (`development-<worker>.<subdomain>.workers.dev`) on every push |
+| `development` | **Every PR**: features, docs, CI, tooling, Renovate updates and content. Branches start from `development` and merge back into it | The stable `development` preview (`development-<worker>.<subdomain>.workers.dev`) on every push |
 
 - **Linear history, no merge commits** (2026-10-30). The repo allows squash and rebase merges only.
 - Every PR targets `development`, is rebased on it, then **squash** merged (PR title = commit). Nothing goes straight to `main` (2026-10-30).
@@ -54,7 +54,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 - **Merging needs Marcel's yes, every time** (2026-10-30). Claude opens PRs and waits for CI, then asks before `gh pr merge`; Claude Code's user settings make `gh pr merge` always prompt. Passing CI is not permission. Rebases and `--force-with-lease` pushes are allowed (`.claude/settings.local.json`).
 - **Docs are part of every change** (2026-10-30): a PR updates every doc it makes outdated. Claude Code's docs guard hook blocks opening a PR (or finishing work) when code changed but docs didn't, and its `docs-sync` skill is the checklist. Both live in the user's `~/.claude/`, so they apply to every project.
 - **PR template** (2026-10-30): `.github/pull_request_template.md` asks for a summary, the [preparation assessment](frontend-guidelines.md#before-coding-preparation-assessment) written before coding (semantic HTML, accessibility, componentization, SEO; added 2026-11-04), the docs changed, and the [frontend guidelines](frontend-guidelines.md#review-checklist) checklist. The repo `CLAUDE.md` points Claude Code at the same guidelines.
-- Placeholder content lives only on `development` and is replaced by synced vault notes (phase 2) before launch, so `main` never gets fake content.
+- Placeholder content lived only on `development` and was replaced by synced vault notes in phase 2 (2026-11-04), so `main` never gets fake content. The fake posts the tests build from live in `tests/fixtures/posts/` and never reach `content/`.
 - The `development` preview isn't removed by `preview-cleanup.yml` (that only runs for PRs). Delete it by hand after launch: `wrangler preview delete --name development` per app.
 
 ### Launch switch

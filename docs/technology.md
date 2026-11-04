@@ -81,7 +81,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/; json-ld.ts (schema.org data)
 │   └── ui/
-│       ├── assets/                # me.webp: the portrait (hero, post byline; placeholder until phase 2)
+│       ├── assets/                # me.webp: the portrait (hero, post byline), 800×800 from the vault's portrait
 │       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip, TextLink
 │       ├── logo.ts                # the logo's path data, shared by Logo, NotFound, the OG image and the icon script
 │       ├── og/                    # og-image.ts: the Open Graph image renderer (Satori + sharp); size.ts: its 1200×630 size

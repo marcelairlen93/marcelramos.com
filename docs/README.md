@@ -2,7 +2,7 @@
 
 All project documentation lives in this `docs/` folder. These documents define what is being built; [Build plan](#build-plan) tracks what exists.
 
-**Phase: real content** (phase 2). The WIP page is live. Both sites are built on the `development` branch; the remaining placeholder content is being replaced with real content from the Obsidian vault.
+**Phase: launch polish** (phase 2 done). The WIP page is live. Both sites are built on the `development` branch with real content from the Obsidian vault and no placeholders left; the blog has no posts yet. Next: the visual features and polish in [features.md](features.md), then the launch switch.
 
 | Document | What it covers |
 | --- | --- |
@@ -43,7 +43,7 @@ Planned 2026-10-30. Phase 1 builds the structure of both sites on `development`,
 | 4b | Restyle `packages/ui`, `apps/site` and `apps/wip` to Paper ([design system](design-system/README.md)). 4b.1: tokens, fonts, SiteHeader, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, hero, WIP page, Paper favicons; theme toggle, hero field, decoder, side rails and the Work/Projects sections removed. The Paper home sections, the archive and the mobile menu follow as steps 4.2–4.4 | ✅ Done (4b.1 #30) |
 | 5 | `apps/blog` (blog.marcelramos.com): list, post, tags, RSS, 404, OG images. PRs: 5.1 skeleton, layout, index, post page, RSS and 404; 5.2 tags (TagChip, TagFilter, `/tags/[tag]`); 5.3 the rest of PostLayout (Shiki code block with copy, heading anchors, TOC, author box, prev/next); 5.4 OG images and JSON-LD for both sites | ✅ Done (5.1 #37, 5.2 #38, 5.3 #39, 5.4 #41) |
 | 6 | Close the test and budget gaps. Already in place: CI with previews, Playwright + axe and Lighthouse budgets (performance, accessibility, best practices, SEO, LCP, CLS) for `site` since step 4 and `blog` since step 5.1. Then: 6.1 enforce the remaining [quality targets](technology.md#quality-targets), total JS on home < 5 KB gzipped (Playwright, `tests/budgets.ts`) and page weight < 500 KB (`lighthouserc.cjs`); 6.2 blog keyboard and mobile flows that only `site` tested: the skip link, the mobile menu (`tests/blog/menu.spec.ts`) and no sideways scrolling at 320px | ✅ Done (6.1 #53, 6.2 #54) |
-| Phase 2 | Real content in the vault, synced; placeholders removed. PRs: 2.1 the seven real jobs on the Timeline (vault notes published with short notes, Critical TechWorks highlighted, placeholder jobs removed); 2.2 placeholder posts move to a test fixture folder, the blog index gets an empty state, `content/` ships with no posts; 2.3 the seven app-idea rows leave the archive and the `placeholder` field goes; 2.4 the real portrait replaces the silhouette in `packages/ui/assets/me.webp` | 🔄 In progress (2.1 #55, 2.2 #56; 2.3 open) |
+| Phase 2 | Real content in the vault, synced; placeholders removed. PRs: 2.1 the seven real jobs on the Timeline (vault notes published with short notes, Critical TechWorks highlighted, placeholder jobs removed); 2.2 placeholder posts move to a test fixture folder, the blog index gets an empty state, `content/` ships with no posts; 2.3 the seven app-idea rows leave the archive and the `placeholder` field goes; 2.4 the real portrait replaces the silhouette in `packages/ui/assets/me.webp` | ✅ Done (2.1 #55, 2.2 #56, 2.3 #57, 2.4 #58) |
 | Launch | Visual features and polish ([features.md](features.md)), then the [launch switch](infrastructure.md#launch-switch) | Later |
 
 ### Codebase review follow-ups
@@ -110,7 +110,7 @@ A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML,
 | Styling | **Plain CSS with tokens** and Astro scoped styles; no Tailwind (2026-10-30) |
 | Frontend rules | **[Frontend guidelines](frontend-guidelines.md)** for all UI code: semantic HTML over `div`/`span`, WCAG 2.2 AA, repetition extracted into components with variants on its second use, simplest code that works; checked through the PR template checklist and the repo `CLAUDE.md` (2026-10-30) |
 | Content source | Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base)) → `pnpm content:sync` → `content/`. `[[wikilinks]]` become site links only for published notes; a link to an unpublished note **blocks the sync**, so private notes leave no trace (2026-10-30) |
-| Placeholders | Fake content only on `development` until phase 2; `main` never gets it (2026-10-30) |
+| Placeholders | Fake content only on `development` until phase 2; `main` never gets it (2026-10-30). All replaced in phase 2 (2026-11-04); the fake posts stay as test fixtures |
 | Blog scope | Full structure (list, posts, tags, RSS, OG) built in phase 1, launched later (2026-10-30) |
 
 ## Attribution
