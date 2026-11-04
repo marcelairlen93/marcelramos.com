@@ -46,12 +46,13 @@ test("about shows the pull quote and the about copy", async ({ page }) => {
 test("experience lists every job, newest first, with one highlighted role", async ({ page }) => {
   await page.goto("/");
   const roles = page.locator("#experience ol > li");
-  await expect(roles).toHaveCount(3);
-  await expect(roles.first().locator("h3")).toContainText("Placeholder Company One");
-  await expect(roles.first().locator(".range")).toHaveText("2022–now");
-  await expect(roles.first().locator(".range time")).toHaveAttribute("datetime", "2022");
+  await expect(roles).toHaveCount(7);
+  await expect(roles.first().locator("h3")).toContainText("Nitro Software");
+  await expect(roles.first().locator(".range")).toHaveText("2026–now");
+  await expect(roles.first().locator(".range time")).toHaveAttribute("datetime", "2026");
+  await expect(roles.last().locator("h3")).toContainText("FITec");
   await expect(page.locator("#experience article")).toHaveCount(0);
-  await expect(page.locator("#experience .highlight")).toHaveCount(1);
+  await expect(page.locator("#experience .highlight h3")).toContainText("Critical TechWorks");
   await expect(
     page.locator("#experience").getByRole("link", { name: "Every project in the archive" }),
   ).toHaveAttribute("href", "/archive/");
