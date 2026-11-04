@@ -5,7 +5,7 @@
 // highlighted role is taller, with the note as a paragraph.
 // See docs/design-system/components.md#timeline.
 import { byDateDesc } from "@marcelramos/content";
-import Icon from "@marcelramos/ui/components/Icon.astro";
+import TextLink from "@marcelramos/ui/components/TextLink.astro";
 import { getCollection } from "astro:content";
 import SplitSection from "../ui/SplitSection.astro";
 import { sectionCopy } from "../../utils/section-copy";
@@ -27,9 +27,7 @@ const jobs = (await getCollection("jobs"))
 <SplitSection id="experience" title={title}>
   <Fragment slot="intro">
     <Content />
-    <a class="text-link text-link-standalone" href="/archive/">
-      Every project in the archive <Icon name="arrow" size={16} />
-    </a>
+    <TextLink href="/archive/">Every project in the archive</TextLink>
   </Fragment>
   <ol class="roles">
     {jobs.map(({ title, company, startYear, endYear, note, highlight }) => (
