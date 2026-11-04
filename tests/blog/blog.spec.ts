@@ -164,7 +164,10 @@ test("blog home has Blog JSON-LD and the portfolio's OG image", async ({ page })
     "https://marcelramos.com/og/default.png",
   );
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  expect(ld).toMatchObject({ "@type": "Blog", author: { url: "https://marcelramos.com" } });
+  expect(ld["@graph"]).toMatchObject([
+    { "@type": "WebSite", url: "https://blog.marcelramos.com/" },
+    { "@type": "Blog", author: { "@id": "https://marcelramos.com/#person" } },
+  ]);
 });
 
 test("a post has its own OG image and BlogPosting JSON-LD", async ({ page, request }) => {
@@ -172,16 +175,40 @@ test("a post has its own OG image and BlogPosting JSON-LD", async ({ page, reque
   const image = "https://blog.marcelramos.com/og/placeholder-first-post.png";
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", image);
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  expect(ld).toMatchObject({
+  expect(ld["@graph"][0]).toMatchObject({
     "@type": "BlogPosting",
     headline: "Placeholder First Post",
     datePublished: "2026-09-01",
     image,
-    author: { "@type": "Person", url: "https://marcelramos.com" },
+    author: { "@id": "https://marcelramos.com/#person", url: "https://marcelramos.com" },
   });
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
+  await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute(
+    "content",
+    "2026-09-01T00:00:00.000Z",
+  );
+  await expect(page.locator('meta[property="article:tag"]')).toHaveCount(2);
 
   const png = await request.get("/og/placeholder-first-post.png");
   expect(png.headers()["content-type"]).toBe("image/png");
+});
+
+test("tag pages with fewer than 3 posts are noindex; the 404 is too", async ({ page }) => {
+  await page.goto("/tags/css/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await page.goto("/tags/placeholder/");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await page.goto("/404");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test("the sitemap lists posts with lastmod and leaves out tag pages", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  expect(sitemap).toContain(
+    "<loc>https://blog.marcelramos.com/placeholder-first-post/</loc><lastmod>2026-09-01T00:00:00.000Z</lastmod>",
+  );
+  expect(sitemap).not.toContain("/tags/");
 });
 
 test("drafts are not built", async ({ page }) => {

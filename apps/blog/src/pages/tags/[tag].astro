@@ -21,12 +21,16 @@ export async function getStaticPaths() {
 const { tag } = Astro.params;
 const { posts } = Astro.props;
 const count = `${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
+// A tag with only a post or two is a thin copy of the index: keep it out of
+// search results (the sitemap leaves out every tag page)
+const INDEX_MIN_POSTS = 3;
 ---
 
 <BaseLayout
   title={`Posts tagged ${tag} · ${site.name}`}
   description={`Posts by ${site.name} tagged ${tag}, newest first.`}
   current="blog"
+  noindex={posts.length < INDEX_MIN_POSTS}
 >
   <div class="tag-page">
     <header>

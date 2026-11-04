@@ -2,6 +2,15 @@
 // Budgets follow the quality targets in docs/technology.md.
 const app = process.env.LHCI_APP ?? "wip";
 
+const budgets = {
+  "categories:performance": ["error", { minScore: 0.95 }],
+  "categories:accessibility": ["error", { minScore: 1 }],
+  "categories:best-practices": ["error", { minScore: 1 }],
+  "categories:seo": ["error", { minScore: 1 }],
+  "cumulative-layout-shift": ["error", { maxNumericValue: 0.05 }],
+  "largest-contentful-paint": ["error", { maxNumericValue: 2000 }],
+};
+
 module.exports = {
   ci: {
     collect: {
@@ -9,14 +18,15 @@ module.exports = {
       numberOfRuns: 3,
     },
     assert: {
-      assertions: {
-        "categories:performance": ["error", { minScore: 0.95 }],
-        "categories:accessibility": ["error", { minScore: 1 }],
-        "categories:best-practices": ["error", { minScore: 1 }],
-        "categories:seo": ["error", { minScore: 1 }],
-        "cumulative-layout-shift": ["error", { maxNumericValue: 0.05 }],
-        "largest-contentful-paint": ["error", { maxNumericValue: 2000 }],
-      },
+      // The 404 is noindex on purpose, which Lighthouse scores as an SEO
+      // failure, so it skips only the SEO budget
+      assertMatrix: [
+        { matchingUrlPattern: "^(?!.*/404\\.html$)", assertions: budgets },
+        {
+          matchingUrlPattern: "/404\\.html$",
+          assertions: { ...budgets, "categories:seo": "off" },
+        },
+      ],
     },
     upload: {
       target: "filesystem",

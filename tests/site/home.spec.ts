@@ -52,7 +52,7 @@ test("experience lists every job, newest first, with one highlighted role", asyn
   await expect(page.locator("#experience .highlight")).toHaveCount(1);
   await expect(
     page.locator("#experience").getByRole("link", { name: "Every project in the archive" }),
-  ).toHaveAttribute("href", "/archive");
+  ).toHaveAttribute("href", "/archive/");
 });
 
 test("the stack table marks where each technology was used", async ({ page }) => {

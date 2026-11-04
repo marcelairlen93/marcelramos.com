@@ -75,11 +75,12 @@ export function siteUrls(dev: boolean): { url: string; blogUrl: string } {
 }
 
 // Header links, the same on both sites (components.md#siteheader--navlink).
-// Absolute URLs, so the blog's header reaches the portfolio.
+// Absolute URLs, so the blog's header reaches the portfolio. Page URLs end in
+// a slash, like the canonical URLs, so they don't go through a redirect.
 export function siteNav(urls: { url: string; blogUrl: string }): NavLink[] {
   return [
     { id: "experience", label: "Experience", href: `${urls.url}/#experience` },
-    { id: "archive", label: "Archive", href: `${urls.url}/archive` },
-    { id: "blog", label: "Blog", href: urls.blogUrl },
+    { id: "archive", label: "Archive", href: `${urls.url}/archive/` },
+    { id: "blog", label: "Blog", href: `${urls.blogUrl}/` },
   ];
 }

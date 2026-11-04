@@ -16,7 +16,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 
 | Component | Where | JS |
 | --- | --- | --- |
-| PageShell | Every page of both sites (`packages/ui`): head with the RSS link, the Open Graph image (default `https://marcelramos.com/og/default.png`) and optional JSON-LD, SkipLink, SiteHeader, `main`, ContactCard, Footer. Each app's `BaseLayout` wraps it with the contact copy | — |
+| PageShell | Every page of both sites (`packages/ui`): head with the RSS link, the Open Graph image (default `https://marcelramos.com/og/default.png`, alt "Marcel Ramos, Senior Frontend Engineer"), and optional `article` meta, `noindex` and JSON-LD, SkipLink, SiteHeader, `main`, ContactCard, Footer. Each app's `BaseLayout` wraps it with the contact copy | — |
 | SkipLink | All pages | — |
 | SiteHeader + NavLink | All pages, both sites | — |
 | Logo | Header, favicon, OG images | — |

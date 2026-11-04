@@ -19,8 +19,8 @@ test("header links go to the experience, archive, blog and résumé", async ({ p
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const [name, href] of [
     ["Experience", "https://marcelramos.com/#experience"],
-    ["Archive", "https://marcelramos.com/archive"],
-    ["Blog", "https://blog.marcelramos.com"],
+    ["Archive", "https://marcelramos.com/archive/"],
+    ["Blog", "https://blog.marcelramos.com/"],
   ]) {
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
@@ -80,7 +80,7 @@ test("unknown paths render the 404 page with the requested path", async ({ page 
   ]);
 });
 
-for (const path of ["/", "/archive", "/404"]) {
+for (const path of ["/", "/archive/", "/404"]) {
   test(`${path} has no axe violations`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
@@ -99,13 +99,37 @@ test("home has the default OG image and Person JSON-LD", async ({ page, request 
     "content",
     "summary_large_image",
   );
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+    "content",
+    "Marcel Ramos, Senior Frontend Engineer",
+  );
   const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  expect(ld).toMatchObject({
-    "@type": "Person",
-    name: "Marcel Ramos",
-    url: "https://marcelramos.com",
-  });
+  expect(ld["@graph"]).toMatchObject([
+    { "@type": "WebSite", publisher: { "@id": "https://marcelramos.com/#person" } },
+    {
+      "@type": "Person",
+      "@id": "https://marcelramos.com/#person",
+      name: "Marcel Ramos",
+      url: "https://marcelramos.com",
+      image: expect.stringMatching(/^https:\/\/marcelramos\.com\/_astro\/.+\.webp$/),
+    },
+  ]);
 
   const image = await request.get("/og/default.png");
   expect(image.headers()["content-type"]).toBe("image/png");
+});
+
+test("the 404 is noindex and has no canonical URL", async ({ page }) => {
+  await page.goto("/404");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test("indexed pages have a canonical URL with a trailing slash", async ({ page }) => {
+  await page.goto("/archive/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://marcelramos.com/archive/",
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
