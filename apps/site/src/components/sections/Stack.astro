@@ -1,6 +1,7 @@
 ---
 // "Same craft, any stack": the intro from content/site/stack.md and a real
-// table of technology × employer from site.stack, on the full-bleed surface band (a white box on mobile).
+// table of technology × employer from site.stack, on the full-bleed surface
+// band (a white box on mobile).
 // A used cell is an accent mark plus a hidden "Yes"; an unused one is a dot
 // and no text, so screen readers hear an empty cell.
 // See docs/design-system/components.md#stacktable.
@@ -13,9 +14,7 @@ const { title, Content } = await sectionCopy("stack");
 ---
 
 <SplitSection id="stack" title={title} band>
-  <Fragment slot="intro">
-    <Content />
-  </Fragment>
+  <Content slot="intro" />
   <div class="box">
     <table>
       <caption>Where I used each technology in production</caption>

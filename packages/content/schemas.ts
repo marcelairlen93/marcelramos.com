@@ -88,7 +88,7 @@ export const siteSchema = z
     // Hero: the end of the tagline shown in the accent color (colors.md#usage-rules)
     taglineAccent: z.string().min(1).optional(),
     // Home sections: the heading
-    title: z.string().optional(),
+    title: z.string().min(1).optional(),
     // About: the pull quote and the line under it
     quote: z.string().optional(),
     quoteCaption: z.string().optional(),

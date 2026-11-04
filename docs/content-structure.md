@@ -135,7 +135,7 @@ In the body, sections are `##` headings (they get ids and self-links, and a post
 
 ### `site` — singleton Markdown files
 
-`hero.md`, `contact.md` and one per home section: `about.md`, `experience.md`, `stack.md`, `writing.md` (since 2026-11-04). Keeps all copy out of components: the body holds the text, and optional fields hold the short strings around it. The site reads a section note with `sectionCopy(id)` (`apps/site/src/utils/section-copy.ts`), which fails the build if the note or its `title` is missing. Impact's four numbers are the one exception, still in the component.
+`hero.md`, `contact.md` and one per home section: `about.md`, `experience.md`, `stack.md`, `writing.md` (since 2026-11-04). Keeps all copy out of components: the body holds the text, and optional fields hold the short strings around it. The site reads a section note with `sectionCopy(id)` (`apps/site/src/utils/section-copy.ts`), which fails the build if the note or its `title` is missing. Link labels, the stack table's caption and Impact's label and four numbers stay in the components.
 
 | Field | Type | Used by | Notes |
 | --- | --- | --- | --- |

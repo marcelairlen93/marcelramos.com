@@ -7,15 +7,14 @@ import SplitSection from "../ui/SplitSection.astro";
 import { sectionCopy } from "../../utils/section-copy";
 
 const { title, quote, quoteCaption, Content } = await sectionCopy("about");
+if (!quote || !quoteCaption) throw new Error("content/site/about.md needs quote and quoteCaption");
 ---
 
 <SplitSection id="about" title={title} narrow>
-  {quote && (
-    <figure class="quote" slot="intro">
-      <blockquote>{quote}</blockquote>
-      {quoteCaption && <figcaption>{quoteCaption}</figcaption>}
-    </figure>
-  )}
+  <figure class="quote" slot="intro">
+    <blockquote>{quote}</blockquote>
+    <figcaption>{quoteCaption}</figcaption>
+  </figure>
   <div class="text">
     <Content />
   </div>
