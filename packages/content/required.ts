@@ -3,13 +3,11 @@
 import { z } from "astro/zod";
 import { jobSchema, postSchema, projectSchema, siteSchema } from "./schemas.ts";
 
-// Stand-ins for Astro's `image()` and `reference("posts")`, which only exist in a build
-const image = () => z.string();
-
+// `z.string()` stands in for Astro's `reference("posts")`, which only exists in a build
 export const plainSchemas = {
   jobs: jobSchema,
-  projects: projectSchema(image, z.string()),
-  posts: postSchema(image),
+  projects: projectSchema(z.string()),
+  posts: postSchema,
   site: siteSchema,
 };
 

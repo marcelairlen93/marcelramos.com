@@ -104,8 +104,6 @@ One collection serves featured projects, the cards grid and the archive.
 | `company` | string | — | Archive "Made at" |
 | `featured` | boolean | — | Marks a project for a future home highlight; unused while the home has no Projects section; default `false` |
 | `order` | number | — | Order among featured |
-| `cover` | image | featured only | Screenshot, ≥ 1400px wide |
-| `coverAlt` | string | featured only | |
 | `showOnHome` | boolean | — | Default `true` for non-featured |
 | `caseStudy` | reference(`posts`) | — | Links to a blog post (absolute URL on the blog subdomain) |
 | `draft` | boolean | — | Excluded from production; default `false` |
@@ -123,8 +121,6 @@ Archive shows every non-draft project, newest first.
 | `pubDate` | date | ✔ | |
 | `updatedDate` | date | — | |
 | `tags` | string[] | — | Lowercase slugs (`a-z`, `0-9`, `-`) |
-| `cover` | image | — | Optional header image |
-| `coverAlt` | string | — | Alt text for `cover` |
 | `draft` | boolean | — | Visible in dev only; default `false` |
 | `ogImage` | string | — | Replaces the generated `/og/<slug>.png`: a path on the blog or an absolute URL, 1200×630 like the generated ones (the head states that size). Its alt text is the post title, so the image should show the title too |
 | body | MDX | ✔ | |
@@ -154,11 +150,11 @@ The stack table reads `site.stack` from `packages/config` (`employers` with star
 
 | File | What it holds |
 | --- | --- |
-| `schemas.ts` | `jobSchema`, `projectSchema(image, post)`, `postSchema(image)`, `siteSchema`. Each app passes in Astro's `image()` and `reference("posts")`, which only exist inside an Astro build |
+| `schemas.ts` | `jobSchema`, `projectSchema(post)`, `postSchema`, `siteSchema`. The site passes in Astro's `reference("posts")`, which only exists inside an Astro build |
 | `helpers.ts` | `isVisible(entry, dev)` (drafts only in dev), `byDateDesc(getDate)`, `formatRange(start, end)` (`2024–2026`, `2026–now`), `formatDate(date)`, `isoDate(date)` (`2023-01-01`, for `<time datetime>`), `contactTitle(entry)` (the contact card title from `contact.md`, for both apps' layouts), `postListItem(post, href)` (a post's PostListItem props; each app passes its own URL) |
 | `required.ts` | `requiredFields()`: each collection's required fields, read from the schemas. `scripts/sync-vault.mjs` uses it, so the sync and the sites can't disagree |
 
-`pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that covers and `caseStudy` posts exist, and the helpers. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.
+`pnpm test:unit` (`tests/unit/`) checks every file in `content/` against the schemas, that `caseStudy` posts exist, and the helpers. It also runs the sync against two fixture vaults in `tests/fixtures/` (one where every link resolves, one where each rule fails) and writes into a temporary folder.
 
 ## Content source: Obsidian vault
 
@@ -167,7 +163,7 @@ Content is written in a private Obsidian vault ([`knowledge-base`](https://githu
 `pnpm content:sync` (`scripts/sync-vault.mjs`, vault path from `VAULT_PATH`, default `../knowledge-base`; output folder from `CONTENT_DIR`, default `content/`):
 
 - Copies each published note to `content/<collection>/<slug>.md`, dropping the vault-only fields (`publish`, `collection`, `slug`, `status`, `type`, `source`), empty fields and an H1 that repeats the title.
-- Copies `![[image.png]]` embeds and `cover` images into `content/<collection>/images/`. Only image files can be embedded; embedding a note or any other file fails the sync.
+- Copies `![[image.png]]` embeds into `content/<collection>/images/`. Only image files can be embedded; embedding a note or any other file fails the sync.
 - **Wikilinks** (rule decided 2026-10-30): `[[Note]]`, `[[Note|alias]]`, `[[Note#Heading]]` and `[[folder/Note]]` (names match case-insensitively, like Obsidian) become Markdown links **only when the target note exists and has `publish: true`**. Posts link to `blog.marcelramos.com/<slug>/` (plus the heading anchor), projects to `marcelramos.com/archive/#<slug>`; jobs and site notes have no page, so a link to one becomes its alias or name. A link to a missing or unpublished note **fails the sync** with the note, line and link, so the sentence gets reworded (or the target published first). No plain-text fallback, so no private note name ever reaches `content/`. `[[#Heading]]` links to a heading in the same note. Obsidian comments (`%% … %%`, also over several lines) are removed with any links inside them. Wikilinks inside inline code and fenced code blocks are left as written, so a post can show the syntax.
 - `caseStudy: "[[Post note]]"` in a project becomes that post's slug; it fails the sync unless the target is a published post.
 - Writes nothing if any published note is missing a required field, uses an unknown collection, reuses a slug or links to an unpublished note.
@@ -183,7 +179,7 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 | About text (2–4 paragraphs) | Needed |
 | Professional photo (square, ≥ 600px) | Needed |
 | Jobs: company, role, dates, 3–5 bullets each | Needed |
-| 2–4 featured projects with screenshots | Needed |
+| 2–4 featured projects with screenshots | Not needed: the home has no Projects section, and project and post covers were dropped (2026-11-04) |
 | 6+ other projects | Needed |
 | Resume PDF | **Done** ✔ (`apps/site/public/resume.pdf`, from the vault, 2026-11-02) |
 | Email | **`hello@marcelramos.com`** ✔ |
