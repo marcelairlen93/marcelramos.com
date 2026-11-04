@@ -28,24 +28,6 @@ test("each row is the target of its project link", async ({ page }) => {
   await expect(row).toContainText("FITec");
 });
 
-test("placeholder rows are muted", async ({ page }) => {
-  await page.goto("/archive/");
-  const color = (selector: string) =>
-    page.locator(selector).evaluate((el) => getComputedStyle(el).color);
-  // An idea's title takes the muted "Built with" color; a real project's doesn't
-  expect(await color("tr#procrastinator .title")).toBe(await color("tr#procrastinator td.tech"));
-  expect(await color("tr#ge-mri-remote-control .title")).not.toBe(
-    await color("tr#ge-mri-remote-control td.tech"),
-  );
-  // Color isn't the only cue: screen readers hear it too
-  await expect(page.locator("tr#procrastinator").getByRole("rowheader")).toHaveAccessibleName(
-    /\(not built yet\)$/,
-  );
-  await expect(page.locator("tr#ge-mri-remote-control").getByRole("rowheader")).not.toContainText(
-    "not built yet",
-  );
-});
-
 test("on mobile, Made at folds under the title and Built with is hidden", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/archive/");

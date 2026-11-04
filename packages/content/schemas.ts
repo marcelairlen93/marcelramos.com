@@ -38,9 +38,6 @@ export function projectSchema<Post extends Schema>(post: Post) {
     company: z.string().optional(),
     caseStudy: post.optional(),
     draft: z.boolean().default(false),
-    // Not built yet (an app idea): the archive shows it muted. None may be
-    // left at launch (infrastructure.md#launch-switch)
-    placeholder: z.boolean().default(false),
   });
 }
 

@@ -82,7 +82,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 - **Career facts:** `10 Career/Brag document.md`, `Timeline.md`, `Jobs/*.md`, `Interview stories.md`. Use only these numbers. The Core Web Vitals improvement claims were not confirmed and must not be used.
 - **Website copy:** `50 Website/site/hero.md`, `about.md`, `contact.md`, approved and published 2026-11-02 (synced to `content/site/`). Since 2026-11-04 also the home section headings and intros (`about.md` fields, `experience.md`, `stack.md`, `writing.md`), moved word for word from the components.
 - **Stack list:** 23 items in `10 Career/Career intake.md#stack`.
-- **Projects:** none to show yet. Personal apps are planned before launch (ideas in `30 Ideas/Apps/`). Until real ones exist, project slots stay clearly marked placeholders and are never invented.
+- **Projects:** the archive lists the work projects from the vault's job notes. Personal apps are planned (ideas in `30 Ideas/Apps/`); each one is published only once it ships, never as a placeholder or an invented entry (2026-11-04).
 - **Articles:** none published yet. The plan is one a month. Ideas are in `40 Writing/Ideas/`; the first is "Reference user stories: how we made estimates predictable", then "Jest to Vitest: cutting CI from 9 to 2 minutes" and "The Kafka Streams race condition hiding in one line of the docs".
 - **No testimonials, recommendations or press exist.** Do not fabricate any.
 

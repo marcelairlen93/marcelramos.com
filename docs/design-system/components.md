@@ -169,7 +169,6 @@ Projects have **no home section** until a real one ships; the archive link in th
 - Caption visually hidden ("Every project, newest first"). Hairline rows; closing hairline under the last row.
 - Row hover and `:focus-within`: `surface` fill. Rows aren't links themselves.
 - ≤ 640: two columns (Year · Project), with "Made at" under the title in 14px `text-muted` and the link below that; "Built with" is hidden.
-- Placeholder rows (projects with `placeholder: true`, app ideas not built yet) render title and year in `text-muted`, plus a visually hidden " (not built yet)" after the title, so color is not the only cue (WCAG 1.4.1).
 - Each row's `id` is the project slug, the target of `/archive/#<slug>` links from the vault.
 - The scroll box is a focusable `role="region"` named by the caption, so it can be scrolled by keyboard on mid widths (the rows have no links).
 - The page title and lead use the shared `.page-title` and `.page-lead` classes from `global.css`, like the 404.

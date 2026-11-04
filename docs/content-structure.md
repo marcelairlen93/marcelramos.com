@@ -104,7 +104,6 @@ One collection serves the archive.
 | `company` | string | — | Archive "Made at" |
 | `caseStudy` | reference(`posts`) | — | Links to a blog post (absolute URL on the blog subdomain) |
 | `draft` | boolean | — | Excluded from production; default `false` |
-| `placeholder` | boolean | — | Not built yet (an app idea from the vault's `30 Ideas/Apps/`): the archive shows it muted. Default `false`. None may be left at launch |
 | body | Markdown | — | Longer description |
 
 Archive shows every non-draft project, newest first.
@@ -166,7 +165,7 @@ Content is written in a private Obsidian vault ([`knowledge-base`](https://githu
 - Writes nothing if any published note is missing a required field, uses an unknown collection, reuses a slug or links to an unpublished note.
 - Never deletes; it lists files in `content/` that no published note produced.
 
-Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Phase 2 replaces the last placeholder entries on `development`: the jobs are real since 2.1, and since 2.2 `content/posts/` holds only real posts (none yet; a `.gitkeep` keeps the folder). The app-idea projects (`placeholder: true`) are still there until 2.3. The sync's list of files with no vault source shows which ones are left.
+Content changes go through a `content/<slug>` branch and a `content: …` PR into `development` like any other change. Phase 2 replaces the last placeholder entries on `development`: the jobs are real since 2.1, and since 2.2 `content/posts/` holds only real posts (none yet; a `.gitkeep` keeps the folder). Since 2.3 the archive lists only built work: the app ideas stay unpublished in the vault until they ship, and the `placeholder` field is gone. The sync lists any file in `content/` with no vault source; that list should now stay empty.
 
 The fake posts (every name starts with "Placeholder": 3 posts + 1 draft, one of them MDX) live in `tests/fixtures/posts/`. Both apps read posts from `postsDir` (`packages/content/helpers.ts`): `content/posts`, or the folder in `POSTS_DIR`. `pnpm build:fixtures` (`scripts/build-fixtures.mjs`) builds `site` and `blog` from the fixtures into `dist-fixtures/`, which the `site-posts` and `blog-posts` Playwright projects and the blog's post-page Lighthouse run test. It is never deployed.
 
