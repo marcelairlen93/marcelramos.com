@@ -169,25 +169,25 @@ Content changes go through a `content/<slug>` branch and a `content: …` PR int
 
 The fake posts (every name starts with "Placeholder": 3 posts + 1 draft, one of them MDX) live in `tests/fixtures/posts/`. Both apps read posts from `postsDir` (`packages/content/helpers.ts`): `content/posts`, or the folder in `POSTS_DIR`. `pnpm build:fixtures` (`scripts/build-fixtures.mjs`) builds `site` and `blog` from the fixtures into `dist-fixtures/`, which the `site-posts` and `blog-posts` Playwright projects and the blog's post-page Lighthouse run test. It is never deployed.
 
-## Content inventory (to be provided by Marcel)
+## Content inventory
 
 | Item | Status |
 | --- | --- |
-| Hero tagline + bio (2–3 sentences) | Needed (draft below) |
-| About text (2–4 paragraphs) | Needed |
-| Professional photo (square, ≥ 600px) | Needed |
+| Hero tagline + bio (2–3 sentences) | **Done** ✔ (vault `50 Website/site/hero.md`, approved 2026-11-02) |
+| About text (2–4 paragraphs) | **Done** ✔ (vault `50 Website/site/about.md`, approved 2026-11-02) |
+| Professional photo (square, ≥ 600px) | **Done** ✔ (vault portrait, 800×800 WebP in `packages/ui/assets/me.webp`, 2026-11-04) |
 | Jobs: company, role, dates, Timeline note | **Done** ✔ (seven vault notes in `50 Website/jobs/`, synced 2026-11-04; Critical TechWorks highlighted) |
 | 2–4 featured projects with screenshots | Not needed: the home has no Projects section, and project and post covers and the `featured`, `order` and `showOnHome` fields were dropped (2026-11-04) |
-| 6+ other projects | Needed |
+| 6+ other projects | **Done** ✔ (10 work projects in the archive, from the vault's `50 Website/projects/`; personal apps only once they ship) |
 | Resume PDF | **Done** ✔ (`apps/site/public/resume.pdf`, from the vault, 2026-11-02) |
 | Email | **`hello@marcelramos.com`** ✔ |
-| GitHub + LinkedIn URLs | Needed (profiles chosen) |
+| GitHub + LinkedIn URLs | **Done** ✔ (`site.socials`; the LinkedIn slug may still change) |
 | Years of experience | **6+** ✔ (full-time since Jul 2020) |
 | Location | **"Based in Porto, Portugal."** ✔ No job-search, relocation or sponsorship messaging (2026-11-02) |
-| Tech stack list for the stack table (8–12 items, with employers) | Needed |
-| 1–3 initial blog posts (or launch with the section hidden until the first post) | Needed |
+| Tech stack list for the stack table (8–12 items, with employers) | **Done** ✔ (`site.stack`, 8 rows; the Nitro column is provisional, open question 58b) |
+| 1–3 initial blog posts (or launch with the section hidden until the first post) | Needed: none yet. The home and the blog index show the Writing teaser until the first post (planned for December 2026) |
 
-## Draft copy (placeholder, to rewrite with Marcel)
+## Draft copy (superseded)
 
 Superseded by the approved copy in `content/site/` (2026-11-02) and the Paper mockups:
 

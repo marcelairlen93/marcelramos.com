@@ -110,7 +110,7 @@ A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML,
 | Styling | **Plain CSS with tokens** and Astro scoped styles; no Tailwind (2026-10-30) |
 | Frontend rules | **[Frontend guidelines](frontend-guidelines.md)** for all UI code: semantic HTML over `div`/`span`, WCAG 2.2 AA, repetition extracted into components with variants on its second use, simplest code that works; checked through the PR template checklist and the repo `CLAUDE.md` (2026-10-30) |
 | Content source | Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base)) → `pnpm content:sync` → `content/`. `[[wikilinks]]` become site links only for published notes; a link to an unpublished note **blocks the sync**, so private notes leave no trace (2026-10-30) |
-| Placeholders | Fake content only on `development` until phase 2; `main` never gets it (2026-10-30) |
+| Placeholders | Fake content only on `development` until phase 2; `main` never gets it (2026-10-30). All replaced in phase 2 (2026-11-04); the fake posts stay as test fixtures |
 | Blog scope | Full structure (list, posts, tags, RSS, OG) built in phase 1, launched later (2026-10-30) |
 
 ## Attribution
