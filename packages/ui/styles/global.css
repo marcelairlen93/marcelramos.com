@@ -38,10 +38,6 @@ h3 {
   outline-offset: 3px;
 }
 
-.mono {
-  font-family: var(--font-mono);
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;

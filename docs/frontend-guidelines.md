@@ -62,7 +62,7 @@ Target: **WCAG 2.2 AA**, body text AAA contrast (see [colors.md](design-system/c
 - **Keyboard:** everything interactive is reachable and usable with the keyboard, in a logical order, with the `:focus-visible` ring from `global.css`. Never remove the outline without replacing it.
 - **Target size:** at least 24×24 CSS px; icon links and buttons get a 40px+ hit area (padding, not a bigger icon).
 - **Names:** icon-only links and buttons have an `aria-label` (or visually-hidden text); decorative SVGs have `aria-hidden="true"`; images have meaningful `alt`, or `alt=""` when decorative.
-- **New tabs:** links that open a new tab say so to screen readers, as `Button` does with `external`.
+- **New tabs:** every link opens in the same tab ([components.md](design-system/components.md)). If one ever has to open a new tab, it says so to screen readers.
 - **Patterns:** tabs, the mobile drawer and other widgets follow the [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/); their specs are in [components.md](design-system/components.md). Don't invent new keyboard behavior.
 - **Motion:** every animation and transition has a `prefers-reduced-motion` fallback ([motion.md](design-system/motion.md)).
 - **Color** is never the only signal (active nav link, errors, links in prose also change weight, underline or shape).
@@ -87,7 +87,7 @@ Checked by: ESLint `jsx-a11y` rules, Playwright + axe (0 violations), Lighthouse
 | Content schemas and helpers | `packages/content` |
 | Client behavior shared by components | a small module in `apps/<app>/src/scripts/` (or `packages/ui` if both apps need it) |
 
-- **Styles belong to the component** (scoped `<style>`); shared values travel as tokens, not copied CSS. Utility classes used across components (`.visually-hidden`, `.visually-hidden-sm` (phones only), `.mono`, `.container`) are defined once in `global.css`.
+- **Styles belong to the component** (scoped `<style>`); shared values travel as tokens, not copied CSS. Utility classes used across components (`.visually-hidden`, `.visually-hidden-sm` (phones only), `.container`) are defined once in `global.css`.
 
 ## 4. Keep it simple
 
