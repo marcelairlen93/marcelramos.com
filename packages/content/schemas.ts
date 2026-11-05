@@ -51,8 +51,20 @@ export const postSchema = z.strictObject({
   ogImage: z.string().optional(),
 });
 
+// Impact: one ruled cell. The numeral is `before`, the accent `mark`, `after`,
+// then a muted `unit`; `spoken` is what a screen reader says instead of the
+// symbols; `label` is the source line under it.
+const statSchema = z.strictObject({
+  before: z.string().optional(),
+  mark: z.string().min(1),
+  after: z.string().optional(),
+  unit: z.string().optional(),
+  spoken: z.string().optional(),
+  label: z.string().min(1),
+});
+
 // Singletons: hero.md, contact.md and the home sections (about.md,
-// experience.md, stack.md, writing.md). The body holds the copy; these fields
+// experience.md, impact.md, stack.md, writing.md). The body holds the copy; these fields
 // hold the short strings around it.
 export const siteSchema = z
   .strictObject({
@@ -68,6 +80,8 @@ export const siteSchema = z
     // About: the pull quote and the line under it
     quote: z.string().optional(),
     quoteCaption: z.string().optional(),
+    // Impact: the numbers
+    stats: z.array(statSchema).min(1).optional(),
   })
   .refine((d) => !d.taglineAccent || (d.tagline ?? "").endsWith(d.taglineAccent), {
     message: "taglineAccent must be the end of tagline, word for word",
