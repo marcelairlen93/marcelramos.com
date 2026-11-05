@@ -38,6 +38,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | TagChip + TagFilter | Blog index, tag pages, post header | — |
 | FeaturedPost | Blog index (`apps/blog/src/components/`) | — |
 | PostListItem + PostList | Home Writing, blog index, tag pages | — |
+| ListPage | Blog index and tag pages (`apps/blog/src/components/`): their shared stack | — |
 | PostLayout (header, prose, code block, pull quote, author box, prev/next, TOC) | Blog `/[slug]`; AuthorBox, PostNav, PostToc and CodeCopy in `apps/blog/src/components/` | Copy-code button, TOC current item |
 | ContactCard | End of every page | (EmailCopy) |
 | Footer (legal row) | All pages | — |
@@ -187,7 +188,7 @@ Blog index, under the SectionLabel "Latest": the newest post as a white card (`-
 ## PostListItem
 In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names). Renders an `<article>` with an `h3` title; the parent supplies the list.
 - Row between hairlines, 28px padding: date (mono `sm`, `text-muted`, `<time>`) · title (Display 700 28px, `text-strong`) + description + tags line (mono 13px) · arrow icon.
-- The title link is stretched over the row (`::after`, `inset: 0`); its focus ring is drawn on the pseudo-element around the whole row.
+- The title link is stretched over the row (`::after`, `inset: 0`); its focus ring is drawn on the pseudo-element around the whole row. Shared with FeaturedPost and PostNav through the `.link-row`, `.stretched-link` and `.nudge` utilities in `global.css`.
 - Hover: title `accent` + 1px underline (offset 6px), arrow `accent` + 4px right.
 - **PostList** (`packages/ui`): the `<ul>` of PostListItem rows, each with a hairline on top. Props: `posts`, `class` (the home Writing section adds the bottom hairline). Used by the home Writing section, the blog index and the tag pages.
 - Under the list: a hairline and "One post a month. No newsletter, just RSS: blog.marcelramos.com/rss.xml" with a secondary Button "Subscribe via RSS" (`RssLine` in `apps/blog/src/components/`; blog index and tag pages).

@@ -97,6 +97,56 @@ h3 {
   font-size: var(--font-size-heading);
 }
 
+/* A link row (motion.md#what-moves): a positioned row or card (.link-row)
+   whose title link (.stretched-link) covers it, with the focus ring around the
+   whole row; hovering the row turns the title accent and underlines it, and
+   moves its arrow (.nudge) 4px, or --nudge (PostListItem, FeaturedPost, PostNav) */
+.link-row {
+  position: relative;
+}
+
+.stretched-link {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: var(--transition-colors);
+}
+
+.stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.stretched-link:focus-visible {
+  outline: none;
+}
+
+.stretched-link:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.link-row:hover .stretched-link {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+}
+
+.nudge {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+.link-row:hover .nudge {
+  translate: var(--nudge, 4px) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-row:hover .nudge {
+    translate: none;
+  }
+}
+
 /* An inner page's title and lead paragraph: archive, blog index, 404 (typography.md) */
 .page-title {
   margin: 0;

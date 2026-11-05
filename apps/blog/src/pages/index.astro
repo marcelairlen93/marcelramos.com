@@ -11,6 +11,7 @@ import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
 import WritingNote from "@marcelramos/ui/components/WritingNote.astro";
 import { getEntry, render } from "astro:content";
 import FeaturedPost from "../components/FeaturedPost.astro";
+import ListPage from "../components/ListPage.astro";
 import RssLine from "../components/RssLine.astro";
 import TagFilter from "../components/TagFilter.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -30,7 +31,7 @@ const description = `Posts by ${site.name} about ${site.blogTopics}.`;
   current="blog"
   jsonLd={blogLd(description)}
 >
-  <div class="index">
+  <ListPage>
     <header>
       <h1 class="page-title">Writing</h1>
       <p class="page-lead">
@@ -63,24 +64,11 @@ const description = `Posts by ${site.name} about ${site.blogTopics}.`;
       </section>
     )}
     <RssLine />
-  </div>
+  </ListPage>
 </BaseLayout>
 
 <style>
-  .index {
-    padding-block-start: var(--page-top);
-  }
-
-  .index > :global(* + *) {
-    margin-block-start: var(--space-10);
-  }
-
-  /* The RSS line closes the post list, ruled like its rows */
-  .index > :global(.all + .rss) {
-    margin-block-start: 0;
-  }
-
-  .index :global(.label) {
+  section :global(.label) {
     margin-block-end: 14px;
   }
 </style>
