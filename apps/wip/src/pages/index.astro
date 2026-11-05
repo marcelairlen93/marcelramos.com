@@ -18,6 +18,16 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <style>
+  .intro {
+    padding-block-start: var(--space-20);
+  }
+
+  @media (max-width: 768px) {
+    .intro {
+      padding-block-start: var(--page-top);
+    }
+  }
+
   .line {
     margin: var(--space-8) 0 0;
     font-family: var(--font-display);

@@ -131,7 +131,7 @@ Home only, inside the container, `80px` top / `96px` bottom.
 - Copy comes from `content/site/hero.md`.
 
 ## ImpactGrid
-Home section labelled "Impact" (SectionLabel). A `<ul>` of 4 ruled cells (`auto-fit`, min 250px; 2 × 2 on mobile).
+Home section labelled "Impact" (SectionLabel). A `<dl>` of 4 ruled cells (`auto-fit`, min 250px; 2 × 2 on mobile): each cell is a `div` with the label as `dt` and the numeral as `dd`, shown numeral first.
 - Numeral: Display 800, `stat` size, `text-strong`, with the meaningful symbol in `accent` (`9→2 min`, `30%+`, `+35%`); a zero outcome is fully `accent` (`0`). Units in Display 600 24px `text-muted`.
 - Label: one sentence that names the source of the number ("CI time after moving 3,000+ tests from Jest to Vitest"). Mobile keeps the full sentence at 14px; no shortened labels.
 - Numbers come only from the brag document ([PRODUCT.md](../../PRODUCT.md#evidence-on-hand)).
@@ -194,7 +194,7 @@ In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names),
 
 ## PostLayout
 - **Avatar** (`apps/blog/src/components/Avatar.astro`): the photo in the signature shape, decorative; `size` 44 (byline, `--radius-signature-sm`) or 72 (author box, `16px 16px 16px 32px`).
-- **Header:** BackLink "All posts"; `h1` (Display 700, `--font-size-display-post`, 58px on desktop, `text-strong`, no accent); description (22px); a ruled byline row with the 44px avatar, "Marcel Ramos", "[date] · [n] min read" (mono 13px; "[date] · updated [date] · [n] min read" when the post has `updatedDate`), and the tag list on the right.
+- **Header:** BackLink "All posts"; `h1` (Display 700, `--font-size-display-post`, 58px on desktop, `text-strong`, no accent); description (22px); a ruled byline row with the 44px avatar, "Marcel Ramos", "[date] · [n] min read" (mono 13px; "[date] · updated [date] · [n] min read" when the post has `updatedDate`), and the tag list on the right. The name, dates and reading time are a `dl` with visually hidden terms (Author, Published, Updated, Reading time).
 - **Body:** prose column max 720px, `prose` size, `line-height-prose`; prose `h2` Display 700 32px whose text links to its own id (the `heading-anchors` plugin; hover: `accent` + 2px underline, so the link isn't shown by color alone; decided 2026-11-04, no separate anchor glyph); images via `astro:assets`; inline code and links per [typography.md](typography.md#patterns).
 - **Code block:** a `<figure>` with `code-bg`, `--radius-md`, a `figcaption` caption row (44px; file name from the fence's `title="…"` left, language name right; mono 13px `code-muted`, 1px `code-border` below), then the `<pre>` with 18px padding, mono 15px. Shiki theme from the code tokens. A plain-text block (no file name, no language) has no caption row without JS. Copy button (JS) at the right end of the caption (the script adds the row when missing): icon + "Copy" (14px, weight 500, `code-muted`; hover and pressed `code-text`, no fill, since EmailCopy's light fills don't work on `code-bg`), label "Copy code"; on success check icon + "Copied" in `code-text` for 2s, label "Code copied", and a status element announces "Copied". Without JS or clipboard access there is no button. Inside the block the focus ring is `code-text`, since `accent` is too dark on `code-bg`.
 - **Pull quote:** Display 600 28px, no border.
