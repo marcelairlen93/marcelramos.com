@@ -55,11 +55,11 @@ Planned 2026-11-04. Paper dropped most of the old P1 visual features, so launch 
 | L.1 | `feat: add Cloudflare Web Analytics`: the beacon snippet in each app's `BaseLayout`, production builds only, loaded with `defer` ([infrastructure.md](infrastructure.md#analytics)). Both homes must stay under the 5 KB JS budget (`tests/<app>/budgets.spec.ts`) | Marcel enables Web Analytics for both hostnames and shares the site tokens | Planned |
 | L.2 | The one authored motion moment ([motion.md](design-system/motion.md)): designed on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), approved by Marcel, then built with a reduced-motion fallback and starting from a visible state | [Open question #60](open-questions.md#still-open) | Waiting on a decision |
 | L.3 | Polish pass on the `development` previews of both sites: `/impeccable critique` and `audit`, the `design-system-reviewer` agent, a check against every [quality target](technology.md#quality-targets) on the preview (not only in CI), and a read-through on a real phone. Fixes go in small `fix:` PRs | L.1, L.2 | Planned |
-| L.4 | Content checks before launch: confirm the Nitro stack in the Stack table ([#58b](open-questions.md#still-open), after 2026-11-17); decide where the Impact numbers live ([#61](open-questions.md#still-open)); check that `resume.pdf` is current | Marcel | Planned |
+| L.4 | Content checks before launch: confirm the Nitro stack in the Stack table ([#58b](open-questions.md#still-open), after 2026-11-17); check that `resume.pdf` is current | Marcel | Planned |
 | L.5 | Manual setup before the switch ([setup checklist](infrastructure.md#setup-checklist-manual-outside-the-repo)): remove the existing apex DNS record, add the `www` → apex Redirect Rule with a proxied `www` record | Marcel | Planned |
-| L.6 | [Launch switch](infrastructure.md#launch-switch) steps 1–3 for `site`: rebase merge `development` → `main`, move the custom domain from `apps/wip` to `apps/site` and set `PRODUCTION_APPS`, make the repo public with the `main` ruleset, auto-merge, the `production` environment secrets and `environment` on the `preview` and `deploy` jobs | L.1–L.5, Marcel's yes | Planned |
+| L.6 | [Launch switch](infrastructure.md#launch-switch) steps 1–3 for `site` and `blog`: rebase merge `development` → `main`, move the custom domain from `apps/wip` to `apps/site`, attach the blog's domain (L.8) and set `PRODUCTION_APPS`, make the repo public with the `main` ruleset, auto-merge, the `production` environment secrets and `environment` on the `preview` and `deploy` jobs | L.1–L.5, Marcel's yes | Planned |
 | L.7 | After launch: add both sites to Google Search Console as separate properties and submit their sitemaps ([features.md](features.md#seo-and-sharing--p0)); delete the `marcelramos-wip` Worker and `apps/wip` (launch switch step 4) | L.6 | Planned |
-| L.8 | Blog launch: attach `blog.marcelramos.com` to `marcelramos-blog` | [Open question #62](open-questions.md#still-open) | Waiting on a decision |
+| L.8 | Blog launch, together with the site (decided 2026-11-05, [#62](open-questions.md#answered-on-2026-11-05)): attach `blog.marcelramos.com` to `marcelramos-blog` and add `blog` to `PRODUCTION_APPS` in the same switch as L.6, so the portfolio's Blog and RSS links never point at a missing site | L.6 | Planned |
 
 ### Codebase review follow-ups
 
@@ -126,7 +126,7 @@ A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML,
 | Frontend rules | **[Frontend guidelines](frontend-guidelines.md)** for all UI code: semantic HTML over `div`/`span`, WCAG 2.2 AA, repetition extracted into components with variants on its second use, simplest code that works; checked through the PR template checklist and the repo `CLAUDE.md` (2026-10-30) |
 | Content source | Obsidian vault ([`knowledge-base`](https://github.com/marcelairlen93/knowledge-base)) → `pnpm content:sync` → `content/`. `[[wikilinks]]` become site links only for published notes; a link to an unpublished note **blocks the sync**, so private notes leave no trace (2026-10-30) |
 | Placeholders | Fake content only on `development` until phase 2; `main` never gets it (2026-10-30). All replaced in phase 2 (2026-11-04); the fake posts stay as test fixtures |
-| Blog scope | Full structure (list, posts, tags, RSS, OG) built in phase 1, launched later (2026-10-30) |
+| Blog scope | Full structure (list, posts, tags, RSS, OG) built in phase 1, launched later (2026-10-30); **launches with the site**, before its first post (2026-11-05) |
 
 ## Attribution
 

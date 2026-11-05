@@ -1,47 +1,18 @@
 ---
-// "Impact": four ruled numbers from the brag document (PRODUCT.md#evidence-on-hand),
-// each with the meaningful symbol in accent. A zero outcome is fully accent.
+// "Impact": four ruled numbers from content/site/impact.md (written in the
+// vault from the brag document, PRODUCT.md#evidence-on-hand), each with the
+// meaningful symbol in accent. A zero outcome is fully accent.
 // See docs/design-system/components.md#impactgrid.
 import SectionLabel from "@marcelramos/ui/components/SectionLabel.astro";
+import { sectionCopy } from "../../utils/section-copy";
 
-interface Stat {
-  // The numeral: `before`, the accent `mark`, `after`, then a muted unit
-  before?: string;
-  mark: string;
-  after?: string;
-  unit?: string;
-  // What a screen reader says instead of the symbols
-  spoken?: string;
-  label: string;
-}
-
-const stats: Stat[] = [
-  {
-    before: "9",
-    mark: "→",
-    after: "2",
-    unit: "min",
-    spoken: "From 9 to 2 minutes",
-    label: "CI time after moving 3,000+ tests from Jest to Vitest",
-  },
-  {
-    before: "30",
-    mark: "%",
-    after: "+",
-    label: "of ~10,000 BMW Group users on the new platform in its first months",
-  },
-  { mark: "0", label: "High or Critical incidents at launch, replacing an 18-year-old system" },
-  {
-    before: "+35",
-    mark: "%",
-    label: "velocity after the refinement framework I brought to the team",
-  },
-];
+const { title, stats } = await sectionCopy("impact");
+if (!stats) throw new Error("content/site/impact.md has no stats");
 ---
 
 <section class="section" aria-labelledby="impact-title">
   <SectionLabel id="impact-title" class="label">
-    Impact
+    {title}
   </SectionLabel>
   <ul class="stats">
     {stats.map(({ before, mark, after, unit, spoken, label }) => (

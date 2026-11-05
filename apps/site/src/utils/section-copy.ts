@@ -3,7 +3,7 @@
 // when the note or its title is missing.
 import { getEntry, render } from "astro:content";
 
-export async function sectionCopy(id: "about" | "experience" | "stack" | "writing") {
+export async function sectionCopy(id: "about" | "experience" | "impact" | "stack" | "writing") {
   const entry = await getEntry("site", id);
   const title = entry?.data.title;
   if (!entry || !title) throw new Error(`content/site/${id}.md is missing or has no title`);

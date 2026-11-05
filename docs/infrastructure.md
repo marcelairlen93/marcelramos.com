@@ -32,7 +32,7 @@ Both sites are fully static Astro builds served as [Workers static assets](https
 | --- | --- | --- | --- |
 | `marcelramos-wip` | `apps/wip` | `marcelramos.com` | From the first deploy until launch |
 | `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from `wip` at launch) | Previews until launch |
-| `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until the blog launches |
+| `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until launch (with the site) |
 
 - No Worker script: each `wrangler.jsonc` only points `assets.directory` at the app's `dist/`. Not-found handling is `404-page` (serves the app's `404.html`).
 - `_redirects` and `_headers` files in each app's `public/` folder are supported by Workers static assets. The `/blog/*` → `blog.marcelramos.com/:splat` redirect from [technology.md](technology.md#two-sites-one-repo) lives in `apps/site/public/_redirects`.
@@ -60,11 +60,11 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 ### Launch switch
 
 1. Real site is ready on the `development` preview and passes the quality targets, with no placeholder content left (phase 2). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
-2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc` and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI).
+2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc`, add the `blog.marcelramos.com` route to `apps/blog/wrangler.jsonc`, and set `PRODUCTION_APPS` in `ci.yml` to `["site", "blog"]` (deployed by CI).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
 
-The blog launches the same way by attaching `blog.marcelramos.com` to `marcelramos-blog`.
+The blog launches in the same switch as the site (decided 2026-11-05), so the portfolio's Blog and RSS links work from day one.
 
 ## Cloudflare CLI
 
@@ -198,7 +198,7 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 │   │   └── wrangler.jsonc
 │   ├── site/                   # marcelramos.com (previews only until launch)
 │   │   └── wrangler.jsonc
-│   └── blog/                   # blog.marcelramos.com (previews only until the blog launches)
+│   └── blog/                   # blog.marcelramos.com (previews only until launch)
 │       └── wrangler.jsonc
 ├── tests/<app>/                # Playwright + axe specs per app
 ├── tests/site-posts/, tests/blog-posts/  # specs against dist-fixtures/ (the fake posts)
