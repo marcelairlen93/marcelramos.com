@@ -53,7 +53,7 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 
 | Export | What it holds |
 | --- | --- |
-| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `company` (`Nitro Software`), `location` (`Porto, Portugal`), `locale`, `blogTopics` ("frontend, testing and how teams work": the blog lead and meta description, RSS description and author box), `yearsOfExperience: 6`, `stack` (`employers` with start years and `technologies` with the employers that used them, for the stack table: 8 rows from the vault job notes since step 4.2; Nitro provisional), `socials` (LinkedIn, GitHub, in the contact card's order) |
+| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `company` (`Nitro Software`), `location` (`Porto, Portugal`), `locale`, `blogTopics` ("frontend, testing and how teams work": the blog lead and meta description, RSS description and author box), `yearsOfExperience: 6` (the description's "6+ years" is built from it), `stack` (`employers` with start years and `technologies` with the employers that used them, for the stack table: 8 rows from the vault job notes since step 4.2; Nitro provisional), `socials` (LinkedIn, GitHub, in the contact card's order) |
 | `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
 | `siteNav(urls)` | Header links shared by both sites, as absolute URLs: Experience (`/#experience`), Archive (`/archive`), Blog (→ blog). Each has an `id` for `aria-current` |
 

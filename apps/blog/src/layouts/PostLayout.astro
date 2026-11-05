@@ -54,19 +54,35 @@ const sections = headings.filter(({ depth }) => depth === 2);
         <div class="byline">
           <div class="who">
             <Avatar size={44} />
-            <p>
-              <span class="author">{site.name}</span>
-              <span class="meta">
-                <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
-                {updatedDate && (
-                  <>
-                    {" · updated "}
+            <dl class="facts">
+              <div class="author">
+                <dt class="visually-hidden">Author</dt>
+                <dd>{site.name}</dd>
+              </div>
+              <div>
+                <dt class="visually-hidden">Published</dt>
+                <dd>
+                  <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+                </dd>
+              </div>
+              {updatedDate && (
+                <div>
+                  <dt class="visually-hidden">Updated</dt>
+                  <dd>
+                    <span aria-hidden="true">{" · "}</span>
+                    {"updated "}
                     <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
-                  </>
-                )}
-                {` · ${minutesRead} min read`}
-              </span>
-            </p>
+                  </dd>
+                </div>
+              )}
+              <div>
+                <dt class="visually-hidden">Reading time</dt>
+                <dd>
+                  <span aria-hidden="true">{" · "}</span>
+                  {`${minutesRead} min read`}
+                </dd>
+              </div>
+            </dl>
           </div>
           {tags.length > 0 && (
             <ul class="tags" aria-label="Tags">
@@ -129,7 +145,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
   .title {
     margin: 0;
     font-size: var(--font-size-display-post);
-    line-height: 1.04;
+    line-height: var(--line-height-display);
   }
 
   .description {
@@ -164,22 +180,28 @@ const sections = headings.filter(({ depth }) => depth === 2);
     list-style: none;
   }
 
-  .byline p {
-    display: grid;
+  /* Author on the first line, then the dates and reading time in one mono line */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
     margin: 0;
-    font-size: var(--font-size-md);
-    line-height: 1.4;
-  }
-
-  .author {
-    color: var(--color-text-strong);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .meta {
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
+    line-height: 1.4;
+  }
+
+  .facts dd {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  .author {
+    flex-basis: 100%;
+    color: var(--color-text-strong);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
   }
 
   @media (max-width: 768px) {

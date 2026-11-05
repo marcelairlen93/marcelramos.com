@@ -30,7 +30,7 @@ const { title, description, noindex } = Astro.props;
         <Brand href="/" />
       </div>
     </header>
-    <main id="main" class="container main">
+    <main id="main" class="container">
       <slot />
     </main>
     <div class="container end">
@@ -42,24 +42,14 @@ const { title, description, noindex } = Astro.props;
 
 <style>
   .header {
-    border-bottom: var(--border-width) solid var(--color-border);
+    border-block-end: var(--border-width) solid var(--color-border);
   }
 
   .bar {
     padding-block: 22px;
   }
 
-  .main {
-    padding-block-start: var(--space-20);
-  }
-
   .end {
     margin-block-start: var(--footer-gap);
-  }
-
-  @media (max-width: 768px) {
-    .main {
-      padding-block-start: var(--page-top);
-    }
   }
 </style>

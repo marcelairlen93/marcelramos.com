@@ -49,7 +49,13 @@ test("a post has the back link, title, byline and body", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Placeholder First Post");
   await expect(page.getByRole("link", { name: "All posts" })).toHaveAttribute("href", "/");
   const article = page.getByRole("article");
-  await expect(article).toContainText("Sep 1, 2026 · 1 min read");
+  // The byline is a description list with visually hidden terms
+  await expect(article.getByRole("term")).toHaveText(["Author", "Published", "Reading time"]);
+  await expect(article.getByRole("definition")).toHaveText([
+    "Marcel Ramos",
+    "Sep 1, 2026",
+    "· 1 min read",
+  ]);
   await expect(article.getByRole("heading", { level: 2 }).first()).toHaveText(
     "A placeholder heading",
   );
@@ -57,9 +63,12 @@ test("a post has the back link, title, byline and body", async ({ page }) => {
 
 test("an updated post shows both dates", async ({ page }) => {
   await page.goto("/placeholder-second-post/");
-  await expect(page.getByRole("article")).toContainText(
-    "Oct 1, 2026 · updated Oct 15, 2026 · 1 min read",
-  );
+  await expect(page.getByRole("article").getByRole("definition")).toHaveText([
+    "Marcel Ramos",
+    "Oct 1, 2026",
+    "· updated Oct 15, 2026",
+    "· 1 min read",
+  ]);
 });
 
 test("tag filter shows all plus the most used tags, all current on the index", async ({ page }) => {
