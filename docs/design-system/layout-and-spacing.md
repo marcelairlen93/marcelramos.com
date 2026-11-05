@@ -59,7 +59,9 @@ More space above a heading than below it; tight groups inside a block (gap 12–
 | `--radius-2xl` | 32px | Contact card on home |
 | `--radius-full` | 999px | Buttons, nav pills, chips, email field |
 | `--radius-signature` | `32px 32px 32px 112px` | Hero portrait: the logo's cut corner turned into a radius ([identity](logo-and-identity.md#signature-cut-corner)) |
-| `--radius-signature-sm` | `12px 12px 12px 22px` | Post byline avatar (`16px 16px 16px 32px` in the author box) |
+| `--radius-signature-md` | `20px 20px 20px 46px` | Hero portrait at ≤ 768px |
+| `--radius-signature-avatar` | `16px 16px 16px 32px` | Author-box avatar |
+| `--radius-signature-sm` | `12px 12px 12px 22px` | Post byline avatar |
 | `--radius-mark` | `4px 4px 4px 8px` | "Used" mark in the stack table |
 | `--border-width` | 1px | Every rule and border |
 

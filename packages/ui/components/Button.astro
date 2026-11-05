@@ -7,7 +7,7 @@ import Icon, { type IconName } from "./Icon.astro";
 type Props = (HTMLAttributes<"a"> | HTMLAttributes<"button">) & {
   variant?: "primary" | "secondary" | "dark";
   size?: "default" | "large";
-  // 15px text and `0 18px` padding at ≤ 768px (the header's Résumé)
+  // --font-size-ui (15px) text and `0 18px` padding at ≤ 768px (the header's Résumé)
   compactOnMobile?: boolean;
   icon?: IconName;
   href?: string;
@@ -61,7 +61,7 @@ const classes = ["button", variant, size, { "compact-mobile": compactOnMobile },
   @media (max-width: 768px) {
     .compact-mobile {
       padding: 0 18px;
-      font-size: 15px;
+      font-size: var(--font-size-ui);
     }
   }
 
