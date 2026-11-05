@@ -174,7 +174,13 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 
 ## Analytics
 
-[Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/): one site per hostname (`marcelramos.com`, `blog.marcelramos.com`), the JS beacon snippet added to `BaseLayout` of each app in production builds only. Cookieless, so no consent banner. Counts against the JS budget as a third-party script loaded with `defer`.
+[Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/), cookieless, so no consent banner. Set up in the dashboard, not in the repo (checked 2026-11-05):
+
+- One Web Analytics site for the `marcelramos.com` zone, with **automatic setup**: Cloudflare injects the beacon into HTML responses at the edge. Its rule matches every host and path, so `marcelramos.com` and `blog.marcelramos.com` both report to it once their Workers have the custom domains; filter by hostname in the dashboard to split them.
+- EU visitor data is excluded (the dashboard's "Enable, excluding visitor data in the EU" option).
+- No snippet in the apps: adding one would load the beacon twice and count visits twice. To move to a manual snippet, turn automatic setup off first.
+- Preview URLs are on `workers.dev`, outside the zone, so previews get no beacon and don't count as visits.
+- The beacon (`static.cloudflareinsights.com/beacon.min.js`, about 10 KB gzipped) is a third-party script outside the 5 KB home JS budget ([quality targets](technology.md#quality-targets)). The budget tests run against `astro preview`, which never has it.
 
 ## License
 
@@ -233,7 +239,7 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 - [x] Merge the Renovate onboarding PR ("Configure Renovate"), which carries the project `renovate.json` (done 2026-10-29)
 - [ ] Before the first production deploy: remove any existing DNS record on the apex `marcelramos.com`, so the Worker Custom Domain can create its own
 - [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
-- [ ] Enable Web Analytics for both hostnames
+- [x] Enable Web Analytics for the `marcelramos.com` zone with automatic setup, which covers both hostnames ([Analytics](#analytics), done 2026-10-03)
 - [x] Create the `development` branch from `main` (done 2026-10-30)
 - [x] Run one `wrangler deploy` of `apps/site` so the `marcelramos-site` Worker exists and gets Preview URLs (no route, so nothing public) (done 2026-10-30)
 - [x] The `marcelramos-blog` Worker exists and gets Preview URLs (no route, so nothing public); confirmed by the first blog preview in PR #37 (2026-11-03)
