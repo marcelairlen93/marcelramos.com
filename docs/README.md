@@ -52,7 +52,7 @@ Planned 2026-11-04. Paper dropped most of the old P1 visual features, so launch 
 
 | Item | What | Depends on | Status |
 | --- | --- | --- | --- |
-| L.1 | `feat: add Cloudflare Web Analytics`: the beacon snippet in each app's `BaseLayout`, production builds only, loaded with `defer` ([infrastructure.md](infrastructure.md#analytics)). Both homes must stay under the 5 KB JS budget (`tests/<app>/budgets.spec.ts`) | Marcel enables Web Analytics for both hostnames and shares the site tokens | Planned |
+| L.1 | Cloudflare Web Analytics: no code. Cloudflare injects the beacon at the edge on every `marcelramos.com` host, so both sites are covered once they're on their custom domains; there's no snippet in the apps, so there's no double count. The beacon (10 KB gzipped) is a third-party script outside the 5 KB home JS budget ([infrastructure.md](infrastructure.md#analytics)) | — | ✅ Done (2026-11-05) |
 | L.2 | The one authored motion moment ([motion.md](design-system/motion.md)): designed on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD), approved by Marcel, then built with a reduced-motion fallback and starting from a visible state | [Open question #60](open-questions.md#still-open) | Waiting on a decision |
 | L.3 | Polish pass on the `development` previews of both sites: `/impeccable critique` and `audit`, the `design-system-reviewer` agent, a check against every [quality target](technology.md#quality-targets) on the preview (not only in CI), and a read-through on a real phone. Fixes go in small `fix:` PRs | L.1, L.2 | Planned |
 | L.4 | Content checks before launch: confirm the Nitro stack in the Stack table ([#58b](open-questions.md#still-open), after 2026-11-17); check that `resume.pdf` is current | Marcel | Planned |

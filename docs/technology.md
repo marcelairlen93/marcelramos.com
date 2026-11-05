@@ -149,7 +149,7 @@ Paper has no theme script, loader, reveal, tabs, show-more or hero background (d
 | Lighthouse Performance / Accessibility / Best Practices / SEO | ≥ 95 / 100 / 100 / 100 (mobile). The 404s skip the SEO budget: they are `noindex` on purpose, which Lighthouse scores as a failure (`lighthouserc.cjs`) |
 | LCP (4G, mid-range phone) | ≤ 2.0 s (raised from 1.8 s on 2026-11-02 to keep Bricolage's optical sizes; the CSS is inlined to start the font downloads early) |
 | CLS | < 0.05 |
-| Total JS on home | < 5 KB gzipped. Checked on both homes by `tests/<app>/budgets.spec.ts`: every script, inline or external, gzipped together (Lighthouse doesn't count the inline scripts Astro writes into the HTML) |
+| Total JS on home | < 5 KB gzipped, first-party only: the Cloudflare Web Analytics beacon, injected at the edge, is not counted ([infrastructure.md](infrastructure.md#analytics)). Checked on both homes by `tests/<app>/budgets.spec.ts`: every script, inline or external, gzipped together (Lighthouse doesn't count the inline scripts Astro writes into the HTML) |
 | Total home page weight | < 500 KB first load. Lighthouse `total-byte-weight` in `lighthouserc.cjs`, on every page, not just the home |
 | axe violations | 0 |
 | Works without JS | All content readable and navigable |
