@@ -52,6 +52,17 @@ test("copy button copies the email and announces it", async ({ page, context }) 
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("hello@marcelramos.com");
 });
 
+test("copied state draws the check, at once with reduced motion", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const card = page.getByRole("region", { name: "Write to me. I answer." });
+  await card.getByRole("button", { name: "Copy email address" }).click();
+  // The "copied" icon's third path is the check (motion.md#authored-moments)
+  const check = card.locator(".done path:nth-child(3)");
+  expect(await check.evaluate((path) => getComputedStyle(path).strokeDashoffset)).toBe("0px");
+});
+
 test("copy button stays hidden without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -133,3 +144,20 @@ test("indexed pages have a canonical URL with a trailing slash", async ({ page }
   );
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
+
+// The fold is a reflection across the cut-corner diagonal: matrix(0, 1, 1, 0)
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`the 404 mark folds its corner (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/does-not-exist");
+    const flap = page.locator(".not-found .flap");
+    if (reducedMotion === "no-preference") {
+      await flap.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    }
+    const { a, b, c, d } = await flap.evaluate((el) => {
+      const m = new DOMMatrix(getComputedStyle(el).transform);
+      return { a: m.a, b: m.b, c: m.c, d: m.d };
+    });
+    expect([a, b, c, d].map((n) => Math.round(n * 1000) / 1000 + 0)).toEqual([0, 1, 1, 0]);
+  });
+}

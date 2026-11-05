@@ -13,6 +13,14 @@ const paths = {
     "M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2",
   ],
   check: ["M20 6 9 17l-5-5"],
+  // Lucide's copy-check with the check centered in the front sheet, for
+  // EmailCopy's "Copied" state. EmailCopy animates paths 2 and 3 by order:
+  // front sheet, back sheet, check
+  copied: [
+    "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z",
+    "M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2",
+    "m12 15.5 2 2 4-4.5",
+  ],
   menu: ["M4 8h16", "M4 16h16"],
   close: ["M18 6 6 18", "m6 6 12 12"],
 } as const;

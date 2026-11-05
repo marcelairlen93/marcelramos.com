@@ -124,6 +124,8 @@
 
   /* Motion (motion.md) */
   --duration-fast: 150ms;
+  --duration-medium: 300ms;
+  --duration-slow: 700ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-colors:
     color var(--duration-fast) var(--ease-out),
