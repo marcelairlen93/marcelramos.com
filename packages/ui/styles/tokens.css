@@ -47,12 +47,14 @@
   --font-size-2xs: 12px;
   --font-size-xs: 13px;
   --font-size-sm: 14px;
+  --font-size-ui: 15px;
   --font-size-md: 16px;
   --font-size-lg: 18px;
   --font-size-prose: 19px;
   --font-size-xl: 20px;
   --font-size-2xl: 22px;
   --font-size-3xl: 24px;
+  --font-size-4xl: 32px;
   --font-size-name: clamp(24px, 3vw, 30px);
   --font-size-heading-sm: clamp(24px, 3vw, 28px);
   --font-size-heading: clamp(32px, 4vw, 48px);
@@ -63,6 +65,7 @@
   --font-size-display-lg: clamp(40px, 6vw, 72px);
   --font-size-stat: clamp(38px, 5vw, 64px);
   --font-size-quote: clamp(26px, 3vw, 32px);
+  --font-size-quote-post: 28px;
   --font-size-404: clamp(120px, 18vw, 220px);
 
   --font-weight-regular: 400;
@@ -71,11 +74,14 @@
   --font-weight-bold: 700;
   --font-weight-heavy: 800;
 
+  --line-height-display: 1.04;
   --line-height-tight: 1.1;
   --line-height-base: 1.6;
   --line-height-prose: 1.7;
 
   --letter-spacing-display: -0.025em;
+  --letter-spacing-numeral: -0.03em;
+  --letter-spacing-contact: -0.02em;
   --letter-spacing-label: 0.04em;
 
   /* Spacing (layout-and-spacing.md), 4px base */
@@ -114,6 +120,8 @@
   --radius-2xl: 32px;
   --radius-full: 999px;
   --radius-signature: 32px 32px 32px 112px;
+  --radius-signature-md: 20px 20px 20px 46px;
+  --radius-signature-avatar: 16px 16px 16px 32px;
   --radius-signature-sm: 12px 12px 12px 22px;
   --radius-mark: 4px 4px 4px 8px;
   --border-width: 1px;
