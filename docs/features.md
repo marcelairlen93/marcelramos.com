@@ -73,7 +73,7 @@ Dropped with the Paper redesign (2026-11-02): intro loader, animated hero backgr
 
 | Idea | Note |
 | --- | --- |
-| Analytics | **Decided:** Cloudflare Web Analytics, added at launch ([infrastructure.md](infrastructure.md#analytics)) |
+| Analytics | **Done:** Cloudflare Web Analytics, injected at the edge for the whole zone, so each site starts reporting when it gets its custom domain ([infrastructure.md](infrastructure.md#analytics)) |
 | View Transitions between pages | Astro `<ClientRouter />` |
 | Dark theme | A dark Paper theme, designed on the canvas first (light only at launch) |
 | `/uses` page | Hardware, editor, tools |
