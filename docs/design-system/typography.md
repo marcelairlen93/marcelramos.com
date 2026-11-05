@@ -6,17 +6,17 @@ Confirmed 2026-11-02 (replacing Geist Sans and Geist Mono).
 
 | Role | Family | Fallback stack | Weights used | License |
 | --- | --- | --- | --- | --- |
-| Display (headlines, numerals, card titles) | **Bricolage Grotesque** (variable, `opsz` 12–96) | `"Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif` | 600, 700, 800 | SIL OFL |
-| Text (body, UI, buttons, nav) | **Hanken Grotesk** (variable) | `"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif` | 400, 500, 600, italic 400 (blog) | SIL OFL |
-| Mono (data, labels, code) | **JetBrains Mono** (variable) | `"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace` | 400, 500 | SIL OFL |
+| Display (headlines, numerals, card titles) | **Bricolage Grotesque** (variable, `opsz` 12–96) | `"Bricolage Grotesque Variable", "Bricolage Grotesque Fallback", "Hanken Grotesk Variable", system-ui, sans-serif` | 600, 700, 800 | SIL OFL |
+| Text (body, UI, buttons, nav) | **Hanken Grotesk** (variable) | `"Hanken Grotesk Variable", "Hanken Grotesk Fallback", system-ui, -apple-system, "Segoe UI", sans-serif` | 400, 500, 600, italic 400 (blog) | SIL OFL |
+| Mono (data, labels, code) | **JetBrains Mono** (variable) | `"JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace` | 400, 500 | SIL OFL |
 
 Why these: Bricolage's optical sizes give the big headlines and numerals character without a costume, Hanken Grotesk is a quiet, very legible text face, and JetBrains Mono reads well at 12–14px for dates and tables.
 
 ### Loading
 - Self-hosted with Fontsource (`@fontsource-variable/bricolage-grotesque`, `@fontsource-variable/hanken-grotesk`, `@fontsource-variable/jetbrains-mono`). No Google Fonts request; the canvas mockups load Google Fonts only for convenience.
-- Subset to Latin and Latin Extended; `font-display: swap`. `packages/ui/styles/fonts.css` declares only those faces, generated from the Fontsource packages' own rules (their default CSS also declares Cyrillic, Greek and Vietnamese, which made the inlined CSS 4.5 KB gzipped). Regenerate it when a package renames its files.
+- Subset to Latin and Latin Extended; `font-display: swap`. `packages/ui/styles/fonts.css` declares only those faces, generated from the Fontsource packages' own rules (their default CSS also declares Cyrillic, Greek and Vietnamese, which made the inlined CSS 4.5 KB gzipped). Regenerate it when a package renames its files, and keep the three hand-written `… Fallback` faces at its end.
 - Preload Hanken Grotesk (body) and Bricolage Grotesque (hero). Mono loads normally.
-- Metric-adjusted fallbacks (`size-adjust`, `ascent-override`) to limit layout shift. Mono has one since step 5.2: `"JetBrains Mono Fallback"` in `fonts.css`, `local("Courier New")` (same 0.6em advance) with JetBrains Mono's ascent 102% and descent 30%, so tag chips don't re-wrap when the font swaps in (it was 0.157 CLS on the blog). The display and text fallbacks are still to do.
+- Metric-adjusted fallbacks (`size-adjust`, `ascent-override`) to limit layout shift. Mono has one since step 5.2: `"JetBrains Mono Fallback"` in `fonts.css`, `local("Courier New")` (same 0.6em advance) with JetBrains Mono's ascent 102% and descent 30%, so tag chips don't re-wrap when the font swaps in (it was 0.157 CLS on the blog). The text and display fonts have them too since L.3: `"Hanken Grotesk Fallback"` (Arial at 400) and `"Bricolage Grotesque Fallback"` (Arial Bold, matched to Bricolage at 700 and optical size 48), after the archive table re-wrapped when Hanken swapped in (0.045 CLS on the preview). With them the archive and the 404 keep their exact height when the fonts swap in; a narrow paragraph can still break one word differently. Android has neither Arial nor Courier New, so there the stacks fall through to `system-ui` unmatched; add a `local("Roboto")` face only if a phone shows a shift.
 
 ## Type scale
 

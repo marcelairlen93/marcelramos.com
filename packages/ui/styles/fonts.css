@@ -1,7 +1,8 @@
 /* Self-hosted fonts, Latin and Latin Extended only (typography.md#loading).
    Generated from the Fontsource packages' own @font-face rules; the other
    subsets (Cyrillic, Greek, Vietnamese) are left out to keep the inlined CSS
-   small. Regenerate when a Fontsource package updates its file names. */
+   small. Regenerate when a Fontsource package updates its file names, and keep
+   the three hand-written "… Fallback" faces at the end. */
 
 /* bricolage-grotesque-latin-ext-opsz-normal */
 @font-face {
@@ -93,5 +94,29 @@
   src: local("Courier New");
   ascent-override: 102%;
   descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+/* Metric-matched fallbacks for the text and display fonts (typography.md#loading):
+   Arial (Liberation Sans on Linux) scaled to Hanken Grotesk at 400 and to
+   Bricolage Grotesque at 700, optical size 48, with their vertical metrics, so
+   lines keep their breaks and height when the web fonts swap in. Values
+   measured with fontTools on running English text. */
+@font-face {
+  font-family: "Hanken Grotesk Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 100.5%;
+  ascent-override: 99.5%;
+  descent-override: 30.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 800;
+  size-adjust: 96.7%;
+  ascent-override: 96.1%;
+  descent-override: 27.9%;
   line-gap-override: 0%;
 }

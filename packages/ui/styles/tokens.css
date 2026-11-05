@@ -39,8 +39,12 @@
   --color-code-string: #c7e3a6;
 
   /* Typography (typography.md) */
-  --font-display: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", system-ui, sans-serif;
-  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:
+    "Bricolage Grotesque Variable", "Bricolage Grotesque Fallback", "Hanken Grotesk Variable",
+    system-ui, sans-serif;
+  --font-sans:
+    "Hanken Grotesk Variable", "Hanken Grotesk Fallback", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
   --font-mono:
     "JetBrains Mono Variable", "JetBrains Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace;
 
