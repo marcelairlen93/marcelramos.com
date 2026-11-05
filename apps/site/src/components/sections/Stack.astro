@@ -15,9 +15,11 @@ const { title, Content } = await sectionCopy("stack");
 
 <SplitSection id="stack" title={title} band>
   <Content slot="intro" />
-  <div class="box">
+  {/* The box scrolls when the table overflows (text zoom), so it takes focus to be keyboard-scrollable, like ArchiveTable */}
+  {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
+  <div class="box" tabindex="0" role="region" aria-labelledby="stack-caption">
     <table>
-      <caption>Where I used each technology in production</caption>
+      <caption id="stack-caption">Where I used each technology in production</caption>
       <thead>
         <tr>
           <th scope="col" class="tech-head">

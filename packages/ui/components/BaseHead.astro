@@ -46,7 +46,7 @@ const graph = jsonLd && { "@context": "https://schema.org", "@graph": jsonLd };
 <meta property="og:locale" content={ogLocale} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+{!noindex && <meta property="og:url" content={canonical} />}
 {image && (
   <>
     <meta property="og:image" content={imageUrl} />

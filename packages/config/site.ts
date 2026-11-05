@@ -19,14 +19,16 @@ export interface Stack {
   technologies: { name: string; usedAt: string[] }[];
 }
 
+// Public wording is "6+ years" (PRODUCT.md); the description is built from it
+const yearsOfExperience = 6;
+
 export const site = {
   name: "Marcel Ramos",
   role: "Senior Frontend Engineer",
   company: "Nitro Software",
   location: "Porto, Portugal",
   title: "Marcel Ramos — Senior Frontend Engineer",
-  description:
-    "Marcel Ramos, Senior Frontend Engineer with 6+ years building fast, accessible web products. Based in Porto, Portugal.",
+  description: `Marcel Ramos, Senior Frontend Engineer with ${yearsOfExperience}+ years building fast, accessible web products. Based in Porto, Portugal.`,
   url: "https://marcelramos.com",
   blogUrl: "https://blog.marcelramos.com",
   email: "hello@marcelramos.com",
@@ -34,7 +36,7 @@ export const site = {
   locale: "en-US",
   // What the blog is about: blog lead and meta, RSS description, author box
   blogTopics: "frontend, testing and how teams work",
-  yearsOfExperience: 6,
+  yearsOfExperience,
   // Stack table (components.md#stacktable): employers in chronological order,
   // and where each technology was used in production. From the vault's job
   // notes; Nitro is provisional until Marcel confirms it.
