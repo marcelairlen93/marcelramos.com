@@ -6,7 +6,7 @@ import type { ComponentProps } from "astro/types";
 import PostListItem from "./PostListItem.astro";
 
 interface Props {
-  posts: Omit<ComponentProps<typeof PostListItem>, "headingLevel">[];
+  posts: ComponentProps<typeof PostListItem>[];
   class?: string;
 }
 

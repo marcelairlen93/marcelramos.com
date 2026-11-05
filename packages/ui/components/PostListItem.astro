@@ -11,12 +11,9 @@ interface Props {
   description: string;
   date: Date;
   tags: string[];
-  // Heading level for the title, so it fits the page outline
-  headingLevel?: 2 | 3;
 }
 
-const { href, title, description, date, tags, headingLevel = 3 } = Astro.props;
-const Heading = `h${headingLevel}` as const;
+const { href, title, description, date, tags } = Astro.props;
 ---
 
 <article class="post">
@@ -24,9 +21,9 @@ const Heading = `h${headingLevel}` as const;
     {formatDate(date)}
   </time>
   <div class="body">
-    <Heading class="title">
+    <h3 class="title">
       <a href={href}>{title}</a>
-    </Heading>
+    </h3>
     <p class="description">{description}</p>
     {tags.length > 0 && <p class="tags">{tags.join(" · ")}</p>}
   </div>

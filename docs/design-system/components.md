@@ -55,7 +55,7 @@ First focusable element, "Skip to content" → `#main`. Off-screen until focused
 ## SiteHeader + NavLink
 One header for **both sites** (decided 2026-11-02; replaces the blog-specific header).
 - Layout: inside the page container, 22px vertical padding, 1px `border` rule below. Logo + "Marcel Ramos" left (one link, `aria-label="Marcel Ramos, home"`, always to the portfolio home). Right: `nav aria-label="Main"` with NavLinks **Experience · Archive · Blog**, then a primary Button **Résumé (PDF)**.
-- Links: Experience → `https://marcelramos.com/#experience`, Archive → `/archive`, Blog → `https://blog.marcelramos.com` (same tab, no ↗ icon), Résumé → `/resume.pdf` (opens in the same tab; the PDF viewer has its own back).
+- Links: Experience → `https://marcelramos.com/#experience`, Archive → `/archive/`, Blog → `https://blog.marcelramos.com` (same tab, no ↗ icon), Résumé → `/resume.pdf` (opens in the same tab; the PDF viewer has its own back).
 - Static, not sticky. No scroll script.
 - ≤ 768: 12px vertical padding; logo + name, a compact primary "Résumé" button (Button `compactOnMobile`, 8px gap) and the IconButton that opens the MobileMenu. The Résumé button hides while the menu is open, since the panel offers "Download résumé".
 
@@ -185,7 +185,7 @@ Projects have **no home section** until a real one ships; the archive link in th
 Blog index, under the SectionLabel "Latest": the newest post as a white card (`--radius-xl`, 1px `border`, `40px 44px` padding; `--radius-lg` and `28px 24px` at ≤ 768px). Meta line (mono `sm`: date · reading time · tags), title (Display 700, `--font-size-heading-card`, 42px on desktop, link), description, and "Read the post →" (`aria-hidden`; the title link is stretched over the card). Hover: border `border-strong`, title `accent` + underline, arrow moves 4px. Focus: ring around the card.
 
 ## PostListItem
-In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names), `headingLevel` (3 by default). Renders an `<article>`; the parent supplies the list.
+In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names). Renders an `<article>` with an `h3` title; the parent supplies the list.
 - Row between hairlines, 28px padding: date (mono `sm`, `text-muted`, `<time>`) · title (Display 700 28px, `text-strong`) + description + tags line (mono 13px) · arrow icon.
 - The title link is stretched over the row (`::after`, `inset: 0`); its focus ring is drawn on the pseudo-element around the whole row.
 - Hover: title `accent` + 1px underline (offset 6px), arrow `accent` + 4px right.
@@ -220,7 +220,7 @@ Same header, ContactCard and Footer.
 - The blog's 404 is the same component with Blog as the current nav item.
 
 ## Icon
-Inline SVG components (no icon font), `currentColor`, 2px stroke, round caps and joins, `aria-hidden="true"` next to text; icon-only controls carry `aria-label`. Set: Arrow (right, left), Download, Copy, Copied (Lucide's copy-check, check recentered, for EmailCopy), Check, Menu, Close, GitHub, LinkedIn, RSS. Source: Lucide (ISC) for UI icons, Simple Icons for brand marks, copied in as Astro components. One `Icon` component with `name` and `size`; other attributes such as `class` pass through to the `<svg>`.
+Inline SVG components (no icon font), `currentColor`, 2px stroke, round caps and joins, `aria-hidden="true"` next to text; icon-only controls carry `aria-label`. Set: Arrow (right, left), Download, Copy, Copied (Lucide's copy-check, check recentered, for EmailCopy), Check, Menu, Close. No brand icons: LinkedIn, GitHub and RSS are text links. Source: Lucide (ISC), copied in as path data. One `Icon` component with `name` and `size`; other attributes such as `class` pass through to the `<svg>`.
 
 ## ComingSoon
 The temporary "new site in progress" page in `apps/wip` ([features.md](../features.md#temporary-in-progress-page--p0-first-deploy)), in Paper since step 4b.1: Brand, NameRole, one display line ("A new site is taking shape here."), a short note, the ContactCard without the résumé button (the WIP Worker serves no PDF) and a footer with the location line. Its 404 is NotFound without the résumé button. It stays until the launch switch.

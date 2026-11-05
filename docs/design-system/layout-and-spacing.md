@@ -80,7 +80,7 @@ The header is static (not sticky) at launch. The résumé stays reachable from t
 
 ## Grids
 
-- **Hero:** flex-wrap; text column `flex: 999 1 520px`, portrait `flex: 1 1 280px`, max 340px.
+- **Hero:** a grid with named areas: text column `minmax(0, 1fr)` beside the portrait `minmax(280px, 340px)` (identity, tagline, bio and actions stacked on the left). At ≤ 768px the portrait becomes a 96px column beside the name, and the tagline, bio and actions span the full width below.
 - **Impact:** `repeat(auto-fit, minmax(min(100%, 250px), 1fr))`, ruled cells (top/left border on the list, right/bottom on each cell). 2 × 2 on mobile.
 - **Two-column sections** (About, Experience, Stack; `SplitSection` in `apps/site`): intro `flex: 1 1 300px`, content `flex: 999 1 560px`, gap 40px × 64px. About caps its content at 680px, so the intro column takes the rest. The stack band paints its full-bleed `surface` fill and hairlines with a `border-image` outset, so it never causes horizontal scroll.
 - **Timeline row:** date column 150px + role `flex: 1 1 420px`, wrapping.
