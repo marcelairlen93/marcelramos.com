@@ -54,12 +54,22 @@ Planned 2026-11-04. Paper dropped most of the old P1 visual features, so launch 
 | --- | --- | --- | --- |
 | L.1 | Cloudflare Web Analytics: no code. Cloudflare injects the beacon at the edge on every `marcelramos.com` host, so both sites are covered once they're on their custom domains; there's no snippet in the apps, so there's no double count. The beacon (10 KB gzipped) is a third-party script outside the 5 KB home JS budget ([infrastructure.md](infrastructure.md#analytics)) | — | ✅ Done (2026-11-05) |
 | L.2 | The authored motion moments ([motion.md](design-system/motion.md#authored-moments)): designed on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD) (page "Round 6"); Marcel chose two (#60): the 404 corner fold and the copy confirmation, CSS only, with reduced-motion fallbacks | — | ✅ Done (#62) |
-| L.3 | Polish pass on the `development` previews of both sites: `/impeccable critique` and `audit`, the `design-system-reviewer` agent, a check against every [quality target](technology.md#quality-targets) on the preview (not only in CI), and a read-through on a real phone. Fixes go in small `fix:` PRs | L.1, L.2 | In progress (2026-11-05) |
+| L.3 | Polish pass on the `development` previews of both sites: `/impeccable critique` and `audit`, the `design-system-reviewer` agent, a check against every [quality target](technology.md#quality-targets) on the preview (not only in CI), and a read-through on a real phone. Fixes go in small `fix:` PRs; parts in the [L.3 breakdown](#l3-polish-pass) | L.1, L.2 | In progress: L.3a and L.3b done (2026-11-05) |
 | L.4 | Content checks before launch: confirm the Nitro stack in the Stack table ([#58b](open-questions.md#still-open), after 2026-11-17); check that `resume.pdf` is current | Marcel | Planned |
 | L.5 | Manual setup before the switch ([setup checklist](infrastructure.md#setup-checklist-manual-outside-the-repo)): remove the existing apex DNS record, add the `www` → apex Redirect Rule with a proxied `www` record | Marcel | Planned |
 | L.6 | [Launch switch](infrastructure.md#launch-switch) steps 1–3 for `site` and `blog`: rebase merge `development` → `main`, move the custom domain from `apps/wip` to `apps/site`, attach the blog's domain (L.8) and set `PRODUCTION_APPS`, make the repo public with the `main` ruleset, auto-merge, the `production` environment secrets and `environment` on the `preview` and `deploy` jobs | L.1–L.5, Marcel's yes | Planned |
 | L.7 | After launch: add both sites to Google Search Console as separate properties and submit their sitemaps ([features.md](features.md#seo-and-sharing--p0)); delete the `marcelramos-wip` Worker and `apps/wip` (launch switch step 4) | L.6 | Planned |
 | L.8 | Blog launch, together with the site (decided 2026-11-05, [#62](open-questions.md#answered-on-2026-11-05)): attach `blog.marcelramos.com` to `marcelramos-blog` and add `blog` to `PRODUCTION_APPS` in the same switch as L.6, so the portfolio's Blog and RSS links never point at a missing site | L.6 | Planned |
+
+### L.3 polish pass
+
+| Part | What | Who | Status |
+| --- | --- | --- | --- |
+| L.3a | Quality targets on the `development` previews (Lighthouse mobile, 3 runs): all met except the archive's CLS at 0.045, fixed with metric-matched font fallbacks | Claude | ✅ Done (#63) |
+| L.3b | `design-system-reviewer` pass over the whole shipped UI: semantic stats and byline, dead code, tokens for repeated raw sizes, shared link-row utilities and `ListPage` | Claude | ✅ Done (#64, #65, #66, #67) |
+| L.3c | Off-scale gaps the review flagged (6, 10 and 14 px, not on the spacing scale): snap them to the scale or add them to it. Left unchanged in #66 because either way changes the design | Marcel decides | Open |
+| L.3d | `/impeccable critique` and `audit` of the shipped previews of both sites (the saved critiques in `apps/site/.impeccable/critique/` are of the 2026-10-31 design, before Paper); `/impeccable polish` on what they find | Claude, in a session with Impeccable installed | Planned |
+| L.3e | Read-through on a real phone, both sites | Marcel | Planned |
 
 ### Codebase review follow-ups
 
