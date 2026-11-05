@@ -31,7 +31,8 @@ test("the tagline's second half is the page's accent phrase", async ({ page }) =
 test("impact shows four numbers, each with its source", async ({ page }) => {
   await page.goto("/");
   const impact = page.getByRole("region", { name: "Impact" });
-  await expect(impact.getByRole("listitem")).toHaveCount(4);
+  await expect(impact.getByRole("term")).toHaveCount(4);
+  await expect(impact.getByRole("definition")).toHaveCount(4);
   await expect(impact).toContainText("From 9 to 2 minutes");
 });
 
