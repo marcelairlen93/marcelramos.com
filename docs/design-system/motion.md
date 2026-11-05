@@ -1,14 +1,16 @@
 # Motion
 
-Paper is calm (decided 2026-11-02). Motion only confirms what the visitor does: hover, press and focus. There is **no intro loader, no animated hero background, no decoder text, no stacks marquee, no scroll reveal and no hide-on-scroll header**. These were part of the previous direction and are dropped, not postponed.
+Paper is calm (decided 2026-11-02). Motion only confirms what the visitor does: hover, press and focus, plus the two [authored moments](#authored-moments). There is **no intro loader, no animated hero background, no decoder text, no stacks marquee, no scroll reveal and no hide-on-scroll header**. These were part of the previous direction and are dropped, not postponed.
 
-Room is left for **one authored moment**, designed later on the canvas (for example on the 404 mark or the contact card). It must start from an already visible state and has to be approved before it is built.
+Beyond that there are **two authored moments**, chosen by Marcel on the [canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD) (page "Round 6", 2026-11-05): see [Authored moments](#authored-moments). Both start from an already visible state. Any other moment needs a new design on the canvas and Marcel's approval before it is built.
 
 ## Tokens
 
 | Token | Value | Use |
 | --- | --- | --- |
 | `--duration-fast` | 150ms | Every color, background and border change; the arrow nudge |
+| `--duration-medium` | 300ms | Authored moments: the copy check, the 404 fold's delay |
+| `--duration-slow` | 700ms | Authored moments: the 404 fold |
 | `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | All transitions (exponential ease-out) |
 | `--transition-colors` | `color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out)` | Default for links and buttons |
 
@@ -32,6 +34,15 @@ List exact properties; never `transition: all`.
 Full matrix with values: the interaction-states sheet on the [canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD) (page "Round 5"), and [components.md](components.md).
 
 **Focus ring everywhere:** `outline: 2px solid var(--color-accent); outline-offset: 3px`, on `:focus-visible` only.
+
+## Authored moments
+
+Both are CSS only and need no JS beyond what the component already has.
+
+| Moment | Where | What happens | Reduced motion |
+| --- | --- | --- | --- |
+| **Page corner folds** | NotFound mark (404 on every app) | The mark starts as a whole square with the fold line creased. After `--duration-medium` its top-right corner folds over across the cut-corner diagonal (`--duration-slow`, `--ease-out`) and shows its `warm` back, leaving the logo's cut corner: the missing page. Plays on each load; without JS too | The mark shows folded, with no animation |
+| **Copy confirms** | EmailCopy (hero, contact card, mobile menu) | On a successful copy the icon's back sheet slides onto the front one and fades (`--duration-fast`), then a check draws inside the front sheet (`--duration-medium`), in `accent` with the "Copied" label, for 2s | The check and label appear at once |
 
 ## Mobile menu
 

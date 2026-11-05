@@ -1,6 +1,8 @@
 ---
 // The email address and a Copy button in one pill. The button stays hidden
 // until the script finds clipboard access; the mailto link always works.
+// On copy, the back sheet slides onto the front one and a check draws in it
+// (motion.md#authored-moments).
 // See docs/design-system/components.md#emailcopy.
 import { site } from "@marcelramos/config";
 import Icon from "./Icon.astro";
@@ -25,7 +27,7 @@ const { size = "default", width = "auto", class: className } = Astro.props;
       Copy
     </span>
     <span class="done">
-      <Icon name="check" size={16} />
+      <Icon name="copied" size={16} />
       Copied
     </span>
   </button>
@@ -148,5 +150,40 @@ const { size = "default", width = "auto", class: className } = Astro.props;
   .copied .done {
     display: inline-flex;
     color: var(--color-accent);
+  }
+
+  /* Paths of the "copied" icon: front sheet, back sheet, check */
+  .done :global(path:nth-child(2)) {
+    animation: merge var(--duration-fast) var(--ease-out) both;
+  }
+
+  .done :global(path:nth-child(3)) {
+    stroke-dasharray: 12;
+    animation: draw var(--duration-medium) var(--ease-out) var(--duration-fast) both;
+  }
+
+  @keyframes merge {
+    to {
+      opacity: 0;
+      transform: translate(6px, 6px);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 12;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .done :global(path:nth-child(2)),
+    .done :global(path:nth-child(3)) {
+      animation-duration: 0s;
+      animation-delay: 0s;
+    }
   }
 </style>

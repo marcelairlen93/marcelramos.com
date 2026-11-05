@@ -110,7 +110,7 @@ The address and a copy button joined in one pill (critique fix 2026-11-02: recru
 | Hover | Underline, offset 4px | `bg` fill, `text-strong` |
 | Pressed | — | `surface-hover` fill |
 | Focus-visible | Ring on that half | Ring on that half |
-| Copied | — | Check icon + "Copied" in `accent` for 2s, label "Email address copied"; the status element announces "Copied" |
+| Copied | — | Copied icon + "Copied" in `accent` for 2s, drawn by the [copy confirms](motion.md#authored-moments) moment, label "Email address copied"; the status element announces "Copied" |
 
 - JS: `navigator.clipboard.writeText`. Without JS or without clipboard access the copy button is hidden and the mailto link remains. The code block's copy button repeats this script on purpose: a module shared by both becomes a separate chunk that Astro no longer inlines, which pushed the post LCP over the 2.0 s budget (2026-11-04).
 - Props: `size` (`default` 44px | `large` 52px), `width` (`auto` | `full`: stretches the pill and centers the address, used in the mobile menu).
@@ -216,11 +216,11 @@ Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" l
 Same header, ContactCard and Footer.
 - Text column: `h1` "This page doesn't exist.", one sentence ("Maybe it moved, or the link has a typo. Start from the home page, or grab the résumé."), primary "Go home" + secondary "Download résumé" (both `large`), then a mono `text-muted` line "GET /requested/path · 404 Not Found" with the real path (filled in by a small script; without JS the line shows only "404 Not Found").
 - Props: `homeHref`, optional `resumeHref`. The WIP site leaves the résumé out (the button and the "or grab the résumé" clause).
-- Beside it (above on mobile): the decorative `aria-hidden` "4", logo container outline in `accent`, "4" at the `404` size.
+- Beside it (above on mobile): the decorative `aria-hidden` "4", logo container outline in `accent`, "4" at the `404` size. The outline's corner folds over on load ([page corner folds](motion.md#authored-moments)).
 - The blog's 404 is the same component with Blog as the current nav item.
 
 ## Icon
-Inline SVG components (no icon font), `currentColor`, 2px stroke, round caps and joins, `aria-hidden="true"` next to text; icon-only controls carry `aria-label`. Set: Arrow (right, left), Download, Copy, Check, Menu, Close, GitHub, LinkedIn, RSS. Source: Lucide (ISC) for UI icons, Simple Icons for brand marks, copied in as Astro components. One `Icon` component with `name` and `size`; other attributes such as `class` pass through to the `<svg>`.
+Inline SVG components (no icon font), `currentColor`, 2px stroke, round caps and joins, `aria-hidden="true"` next to text; icon-only controls carry `aria-label`. Set: Arrow (right, left), Download, Copy, Copied (Lucide's copy-check, check recentered, for EmailCopy), Check, Menu, Close, GitHub, LinkedIn, RSS. Source: Lucide (ISC) for UI icons, Simple Icons for brand marks, copied in as Astro components. One `Icon` component with `name` and `size`; other attributes such as `class` pass through to the `<svg>`.
 
 ## ComingSoon
 The temporary "new site in progress" page in `apps/wip` ([features.md](../features.md#temporary-in-progress-page--p0-first-deploy)), in Paper since step 4b.1: Brand, NameRole, one display line ("A new site is taking shape here."), a short note, the ContactCard without the résumé button (the WIP Worker serves no PDF) and a footer with the location line. Its 404 is NotFound without the résumé button. It stays until the launch switch.

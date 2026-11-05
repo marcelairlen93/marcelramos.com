@@ -88,7 +88,7 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | --- | --- | --- |
 | 24b | Hero background weight (L1 or L2) | **Closed**: the hero background is dropped (#51), so no prototypes |
 | 50 | Themes | **Light only at launch.** No dark theme and no theme toggle; a dark Paper theme is a later idea, designed on the canvas first |
-| 51 | Motion and structure from the previous direction | **Dropped:** intro loader, animated hero background, decoder, side rails, Stacks marquee, numbered sections, numbered project blocks, experience tabs, duotone photo, hide-on-scroll header. Motion is limited to hover and focus, plus one authored moment to design later |
+| 51 | Motion and structure from the previous direction | **Dropped:** intro loader, animated hero background, decoder, side rails, Stacks marquee, numbered sections, numbered project blocks, experience tabs, duotone photo, hide-on-scroll header. Motion is limited to hover and focus, plus one authored moment to design later (two since #60) |
 | 52 | Design credit in the footer | **Dropped.** Paper isn't derived from Hamish Williams or Brittany Chiang; their teardowns stay in `references/` |
 | 53 | Fonts | **Bricolage Grotesque** (display), **Hanken Grotesk** (text), **JetBrains Mono** (data, labels, code), self-hosted with Fontsource |
 | 54 | Header | **One header on both sites:** Experience · Archive · Blog · Résumé (PDF). The logo always goes to the portfolio home; the blog-specific header is gone. Static, not sticky |
@@ -128,6 +128,7 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 
 | # | Question | Answer |
 | --- | --- | --- |
+| 60 | The one authored motion moment | **Two moments**, A and B from the three options on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD) (page "Round 6"): the 404 mark's corner folds over, and the EmailCopy icon confirms a copy with a check. Option C (the header logo folds on hover) was not chosen. Specs in [motion.md](design-system/motion.md#authored-moments) |
 | 61 | Where do the Impact numbers live? | **In the vault**, the source of truth: `50 Website/site/impact.md`, synced to `content/site/impact.md` with a `stats` list ([content-structure.md](content-structure.md#site--singleton-markdown-files)) |
 | 62 | When does the blog launch? | **With the site**, at the same launch switch, even before the first post (planned for December 2026): the blog index shows its empty state until then ([launch breakdown](README.md#launch-breakdown) L.8) |
 
@@ -140,4 +141,3 @@ Not blocking the mockups (placeholders are used):
 | 6 | Contact email to publish | **`hello@marcelramos.com`** (2026-10-29); its forwarding works, tested by Marcel, and the sites use it since 2026-10-30 |
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 | 58b | Confirm the Nitro stack (React and Angular for now). **Ask Marcel after 2026-11-17**, a week after he starts on 2026-11-10 | React · Angular |
-| 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |
