@@ -1,7 +1,8 @@
 ---
 // 404 body for both sites: heading, one sentence, Go home and the résumé,
 // the requested path, and the decorative "4[logo]4". The path is filled in
-// by a script; without JS the line shows only the status.
+// by a script; without JS the line shows only the status. The mark's corner
+// folds over once on load, in CSS (motion.md#authored-moments).
 // See docs/design-system/components.md#notfound.
 import { logoPaths } from "../logo.ts";
 import Button from "./Button.astro";
@@ -42,6 +43,9 @@ const { homeHref, resumeHref } = Astro.props;
     4
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5">
       <path d={logoPaths.container}></path>
+      <g class="flap">
+        <path class="flap-face" d="M34 4H44V14Z"></path>
+      </g>
     </svg>
     4
   </p>
@@ -99,6 +103,52 @@ const { homeHref, resumeHref } = Astro.props;
     width: 0.62em;
     height: 0.62em;
     color: var(--color-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* The corner starts unfolded, so the mark reads as a whole square, then
+     folds across the cut-corner diagonal (a reflection about the line from
+     34,4 to 44,14) and shows its cream back */
+  .flap {
+    /* Closed path, so the fold line has the full stroke in both states */
+    transform-box: view-box;
+    transform-origin: 39px 9px;
+    animation: fold var(--duration-slow) var(--ease-out) var(--duration-medium) both;
+  }
+
+  .flap-face {
+    animation: flap-back var(--duration-slow) step-end var(--duration-medium) both;
+  }
+
+  @keyframes fold {
+    from {
+      transform: rotate(45deg) scaleY(1) rotate(-45deg);
+    }
+
+    to {
+      transform: rotate(45deg) scaleY(-1) rotate(-45deg);
+    }
+  }
+
+  @keyframes flap-back {
+    from {
+      fill: var(--color-bg);
+    }
+
+    /* About when the ease-out carries the flap across the diagonal */
+    10%,
+    to {
+      fill: var(--color-warm);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flap,
+    .flap-face {
+      animation-duration: 0s;
+      animation-delay: 0s;
+    }
   }
 
   @media (max-width: 768px) {
