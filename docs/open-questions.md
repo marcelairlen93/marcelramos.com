@@ -124,6 +124,13 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | 74 | How the placeholder posts leave while the blog tests need posts | **A test fixture folder** that only the blog tests build against; `content/` ships with no posts and the blog index gets an empty state (step 2.2) |
 | 75 | The seven app-idea rows in the archive | **Removed now** (`publish: false` in the vault, step 2.3) instead of waiting for launch. Supersedes #71's ideas part |
 
+## Answered on 2026-11-05
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 61 | Where do the Impact numbers live? | **In the vault**, the source of truth: `50 Website/site/impact.md`, synced to `content/site/impact.md` with a `stats` list ([content-structure.md](content-structure.md#site--singleton-markdown-files)) |
+| 62 | When does the blog launch? | **With the site**, at the same launch switch, even before the first post (planned for December 2026): the blog index shows its empty state until then ([launch breakdown](README.md#launch-breakdown) L.8) |
+
 ## Still open
 
 Not blocking the mockups (placeholders are used):
@@ -134,5 +141,3 @@ Not blocking the mockups (placeholders are used):
 | 19 | Keep filling in [references/portfolio-references.md](references/portfolio-references.md) | — |
 | 58b | Confirm the Nitro stack (React and Angular for now). **Ask Marcel after 2026-11-17**, a week after he starts on 2026-11-10 | React · Angular |
 | 60 | The one authored motion moment ([motion.md](design-system/motion.md)) | None yet |
-| 61 | Where do the Impact numbers live? They are hardcoded in `apps/site/src/components/sections/Impact.astro`, while every other home section comes from the vault (`content/site/`). Move them to the vault, or keep them in code ([launch breakdown](README.md#launch-breakdown) L.4) | In code |
-| 62 | When does the blog launch: with the site, or with the first post (planned for December 2026)? ([launch breakdown](README.md#launch-breakdown) L.8) | Not attached yet |
