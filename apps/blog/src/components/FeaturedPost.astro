@@ -17,25 +17,26 @@ interface Props {
 const { href, title, description, date, minutesRead, tags } = Astro.props;
 ---
 
-<article class="card">
+<article class="card link-row">
   <div class="body">
     <p class="meta">
       <time datetime={isoDate(date)}>{formatDate(date)}</time> · {minutesRead} min read
       {tags.length > 0 && ` · ${tags.join(", ")}`}
     </p>
     <h3 class="title">
-      <a href={href}>{title}</a>
+      <a class="stretched-link" href={href}>
+        {title}
+      </a>
     </h3>
     <p class="description">{description}</p>
   </div>
   <span class="more" aria-hidden="true">
-    Read the post <Icon class="arrow" name="arrow" size={18} />
+    Read the post <Icon class="nudge" name="arrow" size={18} />
   </span>
 </article>
 
 <style>
   .card {
-    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: end;
@@ -71,27 +72,9 @@ const { href, title, description, date, minutesRead, tags } = Astro.props;
     line-height: 1.08;
   }
 
-  .title a {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-    transition: var(--transition-colors);
-  }
-
-  /* The title link covers the card; its focus ring goes around the card */
+  /* The stretched link's focus ring follows the card's corners */
   .title a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
     border-radius: var(--radius-xl);
-  }
-
-  .title a:focus-visible {
-    outline: none;
-  }
-
-  .title a:focus-visible::after {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
   }
 
   .description {
@@ -107,21 +90,8 @@ const { href, title, description, date, minutesRead, tags } = Astro.props;
     font-weight: var(--font-weight-semibold);
   }
 
-  .more :global(.arrow) {
-    transition: translate var(--duration-fast) var(--ease-out);
-  }
-
   .card:hover {
     border-color: var(--color-border-strong);
-  }
-
-  .card:hover .title a {
-    color: var(--color-accent);
-    text-decoration-line: underline;
-  }
-
-  .card:hover .more :global(.arrow) {
-    translate: 4px 0;
   }
 
   @media (max-width: 768px) {
@@ -132,12 +102,6 @@ const { href, title, description, date, minutesRead, tags } = Astro.props;
 
     .title a::after {
       border-radius: var(--radius-lg);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .card:hover .more :global(.arrow) {
-      translate: none;
     }
   }
 </style>

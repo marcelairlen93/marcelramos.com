@@ -16,23 +16,24 @@ interface Props {
 const { href, title, description, date, tags } = Astro.props;
 ---
 
-<article class="post">
+<article class="post link-row">
   <time class="date" datetime={isoDate(date)}>
     {formatDate(date)}
   </time>
   <div class="body">
     <h3 class="title">
-      <a href={href}>{title}</a>
+      <a class="stretched-link" href={href}>
+        {title}
+      </a>
     </h3>
     <p class="description">{description}</p>
     {tags.length > 0 && <p class="tags">{tags.join(" · ")}</p>}
   </div>
-  <Icon class="arrow" name="arrow" size={22} />
+  <Icon class="arrow nudge" name="arrow" size={22} />
 </article>
 
 <style>
   .post {
-    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -60,28 +61,6 @@ const { href, title, description, date, tags } = Astro.props;
     line-height: 1.15;
   }
 
-  .title a {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-    transition: var(--transition-colors);
-  }
-
-  /* The title link covers the whole row; its focus ring goes around the row */
-  .title a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-
-  .title a:focus-visible {
-    outline: none;
-  }
-
-  .title a:focus-visible::after {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
-
   .description,
   .tags {
     margin: 0;
@@ -96,24 +75,9 @@ const { href, title, description, date, tags } = Astro.props;
   .arrow {
     align-self: center;
     color: var(--color-text-muted);
-    transition:
-      color var(--duration-fast) var(--ease-out),
-      translate var(--duration-fast) var(--ease-out);
-  }
-
-  .post:hover .title a {
-    color: var(--color-accent);
-    text-decoration-line: underline;
   }
 
   .post:hover .arrow {
     color: var(--color-accent);
-    translate: 4px 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .post:hover .arrow {
-      translate: none;
-    }
   }
 </style>

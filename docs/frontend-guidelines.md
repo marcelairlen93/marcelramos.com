@@ -87,7 +87,7 @@ Checked by: ESLint `jsx-a11y` rules, Playwright + axe (0 violations), Lighthouse
 | Content schemas and helpers | `packages/content` |
 | Client behavior shared by components | a small module in `apps/<app>/src/scripts/` (or `packages/ui` if both apps need it) |
 
-- **Styles belong to the component** (scoped `<style>`); shared values travel as tokens, not copied CSS. Utility classes used across components (`.visually-hidden`, `.visually-hidden-sm` (phones only), `.container`) are defined once in `global.css`.
+- **Styles belong to the component** (scoped `<style>`); shared values travel as tokens, not copied CSS. Utility classes used across components (`.visually-hidden`, `.visually-hidden-sm` (phones only), `.container`, the `.link-row` / `.stretched-link` / `.nudge` link-row pattern) are defined once in `global.css`.
 
 ## 4. Keep it simple
 

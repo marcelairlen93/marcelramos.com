@@ -5,6 +5,7 @@
 import { site } from "@marcelramos/config";
 import TextLink from "@marcelramos/ui/components/TextLink.astro";
 import PostList from "@marcelramos/ui/components/PostList.astro";
+import ListPage from "../../components/ListPage.astro";
 import RssLine from "../../components/RssLine.astro";
 import TagFilter from "../../components/TagFilter.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -32,7 +33,7 @@ const INDEX_MIN_POSTS = 3;
   current="blog"
   noindex={posts.length < INDEX_MIN_POSTS}
 >
-  <div class="tag-page">
+  <ListPage>
     <header>
       <TextLink href="/" variant="back">
         All posts
@@ -50,22 +51,10 @@ const INDEX_MIN_POSTS = 3;
       <PostList posts={posts.map(listItem)} />
     </section>
     <RssLine />
-  </div>
+  </ListPage>
 </BaseLayout>
 
 <style>
-  .tag-page {
-    padding-block-start: var(--page-top);
-  }
-
-  .tag-page > :global(* + *) {
-    margin-block-start: var(--space-10);
-  }
-
-  .tag-page > :global(.all + .rss) {
-    margin-block-start: 0;
-  }
-
   header .page-title {
     margin-block-start: var(--space-6);
   }

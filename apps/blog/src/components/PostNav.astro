@@ -20,19 +20,19 @@ const { previous, next } = Astro.props;
 {(previous || next) && (
   <nav class="post-nav" aria-label="More posts">
     {previous && (
-      <a class="item" href={previous.href}>
+      <a class="item link-row" href={previous.href}>
         <span class="label">
-          <Icon class="arrow" name="arrow-left" size={14} />
+          <Icon class="arrow nudge back" name="arrow-left" size={14} />
           Previous
         </span>
         <span class="title">{previous.title}</span>
       </a>
     )}
     {next && (
-      <a class="item next" href={next.href}>
+      <a class="item link-row next" href={next.href}>
         <span class="label">
           Next
-          <Icon class="arrow" name="arrow" size={14} />
+          <Icon class="arrow nudge" name="arrow" size={14} />
         </span>
         <span class="title">{next.title}</span>
       </a>
@@ -88,24 +88,11 @@ const { previous, next } = Astro.props;
   }
 
   /* Like a list row (motion.md): the arrow turns accent and moves 4px outward */
-  .arrow {
-    transition:
-      color var(--duration-fast) var(--ease-out),
-      translate var(--duration-fast) var(--ease-out);
-  }
-
   .item:hover .arrow {
     color: var(--color-accent);
-    translate: -4px 0;
   }
 
-  .next:hover .arrow {
-    translate: 4px 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .item:hover .arrow {
-      translate: none;
-    }
+  .back {
+    --nudge: -4px;
   }
 </style>
