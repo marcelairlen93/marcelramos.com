@@ -174,7 +174,7 @@ The fake posts (every name starts with "Placeholder": 3 posts + 1 draft, one of 
 
 | Item | Status |
 | --- | --- |
-| Hero tagline + bio (2–3 sentences) | **Done** ✔ (vault `50 Website/site/hero.md`, approved 2026-11-02) |
+| Hero tagline + bio (2–3 sentences) | **Done** ✔ (vault `50 Website/site/hero.md`, approved 2026-11-02; bio rewritten 2026-11-06 so it no longer repeats the role line) |
 | About text (2–4 paragraphs) | **Done** ✔ (vault `50 Website/site/about.md`, approved 2026-11-02) |
 | Professional photo (square, ≥ 600px) | **Done** ✔ (vault portrait, 800×800 WebP in `packages/ui/assets/me.webp`, 2026-11-04) |
 | Jobs: company, role, dates, Timeline note | **Done** ✔ (seven vault notes in `50 Website/jobs/`, synced 2026-11-04; Critical TechWorks highlighted) |
