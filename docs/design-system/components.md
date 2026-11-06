@@ -160,7 +160,7 @@ Home section "Same craft, any stack" (`id="stack"`) on the full-bleed `surface` 
 - Nitro's column is provisional (React and Angular, 2026-11-02) until Marcel confirms it.
 
 ## WritingTeaser
-Home, `id="writing"`. Shown while no post is published (decided 2026-11-02): one ruled row with the SectionLabel "Writing" and one sentence from `content/site/writing.md`, "**First post in December 2026:** Reference user stories, how we made estimates predictable. One a month after that, on the blog." Not a link. The sentence is **WritingNote** (`packages/ui`): the rendered `writing.md` passed in as the slot, `text-strong`, its bold lead-in semibold; props: `class`. Once posts exist it becomes a list of the latest 3 PostListItems plus a TextLink to the blog.
+Home, `id="writing"`. Shown while no post is published (decided 2026-11-02): one ruled row with the SectionLabel "Writing" and one sentence from `content/site/writing.md`, "**First post in December 2026:** Reference user stories, how we made estimates predictable. One a month after that, on the blog." Not a link. The sentence is **WritingNote** (`packages/ui`): the rendered `writing.md` passed in as the slot, `text-strong`, its bold lead-in semibold; props: `class`. The slot is a rendered site note: `writing.md` here, `blog.md` on the empty blog index. Once posts exist it becomes a list of the latest 3 PostListItems plus a TextLink to the blog.
 
 Projects have **no home section** until a real one ships; the archive link in the Timeline covers them.
 
@@ -180,7 +180,9 @@ Projects have **no home section** until a real one ships; the archive link in th
 - **Tag page** (`/tags/[tag]/`, composed from existing parts, 2026-11-03): BackLink "All posts", `.page-title` "Posts tagged [tag]", `.page-lead` "[n] posts, newest first.", the TagFilter, a PostList (in a section labelled by a visually hidden `h2` "Posts", so it doesn't repeat the `h1`), then the RSS line.
 - In the post header, tags are a `<ul aria-label="Tags">` of TagChips. In list rows and the latest-post card, tags are plain mono text (not links), so rows have one target.
 
-**Blog index with no posts** (composed from existing parts, 2026-11-04): the `h1`, the lead, then WritingNote (the sentence from `content/site/writing.md`, no label or hairlines) and the RSS line. No TagFilter, no Latest or All posts sections.
+**Blog index header** (with or without posts, 2026-11-06): the `h1` "Blog" (`<title>` "Blog · Marcel Ramos", matching the nav) and the `.page-lead` "By Marcel Ramos, Senior Frontend Engineer. Once a month, about [blogTopics], with real numbers from real projects." It is the only place that states the cadence.
+
+**Blog index with no posts** (composed from existing parts, 2026-11-04): the header, then WritingNote (the sentence from `content/site/blog.md`, the first two titles, no label or hairlines) and the RSS line. No TagFilter, no Latest or All posts sections.
 
 ## FeaturedPost
 Blog index, under the SectionLabel "Latest": the newest post as a white card (`--radius-xl`, 1px `border`, `40px 44px` padding; `--radius-lg` and `28px 24px` at ≤ 768px). Meta line (mono `sm`: date · reading time · tags), title (Display 700, `--font-size-heading-card`, 42px on desktop, link), description, and "Read the post →" (`aria-hidden`; the title link is stretched over the card). Hover: border `border-strong`, title `accent` + underline, arrow moves 4px. Focus: ring around the card.
@@ -191,7 +193,7 @@ In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names).
 - The title link is stretched over the row (`::after`, `inset: 0`); its focus ring is drawn on the pseudo-element around the whole row. Shared with FeaturedPost and PostNav through the `.link-row`, `.stretched-link` and `.nudge` utilities in `global.css`.
 - Hover: title `accent` + 1px underline (offset 6px), arrow `accent` + 4px right.
 - **PostList** (`packages/ui`): the `<ul>` of PostListItem rows, each with a hairline on top. Props: `posts`, `class` (the home Writing section adds the bottom hairline). Used by the home Writing section, the blog index and the tag pages.
-- Under the list: a hairline and "One post a month. No newsletter, just RSS: blog.marcelramos.com/rss.xml" with a secondary Button "Subscribe via RSS" (`RssLine` in `apps/blog/src/components/`; blog index and tag pages).
+- Under the list: a hairline and "No newsletter, just RSS: blog.marcelramos.com/rss.xml" with a secondary Button "Subscribe via RSS" (`RssLine` in `apps/blog/src/components/`; blog index and tag pages).
 
 ## PostLayout
 - **Avatar** (`apps/blog/src/components/Avatar.astro`): the photo in the signature shape, decorative; `size` 44 (byline, `--radius-signature-sm`) or 72 (author box, `16px 16px 16px 32px`).

@@ -63,8 +63,8 @@ const statSchema = z.strictObject({
   label: z.string().min(1),
 });
 
-// Singletons: hero.md, contact.md and the home sections (about.md,
-// experience.md, impact.md, stack.md, writing.md). The body holds the copy; these fields
+// Singletons: hero.md, contact.md, the home sections (about.md, experience.md,
+// impact.md, stack.md, writing.md) and blog.md (the blog index note). The body holds the copy; these fields
 // hold the short strings around it.
 export const siteSchema = z
   .strictObject({

@@ -1,8 +1,8 @@
 ---
 // Blog home: title and lead, the tag filter, the newest post as a card,
 // every other post as a row, then the RSS line. With no post published yet,
-// the filter and lists give way to the Writing teaser sentence
-// (content/site/writing.md, also on the portfolio home).
+// the filter and lists give way to one WritingNote sentence from
+// content/site/blog.md (the portfolio home has its own, writing.md).
 // See docs/features.md#blog--p1 and docs/design-system/components.md.
 import { site } from "@marcelramos/config";
 import { blogLd } from "@marcelramos/content";
@@ -19,23 +19,24 @@ import { getPosts, listItem, minutesRead } from "../utils/posts";
 
 const [latest, ...rest] = await getPosts();
 const latestMinutes = latest ? await minutesRead(latest) : 0;
-const writing = await getEntry("site", "writing");
-if (!writing) throw new Error("content/site/writing.md is missing");
-const { Content: Teaser } = await render(writing);
+const note = await getEntry("site", "blog");
+if (!note) throw new Error("content/site/blog.md is missing");
+const { Content: Note } = await render(note);
 const description = `Posts by ${site.name} about ${site.blogTopics}.`;
 ---
 
 <BaseLayout
-  title={`Writing · ${site.name}`}
+  title={`Blog · ${site.name}`}
   description={description}
   current="blog"
   jsonLd={blogLd(description)}
 >
   <ListPage>
     <header>
-      <h1 class="page-title">Writing</h1>
+      <h1 class="page-title">Blog</h1>
       <p class="page-lead">
-        Once a month, about {site.blogTopics}. Real numbers from real projects.
+        By {site.name}, {site.role}. Once a month, about {site.blogTopics}, with real numbers from
+        real projects.
       </p>
     </header>
 
@@ -51,7 +52,7 @@ const description = `Posts by ${site.name} about ${site.blogTopics}.`;
       </>
     ) : (
       <WritingNote>
-        <Teaser />
+        <Note />
       </WritingNote>
     )}
 

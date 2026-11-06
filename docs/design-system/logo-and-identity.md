@@ -45,7 +45,7 @@ From [PRODUCT.md](../../PRODUCT.md#brand-commitments): technical, light, detail-
 | Warmth where it helps: "Write to me. I answer." | Jokes in experience lines |
 | Honest status: "First post in December 2026", "Client work stays private" | Empty sections or invented content |
 
-Section headings are short and our own: Impact, Where I've been, Same craft, any stack, Writing; on the blog: Writing, Latest, All posts. The home section headings and intros are written in the vault (`50 Website/site/`, synced to `content/site/`).
+Section headings are short and our own: Impact, Where I've been, Same craft, any stack, Writing; on the blog: Blog (the index `h1`), Latest, All posts. The home section headings and intros are written in the vault (`50 Website/site/`, synced to `content/site/`).
 
 ## Credits
 
