@@ -78,7 +78,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── posts/
 │   └── site/                      # hero.md, contact.md, and about.md, experience.md, stack.md, writing.md (home sections)
 ├── packages/
-│   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/)
+│   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/); headers.ts: the shared `_headers` integration
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/; json-ld.ts (schema.org data)
 │   └── ui/
 │       ├── assets/                # me.webp: the portrait (hero, post byline), 800×800 from the vault's portrait
@@ -89,7 +89,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
 │   ├── site/                      # marcelramos.com
-│   │   ├── public/                # favicon.svg, resume.pdf, _redirects, _headers
+│   │   ├── public/                # favicon.svg, resume.pdf, _redirects
 │   │   ├── src/
 │   │   │   ├── components/
 │   │   │   │   ├── sections/      # Hero, Impact, About, Experience, Stack, Writing
@@ -102,7 +102,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   │   ├── astro.config.mjs
 │   │   └── wrangler.jsonc         # Worker name, assets dir, custom domain
 │   └── blog/                      # blog.marcelramos.com (since step 5.1)
-│       ├── public/                # favicons, robots.txt, _headers
+│       ├── public/                # favicons, robots.txt
 │       ├── src/
 │       │   ├── components/        # FeaturedPost, TagFilter, RssLine, Avatar, AuthorBox, PostNav, PostToc, CodeCopy
 │       │   ├── content.config.ts  # posts, site (contact card copy)

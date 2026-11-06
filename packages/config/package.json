@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./site.ts"
+    ".": "./site.ts",
+    "./headers": "./headers.ts"
   }
 }
