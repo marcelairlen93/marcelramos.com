@@ -10,12 +10,14 @@ stats:
   - before: "30"
     mark: "%"
     after: +
-    label: of ~10,000 BMW Group users on the new platform in its first months
+    spoken: More than 30 percent
+    label: BMW Group users, of ~10,000, on the new platform in its first months
   - mark: "0"
     label: High or Critical incidents at launch, replacing an 18-year-old system
   - before: "+35"
     mark: "%"
-    label: velocity after the refinement framework I brought to the team
+    spoken: Up 35 percent
+    label: Team velocity after the refinement framework I brought in
 ---
 
 
