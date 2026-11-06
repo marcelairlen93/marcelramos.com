@@ -12,7 +12,7 @@
 | Styling | Plain CSS: global tokens + Astro scoped `<style>` | See [Styling](#styling) |
 | Client JS | Vanilla TypeScript in Astro `<script>` tags | No UI framework, no islands needed |
 | Images | `astro:assets` (`<Image>`, `<Picture>`) | AVIF/WebP, responsive, build-time |
-| Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis). Since step 4.2 through `packages/ui/styles/fonts.css`: the packages' Latin and Latin Extended `@font-face` rules only, which keeps the inlined CSS (and the home HTML) inside the first network round trip |
+| Fonts | Fontsource (`@fontsource-variable/bricolage-grotesque`, `…/hanken-grotesk`, `…/jetbrains-mono`) | Self-hosted. Served as trimmed copies (weight axes cut to the weights used) from `packages/ui/assets/fonts/`, made by `scripts/trim-fonts.py` ([typography.md](design-system/typography.md#loading), 2026-11-06). Paper fonts since 2026-11-02, loaded by `packages/ui/styles/global.css` since step 4b.1 (Bricolage with its `opsz` axis). Since step 4.2 through `packages/ui/styles/fonts.css`: the packages' Latin and Latin Extended `@font-face` rules only, which keeps the inlined CSS (and the home HTML) inside the first network round trip |
 | Syntax highlighting | Shiki (built into Astro) with one dark theme built from the code tokens | Code blocks stay dark on the light page. The theme (`apps/blog/src/utils/code-block.ts`) colors tokens with the `--color-code-*` custom properties, so no hex values are copied; a transformer wraps each block in a `<figure>` with the caption row |
 | SEO | `@astrojs/sitemap`, the shared `BaseHead` (meta, canonical or `noindex`, Open Graph, Twitter card), JSON-LD from `packages/content/json-ld.ts` | What each page sends (canonical or `noindex`, Open Graph, the JSON-LD `@graph` with one shared `Person` `@id`) is in [features.md](features.md#seo-and-sharing--p0) |
 | RSS | `@astrojs/rss` | |
@@ -81,7 +81,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/); headers.ts: the shared `_headers` integration
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/; json-ld.ts (schema.org data)
 │   └── ui/
-│       ├── assets/                # me.webp: the portrait (hero, post byline), 800×800 from the vault's portrait
+│       ├── assets/                # me.webp: the portrait (hero, post byline), 800×800 from the vault's portrait; fonts/: the trimmed web fonts
 │       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip, TextLink
 │       ├── logo.ts                # the logo's path data, shared by Logo, NotFound, the OG image and the icon script
 │       ├── og/                    # og-image.ts: the Open Graph image renderer (Satori + sharp); size.ts: its 1200×630 size
@@ -113,7 +113,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       └── wrangler.jsonc
 ├── .claude/                       # Claude Code: hooks, skills, agents (see infrastructure.md#claude-code)
 ├── .github/workflows/             # ci.yml, pr-title.yml
-├── scripts/                       # sync-vault.mjs (pnpm content:sync), build-fixtures.mjs (pnpm build:fixtures)
+├── scripts/                       # sync-vault.mjs (pnpm content:sync), build-fixtures.mjs (pnpm build:fixtures), trim-fonts.py (the trimmed web fonts; Python 3 + fontTools, setup in its docstring)
 ├── tests/                         # Playwright per app (<app>/), budgets.ts (JS budget), <app>-posts/ against the fake posts, Node unit tests (unit/), fixture vaults and posts (fixtures/)
 ├── pnpm-workspace.yaml
 ├── package.json
