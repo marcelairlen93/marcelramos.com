@@ -22,3 +22,6 @@ Thumbs.db
 
 # Python venv for scripts/trim-fonts.py
 .venv-fonts/
+
+# Impeccable critique snapshots (local review history)
+.impeccable/
