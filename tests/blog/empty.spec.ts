@@ -5,10 +5,12 @@ import { expect, test } from "@playwright/test";
 // it has only the index and the 404; every post feature is tested on the fake
 // posts in tests/blog-posts/.
 
-test("with no posts, the index shows the Writing teaser instead of lists", async ({ page }) => {
+test("with no posts, the index shows the blog's note instead of lists", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Writing");
+  await expect(page).toHaveTitle("Blog · Marcel Ramos");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Blog");
   await expect(page.locator(".writing-note")).toContainText("First post in");
+  await expect(page.locator(".writing-note")).not.toContainText("on the blog");
   await expect(page.getByRole("navigation", { name: "Filter by tag" })).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Latest" })).toHaveCount(0);
   await expect(page.getByRole("region", { name: "All posts" })).toHaveCount(0);

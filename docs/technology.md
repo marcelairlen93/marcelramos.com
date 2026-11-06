@@ -76,7 +76,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   ├── jobs/
 │   ├── projects/                  # + images/ (embedded images)
 │   ├── posts/
-│   └── site/                      # hero.md, contact.md, and about.md, experience.md, stack.md, writing.md (home sections)
+│   └── site/                      # hero.md, contact.md, and about.md, experience.md, stack.md, writing.md (home sections), blog.md (blog index note)
 ├── packages/
 │   ├── config/                    # site.ts: names, URLs, socials, nav, stack (erasable TS, also imported by scripts/); headers.ts: the shared `_headers` integration
 │   ├── content/                   # schemas.ts, helpers.ts, required.ts: shared by both apps' content.config.ts and scripts/; json-ld.ts (schema.org data)

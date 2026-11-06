@@ -127,7 +127,7 @@ In the body, sections are `##` headings (they get ids and self-links, and a post
 
 ### `site` — singleton Markdown files
 
-`hero.md`, `contact.md` and one per home section: `about.md`, `experience.md`, `stack.md`, `writing.md` (since 2026-11-04) and `impact.md` (since 2026-11-05). Keeps all copy out of components: the body holds the text, and optional fields hold the short strings around it. The site reads a section note with `sectionCopy(id)` (`apps/site/src/utils/section-copy.ts`), which fails the build if the note or its `title` is missing. Link labels and the stack table's caption stay in the components.
+`hero.md`, `contact.md` and one per home section: `about.md`, `experience.md`, `stack.md`, `writing.md` (since 2026-11-04) and `impact.md` (since 2026-11-05), plus `blog.md`: the blog index's note while it has no posts (since 2026-11-06). Keeps all copy out of components: the body holds the text, and optional fields hold the short strings around it. The site reads a section note with `sectionCopy(id)` (`apps/site/src/utils/section-copy.ts`), which fails the build if the note or its `title` is missing. Link labels and the stack table's caption stay in the components.
 
 | Field | Type | Used by | Notes |
 | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ In the body, sections are `##` headings (they get ids and self-links, and a post
 | `title` | string | section notes | The section heading ("How I got here", "Where I've been", "Same craft, any stack", "Writing"). Required by the site for these notes |
 | `quote` | string | `about.md` | The pull quote |
 | `quoteCaption` | string | `about.md` | The line under the pull quote |
-| body | Markdown | all | Hero bio, About paragraphs, Contact text, the Experience and Stack intros, the Writing teaser line |
+| body | Markdown | all | Hero bio, About paragraphs, Contact text, the Experience and Stack intros, the Writing teaser line, the blog index's note |
 | `stats` | list | `impact.md` | One ruled cell each: `before`, the accent `mark` (required), `after`, a muted `unit`, `spoken` (read instead of the symbols) and `label` (the source line, required). Quote numbers (`"+35"`) so YAML keeps them as text |
 
 The stack table reads `site.stack` from `packages/config` (`employers` with start years, and `technologies` with the employers that used each), not a content file; its intro sentence is in `stack.md`. `about.md` feeds the home "How I got here" section ([open question 59](open-questions.md)).
@@ -186,7 +186,7 @@ The fake posts (every name starts with "Placeholder": 3 posts + 1 draft, one of 
 | Years of experience | **6+** ✔ (full-time since Jul 2020) |
 | Location | **"Based in Porto, Portugal."** ✔ No job-search, relocation or sponsorship messaging (2026-11-02) |
 | Tech stack list for the stack table (8–12 items, with employers) | **Done** ✔ (`site.stack`, 8 rows; the Nitro column is provisional, open question 58b) |
-| 1–3 initial blog posts (or launch with the section hidden until the first post) | Needed: none yet. The home and the blog index show the Writing teaser until the first post (planned for December 2026) |
+| 1–3 initial blog posts (or launch with the section hidden until the first post) | Needed: none yet. The home shows the Writing teaser and the blog index its own note (`blog.md`) until the first post (planned for December 2026) |
 
 ## Draft copy (superseded)
 
