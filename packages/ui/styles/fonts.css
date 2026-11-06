@@ -3,8 +3,7 @@
    subsets (Cyrillic, Greek, Vietnamese) are left out to keep the inlined CSS
    small. The files in assets/fonts/ are the Fontsource ones with the wght axis
    trimmed to the weights used, by scripts/trim-fonts.py; each font-weight
-   range below matches its file. Regenerate both when a Fontsource package
-   updates, and keep the three hand-written "… Fallback" faces at the end. */
+   range below matches its file. Regenerate both after any Fontsource update, and keep the three hand-written "… Fallback" faces at the end. */
 
 /* bricolage-grotesque-latin-ext-opsz-normal */
 @font-face {
@@ -62,7 +61,7 @@
   font-family: "JetBrains Mono Variable";
   font-style: normal;
   font-display: swap;
-  font-weight: 400 500;
+  font-weight: 400 700;
   src: url(../assets/fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2-variations");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
@@ -75,7 +74,7 @@
   font-family: "JetBrains Mono Variable";
   font-style: normal;
   font-display: swap;
-  font-weight: 400 500;
+  font-weight: 400 700;
   src: url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2-variations");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,

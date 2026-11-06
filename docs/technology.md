@@ -113,7 +113,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       └── wrangler.jsonc
 ├── .claude/                       # Claude Code: hooks, skills, agents (see infrastructure.md#claude-code)
 ├── .github/workflows/             # ci.yml, pr-title.yml
-├── scripts/                       # sync-vault.mjs (pnpm content:sync), build-fixtures.mjs (pnpm build:fixtures), trim-fonts.py (the trimmed web fonts)
+├── scripts/                       # sync-vault.mjs (pnpm content:sync), build-fixtures.mjs (pnpm build:fixtures), trim-fonts.py (the trimmed web fonts; Python 3 + fontTools, setup in its docstring)
 ├── tests/                         # Playwright per app (<app>/), budgets.ts (JS budget), <app>-posts/ against the fake posts, Node unit tests (unit/), fixture vaults and posts (fixtures/)
 ├── pnpm-workspace.yaml
 ├── package.json
