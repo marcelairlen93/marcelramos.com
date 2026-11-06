@@ -134,7 +134,7 @@ Home only, inside the container, `80px` top / `96px` bottom.
 ## ImpactGrid
 Home section labelled "Impact" (SectionLabel). A `<dl>` of 4 ruled cells (`auto-fit`, min 250px; 2 × 2 on mobile): each cell is a `div` with the label as `dt` and the numeral as `dd`, shown numeral first.
 - Numeral: Display 800, `stat` size, `text-strong`, with the meaningful symbol in `accent` (`9→2 min`, `30%+`, `+35%`); a zero outcome is fully `accent` (`0`). Units in Display 600 24px `text-muted`.
-- Label: one sentence that names the source of the number ("CI time after moving 3,000+ tests from Jest to Vitest"). Mobile keeps the full sentence at 14px; no shortened labels.
+- Label: one sentence that names the source of the number ("CI time after moving 3,000+ tests from Jest to Vitest"). Mobile keeps the full sentence at 14px; no shortened labels. The label must read on its own, never as the end of a sentence that starts with the number, because screen readers hear the `dt` first. A numeral whose symbols don't read well gets `spoken` text ("More than 30 percent").
 - Numbers come only from the brag document ([PRODUCT.md](../../PRODUCT.md#evidence-on-hand)).
 
 ## AboutSection
