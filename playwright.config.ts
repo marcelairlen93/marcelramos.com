@@ -27,11 +27,11 @@ export default defineConfig({
     use: { ...devices["Desktop Chrome"], baseURL: `http://localhost:${port}` },
   })),
   webServer: apps.map(({ app, dist, port }) => ({
-    // --ignore-lock: Astro allows one tracked preview per app, and site and
-    // site-posts (blog and blog-posts) run side by side
-    command: `pnpm --filter ${app} exec astro preview --outDir ${dist} --port ${port}${
-      dist === "dist" ? "" : " --ignore-lock"
-    }`,
+    // --ignore-lock keeps every server in the foreground, owned by Playwright:
+    // Astro allows one tracked preview per app (site and site-posts run side
+    // by side), and run by an AI agent it moves tracked previews to the
+    // background, which Playwright reads as the server exiting early
+    command: `pnpm --filter ${app} exec astro preview --outDir ${dist} --port ${port} --ignore-lock`,
     url: `http://localhost:${port}`,
     reuseExistingServer: !process.env.CI,
   })),
