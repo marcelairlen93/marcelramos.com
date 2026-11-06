@@ -35,7 +35,7 @@ Both sites are fully static Astro builds served as [Workers static assets](https
 | `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until launch (with the site) |
 
 - No Worker script: each `wrangler.jsonc` only points `assets.directory` at the app's `dist/`. Not-found handling is `404-page` (serves the app's `404.html`).
-- `_redirects` and `_headers` files in each app's `public/` folder are supported by Workers static assets. The `/blog/*` → `blog.marcelramos.com/:splat` redirect from [technology.md](technology.md#two-sites-one-repo) lives in `apps/site/public/_redirects`.
+- Workers static assets read `_redirects` and `_headers` from each app's `dist/`. `_headers` is shared: the `headersFile()` integration in `packages/config/headers.ts` writes the same file into every app's build: `nosniff`, `Referrer-Policy` and `Permissions-Policy` on every path, and `Cache-Control: public, max-age=31536000, immutable` on `/_astro/*`, whose file names carry content hashes (2026-11-06). The `/blog/*` → `blog.marcelramos.com/:splat` redirect from [technology.md](technology.md#two-sites-one-repo) lives in `apps/site/public/_redirects`.
 - `workers_dev: false`, so production is only reachable on the custom domains. `preview_urls: true` enables the `pr-<number>-<worker>.<subdomain>.workers.dev` Preview URLs; Cloudflare adds `X-Robots-Tag: noindex` to those.
 - The `www` redirect is a zone-level Redirect Rule, not code, so it works no matter which Worker is attached to the apex.
 
