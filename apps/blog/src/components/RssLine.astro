@@ -1,6 +1,6 @@
 ---
-// The line under the post list: one post a month, the feed URL and a
-// "Subscribe via RSS" button. See docs/design-system/components.md#postlistitem.
+// The line under the post list: the feed URL and a "Subscribe via RSS"
+// button. The cadence is in the page lead, so it isn't repeated here. See docs/design-system/components.md#postlistitem.
 import Button from "@marcelramos/ui/components/Button.astro";
 
 const feed = new URL("rss.xml", Astro.site);
@@ -8,7 +8,7 @@ const feed = new URL("rss.xml", Astro.site);
 
 <div class="rss">
   <p>
-    One post a month. No newsletter, just RSS:{" "}
+    No newsletter, just RSS:{" "}
     <span class="feed">
       {feed.host}
       {feed.pathname}

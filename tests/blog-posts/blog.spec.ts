@@ -26,7 +26,7 @@ test("first Tab focuses the skip link, which targets the main content", async ({
 
 test("index shows the newest post as a card, then the others, then RSS", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Writing");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Blog");
   const latest = page.getByRole("region", { name: "Latest" });
   await expect(latest.getByRole("heading", { level: 3 })).toHaveText("Placeholder Second Post");
   await expect(latest).toContainText("min read");
