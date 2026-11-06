@@ -2,6 +2,7 @@
 import { satteri } from "@astrojs/markdown-satteri";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import { headersFile } from "@marcelramos/config/headers";
 import { postsDir } from "@marcelramos/content";
 import { readFileSync, readdirSync } from "node:fs";
 import { defineConfig } from "astro/config";
@@ -38,6 +39,7 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
+    headersFile(),
     sitemap({
       // Tag pages copy the index; thin ones are noindex (see tags/[tag].astro)
       filter: (page) => !new URL(page).pathname.startsWith("/tags/"),
