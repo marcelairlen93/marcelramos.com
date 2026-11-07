@@ -103,7 +103,8 @@ Props: `variant`, `size` (`default` | `large`), `compactOnMobile` (15px text and
 ## EmailCopy
 The address and a copy button joined in one pill (critique fix 2026-11-02: recruiters often have no mail client, so `mailto:` alone fails them).
 - Markup: a wrapper `span` with the `mailto:` link (`hello@marcelramos.com`, mono 15px, `text-strong`) and a `<button type="button" aria-label="Copy email address">` with the copy icon and the word "Copy" (14px, weight 500, `text`), separated by a 1px `border`. A visually hidden `role="status"` element sits next to it.
-- 44px tall (52px in the hero), `surface` fill, 1px `border`, pill. Two tab stops.
+- 44px tall (52px in the hero), `surface` fill, 1px `border`, pill. Two tab stops. The border is an inset outline, so both halves get the full height.
+- At ≤ 480px the copy button shows only its icon, so the address fits on one line. Where the pill is still too narrow (the ContactCard at 320px), the address breaks after the `@` (`<wbr>`), never mid-word.
 - On the ContactCard it keeps the white fill on cream.
 
 | State | Link half | Copy half |
@@ -203,7 +204,7 @@ In `packages/ui`. Props: `href`, `title`, `description`, `date`, `tags` (names).
 - **Pull quote:** Display 600 28px, no border.
 - **Author box:** `aside aria-label="About the author"` at the end of the article, a white card (`--radius-lg`, 1px `border`, 28px padding): 72px avatar, "Written by Marcel Ramos" (Display 700 22px), one line about the blog ("{role} at {company}. I write once a month about frontend, testing and how teams work."), secondary Button "Résumé (PDF)".
 - **Prev/next:** `nav aria-label="More posts"` under the author box: two links side by side (stacked when narrow), each with a hairline on top, a mono uppercase label with an arrow icon ("Previous" = the older post, left; "Next" = the newer post, right-aligned) and the title; hover underlines the title in `accent` and the arrow turns `accent` and moves 4px outward (left for Previous, right for Next; no movement with reduced motion). A missing side is left out.
-- **TOC:** `nav` labelled by a SectionLabel "On this page", for posts with ≥ 3 `h2`s; links 40px tall with a 2px left rule (`border`; hover `text-subtle`; current `accent` with `aria-current="location"`, updated by a small script with an `IntersectionObserver` whose root ends at the line, so nothing is measured on scroll; without JS no item is current). Sits right of the article on wide screens, sticky 24px from the top so the current item stays in view; below the article otherwise (flex wrap, no breakpoint). An item is current once its heading passes the top third of the viewport.
+- **TOC:** `nav` labelled by a SectionLabel "On this page", for posts with ≥ 3 `h2`s; links 44px tall with a 2px left rule (`border`; hover `text-subtle`; current `accent` with `aria-current="location"`, updated by a small script with an `IntersectionObserver` whose root ends at the line, so nothing is measured on scroll; without JS no item is current). Sits right of the article on wide screens, sticky 24px from the top so the current item stays in view; below the article otherwise (flex wrap, no breakpoint). An item is current once its heading passes the top third of the viewport.
 
 ## ContactCard
 The end of every page on both sites, above the Footer (replaces the Contact section and the blog's plain footer).
