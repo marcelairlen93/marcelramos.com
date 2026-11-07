@@ -14,20 +14,26 @@ interface Props {
 }
 
 const { size = "default", width = "auto" } = Astro.props;
+// When the pill is too narrow, the address breaks after the @, never mid-word.
+// One span, so the link (a flex box) has one item and its name stays the
+// plain address. set:html, because Prettier moves {domain} to its own line,
+// which renders a space; the value is the static config address.
+const [local, domain] = site.email.split("@");
+const address = `${local}@<wbr>${domain}`;
 ---
 
 <span class:list={["email-copy", size, width]} data-email-copy>
   <a class="address" href={`mailto:${site.email}`}>
-    {site.email}
+    <span set:html={address} />
   </a>
   <button class="copy" type="button" aria-label="Copy email address" hidden data-copy={site.email}>
     <span class="idle">
       <Icon name="copy" size={16} />
-      Copy
+      <span class="label">Copy</span>
     </span>
     <span class="done">
       <Icon name="copied" size={16} />
-      Copied
+      <span class="label">Copied</span>
     </span>
   </button>
   <span class="visually-hidden" role="status"></span>
@@ -63,11 +69,14 @@ const { size = "default", width = "auto" } = Astro.props;
 </script>
 
 <style>
+  /* The border is an inset outline, painted over the halves, so it takes no
+     space and both halves get the full target height */
   .email-copy {
     display: inline-flex;
     align-items: stretch;
-    min-height: 44px;
-    border: var(--border-width) solid var(--color-border);
+    min-height: var(--target-min);
+    outline: var(--border-width) solid var(--color-border);
+    outline-offset: calc(-1 * var(--border-width));
     border-radius: var(--radius-full);
     background: var(--color-surface);
   }
@@ -88,13 +97,14 @@ const { size = "default", width = "auto" } = Astro.props;
   .address {
     display: inline-flex;
     align-items: center;
-    padding: 0 18px 0 22px;
+    padding: var(--space-2) 18px var(--space-2) 22px;
     border-radius: var(--radius-full);
     color: var(--color-text-strong);
     font-family: var(--font-mono);
     font-size: var(--font-size-ui);
     text-underline-offset: 4px;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    min-inline-size: 0;
   }
 
   .address:hover {
@@ -103,6 +113,7 @@ const { size = "default", width = "auto" } = Astro.props;
 
   .copy {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     padding: 0 18px 0 14px;
     border: 0;
@@ -149,6 +160,22 @@ const { size = "default", width = "auto" } = Astro.props;
   .copied .done {
     display: inline-flex;
     color: var(--color-accent);
+  }
+
+  /* Phones: the icon alone, so the address fits on one line (its name is the
+     aria-label either way) */
+  @media (max-width: 480px) {
+    .address {
+      padding-inline: 18px 14px;
+    }
+
+    .copy {
+      padding: 0 14px;
+    }
+
+    .label {
+      display: none;
+    }
   }
 
   /* Paths of the "copied" icon: front sheet, back sheet, check */
