@@ -69,7 +69,7 @@ No shadows ([colors.md](colors.md#usage-rules)).
 
 ## Targets
 
-Every interactive element is at least **44 × 44px** (WCAG 2.2 AA asks for 24px; this project commits to 44). Primary hero buttons are 52px tall. Table-of-contents links are 40px tall with 2px gaps.
+Every interactive element is at least **44 × 44px** (`--target-min`; WCAG 2.2 AA asks for 24px, this project commits to 44). Primary hero buttons are 52px tall. Table-of-contents links are 44px tall too, with 2px gaps.
 
 ## Z-index
 

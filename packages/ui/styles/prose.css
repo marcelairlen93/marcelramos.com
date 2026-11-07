@@ -84,7 +84,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  min-height: 44px;
+  min-height: var(--target-min);
   padding-inline: 18px;
   border-block-end: var(--border-width) solid var(--color-code-border);
   color: var(--color-code-muted);
