@@ -8,3 +8,10 @@ allowBuilds:
   sharp: true
   workerd: true
   lefthook: true
+
+# @astrojs/astro2tsx pins @emnapi/core 1.11.3 but not the matching runtime, so pnpm
+# could fill that peer with rolldown's 2.0 beta, which crashes `astro check`
+packageExtensions:
+  "@astrojs/astro2tsx@0.1.3":
+    dependencies:
+      "@emnapi/runtime": "1.11.3"
