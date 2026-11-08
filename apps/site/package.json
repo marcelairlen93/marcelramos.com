@@ -15,7 +15,7 @@
     "@marcelramos/config": "workspace:*",
     "@marcelramos/content": "workspace:*",
     "@marcelramos/ui": "workspace:*",
-    "astro": "7.4.4"
+    "astro": "7.4.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
