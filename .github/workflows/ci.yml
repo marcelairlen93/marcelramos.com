@@ -31,7 +31,7 @@ env:
 jobs:
   changes:
     name: Detect affected apps
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     permissions:
       contents: read
@@ -111,7 +111,7 @@ jobs:
     # Status check name required by the `main` ruleset after launch
     name: Checks
     needs: changes
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     env:
       APPS: ${{ needs.changes.outputs.apps }}
@@ -208,20 +208,25 @@ jobs:
           done
           exit $status
 
+      # Reports are for reading only, so a full artifact quota mustn't fail the job
       - name: Upload Playwright report
         if: steps.tests.outcome == 'failure'
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/
+          retention-days: 7
 
       - name: Upload Lighthouse reports
         if: always() && steps.lighthouse.outcome != 'skipped'
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: lighthouse
           path: .lighthouseci/
           include-hidden-files: true
+          retention-days: 7
 
       - name: Upload build output for preview and deploy
         if: steps.build.outcome == 'success'
@@ -229,6 +234,8 @@ jobs:
         with:
           name: dist
           path: apps/*/dist/
+          # Only preview/deploy in this same run read it
+          retention-days: 1
 
       - name: Write job summary
         if: always()
@@ -263,7 +270,7 @@ jobs:
         (github.event_name == 'pull_request' &&
           github.event.pull_request.head.repo.full_name == github.repository) ||
         (github.event_name == 'push' && github.ref_name == 'development'))
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     concurrency:
       group: preview-${{ github.event.pull_request.number || github.ref_name }}
@@ -322,7 +329,7 @@ jobs:
     if: >-
       github.event_name == 'push' && github.ref_name == 'main' &&
       needs.changes.outputs.apps != '[]'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     concurrency:
       group: production
