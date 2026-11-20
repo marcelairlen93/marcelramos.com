@@ -12,7 +12,7 @@ jobs:
   pr-title:
     # Status check name required by the `main` ruleset after launch
     name: PR title
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     steps:
       - name: Check the title is a Conventional Commit

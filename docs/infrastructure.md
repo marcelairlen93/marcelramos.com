@@ -81,6 +81,14 @@ The blog launches in the same switch as the site (decided 2026-11-05), so the po
 
 Three workflows. Actions are pinned to major versions; Renovate keeps them current. pnpm comes from `pnpm/action-setup` (reads `packageManager`), Node from `.nvmrc`.
 
+### Runners
+
+Every job uses `runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}` (2026-11-19, after the private-repo Actions minutes ran out).
+
+- With the repository variable `RUNNER=self-hosted`, jobs run on Marcel's always-on Windows PC: two self-hosted Linux runners (Ubuntu in WSL2, as systemd services, started at boot by a Windows scheduled task). The runner user has passwordless `sudo`, like GitHub-hosted runners, so `playwright install --with-deps` works.
+- Delete the variable to go back to GitHub-hosted `ubuntu-latest`. If the PC is off, jobs wait in the queue; they don't fall back on their own.
+- Only for private repos: self-hosted runners run any workflow code pushed to the repo. Before making the repo public at launch, delete the variable or remove the runners.
+
 ### `ci.yml`: on pull request and push to `main` or `development`
 
 ```
@@ -98,7 +106,7 @@ changes ──► checks ──► preview   (PR from a same-repo branch → pr-
 
 Every preview and production URL is shown as a link in the job summary and as a **notice annotation**, which GitHub lists at the top of the run page. Once the repo is public, the jobs also get an `environment` with its `url`, so the link appears in the run graph and the PR's "Deployments" box too.
 
-Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships. Only `dist/` is uploaded, never `dist-fixtures/`. Playwright reports (on failure) and Lighthouse reports are uploaded as artifacts too.
+Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships. Only `dist/` is uploaded, never `dist-fixtures/`, and kept for 1 day: only `preview`/`deploy` in the same run read it, so re-run the whole workflow rather than one deploy job after that. Playwright reports (on failure) and Lighthouse reports are uploaded as artifacts too, kept for 7 days, and a failed report upload (such as a full artifact storage quota) doesn't fail the job.
 
 New apps: add a filter to `changes`, a project entry to `playwright.config.ts` and tests in `tests/<name>/`.
 
