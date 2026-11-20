@@ -20,7 +20,7 @@ jobs:
     name: Delete PR previews
     # Fork PRs never got previews (no secrets)
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - name: Check out repository
