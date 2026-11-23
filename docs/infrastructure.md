@@ -85,10 +85,10 @@ Three workflows. Actions are pinned to major versions; Renovate keeps them curre
 
 Every job uses `runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}` (2026-11-19, after the private-repo Actions minutes ran out).
 
-- With the repository variable `RUNNER=self-hosted`, jobs run on Marcel's always-on Windows PC: two self-hosted Linux runners (Ubuntu in WSL2, as systemd services, started at boot by a Windows scheduled task). The runner user has passwordless `sudo`, like GitHub-hosted runners, so `playwright install --with-deps` works.
-- Both runners share the PC user's home directory, so `pnpm/action-setup` installs pnpm into each runner's own `runner.temp` (`dest`) instead of the default `~/setup-pnpm`. With the shared default, one job's pnpm setup replaced the binary while another runner's tests were using it (`pnpm: not found`, 2026-11-20).
+- With the repository variable `RUNNER=self-hosted`, jobs run on Marcel's always-on Windows PC: one self-hosted Linux runner (Ubuntu in WSL2, as a systemd service, started at boot by a Windows scheduled task), so jobs run one at a time. The runner user has passwordless `sudo`, like GitHub-hosted runners, so `playwright install --with-deps` works.
+- One runner, not two (2026-11-23): two runners on one PC share its home directory and `localhost`. One job's pnpm setup replaced the binary under another runner's tests (`pnpm: not found`, 2026-11-20), and parallel Playwright runs clashed on the fixed ports 4320–4324 (`localhost:4323 is already used`, 2026-11-22). `pnpm/action-setup` still installs pnpm into the runner's own `runner.temp` (`dest`) instead of the default `~/setup-pnpm`, so a second runner wouldn't bring back the first clash.
 - Delete the variable to go back to GitHub-hosted `ubuntu-latest`. If the PC is off, jobs wait in the queue; they don't fall back on their own.
-- Only for private repos: self-hosted runners run any workflow code pushed to the repo. Before making the repo public at launch, delete the variable or remove the runners.
+- Only for private repos: self-hosted runners run any workflow code pushed to the repo. Before making the repo public at launch, delete the variable or remove the runner.
 
 ### `ci.yml`: on pull request and push to `main` or `development`
 
