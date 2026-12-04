@@ -158,7 +158,7 @@ Home section "Same craft, any stack" (`id="stack"`) on the full-bleed `surface` 
 - Cell "used": a 14px `accent` square with `--radius-mark` (`aria-hidden`) plus visually hidden "Yes". "Not used": a 6px `mark-off` dot (`aria-hidden`) plus visually hidden "No", so screen readers never announce a blank cell.
 - Rows separated by hairlines; `tabular-nums`; inside an `overflow-x: auto` box with `min-width: 560px` on desktop.
 - Mobile (≤ 640): no band; the table sits inside a white `--radius-lg` box with full employer names in 12px headers (no abbreviations, no years), and a visually hidden "Technology" header.
-- Nitro's column is provisional (React and Angular, 2026-11-02) until Marcel confirms it.
+- Nitro's column was confirmed by Marcel on 2026-12-04: Angular, and Kubernetes · AWS (Helm deployments, CloudWatch alerts and Synthetics tests); no React.
 
 ## WritingTeaser
 Home, `id="writing"`. Shown while no post is published (decided 2026-11-02): one ruled row with the SectionLabel "Writing" and one sentence from `content/site/writing.md`, "**First post in December 2026:** Reference user stories, how we made estimates predictable. One a month after that, on the blog." Not a link. The sentence is **WritingNote** (`packages/ui`): the rendered `writing.md` passed in as the slot, `text-strong`, its bold lead-in semibold; props: `class`. The slot is a rendered site note: `writing.md` here, `blog.md` on the empty blog index. Once posts exist it becomes a list of the latest 3 PostListItems plus a TextLink to the blog.
