@@ -39,7 +39,7 @@ export const site = {
   yearsOfExperience,
   // Stack table (components.md#stacktable): employers in chronological order,
   // and where each technology was used in production. From the vault's job
-  // notes; Nitro is provisional until Marcel confirms it.
+  // notes; Nitro confirmed by Marcel on 2026-12-04.
   stack: {
     employers: [
       { name: "INSOLE", start: 2019 },
@@ -50,13 +50,13 @@ export const site = {
     ],
     technologies: [
       { name: "Angular", usedAt: ["BMW Group", "Nitro"] },
-      { name: "React", usedAt: ["INSOLE", "bolttech", "Nitro"] },
+      { name: "React", usedAt: ["INSOLE", "bolttech"] },
       { name: "Vue.js", usedAt: ["INSOLE"] },
       { name: "Next.js", usedAt: ["bolttech"] },
       { name: "Node.js · NestJS", usedAt: ["INSOLE", "bolttech"] },
       { name: "Java · Quarkus", usedAt: ["BMW Group"] },
       { name: "Kafka", usedAt: ["Radix"] },
-      { name: "Kubernetes · AWS", usedAt: ["BMW Group"] },
+      { name: "Kubernetes · AWS", usedAt: ["BMW Group", "Nitro"] },
     ],
   } as Stack,
   socials: [
