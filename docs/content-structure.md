@@ -53,7 +53,7 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 
 | Export | What it holds |
 | --- | --- |
-| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `company` (`Nitro Software`), `location` (`Porto, Portugal`), `locale`, `blogTopics` ("frontend, testing and how teams work": the blog lead and meta description, RSS description and author box), `yearsOfExperience: 6` (the description's "6+ years" is built from it), `stack` (`employers` with start years and `technologies` with the employers that used them, for the stack table: 8 rows from the vault job notes since step 4.2; Nitro provisional), `socials` (LinkedIn, GitHub, in the contact card's order) |
+| `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `company` (`Nitro Software`), `location` (`Porto, Portugal`), `locale`, `blogTopics` ("frontend, testing and how teams work": the blog lead and meta description, RSS description and author box), `yearsOfExperience: 6` (the description's "6+ years" is built from it), `stack` (`employers` with start years and `technologies` with the employers that used them, for the stack table: 8 rows from the vault job notes since step 4.2; Nitro confirmed 2026-12-04), `socials` (LinkedIn, GitHub, in the contact card's order) |
 | `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
 | `siteNav(urls)` | Header links shared by both sites, as absolute URLs: Experience (`/#experience`), Archive (`/archive`), Blog (→ blog). Each has an `id` for `aria-current` |
 
@@ -185,7 +185,7 @@ The fake posts (every name starts with "Placeholder": 3 posts + 1 draft, one of 
 | GitHub + LinkedIn URLs | **Done** ✔ (`site.socials`; the LinkedIn slug may still change) |
 | Years of experience | **6+** ✔ (full-time since Jul 2020) |
 | Location | **"Based in Porto, Portugal."** ✔ No job-search, relocation or sponsorship messaging (2026-11-02) |
-| Tech stack list for the stack table (8–12 items, with employers) | **Done** ✔ (`site.stack`, 8 rows; the Nitro column is provisional, open question 58b) |
+| Tech stack list for the stack table (8–12 items, with employers) | **Done** ✔ (`site.stack`, 8 rows; the Nitro column confirmed 2026-12-04, open question 58b) |
 | 1–3 initial blog posts (or launch with the section hidden until the first post) | Needed: none yet. The home shows the Writing teaser and the blog index its own note (`blog.md`) until the first post (planned for December 2026) |
 
 ## Draft copy (superseded)
