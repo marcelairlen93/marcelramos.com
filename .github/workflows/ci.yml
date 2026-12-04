@@ -31,9 +31,9 @@ env:
 jobs:
   changes:
     name: Detect affected apps
-    # Fork PRs run on GitHub-hosted runners, never on the self-hosted one
-    # (docs/infrastructure.md#runners)
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.RUNNER || 'ubuntu-latest' }}
+    # Always GitHub-hosted: a few seconds of work that shouldn't queue behind
+    # the single self-hosted runner (docs/infrastructure.md#runners)
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
@@ -270,12 +270,14 @@ jobs:
   preview:
     name: Deploy previews
     needs: [changes, checks]
-    # PRs get `pr-<number>` previews (fork PRs get no secrets, so none);
+    # PRs get `pr-<number>` previews (fork PRs get no secrets, so none;
+    # Renovate PRs skip them to save runner time);
     # pushes to `development` update the stable `development` preview.
     if: >-
       needs.changes.outputs.apps != '[]' && (
         (github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository) ||
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          !startsWith(github.head_ref, 'renovate/')) ||
         (github.event_name == 'push' && github.ref_name == 'development'))
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10

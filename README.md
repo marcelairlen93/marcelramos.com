@@ -34,7 +34,7 @@ Needs Node 24 (`nvm use 24`) and pnpm via Corepack (`corepack enable pnpm`).
 | `pnpm content:sync` | Copy published notes from the Obsidian vault (`../knowledge-base`) into `content/` |
 | `pnpm --filter wip icons` | Regenerate the favicon.ico and PNG icons from the logo (copy them to `apps/site/public/` and `apps/blog/public/` too) |
 
-Every change (features, docs, CI, tooling) branches from `development` and opens a PR into it, with its docs updated in the same PR; every PR gets CI and a preview, every push to `development` updates the stable `development` preview, and `development` reaches `main` (production) only when Marcel decides. History stays linear (rebase, then squash). See [docs/infrastructure.md](docs/infrastructure.md#git-workflow).
+Every change (features, docs, CI, tooling) branches from `development` and opens a PR into it, with its docs updated in the same PR; every PR gets CI and a preview (except Renovate PRs, which get CI only), every push to `development` updates the stable `development` preview, and `development` reaches `main` (production) only when Marcel decides. History stays linear (squash merges; branches are rebased only when they conflict). See [docs/infrastructure.md](docs/infrastructure.md#git-workflow).
 
 ## Design
 

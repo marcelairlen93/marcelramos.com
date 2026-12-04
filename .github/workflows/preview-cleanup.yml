@@ -18,9 +18,13 @@ env:
 jobs:
   cleanup:
     name: Delete PR previews
-    # Fork PRs never got previews (no secrets)
-    if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    # Fork PRs (no secrets) and Renovate PRs never get previews
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.head_ref, 'renovate/')
+    # Always GitHub-hosted, so it doesn't queue behind the single self-hosted
+    # runner (docs/infrastructure.md#runners)
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Check out repository

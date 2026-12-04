@@ -14,7 +14,7 @@ Repository setup, CI/CD, hosting and deployment. All decisions here were made on
 | Previews | **Every PR** gets a `wrangler preview` for each app it changes; URLs posted as a PR comment, previews deleted when the PR closes. Pushes to `development` update a stable `development` preview (2026-10-30). Every preview and production URL is linked in the workflow run (notice + job summary) |
 | Pre-launch | Production serves the **WIP page** until launch; real apps only deploy to previews |
 | Repo visibility | **Private now, public at launch** |
-| Git workflow | **Every change goes to `development` first** (features, docs, CI, tooling, dependency updates); `development` → `main` only when Marcel decides, as a **rebase merge** (2026-10-30). Claude asks before every merge. **Linear history**: branches are rebased on their base before merging, no merge commits (2026-10-30). See [Git workflow](#git-workflow). Conventional Commit PR titles |
+| Git workflow | **Every change goes to `development` first** (features, docs, CI, tooling, dependency updates); `development` → `main` only when Marcel decides, as a **rebase merge** (2026-10-30). Claude asks before every merge. **Linear history**: squash merges, no merge commits (2026-10-30); feature branches are rebased only when they conflict (2026-12-04). See [Git workflow](#git-workflow). Conventional Commit PR titles |
 | Dependency updates | **Renovate** |
 | Node | **Node 24 (Active LTS)**, pinned in `.nvmrc`, `engines` and CI |
 | Package manager | pnpm, version pinned in the root `package.json` `packageManager` field |
@@ -49,8 +49,9 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 | `development` | **Every PR**: features, docs, CI, tooling, Renovate updates and content. Branches start from `development` and merge back into it | The stable `development` preview (`development-<worker>.<subdomain>.workers.dev`) on every push |
 
 - **Linear history, no merge commits** (2026-10-30). The repo allows squash and rebase merges only.
-- Every PR targets `development`, is rebased on it, then **squash** merged (PR title = commit). Nothing goes straight to `main` (2026-10-30).
-- `main` only moves when `development` is promoted, so `development` always sits on top of `main`. Open feature branches are rebased onto `development` when it moves, and pushed with `--force-with-lease`.
+- Every PR targets `development` and is **squash** merged (PR title = commit). Nothing goes straight to `main` (2026-10-30).
+- **Rebase only on conflict** (2026-12-04). A squash merge always lands as one commit on top of `development`, so history stays linear without rebasing first. Each rebase re-runs CI on the single runner ([Runners](#runners)), so a branch that is merely behind `development` is merged as it is; the CI run on the push to `development` tests the combined result. A branch with conflicts is rebased onto `development` and pushed with `--force-with-lease`. When several PRs are ready, merge them one after another rather than waiting for CI in between.
+- `main` only moves when `development` is promoted, so `development` always sits on top of `main`.
 - **Merging needs Marcel's yes, every time** (2026-10-30). Claude opens PRs and waits for CI, then asks before `gh pr merge`; Claude Code's user settings make `gh pr merge` always prompt. Passing CI is not permission. Rebases and `--force-with-lease` pushes are allowed (`.claude/settings.local.json`).
 - **Docs are part of every change** (2026-10-30): a PR updates every doc it makes outdated. Claude Code's docs guard hook blocks opening a PR (or finishing work) when code changed but docs didn't, and its `docs-sync` skill is the checklist. Both live in the user's `~/.claude/`, so they apply to every project.
 - **PR template** (2026-10-30): `.github/pull_request_template.md` asks for a summary, the [preparation assessment](frontend-guidelines.md#before-coding-preparation-assessment) written before coding (semantic HTML, accessibility, componentization, SEO; added 2026-11-04), the docs changed, and the [frontend guidelines](frontend-guidelines.md#review-checklist) checklist. The repo `CLAUDE.md` points Claude Code at the same guidelines.
@@ -83,7 +84,9 @@ Three workflows. Actions are pinned to major versions; Renovate keeps them curre
 
 ### Runners
 
-Every job runs on `vars.RUNNER`, or on `ubuntu-latest` when the variable is unset (2026-11-19, after the private-repo Actions minutes ran out). Pull requests from forks always get `ubuntu-latest` (L.5b): the three jobs that run on them (`changes` and `checks` in `ci.yml`, `pr-title.yml`) only take `vars.RUNNER` for pushes and same-repo pull requests. The other jobs never run for fork pull requests.
+The jobs that need time run on `vars.RUNNER`, or on `ubuntu-latest` when the variable is unset (2026-11-19, after the private-repo Actions minutes ran out): `checks` and the `preview` and `deploy` jobs. Pull requests from forks always get `ubuntu-latest` (L.5b): `checks` only takes `vars.RUNNER` for pushes and same-repo pull requests, and `preview` and `deploy` never run for fork pull requests.
+
+The short jobs always run on `ubuntu-latest` (2026-12-04): `changes` in `ci.yml`, `pr-title.yml` and `preview-cleanup.yml`. They take seconds, but on the single runner they waited behind every queued `checks` job (the PR title check waited up to 40 minutes), and `checks` itself queued twice, once for `changes` and again for itself. They cost about one GitHub-hosted minute per run (two for `preview-cleanup`), well within the free plan's monthly minutes.
 
 - With the repository variable `RUNNER=self-hosted`, jobs run on Marcel's always-on Windows PC: one self-hosted Linux runner (Ubuntu in WSL2, as a systemd service, started at boot by a Windows scheduled task), so jobs run one at a time. The runner user has passwordless `sudo`, like GitHub-hosted runners, so `playwright install --with-deps` works.
 - One runner, not two (2026-11-23): two runners on one PC share its home directory and `localhost`. One job's pnpm setup replaced the binary under another runner's tests (`pnpm: not found`, 2026-11-20), and parallel Playwright runs clashed on the fixed ports 4320–4324 (`localhost:4323 is already used`, 2026-11-22). `pnpm/action-setup` still installs pnpm into the runner's own `runner.temp` (`dest`) instead of the default `~/setup-pnpm`, so a second runner wouldn't bring back the first clash.
@@ -102,7 +105,7 @@ changes ──► checks ──► preview   (PR from a same-repo branch → pr-
 | --- | --- |
 | `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app, `tests/site-posts/` and `tests/blog-posts/` for `site` and `blog`, and the fake posts (`tests/fixtures/posts/`, `scripts/build-fixtures.mjs`) for both. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["wip"]` |
 | `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` / `tsc` → `pnpm test:unit` → build affected apps, then `site` and `blog` again from the fake posts into `dist-fixtures/` (`pnpm build:fixtures`; a failure fails the build step) → Playwright + axe (and the JS budget) on both builds → Lighthouse CI on each app's `dist/`, plus the blog's `dist-fixtures/` as `blog-posts`, the only build with post and tag pages until the first real post (scores, LCP, CLS, page weight). Format, lint, type checks and unit tests always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
-| `preview` | `wrangler preview --name pr-<number>` (PRs) or `--name development` (pushes to `development`) per affected app. PRs also get one sticky comment with the URLs. Skipped for fork PRs, which get no secrets |
+| `preview` | `wrangler preview --name pr-<number>` (PRs) or `--name development` (pushes to `development`) per affected app. PRs also get one sticky comment with the URLs. Skipped for fork PRs, which get no secrets, and for Renovate PRs (`renovate/…` branches), where nobody looks at a preview and the job only takes runner time |
 | `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (pre-launch: only `wip`), then a 404 page check on each of its domains: a path that can't exist must return 404 with the app's "This page doesn't exist." page (retried for about 30 s while the version propagates). A failed check fails the job; the new version stays live. Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
 
 Every preview and production URL is shown as a link in the job summary and as a **notice annotation**, which GitHub lists at the top of the run page. Once the repo is public, the jobs also get an `environment` with its `url`, so the link appears in the run graph and the PR's "Deployments" box too.
@@ -113,7 +116,7 @@ New apps: add a filter to `changes`, a project entry to `playwright.config.ts` a
 
 ### `preview-cleanup.yml`: on pull request closed
 
-Runs `wrangler preview delete --name pr-<number>` for every app. An app without a preview for that PR only logs a warning.
+Runs `wrangler preview delete --name pr-<number>` for every app. An app without a preview for that PR only logs a warning. Skipped for fork and Renovate PRs, which never get previews.
 
 ### `pr-title.yml`: on pull request opened/edited
 
@@ -148,6 +151,7 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 - `baseBranchPatterns: ["development"]`: Renovate PRs target `development`, like every other change (2026-10-30). Renovate reads `renovate.json` from the default branch, so this takes effect once it reaches `main`; until then Renovate keeps targeting `main`.
 - `:semanticCommits` is forced on so Renovate PR titles (`chore(deps): …`, `fix(deps): …`) pass the `pr-title` check.
 - Weekly schedule (`schedule:weekly`: Monday before 4 am, UTC); groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, Wrangler.
+- **Dev dependencies in one PR** (2026-12-04): every patch and minor update of a dev dependency (except `0.x` packages and Astro) goes into one weekly "dev dependencies" PR, which overrides the lint, test and Wrangler groups for those updates; the groups still apply to their majors and `0.x` updates. Why: Renovate only auto-merges a branch that is up to date with `development`, so every merge into `development` rebases each auto-merge PR and restarts its CI. With five PRs on the single runner ([Runners](#runners)) that meant 16 cancelled CI runs in 45 minutes on 2026-12-04; with one PR, each merge restarts one run.
 - `minimumReleaseAge: "3 days"`: Renovate waits before proposing a release. It also keeps Renovate PRs clear of pnpm's own release-age check (see [Local tooling](#local-tooling)).
 - Patch and minor updates of dev dependencies auto-merge into `development` once CI passes (Renovate merges them, not Claude); majors, runtime deps and `0.x` packages (where a minor can break, e.g. `eslint-plugin-jsx-a11y-x`) need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
 - Lockfile maintenance monthly (first day of the month). Node and `@types/node` major updates disabled (moved manually between LTS lines).
