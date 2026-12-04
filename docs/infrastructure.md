@@ -61,7 +61,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 
 1. Real site is ready on the `development` preview and passes the quality targets, with no placeholder content left (phase 2). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
 2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc`, add the `blog.marcelramos.com` route to `apps/blog/wrangler.jsonc`, and set `PRODUCTION_APPS` in `ci.yml` to `["site", "blog"]` (deployed by CI).
-3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)).
+3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)), and in Settings → Actions → General require approval for workflow runs from all outside collaborators. Only after L.5b: fork pull requests must not reach the self-hosted runner ([Runners](#runners)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
 
 The blog launches in the same switch as the site (decided 2026-11-05), so the portfolio's Blog and RSS links work from day one.
@@ -88,7 +88,7 @@ Every job uses `runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}` (2026-11-19, aft
 - With the repository variable `RUNNER=self-hosted`, jobs run on Marcel's always-on Windows PC: one self-hosted Linux runner (Ubuntu in WSL2, as a systemd service, started at boot by a Windows scheduled task), so jobs run one at a time. The runner user has passwordless `sudo`, like GitHub-hosted runners, so `playwright install --with-deps` works.
 - One runner, not two (2026-11-23): two runners on one PC share its home directory and `localhost`. One job's pnpm setup replaced the binary under another runner's tests (`pnpm: not found`, 2026-11-20), and parallel Playwright runs clashed on the fixed ports 4320–4324 (`localhost:4323 is already used`, 2026-11-22). `pnpm/action-setup` still installs pnpm into the runner's own `runner.temp` (`dest`) instead of the default `~/setup-pnpm`, so a second runner wouldn't bring back the first clash.
 - Delete the variable to go back to GitHub-hosted `ubuntu-latest`. If the PC is off, jobs wait in the queue; they don't fall back on their own.
-- Only for private repos: self-hosted runners run any workflow code pushed to the repo. Before making the repo public at launch, delete the variable or remove the runner.
+- Self-hosted runners run any workflow code a pull request brings. In a private repo only collaborators can open one; once the repo is public, anyone can, from a fork. So before the [launch switch](#launch-switch), fork pull requests must run on GitHub-hosted runners: launch step [L.5b](README.md#launch-breakdown), mandatory. If that isn't done, delete the variable or remove the runner before making the repo public.
 
 ### `ci.yml`: on pull request and push to `main` or `development`
 
