@@ -31,7 +31,9 @@ env:
 jobs:
   changes:
     name: Detect affected apps
-    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    # Fork PRs run on GitHub-hosted runners, never on the self-hosted one
+    # (docs/infrastructure.md#runners)
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     permissions:
       contents: read
@@ -111,7 +113,8 @@ jobs:
     # Status check name required by the `main` ruleset after launch
     name: Checks
     needs: changes
-    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    # Fork PRs run on GitHub-hosted runners, as in `changes`
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     env:
       APPS: ${{ needs.changes.outputs.apps }}
