@@ -113,7 +113,7 @@ A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML,
 | First deploy | A single **"New site in progress"** page (WIP page on the canvas) to test hosting and DNS before the full site |
 | Hosting | **Cloudflare Workers** static assets, one Worker per app; apex canonical, `www` → apex 301 (2026-10-29) |
 | Deploys | **GitHub Actions** with **Wrangler** (switched from `cf` 2026-10-29); production from `main` after checks pass, previews for every PR. WIP page stays in production until launch (2026-10-29) |
-| Repository | **Private until launch**, then public with rulesets; **squash-merged** PRs with Conventional Commit titles (2026-10-29); **linear history**, branches rebased on their base, no merge commits (2026-10-30) |
+| Repository | **Private until launch**, then public with rulesets; **squash-merged** PRs with Conventional Commit titles (2026-10-29); **linear history**, no merge commits (2026-10-30); branches rebased only when they conflict (2026-12-04) |
 | Branches | **Every change goes to `development` first** (features, docs, CI, tooling, Renovate), which has its own stable preview; it reaches `main` only when Marcel decides, as a rebase merge. Deploy URLs are linked on every workflow run (2026-10-30) |
 | Merging | **Claude asks Marcel before every merge**; passing CI is not permission (2026-10-30) |
 | Docs | **Mandatory in every change**: each PR updates the docs it makes outdated, enforced by Claude Code's docs guard hook and `docs-sync` skill (2026-10-30) |
