@@ -50,10 +50,12 @@
       "groupName": "Wrangler"
     },
     {
-      "description": "Auto-merge patch and minor dev dependency updates once CI passes (not 0.x, where a minor can break)",
+      "description": "Patch and minor dev dependency updates in one weekly PR that auto-merges once CI passes (not 0.x, where a minor can break; not Astro, which keeps its own group). One PR instead of one per group means fewer rebases and CI runs queued on the single runner",
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^[\\^~v]?0\\./",
+      "matchPackageNames": ["!astro", "!@astrojs/**"],
+      "groupName": "dev dependencies",
       "automerge": true
     },
     {
