@@ -132,4 +132,4 @@ A review of the whole codebase on 2026-11-04 (SEO, accessibility, semantic HTML,
 
 ## Attribution
 
-The v4 source is MIT-licensed, and its README asks anyone who reuses it to credit the author by linking to brittanychiang.com and not to claim the work as their own. Hamish Williams' source is also MIT, and he asks for credit when his design is reused largely unmodified. We are rebuilding from scratch in Astro, not forking, but the design is clearly derived from both, so the footer credits both authors (see [features.md](features.md#footer--p0)).
+The earlier direction drew on Brittany Chiang's v4 and Hamish Williams' sites (both MIT; both ask for credit when their design is reused largely unmodified), so the footer was meant to credit them. Paper (2026-11-02) is our own design and isn't derived from either, so the footer credit was dropped ([#52](open-questions.md#answered-on-2026-11-02-paper-design-system)). Their teardowns stay in [references/](references/), and the repo README mentions them under Credits.
