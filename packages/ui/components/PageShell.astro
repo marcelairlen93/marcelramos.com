@@ -1,8 +1,8 @@
 ---
-// Page shell shared by both sites: head (with the blog RSS feed), skip link,
-// shared header, main content, contact card and footer. Each app's
-// BaseLayout reads the contact copy from its content collection and passes
-// it in, since astro:content only exists inside an app.
+// Page shell shared by both sites: head (with the blog RSS feed unless
+// `blogLinks` is off), skip link, shared header, main content, contact card
+// and footer. Each app's BaseLayout reads the contact copy from its content
+// collection and passes it in, since astro:content only exists inside an app.
 // See docs/design-system/components.md.
 import { site, siteUrls, type NavLink } from "@marcelramos/config";
 import BaseHead from "./BaseHead.astro";
@@ -21,6 +21,9 @@ type Props = Omit<ComponentProps<typeof BaseHead>, "rss"> & {
   contact?: "home" | "page";
   // The 404 offers the résumé in its own actions
   contactResume?: boolean;
+  // Header and footer Blog links, footer RSS link and the RSS feed in the
+  // head; the portfolio turns them off until the blog launches (L.8)
+  blogLinks?: boolean;
 };
 
 const {
@@ -28,6 +31,7 @@ const {
   current,
   contact = "page",
   contactResume = true,
+  blogLinks = true,
   // Open Graph image: by default the portfolio's, also on the blog
   image = { src: `${site.url}/og/default.png`, alt: `${site.name}, ${site.role}` },
   ...head
@@ -41,12 +45,14 @@ const urls = siteUrls(import.meta.env.DEV);
     <BaseHead
       {...head}
       image={image}
-      rss={{ title: `${site.name} · Blog`, href: `${urls.blogUrl}/rss.xml` }}
+      rss={
+        blogLinks ? { title: `${site.name} · Blog`, href: `${urls.blogUrl}/rss.xml` } : undefined
+      }
     />
   </head>
   <body>
     <SkipLink />
-    <SiteHeader urls={urls} current={current} />
+    <SiteHeader urls={urls} current={current} blogLinks={blogLinks} />
     <main id="main" class="container">
       <slot />
     </main>
@@ -57,7 +63,7 @@ const urls = siteUrls(import.meta.env.DEV);
         resumeHref={contactResume ? `${urls.url}${site.resume}` : undefined}
       />
     </div>
-    <Footer urls={urls} />
+    <Footer urls={urls} blogLinks={blogLinks} />
   </body>
 </html>
 

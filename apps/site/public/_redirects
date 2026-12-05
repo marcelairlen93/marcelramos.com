@@ -1,3 +1,0 @@
-# The blog lives on its own subdomain; catch anyone guessing the old path
-/blog https://blog.marcelramos.com/ 301
-/blog/* https://blog.marcelramos.com/:splat 301

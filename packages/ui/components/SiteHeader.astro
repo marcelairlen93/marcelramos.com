@@ -1,7 +1,8 @@
 ---
 // One header for both sites: logo and name (home link), Experience · Archive
-// · Blog, and the résumé. Static, no scroll script. At ≤ 768px the nav moves
-// into the MobileMenu; without scripting it wraps under the logo instead.
+// · Blog (unless `blogLinks` is off), and the résumé. Static, no scroll
+// script. At ≤ 768px the nav moves into the MobileMenu; without scripting it
+// wraps under the logo instead.
 // See docs/design-system/components.md#siteheader--navlink.
 import { site, siteNav, type NavLink } from "@marcelramos/config";
 import Brand from "./Brand.astro";
@@ -12,9 +13,12 @@ interface Props {
   urls: { url: string; blogUrl: string };
   // The nav item for the current section; none on the home page
   current?: NavLink["id"];
+  // Off: no Blog link (the portfolio until the blog launches)
+  blogLinks?: boolean;
 }
 
-const { urls, current } = Astro.props;
+const { urls, current, blogLinks = true } = Astro.props;
+const nav = siteNav(urls, blogLinks);
 ---
 
 <header class="header">
@@ -23,7 +27,7 @@ const { urls, current } = Astro.props;
     <div class="actions">
       <nav class="nav" aria-label="Main">
         <ul class="links">
-          {siteNav(urls).map((link) => (
+          {nav.map((link) => (
             <li>
               <a
                 class="link"
@@ -41,7 +45,7 @@ const { urls, current } = Astro.props;
           Résumé<span class="pdf">&nbsp;(PDF)</span>
         </span>
       </Button>
-      <MobileMenu urls={urls} current={current} />
+      <MobileMenu urls={urls} nav={nav} current={current} />
     </div>
   </div>
 </header>

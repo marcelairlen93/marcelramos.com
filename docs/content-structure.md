@@ -14,7 +14,7 @@ Two sites, one design system. The blog lives on its own subdomain (decided 2026-
 | `/resume.pdf` | Static file | Downloadable CV |
 | `/404` | Page | Not found, with link home |
 | `/sitemap-index.xml`, `/robots.txt` | Generated | SEO |
-| `/blog`, `/blog/*` | Redirect (301) | → `https://blog.marcelramos.com/*`, in case anyone guesses the path |
+| `/blog`, `/blog/*` | Redirect (301) | → `https://blog.marcelramos.com/*`, in case anyone guesses the path. From the blog launch (L.8); removed until then, so it doesn't point at a domain that doesn't resolve ([L.5c](README.md#launch-breakdown)) |
 
 ### `blog.marcelramos.com` (writing)
 
@@ -45,7 +45,7 @@ Paper layout (2026-11-02, [components.md](design-system/components.md)). No sect
 | Projects | — | — | — | **Not shown until a real project ships**; the archive (`projects`) is linked from Experience |
 | Contact card | — | — | "Write to me. I answer." | `content/site/contact.md`; on every page of both sites |
 
-The header links (Experience · Archive · Blog · Résumé) are the same on both sites. Headings are our own short labels.
+The header links (Experience · Archive · Blog · Résumé) are the same on both sites, except that the portfolio leaves out Blog until the blog launches ([L.5c](README.md#launch-breakdown)). Headings are our own short labels.
 
 ## Site configuration (`packages/config/site.ts`, shared by both sites)
 
@@ -55,7 +55,7 @@ Plain data plus two helpers, in erasable TypeScript only so `scripts/sync-vault.
 | --- | --- |
 | `site` | `name`, `role`, `title`, `description`, `url` (`https://marcelramos.com`), `blogUrl` (`https://blog.marcelramos.com`), `email` (`hello@marcelramos.com`), `resume`, `company` (`Nitro Software`), `location` (`Porto, Portugal`), `locale`, `blogTopics` ("frontend, testing and how teams work": the blog lead and meta description, RSS description and author box), `yearsOfExperience: 6` (the description's "6+ years" is built from it), `stack` (`employers` with start years and `technologies` with the employers that used them, for the stack table: 8 rows from the vault job notes since step 4.2; Nitro confirmed 2026-12-04), `socials` (LinkedIn, GitHub, in the contact card's order) |
 | `siteUrls(dev)` | `{ url, blogUrl }`: localhost (`:4321`, `:4322`) in dev, production otherwise, so cross-site links work locally |
-| `siteNav(urls)` | Header links shared by both sites, as absolute URLs: Experience (`/#experience`), Archive (`/archive`), Blog (→ blog). Each has an `id` for `aria-current` |
+| `siteNav(urls, blog?)` | Header links shared by both sites, as absolute URLs: Experience (`/#experience`), Archive (`/archive`), Blog (→ blog). Each has an `id` for `aria-current`. `blog: false` leaves out Blog: the portfolio until the blog launches ([L.5c](README.md#launch-breakdown)) |
 
 ## Content collections
 

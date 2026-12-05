@@ -6,13 +6,15 @@ import { site, siteNav } from "@marcelramos/config";
 
 interface Props {
   urls?: { url: string; blogUrl: string };
+  // Off: no Blog or RSS link (the portfolio until the blog launches)
+  blogLinks?: boolean;
 }
 
-const { urls } = Astro.props;
+const { urls, blogLinks = true } = Astro.props;
 const links = urls
   ? [
-      ...siteNav(urls).filter((link) => link.id !== "experience"),
-      { label: "RSS", href: `${urls.blogUrl}/rss.xml` },
+      ...siteNav(urls, blogLinks).filter((link) => link.id !== "experience"),
+      ...(blogLinks ? [{ label: "RSS", href: `${urls.blogUrl}/rss.xml` }] : []),
     ]
   : [];
 ---
