@@ -58,7 +58,7 @@ Dropped with the Paper redesign (2026-11-02): intro loader, animated hero backgr
 - Open Graph + Twitter card tags with build-time generated images: site name, locale, image size and alt text on every page; on posts also `article:published_time`, `article:modified_time` and `article:tag`.
 - `sitemap-index.xml`, `robots.txt`. The blog sitemap gives each post a `lastmod` (`updatedDate`, else `pubDate`) and leaves out tag pages.
 - JSON-LD, one `@graph` per page: `WebSite` + `Person` on home, `WebSite` + `Blog` on the blog home, `BlogPosting` on posts. One `Person` with `@id` `https://marcelramos.com/#person` (and `url` `https://marcelramos.com`) is the author everywhere, so both sites name the same person.
-- Each site has its own sitemap and `robots.txt`; both are added to Google Search Console as separate properties.
+- Each site has its own sitemap and `robots.txt`; both are added to Google Search Console as separate properties: the site's since 2026-12-05 (L.7), the blog's with its first post (L.8).
 
 ### Footer — P0
 - Contact card ("Write to me. I answer.", email with Copy, LinkedIn, GitHub, Résumé), then a legal row: "© Marcel Ramos · Based in Porto, Portugal" and Archive · Blog · RSS links (only Archive on the portfolio until the blog launches, [L.5c](README.md#launch-breakdown)).
