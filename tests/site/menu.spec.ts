@@ -18,7 +18,6 @@ test("menu button opens the panel and moves focus into it", async ({ page }) => 
   await expect(menu.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveText([
     "Experience",
     "Archive",
-    "Blog",
   ]);
   await expect(menu.getByRole("link", { name: "Archive" })).toHaveAttribute("aria-current", "page");
   await expect(menu.getByRole("link", { name: "Download résumé" })).toHaveAttribute(

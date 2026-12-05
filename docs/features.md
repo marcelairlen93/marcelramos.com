@@ -9,7 +9,7 @@ Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD
 | Feature | Priority | Acceptance criteria |
 | --- | --- | --- |
 | One-page home | P0 | Hero, Impact, How I got here (`#about`), Where I've been (`#experience`), Same craft, any stack (`#stack`), Writing (`#writing`), contact card; all anchors work; content comes from collections |
-| Shared header | P0 | Same on both sites: logo + name → portfolio home; Experience · Archive · Blog; "Résumé (PDF)" button → `/resume.pdf`; current page marked; static (not sticky) |
+| Shared header | P0 | Same on both sites: logo + name → portfolio home; Experience · Archive · Blog (the portfolio leaves out Blog until the blog launches, [L.5c](README.md#launch-breakdown)); "Résumé (PDF)" button → `/resume.pdf`; current page marked; static (not sticky) |
 | Mobile menu | P0 | ≤768px; big links, résumé and email at the bottom; focus trap; Esc, link click and resize close it; background is `inert`; without JS the links stay in the header |
 | Hero | P0 | Name (`h1`) and "Senior Frontend Engineer at Nitro Software · Porto, Portugal" above the tagline; bio; "Download résumé" + email with Copy; full-color portrait with the signature radius |
 | Impact | P0 | Four ruled cells with real numbers from the brag document, each with its full one-line source, on mobile too |
@@ -45,7 +45,8 @@ Dropped with the Paper redesign (2026-11-02): intro loader, animated hero backgr
 - Separate site at **`blog.marcelramos.com`**: `/` list, `/[slug]` posts, `/tags/[tag]`.
 - Same header, contact card, footer, fonts and tokens as the main site (one shared header since 2026-11-02: the logo goes to the portfolio home and Blog is the current nav item).
 - Blog home: tag filter chips, the latest post as a card, then all posts as rows, then an RSS line.
-- `marcelramos.com/blog/*` redirects (301) to the subdomain.
+- `marcelramos.com/blog/*` redirects (301) to the subdomain, from the blog launch (L.8).
+- Until the blog launches with its first post, the portfolio hides its Blog and RSS links, the RSS link in its head and the `/blog` redirect ([L.5c](README.md#launch-breakdown)).
 - Markdown/MDX with Shiki highlighting (one dark code theme from the code tokens), copy-code button, heading anchors, optional TOC; author box with the résumé.
 - Reading time, published/updated dates.
 - Drafts visible only in dev.
@@ -63,7 +64,7 @@ Dropped with the Paper redesign (2026-11-02): intro loader, animated hero backgr
 - Each site has its own sitemap and `robots.txt`; both are added to Google Search Console as separate properties.
 
 ### Footer — P0
-- Contact card ("Write to me. I answer.", email with Copy, LinkedIn, GitHub, Résumé), then a legal row: "© Marcel Ramos · Based in Porto, Portugal" and Archive · Blog · RSS links.
+- Contact card ("Write to me. I answer.", email with Copy, LinkedIn, GitHub, Résumé), then a legal row: "© Marcel Ramos · Based in Porto, Portugal" and Archive · Blog · RSS links (only Archive on the portfolio until the blog launches, [L.5c](README.md#launch-breakdown)).
 - No design credit: Paper isn't derived from another designer's work (2026-11-02).
 
 ### 404 page — P1

@@ -10,17 +10,17 @@ test("first Tab focuses the skip link, which targets the main content", async ({
   await expect(page.locator("main#main")).toHaveCount(1);
 });
 
-test("header links go to the experience, archive, blog and résumé", async ({ page }) => {
+test("header links go to the experience, archive and résumé", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Marcel Ramos, home" })).toHaveAttribute(
     "href",
     "https://marcelramos.com/",
   );
   const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav.getByRole("link")).toHaveText(["Experience", "Archive"]);
   for (const [name, href] of [
     ["Experience", "https://marcelramos.com/#experience"],
     ["Archive", "https://marcelramos.com/archive/"],
-    ["Blog", "https://blog.marcelramos.com/"],
   ]) {
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
@@ -71,6 +71,18 @@ test("copy button stays hidden without JavaScript", async ({ browser }) => {
   await expect(page.getByRole("link", { name: "hello@marcelramos.com" }).first()).toBeVisible();
   await context.close();
 });
+
+// Until the blog launches with its first post (L.8), so no link points at a
+// domain that doesn't resolve. The Writing section links to posts once they
+// exist (site-posts)
+for (const path of ["/", "/archive/", "/404"]) {
+  test(`${path} doesn't link to the blog or its feed`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('a[href*="blog.marcelramos.com"]')).toHaveCount(0);
+    await expect(page.locator('link[type="application/rss+xml"]')).toHaveCount(0);
+    await expect(page.getByRole("contentinfo").getByRole("link")).toHaveText(["Archive"]);
+  });
+}
 
 test("footer shows the location line and no design credit", async ({ page }) => {
   await page.goto("/");

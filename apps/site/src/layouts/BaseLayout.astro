@@ -1,15 +1,21 @@
 ---
 // Every portfolio page: the shared PageShell with the contact copy from
-// content/site/contact.md. See docs/design-system/components.md.
+// content/site/contact.md. The blog launches with its first post (L.8 in
+// docs/README.md#launch-breakdown); until then the portfolio hides its links
+// to it. See docs/design-system/components.md.
 import { contactTitle } from "@marcelramos/content";
 import PageShell from "@marcelramos/ui/components/PageShell.astro";
 import "@marcelramos/ui/styles/global.css";
 import type { ComponentProps } from "astro/types";
 import { getEntry } from "astro:content";
 
-type Props = Omit<ComponentProps<typeof PageShell>, "contactTitle">;
+type Props = Omit<ComponentProps<typeof PageShell>, "contactTitle" | "blogLinks">;
 ---
 
-<PageShell {...Astro.props} contactTitle={contactTitle(await getEntry("site", "contact"))}>
+<PageShell
+  {...Astro.props}
+  contactTitle={contactTitle(await getEntry("site", "contact"))}
+  blogLinks={false}
+>
   <slot />
 </PageShell>

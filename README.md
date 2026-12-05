@@ -3,7 +3,7 @@
 Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
 
 - **Portfolio:** [marcelramos.com](https://marcelramos.com): impact, experience, stack, project archive, contact
-- **Blog:** [blog.marcelramos.com](https://blog.marcelramos.com): writing, tags, RSS
+- **Blog:** blog.marcelramos.com, from its first post: writing, tags, RSS
 
 ## Status
 

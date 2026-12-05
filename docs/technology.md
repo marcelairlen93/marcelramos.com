@@ -49,7 +49,7 @@ The blog lives at `blog.marcelramos.com` (decided 2026-10-28). Both sites are se
 | Cross-site links | Built from `site.url` / `site.blogUrl` in `packages/config`, never hard-coded |
 | Theme | Light only since 2026-11-02, so there is no preference to share. The current theme cookie and toggle are removed when `packages/ui` moves to Paper |
 | Deploys | Two Cloudflare Workers (`marcelramos-site`, `marcelramos-blog`) deployed from the same repo by GitHub Actions; a path filter picks the affected apps. A change in `content/`, `packages/` or root config rebuilds both. See [infrastructure.md](infrastructure.md#hosting) |
-| Redirect | `marcelramos.com/blog/*` → `blog.marcelramos.com/:splat` (301), set in the host's redirects file |
+| Redirect | `marcelramos.com/blog/*` → `blog.marcelramos.com/:splat` (301), set in the host's redirects file, from the blog launch (L.8); removed until then ([L.5c](README.md#launch-breakdown)) |
 | Local dev | `pnpm dev` runs both apps (site on 4321, blog on 4322, WIP on 4320); `siteUrls(import.meta.env.DEV)` from `packages/config` returns the localhost URLs in dev |
 | SEO trade-off | Search engines treat a subdomain partly as a separate site, so blog posts give less authority to the main domain than `/blog` would. Accepted; mitigated with cross-links, shared `author` JSON-LD and both sitemaps in Search Console |
 
@@ -89,7 +89,7 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 ├── apps/
 │   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
 │   ├── site/                      # marcelramos.com
-│   │   ├── public/                # favicon.svg, resume.pdf, _redirects
+│   │   ├── public/                # favicon.svg, resume.pdf (_redirects from L.8)
 │   │   ├── src/
 │   │   │   ├── components/
 │   │   │   │   ├── sections/      # Hero, Impact, About, Experience, Stack, Writing
