@@ -1,0 +1,25 @@
+name: Bug report
+description: Something on marcelramos.com is broken, wrong or hard to use.
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page
+      description: The URL where it happens.
+      placeholder: https://marcelramos.com/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead. Typos, broken links and accessibility problems are all welcome.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      description: Include any assistive technology you use, such as a screen reader or zoom.
+      placeholder: Safari 19, iPhone 16, VoiceOver
