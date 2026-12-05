@@ -60,7 +60,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 
 ### Launch switch
 
-1. Real site is ready on the `development` preview and passes the quality targets, with no placeholder content left (phase 2). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
+1. Real site is ready on the `development` preview and passes the quality targets, with no placeholder content left (phase 2). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. The `development` ruleset keeps "delete branch on merge" from removing `development` (since 2026-12-05).
 2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc`, and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI). The portfolio's links to the blog are already hidden (L.5c).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)), and in Settings → Actions → General require approval for workflow runs from all outside collaborators. The approval setting is what keeps fork pull requests off the self-hosted runner, because a fork can edit its own workflow files ([Runners](#runners)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
@@ -139,14 +139,18 @@ Token permissions were checked against the [Workers roles](https://developers.cl
 | Setting | Value |
 | --- | --- |
 | Visibility | Public since launch (2026-12-05) |
-| Merge methods | **Squash only**; default commit message = PR title + description |
+| Description, homepage, topics | Set 2026-12-05: a one-line description, `https://marcelramos.com`, and topics (`portfolio`, `astro`, `accessibility`, `cloudflare-workers`…) |
+| Merge methods | **Squash** for every PR (default commit message = PR title + description); **rebase** only for the `development` → `main` promotion; merge commits off |
 | Delete head branch on merge | On |
-| Auto-merge | On since launch (2026-12-05). Renovate still merges on its own (`platformAutomerge: false`), because `development` has no rule that requires CI to pass first |
+| Auto-merge | On since launch (2026-12-05). Renovate still merges on its own (`platformAutomerge: false`); since `development` requires CI (2026-12-05) it could switch to GitHub auto-merge |
 | Branch names | `feat/…`, `fix/…`, `docs/…`, `chore/…`, `ci/…` |
 | Rulesets on `main` | **Active since launch** (2026-12-05; unavailable for private repos on the free plan): require a PR, require the `Checks` and `PR title` checks to pass, linear history, block force pushes and deletion. Admin bypass allowed for emergencies |
+| Ruleset on `development` | **Active since 2026-12-05**, the same rules as `main`: require a PR (squash or rebase), require the `Checks` and `PR title` checks, linear history, block force pushes and deletion. Admin bypass allowed, for resetting `development` to `main` after a promotion. The deletion rule also stops "delete head branch on merge" from removing `development` when it is promoted |
+| Security | Secret scanning and push protection on, private vulnerability reporting on ([SECURITY.md](../SECURITY.md)) (2026-12-05). Dependabot alerts on; Dependabot security updates off, because their PRs target `main`: Renovate fixes alerts through `development` |
+| Issues | Issue forms in `.github/ISSUE_TEMPLATE/` (bug report only, no blank issues); Projects and Wiki off |
 | Fork pull request workflows | Require approval for all outside collaborators (since launch, 2026-12-05), so fork code never reaches the self-hosted runner unreviewed ([Runners](#runners)) |
 
-Before launch nothing was enforced; now the ruleset blocks direct pushes to `main`. `development` has no ruleset, so the habit there stays: every change through a PR.
+Before launch nothing was enforced; now the rulesets block direct pushes to `main` and `development`.
 
 ## Dependency updates (Renovate)
 
@@ -156,7 +160,7 @@ Before launch nothing was enforced; now the ruleset blocks direct pushes to `mai
 - Weekly schedule (`schedule:weekly`: Monday before 4 am, UTC); groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, Wrangler.
 - **Dev dependencies in one PR** (2026-12-04): every patch and minor update of a dev dependency (except `0.x` packages and Astro) goes into one weekly "dev dependencies" PR, which overrides the lint, test and Wrangler groups for those updates; the groups still apply to their majors and `0.x` updates. Why: Renovate only auto-merges a branch that is up to date with `development`, so every merge into `development` rebases each auto-merge PR and restarts its CI. With five PRs on the single runner ([Runners](#runners)) that meant 16 cancelled CI runs in 45 minutes on 2026-12-04; with one PR, each merge restarts one run.
 - `minimumReleaseAge: "3 days"`: Renovate waits before proposing a release. It also keeps Renovate PRs clear of pnpm's own release-age check (see [Local tooling](#local-tooling)).
-- Patch and minor updates of dev dependencies auto-merge into `development` once CI passes (Renovate merges them, not Claude); majors, runtime deps and `0.x` packages (where a minor can break, e.g. `eslint-plugin-jsx-a11y-x`) need review. Renovate merges them itself (`platformAutomerge: false`): GitHub auto-merge needs a rule that requires checks on the target branch, and `development` has none.
+- Patch and minor updates of dev dependencies auto-merge into `development` once CI passes (Renovate merges them, not Claude); majors, runtime deps and `0.x` packages (where a minor can break, e.g. `eslint-plugin-jsx-a11y-x`) need review. Renovate merges them itself (`platformAutomerge: false`), chosen when `development` had no rule that required checks; it has one since 2026-12-05.
 - Lockfile maintenance monthly (first day of the month). Node and `@types/node` major updates disabled (moved manually between LTS lines).
 
 ## Local tooling
@@ -202,13 +206,14 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 
 - `LICENSE`: MIT, covering the code.
 - The README and `content/README.md` state that everything in `content/`, plus images in `apps/*/src/assets/` and the résumé PDF, is © Marcel Ramos, all rights reserved.
-- Credits to Brittany Chiang and Hamish Williams stay in the footer and README (see [README.md](README.md#attribution)).
+- No design credit in the footer since Paper (2026-11-02); the repo README names the earlier direction's references under Credits ([Attribution](README.md#attribution)).
 
 ## Files this adds to the repo
 
 ```
 .
 ├── .github/
+│   ├── ISSUE_TEMPLATE/            # bug report form; blank issues off, security reports go to private reporting
 │   ├── pull_request_template.md   # summary, preparation assessment, docs changed, frontend checklist
 │   └── workflows/
 │       ├── ci.yml
@@ -243,6 +248,8 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 ├── playwright.config.ts
 ├── package.json, pnpm-workspace.yaml, tsconfig.json
 ├── renovate.json
+├── CONTRIBUTING.md             # what contributions fit a personal site, how to report a bug
+├── SECURITY.md                 # private vulnerability reporting
 └── LICENSE
 ```
 
@@ -260,3 +267,4 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 - [x] Run one `wrangler deploy` of `apps/site` so the `marcelramos-site` Worker exists and gets Preview URLs (no route, so nothing public) (done 2026-10-30)
 - [x] The `marcelramos-blog` Worker exists and gets Preview URLs (no route, so nothing public); confirmed by the first blog preview in PR #37 (2026-11-03)
 - [x] At launch: make the repo public, require approval for fork pull request workflows from all outside collaborators, create the `main` ruleset, enable auto-merge, create the `production` environment (`main` only; the secrets stay repository secrets), and add `environment: { name, url }` to the `preview` and `deploy` jobs (done 2026-12-05)
+- [x] After launch: the `development` ruleset, the repo description, homepage and topics, secret scanning with push protection, private vulnerability reporting, Projects off (done 2026-12-05)

@@ -1,13 +1,15 @@
 # marcelramos.com
 
-Personal portfolio and blog of **Marcel Ramos**, frontend engineer.
+[![CI](https://github.com/marcelairlen93/marcelramos.com/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marcelairlen93/marcelramos.com/actions/workflows/ci.yml?query=branch%3Amain)
+
+Personal portfolio and blog of **Marcel Ramos**, Senior Frontend Engineer.
 
 - **Portfolio:** [marcelramos.com](https://marcelramos.com): impact, experience, stack, project archive, contact
 - **Blog:** blog.marcelramos.com, from its first post: writing, tags, RSS
 
 ## Status
 
-**Launched on 2026-12-05.** The portfolio (`apps/site`) is live on `marcelramos.com`, with real content from the Obsidian vault pipeline. The blog is built on the `development` branch and goes live with its first post. Progress: [build plan](docs/README.md#build-plan). The [docs](docs/README.md) describe what will be built. The mockups are on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD): page "Round 5 · Critique fixes" is the current design (home desktop and mobile, blog post, archive, blog index, 404, mobile menu, interaction states). The original [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) still holds the WIP page design and the logo concepts.
+**Launched on 2026-12-05.** The portfolio (`apps/site`) is live on `marcelramos.com`, with real content from the Obsidian vault pipeline. The blog is built on the `development` branch and goes live with its first post. Progress: [build plan](docs/README.md#build-plan). The [docs](docs/README.md) describe how both sites are built. The mockups are on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD): page "Round 5 · Critique fixes" is the current design (home desktop and mobile, blog post, archive, blog index, 404, mobile menu, interaction states). The original [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb) still holds the WIP page design and the logo concepts.
 
 ### Roadmap
 
@@ -42,11 +44,10 @@ Every change (features, docs, CI, tooling) branches from `development` and opens
 - **Style:** "Paper": light gray ground, white surfaces, one burnt-amber accent, a warm cream contact card, hairline rules and mono labels. Light only.
 - **Type:** Bricolage Grotesque (display), Hanken Grotesk (text), JetBrains Mono (data and code).
 - **Structure:** one shared top bar on both sites, ruled impact cells, an experience timeline, a stack × employer table, the "Write to me. I answer." card on every page.
-- The code still uses the previous direction until `packages/ui` is restyled.
 
 Details: [docs/design-system](docs/design-system/README.md).
 
-## Planned stack
+## Stack
 
 | Concern | Choice |
 | --- | --- |
@@ -75,6 +76,10 @@ Details: [docs/technology.md](docs/technology.md) and [docs/infrastructure.md](d
 | [docs/design-system/](docs/design-system/README.md) | Colors, typography, layout, motion, components, logo |
 | [docs/references/](docs/references/portfolio-references.md) | Teardowns of reference sites |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still pending |
+
+## Contributing and security
+
+This is a personal site, so it isn't looking for feature contributions, but bug reports are welcome: broken links, typos, accessibility problems. See [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 
