@@ -27,7 +27,7 @@
     "@types/hast": "3.0.5",
     "sharp": "^0.35.5",
     "typescript": "6.0.3",
-    "wrangler": "4.158.0",
+    "wrangler": "4.170.0",
     "yaml": "2.9.1"
   }
 }
