@@ -130,13 +130,14 @@ Recorded when `docs/design-system/` was rewritten from Paper.
 | --- | --- | --- |
 | 60 | The one authored motion moment | **Two moments**, A and B from the three options on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD) (page "Round 6"): the 404 mark's corner folds over, and the EmailCopy icon confirms a copy with a check. Option C (the header logo folds on hover) was not chosen. Specs in [motion.md](design-system/motion.md#authored-moments) |
 | 61 | Where do the Impact numbers live? | **In the vault**, the source of truth: `50 Website/site/impact.md`, synced to `content/site/impact.md` with a `stats` list ([content-structure.md](content-structure.md#site--singleton-markdown-files)) |
-| 62 | When does the blog launch? | **With the site**, at the same launch switch, even before the first post (planned for December 2026): the blog index shows its empty state until then ([launch breakdown](README.md#launch-breakdown) L.8) |
+| 62 | When does the blog launch? | **With the site**, at the same launch switch, even before the first post (planned for December 2026): the blog index shows its empty state until then ([launch breakdown](README.md#launch-breakdown) L.8). **Replaced on 2026-12-04**: the blog launches with its first post |
 
 ## Answered on 2026-12-04
 
 | # | Question | Answer |
 | --- | --- | --- |
 | 58b | Confirm the Nitro stack | **Angular, and Kubernetes · AWS; no React.** Some deployments go through Kubernetes with Helm, plus AWS CloudWatch alerts and Synthetics tests. The timeline's Nitro tech and note come from the vault (#93) |
+| 62 | When does the blog launch? (asked again) | **With its first post**, after the site launches. Until then the portfolio hides its links to the blog ([launch breakdown](README.md#launch-breakdown) L.5c, L.8). Replaces the 2026-11-05 answer |
 | 76 | Is `resume.pdf` current? | **Updated** to the vault's master résumé of 2026-12-01 (Nitro bullets, the Critical TechWorks RBAC bullet, new skills), rendered from `resume.html` with headless Chrome; no phone number |
 
 ## Still open

@@ -32,7 +32,7 @@ Both sites are fully static Astro builds served as [Workers static assets](https
 | --- | --- | --- | --- |
 | `marcelramos-wip` | `apps/wip` | `marcelramos.com` | From the first deploy until launch |
 | `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from `wip` at launch) | Previews until launch |
-| `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until launch (with the site) |
+| `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until its first post, after the site's launch (L.8) |
 
 - No Worker script: each `wrangler.jsonc` only points `assets.directory` at the app's `dist/`. Not-found handling is `404-page` (serves the app's `404.html`). Preview URLs ignore it: an unknown path there returns a 404 with Cloudflare's plain `Not found` body, even though Wrangler sends the setting and the API echoes it back (checked 2026-11-06 on all three apps; the same WIP build serves its 404 page on `marcelramos.com`). So the 404 page can't be checked on a preview. The `deploy` job checks it on production instead.
 - Workers static assets read `_redirects` and `_headers` from each app's `dist/`. `_headers` is shared: the `headersFile()` integration in `packages/config/headers.ts` writes the same file into every app's build: `nosniff`, `Referrer-Policy` and `Permissions-Policy` on every path, and `Cache-Control: public, max-age=31536000, immutable` on `/_astro/*`, whose file names carry content hashes (2026-11-06). The `/blog/*` → `blog.marcelramos.com/:splat` redirect from [technology.md](technology.md#two-sites-one-repo) lives in `apps/site/public/_redirects`.
@@ -61,11 +61,11 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 ### Launch switch
 
 1. Real site is ready on the `development` preview and passes the quality targets, with no placeholder content left (phase 2). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. The repo's "delete branch on merge" setting would remove `development`; restore it if work continues there.
-2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc`, add the `blog.marcelramos.com` route to `apps/blog/wrangler.jsonc`, and set `PRODUCTION_APPS` in `ci.yml` to `["site", "blog"]` (deployed by CI).
+2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc`, and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI). The portfolio's links to the blog are already hidden (L.5c).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)), and in Settings → Actions → General require approval for workflow runs from all outside collaborators. The approval setting is what keeps fork pull requests off the self-hosted runner, because a fork can edit its own workflow files ([Runners](#runners)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
 
-The blog launches in the same switch as the site (decided 2026-11-05), so the portfolio's Blog and RSS links work from day one.
+The blog launches later, with its first post (decided 2026-12-04, replacing the 2026-11-05 plan to launch it with the site): add the `blog.marcelramos.com` route to `apps/blog/wrangler.jsonc`, add `blog` to `PRODUCTION_APPS`, and bring back the portfolio's blog links, in one PR ([L.8](README.md#launch-breakdown)).
 
 ## Cloudflare CLI
 
@@ -250,8 +250,8 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 - [x] Register the account's `workers.dev` subdomain **`marcelramos`**, which Preview URLs need (`<preview>-<worker>.marcelramos.workers.dev`); without it `wrangler preview` returns no URL (done 2026-10-30)
 - [x] Install the Renovate GitHub App on the repo (done 2026-10-29)
 - [x] Merge the Renovate onboarding PR ("Configure Renovate"), which carries the project `renovate.json` (done 2026-10-29)
-- [ ] Before the first production deploy: remove any existing DNS record on the apex `marcelramos.com`, so the Worker Custom Domain can create its own
-- [ ] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves)
+- [x] Before the first production deploy: remove any existing DNS record on the apex `marcelramos.com`, so the Worker Custom Domain can create its own (checked 2026-12-04: the only apex web record is the Worker's)
+- [x] Add the `www` → apex Redirect Rule (and a proxied `www` DNS record so it resolves) (checked 2026-12-04: "www to apex", 301, path and query kept)
 - [x] Enable Web Analytics for the `marcelramos.com` zone with automatic setup, which covers both hostnames ([Analytics](#analytics), done 2026-10-03)
 - [x] Create the `development` branch from `main` (done 2026-10-30)
 - [x] Run one `wrangler deploy` of `apps/site` so the `marcelramos-site` Worker exists and gets Preview URLs (no route, so nothing public) (done 2026-10-30)
