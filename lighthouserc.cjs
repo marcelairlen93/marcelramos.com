@@ -1,8 +1,8 @@
-// Runs against an app's built dist/. Pick the app with LHCI_APP (default: wip),
+// Runs against an app's built dist/. Pick the app with LHCI_APP (default: site),
 // and LHCI_DIST=dist-fixtures for the blog built from the fake test posts
 // (pnpm build:fixtures), the only build with post and tag pages until the
 // first real post. Budgets follow the quality targets in docs/technology.md.
-const app = process.env.LHCI_APP ?? "wip";
+const app = process.env.LHCI_APP ?? "site";
 const dist = process.env.LHCI_DIST ?? "dist";
 const name = dist === "dist" ? app : `${app}-posts`;
 

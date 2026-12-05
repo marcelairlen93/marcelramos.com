@@ -44,13 +44,13 @@ The blog lives at `blog.marcelramos.com` (decided 2026-10-28). Both sites are se
 
 | Concern | Approach |
 | --- | --- |
-| Shared UI | `packages/ui`: tokens, reset, global and prose CSS, SiteHeader, Brand, NameRole, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, MobileMenu, Icon, Logo, SkipLink and the SEO head (BaseHead). TagChip comes with step 5 ([components.md](design-system/components.md#inventory)). Imported as Astro components by both apps and the WIP page |
+| Shared UI | `packages/ui`: tokens, reset, global and prose CSS, SiteHeader, Brand, NameRole, Button, EmailCopy, ContactCard, Footer, NotFound, PostListItem, MobileMenu, Icon, Logo, SkipLink and the SEO head (BaseHead). TagChip comes with step 5 ([components.md](design-system/components.md#inventory)). Imported as Astro components by both apps |
 | Shared content | Repo-level `content/`, filled from the Obsidian vault by `pnpm content:sync`. Schemas live once in `packages/content`; each app's `content.config.ts` points a `glob` loader at the folders it needs (`../../content/jobs`, …; posts through `postsDir`, which the tests point at `tests/fixtures/posts/`) |
 | Cross-site links | Built from `site.url` / `site.blogUrl` in `packages/config`, never hard-coded |
 | Theme | Light only since 2026-11-02, so there is no preference to share. The current theme cookie and toggle are removed when `packages/ui` moves to Paper |
 | Deploys | Two Cloudflare Workers (`marcelramos-site`, `marcelramos-blog`) deployed from the same repo by GitHub Actions; a path filter picks the affected apps. A change in `content/`, `packages/` or root config rebuilds both. See [infrastructure.md](infrastructure.md#hosting) |
 | Redirect | `marcelramos.com/blog/*` → `blog.marcelramos.com/:splat` (301), set in the host's redirects file, from the blog launch (L.8); removed until then ([L.5c](README.md#launch-breakdown)) |
-| Local dev | `pnpm dev` runs both apps (site on 4321, blog on 4322, WIP on 4320); `siteUrls(import.meta.env.DEV)` from `packages/config` returns the localhost URLs in dev |
+| Local dev | `pnpm dev` runs both apps (site on 4321, blog on 4322); `siteUrls(import.meta.env.DEV)` from `packages/config` returns the localhost URLs in dev |
 | SEO trade-off | Search engines treat a subdomain partly as a separate site, so blog posts give less authority to the main domain than `/blog` would. Accepted; mitigated with cross-links, shared `author` JSON-LD and both sitemaps in Search Console |
 
 ## Third-party UI effects (Aceternity UI)
@@ -84,12 +84,12 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │       ├── assets/                # me.webp: the portrait (hero, post byline), 800×800 from the vault's portrait; fonts/: the trimmed web fonts
 │       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip, TextLink
 │       ├── logo.ts                # the logo's path data, shared by Logo, NotFound, the OG image and the icon script
+│       ├── scripts/               # generate-icons.mjs: the raster icons, into both apps' public/ (pnpm --filter @marcelramos/ui icons)
 │       ├── og/                    # og-image.ts: the Open Graph image renderer (Satori + sharp); size.ts: its 1200×630 size
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
-│   ├── wip/                       # temporary "new site in progress" page, built from packages/ui + config (removed at launch)
 │   ├── site/                      # marcelramos.com
-│   │   ├── public/                # favicon.svg, resume.pdf (_redirects from L.8)
+│   │   ├── public/                # favicons, resume.pdf, robots.txt (_redirects from L.8)
 │   │   ├── src/
 │   │   │   ├── components/
 │   │   │   │   ├── sections/      # Hero, Impact, About, Experience, Stack, Writing

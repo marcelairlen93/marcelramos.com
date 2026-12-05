@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Covers the whole product: the portfolio (`apps/site`, marcelramos.com), the blog (blog.marcelramos.com) and the temporary "new site in progress" page (`apps/wip`). Career facts come from Marcel's Obsidian vault (`knowledge-base/10 Career/`), which is the source of truth for content.
+Covers the whole product: the portfolio (`apps/site`, marcelramos.com) and the blog (blog.marcelramos.com). Career facts come from Marcel's Obsidian vault (`knowledge-base/10 Career/`), which is the source of truth for content.
 
 ## Platform
 

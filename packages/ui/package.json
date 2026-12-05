@@ -10,7 +10,8 @@
     "./styles/*": "./styles/*"
   },
   "scripts": {
-    "check": "astro check"
+    "check": "astro check",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",

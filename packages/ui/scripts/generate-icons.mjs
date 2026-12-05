@@ -1,9 +1,9 @@
-// Generates the raster icons in public/ from the logo (concept A):
+// Generates the raster icons in each app's public/ from the logo (concept A):
 // favicon.ico (32×32), apple-touch-icon.png (180×180) and the manifest icons
 // (192×192, 512×512): the amber mark on the Paper background, with padding.
-// Run with `pnpm --filter wip icons` after changing the logo.
+// Run with `pnpm --filter @marcelramos/ui icons` after changing the logo.
 import { writeFile } from "node:fs/promises";
-import { logoSvgPaths } from "@marcelramos/ui/logo.ts";
+import { logoSvgPaths } from "../logo.ts";
 import sharp from "sharp";
 
 const BG = "#F2F2F2";
@@ -42,9 +42,16 @@ function ico(pngBuffer, size) {
   return Buffer.concat([header, pngBuffer]);
 }
 
-const out = new URL("../public/", import.meta.url);
-await writeFile(new URL("favicon.ico", out), ico(await png(32, 0.06, 4), 32));
-await writeFile(new URL("apple-touch-icon.png", out), await png(180, 0.18, 3));
-await writeFile(new URL("icon-192.png", out), await png(192, 0.18, 3));
-await writeFile(new URL("icon-512.png", out), await png(512, 0.18, 3));
-console.log("Icons written to public/");
+const icons = {
+  "favicon.ico": ico(await png(32, 0.06, 4), 32),
+  "apple-touch-icon.png": await png(180, 0.18, 3),
+  "icon-192.png": await png(192, 0.18, 3),
+  "icon-512.png": await png(512, 0.18, 3),
+};
+for (const app of ["site", "blog"]) {
+  const out = new URL(`../../../apps/${app}/public/`, import.meta.url);
+  for (const [name, data] of Object.entries(icons)) {
+    await writeFile(new URL(name, out), data);
+  }
+  console.log(`Icons written to apps/${app}/public/`);
+}

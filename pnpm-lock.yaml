@@ -322,31 +322,6 @@ importers:
         specifier: 4.170.0
         version: 4.170.0(@types/node@24.19.4)
 
-  apps/wip:
-    dependencies:
-      '@marcelramos/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@marcelramos/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
-      astro:
-        specifier: 7.4.14
-        version: 7.4.14(@types/node@24.19.4)(esbuild@0.28.2)(yaml@2.9.1)
-    devDependencies:
-      '@astrojs/check':
-        specifier: 0.9.12
-        version: 0.9.12(prettier-plugin-astro@1.1.2(prettier@3.10.1))(prettier@3.10.1)(typescript@6.0.3)
-      sharp:
-        specifier: ^0.35.5
-        version: 0.35.6(@types/node@24.19.4)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      wrangler:
-        specifier: 4.170.0
-        version: 4.170.0(@types/node@24.19.4)
-
   packages/config: {}
 
   packages/content:

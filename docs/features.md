@@ -23,12 +23,9 @@ Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD
 
 ## Added for this project
 
-### Temporary "in progress" page — P0 (first deploy)
-- Single static page deployed before the full site to test hosting, DNS and HTTPS for `marcelramos.com`. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
-- Content: logo and name, the name with "Senior Frontend Engineer at Nitro Software · Porto, Portugal", "A new site is taking shape here.", a short note about rebuilding the site with an open inbox (no job-search messaging, 2026-11-02), the "Write to me. I answer." card with the email + Copy, LinkedIn and GitHub, and the footer location line.
-- In Paper since step 4b.1 ([components.md](design-system/components.md#comingsoon)).
-- `noindex` is **not** set (it should be findable by name); replaced by the full site on launch.
-- Lives in `apps/wip` as its own Worker. It served `marcelramos.com` until launch (2026-12-05) and is deleted in L.7 ([infrastructure.md](infrastructure.md#launch-switch)).
+### Temporary "in progress" page — retired
+- A single static page that served `marcelramos.com` from the first deploy until launch (2026-12-05), to test hosting, DNS and HTTPS before the full site. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
+- It lived in `apps/wip` as the `marcelramos-wip` Worker. Both were deleted in L.7 (the Worker on 2026-12-05) ([infrastructure.md](infrastructure.md#launch-switch)).
 
 ### Theme — P0
 - **Light only** (decided 2026-11-02). No dark theme and no toggle; `color-scheme: light`.
@@ -61,7 +58,7 @@ Dropped with the Paper redesign (2026-11-02): intro loader, animated hero backgr
 - Open Graph + Twitter card tags with build-time generated images: site name, locale, image size and alt text on every page; on posts also `article:published_time`, `article:modified_time` and `article:tag`.
 - `sitemap-index.xml`, `robots.txt`. The blog sitemap gives each post a `lastmod` (`updatedDate`, else `pubDate`) and leaves out tag pages.
 - JSON-LD, one `@graph` per page: `WebSite` + `Person` on home, `WebSite` + `Blog` on the blog home, `BlogPosting` on posts. One `Person` with `@id` `https://marcelramos.com/#person` (and `url` `https://marcelramos.com`) is the author everywhere, so both sites name the same person.
-- Each site has its own sitemap and `robots.txt`; both are added to Google Search Console as separate properties.
+- Each site has its own sitemap and `robots.txt`; both are added to Google Search Console as separate properties: the site's since 2026-12-05 (L.7), the blog's with its first post (L.8).
 
 ### Footer — P0
 - Contact card ("Write to me. I answer.", email with Copy, LinkedIn, GitHub, Résumé), then a legal row: "© Marcel Ramos · Based in Porto, Portugal" and Archive · Blog · RSS links (only Archive on the portfolio until the blog launches, [L.5c](README.md#launch-breakdown)).

@@ -9,8 +9,7 @@ import Button from "./Button.astro";
 
 interface Props {
   homeHref: string;
-  // Left out on the WIP site, which has no résumé
-  resumeHref?: string;
+  resumeHref: string;
 }
 
 const { homeHref, resumeHref } = Astro.props;
@@ -22,18 +21,15 @@ const { homeHref, resumeHref } = Astro.props;
       This page doesn't exist.
     </h1>
     <p class="page-lead">
-      Maybe it moved, or the link has a typo. Start from the home page
-      {resumeHref ? ", or grab the résumé" : ""}.
+      Maybe it moved, or the link has a typo. Start from the home page, or grab the résumé.
     </p>
     <div class="actions">
       <Button size="large" href={homeHref}>
         Go home
       </Button>
-      {resumeHref && (
-        <Button size="large" variant="secondary" href={resumeHref} icon="download">
-          Download résumé
-        </Button>
-      )}
+      <Button size="large" variant="secondary" href={resumeHref} icon="download">
+        Download résumé
+      </Button>
     </div>
     <p class="request">
       <span data-request-path></span>404 Not Found

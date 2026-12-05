@@ -67,10 +67,6 @@ jobs:
               - "lighthouserc.cjs"
               - ".github/workflows/ci.yml"
               - ".github/scripts/**"
-            wip:
-              - *shared
-              - "apps/wip/**"
-              - "tests/wip/**"
             # The fake posts the site-posts and blog-posts tests build from
             posts: &posts
               - "tests/fixtures/posts/**"
