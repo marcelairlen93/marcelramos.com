@@ -2,12 +2,16 @@
 # Deploys a Worker Preview per affected app with `wrangler preview`, then writes
 # the PR comment ($COMMENT_FILE) and the job summary. Fails if any app failed.
 #
+# Outputs `url` for the job's environment: the site's Preview URL, or the first
+# one when the site didn't change.
+#
 # Env: APPS (JSON list), PREVIEW_NAME, COMMENT_FILE, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 set -uo pipefail
 source "$(dirname "$0")/lib.sh"
 
 rows=()
 failed_apps=()
+first_url=""
 for app in $(jq -r '.[]' <<<"$APPS"); do
   log="$RUNNER_TEMP/preview-$app.log"
   echo "::group::Deploy preview $PREVIEW_NAME of $app"
@@ -26,6 +30,7 @@ for app in $(jq -r '.[]' <<<"$APPS"); do
     if [[ -n "$url" ]]; then
       announce_url "Preview $PREVIEW_NAME of $app" "$url"
       link="$(md_link "$url")"
+      [[ -n "$first_url" && "$app" != site ]] || first_url="$url"
     fi
     rows+=("| \`$app\` | ✅ Deployed | ${link:-No Preview URL until the first production deploy of this Worker} |")
   else
@@ -51,5 +56,6 @@ cat "$COMMENT_FILE" >>"${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 for app in "${failed_apps[@]}"; do
   log_details "Wrangler log for $app" "$RUNNER_TEMP/preview-$app.log"
 done
+[[ -z "$first_url" ]] || echo "url=$first_url" >>"${GITHUB_OUTPUT:-/dev/null}"
 
 [[ ${#failed_apps[@]} -eq 0 ]]

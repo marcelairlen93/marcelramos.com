@@ -40,7 +40,7 @@ The tagline he chose: **"Building products with impact, and lifting the people a
 - Visitors usually arrive from a job application, LinkedIn, VanHack or a résumé link, often on a laptop during screening. Some open it on a phone first.
 - The résumé is downloaded as a PDF (`resume.pdf`, A4, 2 pages, built from the vault's master résumé).
 - Contact happens by email or LinkedIn. Recruiters often have no desktop mail client configured.
-- Until launch, production shows only the WIP page. That page is therefore the first thing an early recruiter sees.
+- Since launch (2026-12-05), production shows the portfolio. Before that, the WIP page was the first thing an early recruiter saw.
 
 ## Capabilities and Constraints
 
