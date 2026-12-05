@@ -28,7 +28,7 @@ Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD
 - Content: logo and name, the name with "Senior Frontend Engineer at Nitro Software · Porto, Portugal", "A new site is taking shape here.", a short note about rebuilding the site with an open inbox (no job-search messaging, 2026-11-02), the "Write to me. I answer." card with the email + Copy, LinkedIn and GitHub, and the footer location line.
 - In Paper since step 4b.1 ([components.md](design-system/components.md#comingsoon)).
 - `noindex` is **not** set (it should be findable by name); replaced by the full site on launch.
-- Lives in `apps/wip` as its own Worker on `marcelramos.com` until launch ([infrastructure.md](infrastructure.md#launch-switch)).
+- Lives in `apps/wip` as its own Worker. It served `marcelramos.com` until launch (2026-12-05) and is deleted in L.7 ([infrastructure.md](infrastructure.md#launch-switch)).
 
 ### Theme — P0
 - **Light only** (decided 2026-11-02). No dark theme and no toggle; `color-scheme: light`.

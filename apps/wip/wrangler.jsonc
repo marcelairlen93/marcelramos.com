@@ -7,10 +7,10 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
   },
-  // Only the custom domain serves production; PR previews use Preview URLs
+  // No custom domain since launch (L.6): marcelramos.com moved to apps/site.
+  // The Worker and this app are deleted in L.7
   "workers_dev": false,
   "preview_urls": true,
   // Required by `wrangler preview`; no preview-specific settings needed
   "previews": {},
-  "routes": [{ "pattern": "marcelramos.com", "custom_domain": true }],
 }
