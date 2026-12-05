@@ -6,7 +6,6 @@ import { defineConfig, devices } from "@playwright/test";
 // dist-fixtures/ (pnpm build:fixtures). Only built apps are tested, so CI
 // tests exactly the apps it built.
 const apps = [
-  { name: "wip", app: "wip", dist: "dist", port: 4320 },
   { name: "site", app: "site", dist: "dist", port: 4321 },
   { name: "blog", app: "blog", dist: "dist", port: 4322 },
   { name: "site-posts", app: "site", dist: "dist-fixtures", port: 4323 },

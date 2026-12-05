@@ -20,8 +20,8 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | SkipLink | All pages | — |
 | SiteHeader + NavLink | All pages, both sites | — |
 | Logo | Header, favicon, OG images | — |
-| Brand | SiteHeader, WIP page | — |
-| NameRole | Hero, WIP page | — |
+| Brand | SiteHeader | — |
+| NameRole | Hero | — |
 | MobileMenu | Header ≤ 768 | ✔ |
 | Button (primary / secondary / dark pill) | Everywhere | — |
 | IconButton | Mobile menu toggle (styled inside `MobileMenu.astro` until a second use) | — (toggle via MobileMenu) |
@@ -44,7 +44,6 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 | Footer (legal row) | All pages | — |
 | NotFound | 404 on both sites | — |
 | Icon | Everywhere | — |
-| ComingSoon | `apps/wip` until launch | — |
 
 Removed with the previous direction (2026-11-02): ThemeToggle, SideRail, Loader, HeroBackground / HeroField, decoder text, StacksMarquee, SectionHeading (numbered), Divider, ExperienceTabs, FeaturedProject blocks, ProjectCard grid, ExperienceStat, About + duotone photo. The Contact section becomes the ContactCard.
 
@@ -69,10 +68,10 @@ One header for **both sites** (decided 2026-11-02; replaces the blog-specific he
 | Current (`aria-current="page"`) | `surface` fill, inset 1px `border`, `text-strong`. Archive on `/archive`, Blog on every blog page. No current item on the home page |
 
 ## Brand
-The Logo and "Marcel Ramos" (Display 700, 18px, `text-strong`) as one home link, `aria-label="Marcel Ramos, home"`, 44px tall; the logo is 38px (34px ≤ 768). Prop: `href` (the portfolio home). Used by SiteHeader and the WIP page.
+The Logo and "Marcel Ramos" (Display 700, 18px, `text-strong`) as one home link, `aria-label="Marcel Ramos, home"`, 44px tall; the logo is 38px (34px ≤ 768). Prop: `href` (the portfolio home). Used by SiteHeader.
 
 ## NameRole
-The hero's `hgroup`: the `h1` name and the role line "{role} at {company} · {location}" ([typography.md](typography.md#hero)), the location part in `text-muted`. Props: `id` (for `aria-labelledby`), optional `name` and `role` (the hero passes the values from `hero.md`); company and location come from `packages/config`. Used by the Hero and the WIP page.
+The hero's `hgroup`: the `h1` name and the role line "{role} at {company} · {location}" ([typography.md](typography.md#hero)), the location part in `text-muted`. Props: `id` (for `aria-labelledby`), optional `name` and `role` (the hero passes the values from `hero.md`); company and location come from `packages/config`. Used by the Hero.
 
 ## Logo
 SVG component, decorative inside the brand link (`aria-hidden`); the link carries the accessible name. Stroke `currentColor` (accent). See [logo-and-identity.md](logo-and-identity.md).
@@ -211,20 +210,18 @@ The end of every page on both sites, above the Footer (replaces the Contact sect
 - `warm` card, `on-warm` text, `--radius-2xl` on home (`--radius-xl` elsewhere, `--radius-lg` on mobile), `44px 52px` padding.
 - Left: "Write to me. I answer." (`display-sm`, Display 700) and EmailCopy. Right: `nav aria-label="Elsewhere"` with `dark` Buttons LinkedIn, GitHub and Résumé (PDF, download icon). The 404 leaves out the résumé button because its own actions offer it.
 - Copy from `content/site/contact.md`.
-- Props: `title`, `variant` (`home` | `page`, for the radius), optional `resumeHref` (left out on the 404 and the WIP page).
+- Props: `title`, `variant` (`home` | `page`, for the radius), optional `resumeHref` (left out on the 404).
 
 ## Footer
-Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)). The links come from `siteNav` plus RSS; without the `urls` prop (WIP page) only the legal line shows. Until the blog launches, the portfolio's footer shows only Archive ([L.5c](../README.md#launch-breakdown)).
+Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)). The links come from `siteNav` plus RSS (prop `urls`). Until the blog launches, the portfolio's footer shows only Archive ([L.5c](../README.md#launch-breakdown)).
 
 ## NotFound
 Same header, ContactCard and Footer.
 - Text column: `h1` "This page doesn't exist.", one sentence ("Maybe it moved, or the link has a typo. Start from the home page, or grab the résumé."), primary "Go home" + secondary "Download résumé" (both `large`), then a mono `text-muted` line "GET /requested/path · 404 Not Found" with the real path (filled in by a small script; without JS the line shows only "404 Not Found").
-- Props: `homeHref`, optional `resumeHref`. The WIP site leaves the résumé out (the button and the "or grab the résumé" clause).
+- Props: `homeHref`, `resumeHref`.
 - Beside it (above on mobile): the decorative `aria-hidden` "4", logo container outline in `accent`, "4" at the `404` size. The outline's corner folds over on load ([page corner folds](motion.md#authored-moments)).
 - The blog's 404 is the same component with Blog as the current nav item.
 
 ## Icon
 Inline SVG components (no icon font), `currentColor`, 2px stroke, round caps and joins, `aria-hidden="true"` next to text; icon-only controls carry `aria-label`. Set: Arrow (right, left), Download, Copy, Copied (Lucide's copy-check, check recentered, for EmailCopy), Check, Menu, Close. No brand icons: LinkedIn, GitHub and RSS are text links. Source: Lucide (ISC), copied in as path data. One `Icon` component with `name` and `size`; other attributes such as `class` pass through to the `<svg>`.
 
-## ComingSoon
-The temporary "new site in progress" page in `apps/wip` ([features.md](../features.md#temporary-in-progress-page--p0-first-deploy)), in Paper since step 4b.1: Brand, NameRole, one display line ("A new site is taking shape here."), a short note, the ContactCard without the résumé button (the WIP Worker serves no PDF) and a footer with the location line. Its 404 is NotFound without the résumé button. It stays until the launch switch.

@@ -30,11 +30,10 @@ Both sites are fully static Astro builds served as [Workers static assets](https
 
 | Worker | Source | Custom domain | When |
 | --- | --- | --- | --- |
-| `marcelramos-wip` | `apps/wip` | None since launch | Served `marcelramos.com` from the first deploy until launch (2026-12-05); deleted in L.7 |
-| `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from `wip` at launch) | Production since 2026-12-05 |
+| `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from the pre-launch `marcelramos-wip` Worker, deleted in L.7) | Production since 2026-12-05 |
 | `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until its first post, after the site's launch (L.8) |
 
-- No Worker script: each `wrangler.jsonc` only points `assets.directory` at the app's `dist/`. Not-found handling is `404-page` (serves the app's `404.html`). Preview URLs ignore it: an unknown path there returns a 404 with Cloudflare's plain `Not found` body, even though Wrangler sends the setting and the API echoes it back (checked 2026-11-06 on all three apps; the same WIP build serves its 404 page on `marcelramos.com`). So the 404 page can't be checked on a preview. The `deploy` job checks it on production instead.
+- No Worker script: each `wrangler.jsonc` only points `assets.directory` at the app's `dist/`. Not-found handling is `404-page` (serves the app's `404.html`). Preview URLs ignore it: an unknown path there returns a 404 with Cloudflare's plain `Not found` body, even though Wrangler sends the setting and the API echoes it back (checked 2026-11-06 on the three apps of the time; the same WIP build served its 404 page on `marcelramos.com`). So the 404 page can't be checked on a preview. The `deploy` job checks it on production instead.
 - Workers static assets read `_redirects` and `_headers` from each app's `dist/`. `_headers` is shared: the `headersFile()` integration in `packages/config/headers.ts` writes the same file into every app's build: `nosniff`, `Referrer-Policy` and `Permissions-Policy` on every path, and `Cache-Control: public, max-age=31536000, immutable` on `/_astro/*`, whose file names carry content hashes (2026-11-06). The `/blog/*` → `blog.marcelramos.com/:splat` redirect from [technology.md](technology.md#two-sites-one-repo) lives in `apps/site/public/_redirects`; the file is removed until the blog launches (L.5c) and comes back with it (L.8).
 - `workers_dev: false`, so production is only reachable on the custom domains. `preview_urls: true` enables the `pr-<number>-<worker>.<subdomain>.workers.dev` Preview URLs; Cloudflare adds `X-Robots-Tag: noindex` to those.
 - The `www` redirect is a zone-level Redirect Rule, not code, so it works no matter which Worker is attached to the apex.
@@ -63,7 +62,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 1. Real site is ready on the `development` preview and passes the quality targets, with no placeholder content left (phase 2). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. Then reset `development` to `main` ([Git workflow](#git-workflow)).
 2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc`, and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI). The portfolio's links to the blog are already hidden (L.5c).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)), and in Settings → Actions → General require approval for workflow runs from all outside collaborators. The approval setting is what keeps fork pull requests off the self-hosted runner, because a fork can edit its own workflow files ([Runners](#runners)).
-4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
+4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR (L.7).
 
 Steps 1–3 were done on 2026-12-05 (L.6). In CI, `wrangler deploy` moves a Custom Domain from another Worker without asking (it overrides the existing origin when there is no terminal), so the first `site` deploy took `marcelramos.com` from `marcelramos-wip` in one step. The Cloudflare secrets stayed repository secrets (see [Secrets and environments](#secrets-and-environments)).
 
@@ -105,10 +104,10 @@ changes ──► checks ──► preview   (PR from a same-repo branch → pr-
 
 | Job | What it does |
 | --- | --- |
-| `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app, `tests/site-posts/` and `tests/blog-posts/` for `site` and `blog`, and the fake posts (`tests/fixtures/posts/`, `scripts/build-fixtures.mjs`) for both. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["wip"]` |
+| `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app, `tests/site-posts/` and `tests/blog-posts/` for `site` and `blog`, and the fake posts (`tests/fixtures/posts/`, `scripts/build-fixtures.mjs`) for both. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["site"]` |
 | `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` / `tsc` → `pnpm test:unit` → build affected apps, then `site` and `blog` again from the fake posts into `dist-fixtures/` (`pnpm build:fixtures`; a failure fails the build step) → Playwright + axe (and the JS budget) on both builds → Lighthouse CI on each app's `dist/`, plus the blog's `dist-fixtures/` as `blog-posts`, the only build with post and tag pages until the first real post (scores, LCP, CLS, page weight). Format, lint, type checks and unit tests always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
 | `preview` | `wrangler preview --name pr-<number>` (PRs) or `--name development` (pushes to `development`) per affected app. PRs also get one sticky comment with the URLs. Skipped for fork PRs, which get no secrets, and for Renovate PRs (`renovate/…` branches), where nobody looks at a preview and the job only takes runner time |
-| `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (`site` since launch; `blog` joins at L.8; `wip` before launch), then a 404 page check on each of its domains: a path that can't exist must return 404 with the app's "This page doesn't exist." page (retried for about 30 s while the version propagates). A failed check fails the job; the new version stays live. Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment, which only accepts deployments from `main` |
+| `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (`site` since launch; `blog` joins at L.8), then a 404 page check on each of its domains: a path that can't exist must return 404 with the app's "This page doesn't exist." page (retried for about 30 s while the version propagates). A failed check fails the job; the new version stays live. Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment, which only accepts deployments from `main` |
 
 Every preview and production URL is shown as a link in the job summary and as a **notice annotation**, which GitHub lists at the top of the run page. Since launch, the `preview` and `deploy` jobs also run in a GitHub environment (`preview`, `production`) with its `url`, so the link appears in the run graph and the PR's "Deployments" box too. The preview's `url` is the site's Preview URL, or the first app's when the site didn't change.
 
@@ -221,8 +220,6 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 │       └── pr-title.yml
 ├── .vscode/extensions.json
 ├── apps/
-│   ├── wip/                    # the pre-launch "new site in progress" page (no domain since launch; deleted in L.7)
-│   │   └── wrangler.jsonc
 │   ├── site/                   # marcelramos.com (since launch, 2026-12-05)
 │   │   └── wrangler.jsonc
 │   └── blog/                   # blog.marcelramos.com (previews only until its first post, L.8)

@@ -57,7 +57,7 @@ Display text never exceeds 6rem except the decorative, `aria-hidden` 404 numeral
 | `--font-weight-semibold` | 600 (primary buttons, titles in lists, timeline roles) |
 | `--font-weight-bold` | 700 (all display headings) |
 | `--font-weight-heavy` | 800 (impact numerals, 404) |
-| `--line-height-display` | 1.04 (page titles, post title, home tagline, WIP line) |
+| `--line-height-display` | 1.04 (page titles, post title, home tagline) |
 | `--line-height-tight` | 1.1 (other display text; 1.15 for list titles) |
 | `--line-height-base` | 1.6 |
 | `--line-height-prose` | 1.7 (blog posts) |

@@ -23,12 +23,9 @@ Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD
 
 ## Added for this project
 
-### Temporary "in progress" page — P0 (first deploy)
-- Single static page deployed before the full site to test hosting, DNS and HTTPS for `marcelramos.com`. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
-- Content: logo and name, the name with "Senior Frontend Engineer at Nitro Software · Porto, Portugal", "A new site is taking shape here.", a short note about rebuilding the site with an open inbox (no job-search messaging, 2026-11-02), the "Write to me. I answer." card with the email + Copy, LinkedIn and GitHub, and the footer location line.
-- In Paper since step 4b.1 ([components.md](design-system/components.md#comingsoon)).
-- `noindex` is **not** set (it should be findable by name); replaced by the full site on launch.
-- Lives in `apps/wip` as its own Worker. It served `marcelramos.com` until launch (2026-12-05) and is deleted in L.7 ([infrastructure.md](infrastructure.md#launch-switch)).
+### Temporary "in progress" page — retired
+- A single static page that served `marcelramos.com` from the first deploy until launch (2026-12-05), to test hosting, DNS and HTTPS before the full site. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
+- It lived in `apps/wip` as the `marcelramos-wip` Worker; both were deleted in L.7 ([infrastructure.md](infrastructure.md#launch-switch)).
 
 ### Theme — P0
 - **Light only** (decided 2026-11-02). No dark theme and no toggle; `color-scheme: light`.
