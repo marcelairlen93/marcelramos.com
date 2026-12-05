@@ -30,7 +30,7 @@ Both sites are fully static Astro builds served as [Workers static assets](https
 
 | Worker | Source | Custom domain | When |
 | --- | --- | --- | --- |
-| `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from the pre-launch `marcelramos-wip` Worker, deleted in L.7) | Production since 2026-12-05 |
+| `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from the pre-launch `marcelramos-wip` Worker, which L.7 deletes) | Production since 2026-12-05 |
 | `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until its first post, after the site's launch (L.8) |
 
 - No Worker script: each `wrangler.jsonc` only points `assets.directory` at the app's `dist/`. Not-found handling is `404-page` (serves the app's `404.html`). Preview URLs ignore it: an unknown path there returns a 404 with Cloudflare's plain `Not found` body, even though Wrangler sends the setting and the API echoes it back (checked 2026-11-06 on the three apps of the time; the same WIP build served its 404 page on `marcelramos.com`). So the 404 page can't be checked on a preview. The `deploy` job checks it on production instead.
@@ -62,7 +62,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 1. Real site is ready on the `development` preview and passes the quality targets, with no placeholder content left (phase 2). Rebase `development` onto `main`, then merge the `development` → `main` PR as a **rebase merge**: every feature commit lands on `main` in order, with no merge commit. Then reset `development` to `main` ([Git workflow](#git-workflow)).
 2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc`, and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI). The portfolio's links to the blog are already hidden (L.5c).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)), and in Settings → Actions → General require approval for workflow runs from all outside collaborators. The approval setting is what keeps fork pull requests off the self-hosted runner, because a fork can edit its own workflow files ([Runners](#runners)).
-4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR (L.7).
+4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR (L.7; `apps/wip` removed, the Worker still to delete by hand).
 
 Steps 1–3 were done on 2026-12-05 (L.6). In CI, `wrangler deploy` moves a Custom Domain from another Worker without asking (it overrides the existing origin when there is no terminal), so the first `site` deploy took `marcelramos.com` from `marcelramos-wip` in one step. The Cloudflare secrets stayed repository secrets (see [Secrets and environments](#secrets-and-environments)).
 

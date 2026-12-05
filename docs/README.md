@@ -2,7 +2,7 @@
 
 All project documentation lives in this `docs/` folder. These documents define what is being built; [Build plan](#build-plan) tracks what exists.
 
-**Phase: launched** (2026-12-05, L.6). The portfolio is live on `marcelramos.com` and the repo is public. The blog is built on `development` with no posts yet and serves previews only. Next in the [launch breakdown](#launch-breakdown): Search Console and removing the WIP page (L.7), then the blog with its first post (L.8).
+**Phase: launched** (2026-12-05, L.6). The portfolio is live on `marcelramos.com` and the repo is public. The blog is built on `development` with no posts yet and serves previews only. Next in the [launch breakdown](#launch-breakdown): Search Console and deleting the WIP Worker (L.7; `apps/wip` is removed), then the blog with its first post (L.8).
 
 | Document | What it covers |
 | --- | --- |

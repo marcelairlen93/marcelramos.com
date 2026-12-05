@@ -83,12 +83,13 @@ Check each component's license (Aceternity has free and paid "Pro" components) b
 │   └── ui/
 │       ├── assets/                # me.webp: the portrait (hero, post byline), 800×800 from the vault's portrait; fonts/: the trimmed web fonts
 │       ├── components/            # PageShell (page frame of both sites), BaseHead, SiteHeader, Brand, NameRole, SkipLink, Footer, ContactCard, Button, EmailCopy, NotFound, MobileMenu, Icon, Logo, PostListItem, PostList, TagChip, TextLink
-│       ├── logo.ts                # the logo's path data, shared by Logo, NotFound, the OG image and the icon script (scripts/generate-icons.mjs)
+│       ├── logo.ts                # the logo's path data, shared by Logo, NotFound, the OG image and the icon script
+│       ├── scripts/               # generate-icons.mjs: the raster icons, into both apps' public/ (pnpm --filter @marcelramos/ui icons)
 │       ├── og/                    # og-image.ts: the Open Graph image renderer (Satori + sharp); size.ts: its 1200×630 size
 │       └── styles/                # tokens.css, reset.css, global.css, prose.css
 ├── apps/
 │   ├── site/                      # marcelramos.com
-│   │   ├── public/                # favicon.svg, resume.pdf (_redirects from L.8)
+│   │   ├── public/                # favicons, resume.pdf, robots.txt (_redirects from L.8)
 │   │   ├── src/
 │   │   │   ├── components/
 │   │   │   │   ├── sections/      # Hero, Impact, About, Experience, Stack, Writing

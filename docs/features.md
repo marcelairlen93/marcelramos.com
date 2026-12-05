@@ -25,7 +25,7 @@ Drawn on the [redesign canvas](https://claude.ai/artifact/QDqpLFcBD6m2rTxVydAmWD
 
 ### Temporary "in progress" page — retired
 - A single static page that served `marcelramos.com` from the first deploy until launch (2026-12-05), to test hosting, DNS and HTTPS before the full site. Design: WIP page on the [design canvas](https://claude.ai/artifact/Y1m4B4AVA7aZJJ1ZE6uBHb).
-- It lived in `apps/wip` as the `marcelramos-wip` Worker; both were deleted in L.7 ([infrastructure.md](infrastructure.md#launch-switch)).
+- It lived in `apps/wip` as the `marcelramos-wip` Worker. The app was removed in L.7, and the Worker is deleted by hand in the same step ([infrastructure.md](infrastructure.md#launch-switch)).
 
 ### Theme — P0
 - **Light only** (decided 2026-11-02). No dark theme and no toggle; `color-scheme: light`.
