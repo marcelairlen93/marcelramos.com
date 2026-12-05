@@ -12,8 +12,8 @@ Repository setup, CI/CD, hosting and deployment. All decisions here were made on
 | Cloudflare CLI | **Wrangler** with a `wrangler.jsonc` per app, as in the [Astro deploy guide](https://docs.astro.build/en/guides/deploy/cloudflare/) (switched from `cf` on 2026-10-29, see [Cloudflare CLI](#cloudflare-cli)) |
 | Deploys | **GitHub Actions**: checks must pass, then `wrangler deploy`. No Cloudflare Git integration (Workers Builds) |
 | Previews | **Every PR** gets a `wrangler preview` for each app it changes; URLs posted as a PR comment, previews deleted when the PR closes. Pushes to `development` update a stable `development` preview (2026-10-30). Every preview and production URL is linked in the workflow run (notice + job summary) |
-| Pre-launch | Production serves the **WIP page** until launch; real apps only deploy to previews |
-| Repo visibility | **Private now, public at launch** |
+| Launch | The portfolio (`apps/site`) serves `marcelramos.com` since **2026-12-05** (L.6); before that, production served the WIP page. The blog deploys to previews only until its first post (L.8) |
+| Repo visibility | **Public since launch** (2026-12-05); private before |
 | Git workflow | **Every change goes to `development` first** (features, docs, CI, tooling, dependency updates); `development` → `main` only when Marcel decides, as a **rebase merge** (2026-10-30). Claude asks before every merge. **Linear history**: squash merges, no merge commits (2026-10-30); feature branches are rebased only when they conflict (2026-12-04). See [Git workflow](#git-workflow). Conventional Commit PR titles |
 | Dependency updates | **Renovate** |
 | Node | **Node 24 (Active LTS)**, pinned in `.nvmrc`, `engines` and CI |
@@ -30,8 +30,8 @@ Both sites are fully static Astro builds served as [Workers static assets](https
 
 | Worker | Source | Custom domain | When |
 | --- | --- | --- | --- |
-| `marcelramos-wip` | `apps/wip` | `marcelramos.com` | From the first deploy until launch |
-| `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from `wip` at launch) | Previews until launch |
+| `marcelramos-wip` | `apps/wip` | None since launch | Served `marcelramos.com` from the first deploy until launch (2026-12-05); deleted in L.7 |
+| `marcelramos-site` | `apps/site` | `marcelramos.com` (moved from `wip` at launch) | Production since 2026-12-05 |
 | `marcelramos-blog` | `apps/blog` | `blog.marcelramos.com` | Previews until its first post, after the site's launch (L.8) |
 
 - No Worker script: each `wrangler.jsonc` only points `assets.directory` at the app's `dist/`. Not-found handling is `404-page` (serves the app's `404.html`). Preview URLs ignore it: an unknown path there returns a 404 with Cloudflare's plain `Not found` body, even though Wrangler sends the setting and the API echoes it back (checked 2026-11-06 on all three apps; the same WIP build serves its 404 page on `marcelramos.com`). So the 404 page can't be checked on a preview. The `deploy` job checks it on production instead.
@@ -45,7 +45,7 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 
 | Branch | Receives | Deploys |
 | --- | --- | --- |
-| `main` | Only `development`, when Marcel decides to promote it | Production (pre-launch: only the WIP page) |
+| `main` | Only `development`, when Marcel decides to promote it | Production (the portfolio since launch) |
 | `development` | **Every PR**: features, docs, CI, tooling, Renovate updates and content. Branches start from `development` and merge back into it | The stable `development` preview (`development-<worker>.<subdomain>.workers.dev`) on every push |
 
 - **Linear history, no merge commits** (2026-10-30). The repo allows squash and rebase merges only.
@@ -64,6 +64,8 @@ Decided 2026-10-30, so the site and blog can grow feature by feature without tou
 2. Move the `marcelramos.com` custom domain route from `apps/wip/wrangler.jsonc` to `apps/site/wrangler.jsonc`, and set `PRODUCTION_APPS` in `ci.yml` to `["site"]` (deployed by CI). The portfolio's links to the blog are already hidden (L.5c).
 3. Make the repo public, turn on rulesets (see [Repository settings](#repository-settings)), and in Settings → Actions → General require approval for workflow runs from all outside collaborators. The approval setting is what keeps fork pull requests off the self-hosted runner, because a fork can edit its own workflow files ([Runners](#runners)).
 4. Delete the `marcelramos-wip` Worker and `apps/wip` in a follow-up PR.
+
+Steps 1–3 were done on 2026-12-05 (L.6). In CI, `wrangler deploy` moves a Custom Domain from another Worker without asking (it overrides the existing origin when there is no terminal), so the first `site` deploy took `marcelramos.com` from `marcelramos-wip` in one step. The Cloudflare secrets stayed repository secrets (see [Secrets and environments](#secrets-and-environments)).
 
 The blog launches later, with its first post (decided 2026-12-04, replacing the 2026-11-05 plan to launch it with the site): add the `blog.marcelramos.com` route to `apps/blog/wrangler.jsonc`, add `blog` to `PRODUCTION_APPS`, and bring back the portfolio's blog links, in one PR ([L.8](README.md#launch-breakdown)): drop `blogLinks={false}` from `apps/site/src/layouts/BaseLayout.astro`, then the `blogLinks` switch in PageShell, SiteHeader and Footer and the `blog` parameter of `siteNav`, since nothing else turns them off; restore `apps/site/public/_redirects` and the repo README's blog link; update the site tests that check the links are gone; and remove the L.5c notes in components.md, content-structure.md, features.md, technology.md and this file.
 
@@ -91,7 +93,7 @@ The short jobs always run on `ubuntu-latest` (2026-12-04): `changes` in `ci.yml`
 - With the repository variable `RUNNER=self-hosted`, jobs run on Marcel's always-on Windows PC: one self-hosted Linux runner (Ubuntu in WSL2, as a systemd service, started at boot by a Windows scheduled task), so jobs run one at a time. The runner user has passwordless `sudo`, like GitHub-hosted runners, so `playwright install --with-deps` works.
 - One runner, not two (2026-11-23): two runners on one PC share its home directory and `localhost`. One job's pnpm setup replaced the binary under another runner's tests (`pnpm: not found`, 2026-11-20), and parallel Playwright runs clashed on the fixed ports 4320–4324 (`localhost:4323 is already used`, 2026-11-22). `pnpm/action-setup` still installs pnpm into the runner's own `runner.temp` (`dest`) instead of the default `~/setup-pnpm`, so a second runner wouldn't bring back the first clash.
 - Delete the variable to go back to GitHub-hosted `ubuntu-latest`. If the PC is off, jobs wait in the queue; they don't fall back on their own.
-- Self-hosted runners run any workflow code a pull request brings. In a private repo only collaborators can open one; once the repo is public, anyone can, from a fork. The `runs-on` rule above keeps fork pull requests off the PC, but on its own it isn't enough: a `pull_request` run uses the workflow files from the pull request itself, so a fork can edit `runs-on` back to `self-hosted`. The gate is the Actions setting that requires approval for workflow runs from all outside collaborators ([launch switch](#launch-switch) step 3). Before approving a fork's run, check that its diff doesn't touch `.github/`. Without that setting, delete the variable or remove the runner before making the repo public.
+- Self-hosted runners run any workflow code a pull request brings. In a private repo only collaborators can open one; since the repo went public at launch, anyone can, from a fork. The `runs-on` rule above keeps fork pull requests off the PC, but on its own it isn't enough: a `pull_request` run uses the workflow files from the pull request itself, so a fork can edit `runs-on` back to `self-hosted`. The gate is the Actions setting that requires approval for workflow runs from all outside collaborators ([launch switch](#launch-switch) step 3, on since 2026-12-05). Before approving a fork's run, check that its diff doesn't touch `.github/`. Without that setting, delete the variable or remove the runner before making the repo public.
 
 ### `ci.yml`: on pull request and push to `main` or `development`
 
@@ -106,9 +108,9 @@ changes ──► checks ──► preview   (PR from a same-repo branch → pr-
 | `changes` | `dorny/paths-filter` decides which apps are affected. A change in `packages/`, `content/`, the root lockfile or root config counts for every app; `apps/<name>/` and `tests/<name>/` count for that app, `tests/site-posts/` and `tests/blog-posts/` for `site` and `blog`, and the fake posts (`tests/fixtures/posts/`, `scripts/build-fixtures.mjs`) for both. Pushes to `main` compare with the previous commit, pushes to `development` with `main`. Outputs a JSON list such as `["wip"]` |
 | `checks` | `pnpm install --frozen-lockfile` (pnpm store cached) → `prettier --check` → `eslint` → `astro check` / `tsc` → `pnpm test:unit` → build affected apps, then `site` and `blog` again from the fake posts into `dist-fixtures/` (`pnpm build:fixtures`; a failure fails the build step) → Playwright + axe (and the JS budget) on both builds → Lighthouse CI on each app's `dist/`, plus the blog's `dist-fixtures/` as `blog-posts`, the only build with post and tag pages until the first real post (scores, LCP, CLS, page weight). Format, lint, type checks and unit tests always run; the rest is skipped when no app is affected (e.g. docs-only PRs) |
 | `preview` | `wrangler preview --name pr-<number>` (PRs) or `--name development` (pushes to `development`) per affected app. PRs also get one sticky comment with the URLs. Skipped for fork PRs, which get no secrets, and for Renovate PRs (`renovate/…` branches), where nobody looks at a preview and the job only takes runner time |
-| `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (pre-launch: only `wip`), then a 404 page check on each of its domains: a path that can't exist must return 404 with the app's "This page doesn't exist." page (retried for about 30 s while the version propagates). A failed check fails the job; the new version stays live. Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment once the repo is public |
+| `deploy` | `wrangler deploy` per affected app listed in `PRODUCTION_APPS` (`site` since launch; `blog` joins at L.8; `wip` before launch), then a 404 page check on each of its domains: a path that can't exist must return 404 with the app's "This page doesn't exist." page (retried for about 30 s while the version propagates). A failed check fails the job; the new version stays live. Uses `concurrency: production` so deploys never overlap; runs in the `production` GitHub environment, which only accepts deployments from `main` |
 
-Every preview and production URL is shown as a link in the job summary and as a **notice annotation**, which GitHub lists at the top of the run page. Once the repo is public, the jobs also get an `environment` with its `url`, so the link appears in the run graph and the PR's "Deployments" box too.
+Every preview and production URL is shown as a link in the job summary and as a **notice annotation**, which GitHub lists at the top of the run page. Since launch, the `preview` and `deploy` jobs also run in a GitHub environment (`preview`, `production`) with its `url`, so the link appears in the run graph and the PR's "Deployments" box too. The preview's `url` is the site's Preview URL, or the first app's when the site didn't change.
 
 Build artifacts from `checks` are uploaded and reused by `preview`/`deploy`, so what was tested is what ships. Only `dist/` is uploaded, never `dist-fixtures/`, and kept for 1 day: only `preview`/`deploy` in the same run read it, so re-run the whole workflow rather than one deploy job after that. Playwright reports (on failure) and Lighthouse reports are uploaded as artifacts too, kept for 7 days, and a failed report upload (such as a full artifact storage quota) doesn't fail the job.
 
@@ -128,7 +130,7 @@ Checks the PR title is a [Conventional Commit](https://www.conventionalcommits.o
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | Secret | Account-owned token. Account: *Workers: Admin* (only Admin can create Workers, and the first deploy of each app creates one); Zone `marcelramos.com`: *Workers Routes: Edit* (Custom Domains). Nothing else: Custom Domains create their own DNS records, so no *DNS: Edit* |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | Required so Wrangler never prompts for an account |
-| `production` | GitHub environment | **After going public** (environments aren't available for private repos on the free plan). Until then both secrets are repository secrets, used only by the `preview` and `deploy` steps. At launch they move into this environment, restricted to `main` |
+| `production` | GitHub environment | Created at launch (2026-12-05), when the repo went public (environments aren't available for private repos on the free plan). Deployments from `main` only. It holds **no secrets**: both Cloudflare secrets stay repository secrets, used only by the `preview` and `deploy` steps (Marcel, 2026-12-05). The `preview` job needs them too, and a token that can upload previews can also deploy, so moving them into `production` would only break previews. The `preview` environment has no rules; it only shows the link |
 
 Token permissions were checked against the [Workers roles](https://developers.cloudflare.com/workers/authorization/workers/) docs on 2026-10-29 (they apply to Wrangler and `cf` alike). The rule is least privilege: once every app's Worker exists, *Workers: Admin* can drop to *Workers: Editor* (deploys only, no create or delete). Add *DNS: Edit* only if a deploy fails with a DNS authorization error.
 
@@ -136,14 +138,15 @@ Token permissions were checked against the [Workers roles](https://developers.cl
 
 | Setting | Value |
 | --- | --- |
-| Visibility | Private until launch, then public |
+| Visibility | Public since launch (2026-12-05) |
 | Merge methods | **Squash only**; default commit message = PR title + description |
 | Delete head branch on merge | On |
-| Auto-merge | Enable after going public (GitHub only allows it with branch protection, so it stays off while private). Renovate merges on its own until then |
+| Auto-merge | On since launch (2026-12-05). Renovate still merges on its own (`platformAutomerge: false`), because `development` has no rule that requires CI to pass first |
 | Branch names | `feat/…`, `fix/…`, `docs/…`, `chore/…`, `ci/…` |
-| Rulesets on `main` | **After going public** (unavailable for private repos on the free plan): require a PR, require `checks` + `pr-title` to pass, linear history, block force pushes and deletion. Admin bypass allowed for emergencies |
+| Rulesets on `main` | **Active since launch** (2026-12-05; unavailable for private repos on the free plan): require a PR, require the `Checks` and `PR title` checks to pass, linear history, block force pushes and deletion. Admin bypass allowed for emergencies |
+| Fork pull request workflows | Require approval for all outside collaborators (since launch, 2026-12-05), so fork code never reaches the self-hosted runner unreviewed ([Runners](#runners)) |
 
-Until the repo is public nothing is enforced, so the habit is: never push to `main` directly.
+Before launch nothing was enforced; now the ruleset blocks direct pushes to `main`. `development` has no ruleset, so the habit there stays: every change through a PR.
 
 ## Dependency updates (Renovate)
 
@@ -153,7 +156,7 @@ Until the repo is public nothing is enforced, so the habit is: never push to `ma
 - Weekly schedule (`schedule:weekly`: Monday before 4 am, UTC); groups: Astro + integrations, lint/format tooling, test tooling, GitHub Actions, Wrangler.
 - **Dev dependencies in one PR** (2026-12-04): every patch and minor update of a dev dependency (except `0.x` packages and Astro) goes into one weekly "dev dependencies" PR, which overrides the lint, test and Wrangler groups for those updates; the groups still apply to their majors and `0.x` updates. Why: Renovate only auto-merges a branch that is up to date with `development`, so every merge into `development` rebases each auto-merge PR and restarts its CI. With five PRs on the single runner ([Runners](#runners)) that meant 16 cancelled CI runs in 45 minutes on 2026-12-04; with one PR, each merge restarts one run.
 - `minimumReleaseAge: "3 days"`: Renovate waits before proposing a release. It also keeps Renovate PRs clear of pnpm's own release-age check (see [Local tooling](#local-tooling)).
-- Patch and minor updates of dev dependencies auto-merge into `development` once CI passes (Renovate merges them, not Claude); majors, runtime deps and `0.x` packages (where a minor can break, e.g. `eslint-plugin-jsx-a11y-x`) need review. While the repo is private, Renovate merges them itself (`platformAutomerge: false`) because GitHub auto-merge is unavailable.
+- Patch and minor updates of dev dependencies auto-merge into `development` once CI passes (Renovate merges them, not Claude); majors, runtime deps and `0.x` packages (where a minor can break, e.g. `eslint-plugin-jsx-a11y-x`) need review. Renovate merges them itself (`platformAutomerge: false`): GitHub auto-merge needs a rule that requires checks on the target branch, and `development` has none.
 - Lockfile maintenance monthly (first day of the month). Node and `@types/node` major updates disabled (moved manually between LTS lines).
 
 ## Local tooling
@@ -213,11 +216,11 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 │       └── pr-title.yml
 ├── .vscode/extensions.json
 ├── apps/
-│   ├── wip/                    # temporary "new site in progress" page
+│   ├── wip/                    # the pre-launch "new site in progress" page (no domain since launch; deleted in L.7)
 │   │   └── wrangler.jsonc
-│   ├── site/                   # marcelramos.com (previews only until launch)
+│   ├── site/                   # marcelramos.com (since launch, 2026-12-05)
 │   │   └── wrangler.jsonc
-│   └── blog/                   # blog.marcelramos.com (previews only until launch)
+│   └── blog/                   # blog.marcelramos.com (previews only until its first post, L.8)
 │       └── wrangler.jsonc
 ├── tests/<app>/                # Playwright + axe specs per app
 ├── tests/site-posts/, tests/blog-posts/  # specs against dist-fixtures/ (the fake posts)
@@ -256,4 +259,4 @@ Project-level Claude Code config, committed so it applies on any machine (added 
 - [x] Create the `development` branch from `main` (done 2026-10-30)
 - [x] Run one `wrangler deploy` of `apps/site` so the `marcelramos-site` Worker exists and gets Preview URLs (no route, so nothing public) (done 2026-10-30)
 - [x] The `marcelramos-blog` Worker exists and gets Preview URLs (no route, so nothing public); confirmed by the first blog preview in PR #37 (2026-11-03)
-- [ ] At launch: make the repo public, create the `main` ruleset, enable auto-merge, move the Cloudflare secrets into the `production` environment, and add `environment: { name, url }` to the `preview` and `deploy` jobs
+- [x] At launch: make the repo public, require approval for fork pull request workflows from all outside collaborators, create the `main` ruleset, enable auto-merge, create the `production` environment (`main` only; the secrets stay repository secrets), and add `environment: { name, url }` to the `preview` and `deploy` jobs (done 2026-12-05)

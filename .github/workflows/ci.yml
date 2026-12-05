@@ -9,7 +9,7 @@ run-name: >-
 on:
   pull_request:
   push:
-    # `development` collects feature PRs until launch and gets a stable preview;
+    # `development` collects every PR and gets a stable preview;
     # only `main` deploys to production. See docs/infrastructure.md#git-workflow
     branches: [main, development]
 
@@ -281,6 +281,10 @@ jobs:
         (github.event_name == 'push' && github.ref_name == 'development'))
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
+    # Shows the preview link in the run graph and the PR's Deployments box
+    environment:
+      name: preview
+      url: ${{ steps.deploy.outputs.url }}
     concurrency:
       group: preview-${{ github.event.pull_request.number || github.ref_name }}
       cancel-in-progress: false
@@ -344,6 +348,10 @@ jobs:
       needs.changes.outputs.apps != '[]'
     runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
+    # Deploys only from `main` (the environment's branch rule)
+    environment:
+      name: production
+      url: https://marcelramos.com
     concurrency:
       group: production
       cancel-in-progress: false
@@ -376,8 +384,8 @@ jobs:
       - name: Deploy production apps with Wrangler
         env:
           APPS: ${{ needs.changes.outputs.apps }}
-          # Apps with a production domain. At launch: ["site"], later ["site", "blog"]
-          PRODUCTION_APPS: '["wip"]'
+          # Apps with a production domain. With the blog's first post (L.8): ["site", "blog"]
+          PRODUCTION_APPS: '["site"]'
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: .github/scripts/deploy-production.sh
