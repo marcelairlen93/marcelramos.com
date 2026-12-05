@@ -76,13 +76,16 @@ export function siteUrls(dev: boolean): { url: string; blogUrl: string } {
   return dev ? devUrls : { url: site.url, blogUrl: site.blogUrl };
 }
 
-// Header links, the same on both sites (components.md#siteheader--navlink).
+// Header links of both sites (components.md#siteheader--navlink).
 // Absolute URLs, so the blog's header reaches the portfolio. Page URLs end in
 // a slash, like the canonical URLs, so they don't go through a redirect.
-export function siteNav(urls: { url: string; blogUrl: string }): NavLink[] {
-  return [
+// `blog: false` leaves out the Blog link (the portfolio until the blog
+// launches, L.8 in docs/README.md#launch-breakdown).
+export function siteNav(urls: { url: string; blogUrl: string }, blog = true): NavLink[] {
+  const links: NavLink[] = [
     { id: "experience", label: "Experience", href: `${urls.url}/#experience` },
     { id: "archive", label: "Archive", href: `${urls.url}/archive/` },
     { id: "blog", label: "Blog", href: `${urls.blogUrl}/` },
   ];
+  return blog ? links : links.filter((link) => link.id !== "blog");
 }

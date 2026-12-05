@@ -16,7 +16,7 @@ The drawn reference for each component is on the [redesign canvas](https://claud
 
 | Component | Where | JS |
 | --- | --- | --- |
-| PageShell | Every page of both sites (`packages/ui`): head with the RSS link, the Open Graph image (default `https://marcelramos.com/og/default.png`, alt "Marcel Ramos, Senior Frontend Engineer"), and optional `article` meta, `noindex` and JSON-LD, SkipLink, SiteHeader, `main`, ContactCard, Footer. Each app's `BaseLayout` wraps it with the contact copy | — |
+| PageShell | Every page of both sites (`packages/ui`): head with the RSS link (unless `blogLinks` is off), the Open Graph image (default `https://marcelramos.com/og/default.png`, alt "Marcel Ramos, Senior Frontend Engineer"), and optional `article` meta, `noindex` and JSON-LD, SkipLink, SiteHeader, `main`, ContactCard, Footer. Each app's `BaseLayout` wraps it with the contact copy. `blogLinks` (default on) drives the header Blog link, the footer Blog and RSS links and the RSS link in the head; the portfolio's `BaseLayout` turns it off until the blog launches (L.5c, L.8) | — |
 | SkipLink | All pages | — |
 | SiteHeader + NavLink | All pages, both sites | — |
 | Logo | Header, favicon, OG images | — |
@@ -55,7 +55,7 @@ First focusable element, "Skip to content" → `#main`. Off-screen until focused
 
 ## SiteHeader + NavLink
 One header for **both sites** (decided 2026-11-02; replaces the blog-specific header).
-- Layout: inside the page container, 22px vertical padding, 1px `border` rule below. Logo + "Marcel Ramos" left (one link, `aria-label="Marcel Ramos, home"`, always to the portfolio home). Right: `nav aria-label="Main"` with NavLinks **Experience · Archive · Blog**, then a primary Button **Résumé (PDF)**.
+- Layout: inside the page container, 22px vertical padding, 1px `border` rule below. Logo + "Marcel Ramos" left (one link, `aria-label="Marcel Ramos, home"`, always to the portfolio home). Right: `nav aria-label="Main"` with NavLinks **Experience · Archive · Blog**, then a primary Button **Résumé (PDF)**. Until the blog launches, the portfolio leaves out Blog ([L.5c](../README.md#launch-breakdown)): its header reads Experience · Archive.
 - Links: Experience → `https://marcelramos.com/#experience`, Archive → `/archive/`, Blog → `https://blog.marcelramos.com` (same tab, no ↗ icon), Résumé → `/resume.pdf` (opens in the same tab; the PDF viewer has its own back).
 - Static, not sticky. No scroll script.
 - ≤ 768: 12px vertical padding; logo + name, a compact primary "Résumé" button (Button `compactOnMobile`, 8px gap) and the IconButton that opens the MobileMenu. The Résumé button hides while the menu is open, since the panel offers "Download résumé".
@@ -78,7 +78,7 @@ The hero's `hgroup`: the `h1` name and the role line "{role} at {company} · {lo
 SVG component, decorative inside the brand link (`aria-hidden`); the link carries the accessible name. Stroke `currentColor` (accent). See [logo-and-identity.md](logo-and-identity.md).
 
 ## MobileMenu
-- In `packages/ui` (`MobileMenu.astro`), rendered by SiteHeader after the Résumé button: the toggle and the panel, so both sites get it.
+- In `packages/ui` (`MobileMenu.astro`), rendered by SiteHeader after the Résumé button: the toggle and the panel, so both sites get it. It lists the header's links (prop `nav`), so it leaves out Blog wherever the header does.
 - Toggle: IconButton in the header, `aria-expanded`, `aria-controls="mobile-menu"`, label "Open menu" / "Close menu". Closed: bars icon (two lines), `surface` with `border`. Open: close icon on `inverse`.
 - Panel: full width under the header (fixed; its top is the header's bottom edge, measured on open), `bg` background, filling the viewport height, `--z-menu`. Links stacked as 68px rows with hairlines: **Experience, Archive, Blog**, each in Display 700 32px with an arrow icon in `text-muted`. The current page (`aria-current="page"`) gets the NavLink's current style, `surface` fill with an inset 1px `border` ring as a pill, plus `accent` text and arrow, so color is never the only cue (WCAG 1.4.1; accent on `text-strong` is only ~2.8:1). The pill extends 16px past the text on each side, so the words stay aligned with the other rows.
 - Bottom (thumb zone): primary "Download résumé" (52px), EmailCopy, then LinkedIn and GitHub as plain text links.
@@ -214,7 +214,7 @@ The end of every page on both sites, above the Footer (replaces the Contact sect
 - Props: `title`, `variant` (`home` | `page`, for the radius), optional `resumeHref` (left out on the 404 and the WIP page).
 
 ## Footer
-Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)). The links come from `siteNav` plus RSS; without the `urls` prop (WIP page) only the legal line shows.
+Legal row under the ContactCard: "© Marcel Ramos · Based in Porto, Portugal" left; links Archive · Blog · RSS right (15px, `text` links with underline, hover `text-strong` + 2px underline). No design credit ([identity](logo-and-identity.md#credits)). The links come from `siteNav` plus RSS; without the `urls` prop (WIP page) only the legal line shows. Until the blog launches, the portfolio's footer shows only Archive ([L.5c](../README.md#launch-breakdown)).
 
 ## NotFound
 Same header, ContactCard and Footer.

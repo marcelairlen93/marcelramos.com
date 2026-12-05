@@ -2,17 +2,19 @@
 // The menu button and full-height panel that replace the header nav at
 // ≤ 768px. Shown only when scripting is on; without it the header links stay
 // in the bar. See docs/design-system/components.md#mobilemenu.
-import { site, siteNav, type NavLink } from "@marcelramos/config";
+import { site, type NavLink } from "@marcelramos/config";
 import Button from "./Button.astro";
 import EmailCopy from "./EmailCopy.astro";
 import Icon from "./Icon.astro";
 
 interface Props {
-  urls: { url: string; blogUrl: string };
+  urls: { url: string };
+  // The header's links (SiteHeader), so both list the same ones
+  nav: NavLink[];
   current?: NavLink["id"];
 }
 
-const { urls, current } = Astro.props;
+const { urls, nav, current } = Astro.props;
 ---
 
 <button
@@ -30,7 +32,7 @@ const { urls, current } = Astro.props;
 <div class="panel" id="mobile-menu" hidden>
   <nav aria-label="Main">
     <ul class="links">
-      {siteNav(urls).map((link) => (
+      {nav.map((link) => (
         <li>
           <a class="link" href={link.href} aria-current={link.id === current ? "page" : undefined}>
             {link.label}
